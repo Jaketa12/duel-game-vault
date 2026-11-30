@@ -210,7 +210,7 @@ Every limit is ×1.3 for lag. Three strikes within 4 s puts you back where you l
 - **SpeedPad**, west of spawn: lines every 10 studs from a red start line, to time speeds.
 - **Ramps**, north: 15°, 30°, 45° and 60° ramps, each rising 10 studs. 60° is too steep to walk up; slide down the others to feel slope speed.
 - **JumpVaultCourse**, east:
-  - jump boxes 1 to 8 studs tall
+  - jump boxes 1 to 8 studs tall (running at one and pressing Space mantles it; to test plain jump height, stand still next to it and jump)
   - vault walls 2 to 6 tall (4.5 is the highest vault)
   - wide covers
   - ledges 3 to 9 tall (7.5 is the highest mantle; 8 needs a jump plus an air mantle; 9 can't be climbed)
@@ -219,6 +219,22 @@ Every limit is ×1.3 for lag. Three strikes within 4 s puts you back where you l
 - **Arena1v1**, far south: a symmetrical 100 × 60 arena with a centre platform, low walls, crates and tall cover. Red and blue spawn pads sit at each end.
 
 The map isn't synced by Rojo. Save it to the repo at `assets/maps/prototype.rbxm`: right-click PrototypeMap → Save to File.
+
+## What to try (judging the feel)
+Press F3 to watch speed and state while you test.
+1. **SpeedPad (west):** walk, then sprint along the 10-stud lines. Does 18 feel too slow, and 26 fast enough? Is the FOV kick and arm pump too much?
+2. **Slide:** sprint, then press C. A flat slide lasts about 1.5 s and covers about 40 studs. Steer it. Press C again to stop early. Too long or too short? (Slide.Friction, Slide.StartSpeed)
+3. **Slide-jump:** slide, then press Space. Land and slide again right away; chaining these is the fastest way to move. Does it feel techie, or too strong? (SlideJump, Air.Drag)
+4. **Ramps (north):** slide down the 15°, 30° and 45° ramps and feel the speed build. Try walking up the 60° ramp (you can't).
+5. **JumpVaultCourse (east):**
+   - Run at the walls and press Space. 2 to 4.5 vault; 5 and 6 do nothing.
+   - On the ledges, Space climbs 3 to 7.5.
+   - For 8, jump, then hold Space near the top.
+   - 9 can't be climbed.
+   - Is the vault quick enough? (Vault.VaultDuration)
+6. **Corridor (south):** sprint and slide under the yellow beam at 150. You can't walk under it.
+7. **Arena (far south):** move through it like a duel. Slide between cover, vault the low walls, climb the crates.
+8. **In the air:** jump while sprinting and steer. Is the control too light or too floaty? (Air.TurnRate, World.Gravity)
 
 ## Code
 | File | What it does |

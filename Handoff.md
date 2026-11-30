@@ -2,6 +2,45 @@
 
 Update at the end of every session. Newest entry on top.
 
+## 2026-11-30: Movement system and prototype map (cafinnell)
+- **Done:** first-person movement on branch `friend/movement`, in review as PR #1 (https://github.com/Jaketa12/duel-game/pull/1):
+  - walk and sprint
+  - slide, which lowers the body
+  - slide-jump momentum and light air control
+  - one jump per press (no bunny hops)
+  - vault and mantle, including an air mantle
+  - locked first-person camera with bob, tilt and FOV kick
+  - greybox arms animated in code
+  - third-person R6 poses
+  - F3 debug HUD
+  - server speed and fly checks
+
+  Every number is in `src/shared/Config/Movement.luau`. Every mechanic, control and value is in [[Movement]].
+- **Approved picks:**
+  - no crouch
+  - slide-jumps keep speed
+  - vault up to 4.5, mantle up to 7.5
+  - no wall-run, double jump, dash or ledge hang
+  - no stamina
+  - PC and gamepad now, mobile later
+  - no fall damage
+  - stay R6
+- **Map:** `Workspace.PrototypeMap` in the Studio place has a SpeedPad, ramps, a jump/vault/ledge/stairs course, a corridor with a slide-under beam, and a symmetrical 1v1 arena. **It is not in git yet:** right-click it → Save to File → `assets/maps/prototype.rbxm`, then commit it to `friend/movement`.
+- **Tested (MCP play-test):**
+  - walk, sprint, slide, slide-on-landing, slide under the beam
+  - vault and mantle live
+  - ledge detection on every course obstacle
+  - the server check catching teleports
+  - no script errors
+
+  Not covered: slide-jump carry, ramps, gamepad, other sprint modes, and how the poses look to a second player. The user was playing in the same session, so some scripted runs mixed with their input.
+- **Watch out for:**
+  - Roblox's default controls are switched off (we read keys ourselves), so mobile has no controls yet.
+  - Characters go into the `MovementPassThrough` collision group for the 0.4 s of a vault.
+  - Server teleports (respawns, an impulse grenade) must call `MovementGuard.exempt(player, seconds)` first, or the server check puts the player back.
+  - `generate_animation` makes only R15 animations, so the poses are code. [[Movement]] explains how to swap in keyframed R6 animations.
+- **Next:** save the map, play-test the feel with the list in [[Movement]] → What to try, tune Config, merge PR #1. Follow-ups are in [[Tasks]] → Up next.
+
 ## 2026-11-30: Skin images, breakdown and design guide (Jaketa12)
 - **Done:** 98 of the 100 skin images are downloaded as PNGs into 02-Weapons/Skins/References (named like `071-combo-bash.png`, about 60 MB), each with a note next to it: theme, colors, pattern, effects, tier as sold (only where known), appeal, what we can take, and an image check. #75 Arcade Rhythm and #80 Emberscald had no image link in the list. Overview: [[Skins-Breakdown]] (themes, color combos, effect types, basic vs premium, tiers, image issues, index).
 - **Design guide:** [[Skin-Design-Guide]] has rules for our skins, a skins-vs-wraps mapping, 5 rarity tiers (Street, Tuned, Charged, Overclocked, Flagship), 15 original concepts with build method and Roblox-side effects, and the Blender Pipeline: procedural nodes on a shared base model per gun, baked to Color/Normal/Roughness/Metalness at 1024×1024, used as a SurfaceAppearance on the gun's MeshPart, with effects done in Roblox and textures in `assets/skins/<gun>/<skin-name>/` in the duel-game repo. The tiers, the mapping and an optional emissive map are pending the designer's OK.
