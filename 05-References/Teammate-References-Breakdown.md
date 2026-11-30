@@ -1,0 +1,92 @@
+# Teammate References Breakdown
+
+The 2026-11-30 batch from [[References unsorted]]: 17 screenshots from cafinnell and a list of 100 weapon skins from eight other games. 15 screenshots are from RIVALS, a Roblox gun-duel game (one container on its map is stencilled "NOSNIY INC."), and 2 more are from Knife Tools. Each screenshot has a note filed next to its image: RV- for RIVALS, KT- for Knife Tools (indexed in [[Knife-Tools-Breakdown]] too). The skins are grouped into one note per game (Skin-Refs-). Their images stay as web links, because the vault repo is public. As with Knife Tools, we take ideas, never their art or names, and our visual style stays like the Knife Tools map references (Decided). Our goals live in [[vision|Vision]] and [[Core]], and the vision wins wherever a reference disagrees.
+
+## Biggest patterns
+
+1. **A loadout shaped like ours.** A RIVALS duel shows four slots: two guns, a melee-looking tool and a utility. The held slot is named and each gun shows a big magazine count. Its weapon screen lists weapons with locks on them, so their weapons are unlocked, not rolled. [[RV-Duel-HUD-Loadout-Hotbar]], [[RV-Weapon-Loadout-Customize-Screen]]
+2. **Progression in layers.** Daily tasks with rewards scaled by difficulty, a 7-step streak, a timed event, per-weapon and per-map contracts, weapon levels, and a two-row season pass that levels on rounds won or minutes played. [[RV-Daily-Tasks-Streak-Event]], [[RV-Contracts-Weapon-Map-Goals]], [[RV-Season-Pass-Track]]
+3. **A second economy.** Keys (142 with a "+") buy boxes, wraps and weapon levels, beside gold tickets, capsules and boxes. Knife Tools shows a purple second currency too. [[RV-Shop-Home-Cases-Pass]], [[KT-Settings-Controls]]
+4. **More cosmetic types.** Skin, Wrap, Charm and Finisher slots per weapon, themed bundles, and a Backpack that banks duplicates for weapons released later. [[RV-Weapon-Loadout-Customize-Screen]], [[RV-Shop-Skin-Bundles]], [[RV-Backpack-Duplicate-Cosmetics]]
+5. **Lobby as a walkable hub.** Pads with fill screens ("0/1", "0/2", "0/3") along a runway, a weapons hall with a range, a likes code board and a "VS ... Join" panel. Knife Tools adds a ranked centre lane. [[RV-Lobby-1v1-Pads-Daily-Tasks]], [[RV-Lobby-Runway-Team-Pads]], [[RV-Lobby-Weapons-Hall-Join-Duel]], [[KT-Lobby-Ranked-Runway-Quests]]
+6. **One map, three spaces.** A bright dockyard: a yard of colour-coded containers, a roof perch with a long sightline, and narrow catwalks over ground lanes indoors. [[RV-Dockyard-Container-Yard]], [[RV-Dockyard-Rooftop-Sniper-Overlook]], [[RV-Dockyard-Barn-Catwalk-Interior]]
+7. **Skins change shape; finishes change paint.** Across the 100 skins, the showpieces reshape the gun (dragons, wings, spikes, roots) while the base outline stays readable. Paint-only looks read as finishes. Several games show one model in several colourways. [[Skin-Refs-Valorant]], [[Skin-Refs-Apex-Legends]], [[Skin-Refs-Destiny-2]]
+8. **What reads at a glance.** One dominant colour plus one focal motif reads. Glow is small and placed (edges, cores, cut-outs). Hairline engraving and small details get lost even in menus. [[Skin-Refs-Counter-Strike-2]], [[Skin-Refs-Rainbow-Six-Siege]], [[Skin-Refs-The-Finals]]
+
+## Ideas worth taking
+
+All suggestions until the designer decides; Core lists them as such.
+
+1. **A hotbar in our slot order.** Knife, primary, secondary, gadget, bottom right, with the held slot named. Show a big magazine count with a small reserve and a cooldown bar on the gadget slot, and animate the rolled slots changing on every roll and reroll. [[RV-Duel-HUD-Loadout-Hotbar]], [[RV-Wildcat-Wrap-Viewmodel-Warehouse]]
+2. **A try-out range for the whole pool.** Every launch weapon and gadget, owned by nobody, so no roll hands you a weapon you've never held. It doubles as a place to tune feel. [[RV-Lobby-Weapons-Hall-Join-Duel]]
+3. **A collection screen to dress weapons, not pick them.** Set a skin or wrap per weapon ahead of time, preview it side-on and in first person, and see lifetime stats per weapon. A one-line role tag ("Standard Primary") on the loadout reveal. [[RV-Weapon-Loadout-Customize-Screen]], [[Skin-Refs-Destiny-2]], [[Skin-Refs-Rainbow-Six-Siege]]
+4. **Daily tasks, a streak, events and contracts, paid in coins.** Difficulty-scaled coin payouts and a jump-to-pads button. Contracts worded by weapon type, slot or map, never one named weapon, so roll luck can't block them. [[RV-Daily-Tasks-Streak-Event]], [[RV-Contracts-Weapon-Map-Goals]], [[RV-Lobby-1v1-Pads-Daily-Tasks]]
+5. **A pass tooltip that states the next level's requirement**, in our terms (XP and matches played). [[RV-Season-Pass-Track]]
+6. **Pads that show the queue filling.** A live fill count per pad, pads ordered by team size on one short runway, an E-key "Play Now" prompt, and a ranked centre lane. [[RV-Lobby-Runway-Team-Pads]], [[KT-Lobby-Ranked-Runway-Quests]]
+7. **Draw the skin/wrap line by geometry.** Skins may change a weapon's shape; wraps only change its finish. Universal wraps suit flat colours with an "Equip to all" button. This keeps crates (wraps only) clear of look-changing skins. [[Skin-Refs-Apex-Legends]], [[Skin-Refs-Counter-Strike-2]], [[Skin-Refs-Rainbow-Six-Siege]]
+8. **Make knife skins the showpiece.** The standard knife is in every round, yet none of the 100 skins is a knife, so this is ours to design: shape changes on the guard, handle or spine, and the motif on the blade face the viewmodel shows. [[Skin-Refs-Valorant]], [[Skin-Refs-Call-of-Duty]], [[Skin-Refs-COD-Mobile]]
+9. **A skin readability rule.** One dominant colour and one focal motif on the faces the low viewmodel shows; small, placed glow; the base outline kept; nothing over the sights or the dot crosshair. [[Skin-Refs-COD-Mobile]], [[Skin-Refs-The-Finals]], [[Skin-Refs-Destiny-2]]
+10. **Themed sets across the pool.** A skin shows only when its weapon is rolled, so a theme across the knife and several weapons gets seen more often. Colourways of one model can fill the free track and account levels cheaply. [[RV-Shop-Skin-Bundles]], [[Skin-Refs-Valorant]], [[Skin-Refs-Apex-Legends]]
+11. **Map layouts for random loadouts.** Catwalks over ground lanes and vaultable routes up to perches. Every perch gets a counter (a flank, a broken sightline, cover below). Colour-coded cover works as callouts. All in our Knife Tools-like style. [[RV-Dockyard-Barn-Catwalk-Interior]], [[RV-Dockyard-Rooftop-Sniper-Overlook]], [[RV-Dockyard-Container-Yard]]
+12. **Settings that help movement.** Auto sprint, a mobile sprint button, press-or-release throw for gadgets, and look sensitivity. [[KT-Settings-Controls]]
+
+## Best support for the vision
+
+- [[RV-Duel-HUD-Loadout-Hotbar]]: the vision's randomized loadout has to feel "anticipating and fun", and a hotbar that shows the roll makes it readable.
+- [[RV-Lobby-Weapons-Hall-Join-Duel]]: the loadout "has to be fair", and a try-out range means nobody meets a weapon for the first time mid-round.
+- [[RV-Season-Pass-Track]], [[RV-Shop-Skin-Bundles]]: "Players unlock skins. They grind for ranks. They can get skin crates, wraps".
+- [[RV-Dockyard-Barn-Catwalk-Interior]]: layouts where no rolled weapon owns the map, with routes that reward movement tech ("techie", Decided as slide, sprint, vault).
+- [[Skin-Refs-Destiny-2]], [[Skin-Refs-Counter-Strike-2]]: "flashy" through placed glow and bold motifs, "smooth" through clean finishes.
+
+## Where they clash with the vision
+
+- **Owned, levelled weapons.** RIVALS locks weapons, levels each one (with a key purchase) and sets contracts on named weapons. Decided: loadouts are rolled, no mode has a fixed owned-weapon picker, and XP raises one account level. Their weapon screen becomes our collection screen, for dressing weapons, not owning them. [[RV-Weapon-Loadout-Customize-Screen]], [[RV-Contracts-Weapon-Map-Goals]]
+- **Second currencies.** RIVALS has keys and gold tickets; Knife Tools has a purple currency. Decided: coins are the one in-game currency, and crates are bought with Robux. [[RV-Shop-Home-Cases-Pass]], [[RV-Season-Pass-Track]]
+- **Random rewards.** Key boxes, capsules, a prize-wheel-like streak reward and COD Mobile's prize draws. Decided platform rule: anything random bought with Robux, or with coins bought with Robux, shows its odds before purchase and is hidden from restricted players. Free random rewards are not decided. [[RV-Daily-Tasks-Streak-Event]], [[Skin-Refs-COD-Mobile]]
+- **Skins from draws.** COD Mobile hands out look-changing skins from random draws. Decided: crates hold wraps, never look-changing skins. [[Skin-Refs-COD-Mobile]]
+- **More cosmetic types.** Charm and Finisher (RIVALS), stickers (CS2), matching tracers and death effects, and glowing arm cosmetics (Call of Duty). Core has skins, wraps, titles and banners. Questions in [[Core]]. [[RV-Weapon-Loadout-Customize-Screen]], [[Skin-Refs-Counter-Strike-2]], [[Skin-Refs-Call-of-Duty]]
+- **Their look.** RIVALS's bright, saturated style, and skins that go toy-like, comic or pastel, are far from our Decided Knife Tools map style. Take the layouts and ideas only. [[RV-Dockyard-Container-Yard]], [[Skin-Refs-Valorant]]
+- **Knives and Trade tabs** (the Knife Tools lobby again): Decided, one standard knife for everyone and no trading. [[KT-Lobby-Ranked-Runway-Quests]]
+
+## Gaps
+
+- **Still no roll.** Nothing shows how RIVALS picks its four slots, and no reference shows a random loadout reveal.
+- **No movement.** Stills can't show slide, sprint or vault; the designer's movement videos haven't arrived.
+- **No kill or round-end moments.** The RIVALS shots have no kill feedback, round banner or results screen.
+- **One mode in play.** The RIVALS duel is a 1v1; team pads appear only in the lobby, and no free-for-all appears anywhere.
+- **No knife skins or knife viewmodel** in the RIVALS shots or the skin list.
+- **No odds screen or crate opening**, though the shop sells cases and boxes.
+- **Weak skin images.** 24 skin images can't confirm the named skin or show something else (The Finals: 6 of 15 aren't skins), and 2 entries (75, 80) have no image. Each is flagged in its note.
+
+## All references
+
+### 02-Weapons
+- [[RV-Weapon-Loadout-Customize-Screen]]: weapon list, skin/wrap/charm/finisher bar, weapon level
+- [[RV-Wildcat-Wrap-Viewmodel-Warehouse]]: wrapped Wildcat viewmodel, hotbar, warehouse catwalk
+- [[Skin-Refs-Valorant]] (1-30): sculpted silhouettes, colour swatch rows
+- [[Skin-Refs-COD-Mobile]] (31-55): lit cores, beast and wing shapes, prize draws
+- [[Skin-Refs-The-Finals]] (56-70): everyday-object themes; 6 images aren't skins
+- [[Skin-Refs-Call-of-Duty]] (71-80): reshaped showpieces with labelled tracers; 75 and 80 have no image
+- [[Skin-Refs-Apex-Legends]] (81-85): two tones plus an accent, one design in two colourways
+- [[Skin-Refs-Counter-Strike-2]] (86-90): painted all-over art, no added parts
+- [[Skin-Refs-Rainbow-Six-Siege]] (91-95): surface repaints, a universal "Equip to all" skin
+- [[Skin-Refs-Destiny-2]] (96-100): shape-changing ornaments, placed glow
+
+### 03-Maps
+- [[RV-Dockyard-Container-Yard]]: container yard, colour cover, 3-2 top bar
+- [[RV-Dockyard-Rooftop-Sniper-Overlook]]: roof perch over the yard, sniper viewmodel
+- [[RV-Dockyard-Barn-Catwalk-Interior]]: red barn catwalk over a ground lane
+
+### 04-UI
+- [[RV-Lobby-1v1-Pads-Daily-Tasks]]: 1v1 pads, fill screens, daily tasks
+- [[RV-Lobby-Runway-Team-Pads]]: runway of team pads with fill counters
+- [[RV-Lobby-Weapons-Hall-Join-Duel]]: weapons hall, range, code board, join a duel
+- [[RV-Duel-HUD-Loadout-Hotbar]]: duel HUD, 4-slot hotbar, ammo, cooldown bar
+- [[RV-Daily-Tasks-Streak-Event]]: daily tasks, 7-step streak, timed event
+- [[RV-Contracts-Weapon-Map-Goals]]: weapon, playtime and map-win contracts
+- [[RV-Season-Pass-Track]]: free and paid rows, level-up tooltip
+- [[RV-Shop-Home-Cases-Pass]]: Robux cases, key boxes, pass card
+- [[RV-Shop-Skin-Bundles]]: themed skin bundles
+- [[RV-Backpack-Duplicate-Cosmetics]]: duplicates banked for future weapons
+- [[KT-Lobby-Ranked-Runway-Quests]]: ranked lane, quests, level bar, winstreak list
+- [[KT-Settings-Controls]]: settings: aim assist, auto sprint, instant throw

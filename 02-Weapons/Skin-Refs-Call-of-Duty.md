@@ -4,18 +4,18 @@ Source: the 100-skin list from the references inbox (added 2026-11-30) · [[Team
 Images are web links, not files in the vault (the vault repo is public). These are another game's skins, for ideas only: ours use our own models and art, never theirs or their names (Decided, see [[Decisions]]).
 
 ## What stands out
-- Five of the eight images are the same dark, plain preview screen: the gun side-on, the skin's name big at top left, the weapon type above it, and a line pairing the skin with its own tracers and death effect (for example "Blue & Orange Tracers", "Arcade KO Death FX"). The skin is sold as a package, not just a look.
+- Three of the eight images (71, 72, 76) are the same dark, plain preview screen: the gun side-on, the skin's name big at top left, the weapon type above it, and a line pairing the skin with its own tracers and death effect (for example "Blue & Orange Tracers", "Arcade KO Death FX"). The store page (73) and the gun-building screen (74) list tracers and a death effect too. The skin is sold as a package, not just a look.
 - The showpiece skins change the weapon's shape, not just its paint: a dragon head at the muzzle and a curled tail as the stock (72), a unicorn horn as the muzzle (73), wings and a spiky crimson growth (76), a robot figure riding the barrel (71). Two others (74, 79) keep the stock gun shape and change only the surface.
 - Dragons recur (72 and both versions in 77), and gold is the usual accent: brass gears, gold rope, gold veins, gold engraving.
 - Palettes are a few big blocks (blue/pink/cream, cyan/pink, red/white/gold, black/gold), often with one glow colour: green on 72, orange on the arms in 78.
 - Three images are not clean skin shots: a season banner with two unlabelled versions (77), an in-game view where the gun is plain and the colour is on the arms (78), and unlabelled promo art (79).
 
 ## What we take
-- Knife first: everyone carries the same standard knife every round, so knife skins are the most-seen cosmetic. Our showpiece skins (reshaped, not repainted) belong on the knife: a creature guard, a swapped blade, or a split blade/handle theme all sit inside the low, right-of-centre framing ([[_Feel]]). Our own models.
-- Split skins and wraps the way these images split: shape changes (72, 73, 76) are skins, each for one weapon and shown when that weapon is rolled, from Robux, the season pass and account levels; surface patterns on the stock shape (74, 79) are wraps, which can be universal and come from Robux crates and coins. This matches the Decided split in [[Core]] (no look-changing skins in crates).
+- Knife first: everyone carries the same standard knife every round, so knife skins are the most-seen cosmetic. Suggestion: put our showpiece skins (reshaped, not repainted) on the knife first: a creature guard, a swapped blade, or a split blade/handle theme would all sit inside the suggested low, right-of-centre framing ([[_Feel]]). Our own models.
+- Split skins and wraps the way these images split: shape changes (72, 73, 76) are skins, each for one weapon and shown when that weapon is rolled, from Robux, the season pass and account levels; surface patterns on the stock shape (74, 79) are wraps, which can be universal and come from Robux crates and coins. The sources match the Decided split in [[Core]] (no look-changing skins in crates); drawing the line at shape versus surface is only a suggestion.
 - Read at a glance: loadouts change every round, so a skin has to be recognisable at viewmodel size from its two or three colour blocks and its silhouette. Fine engraving (77) and small gears (72) get lost; one glow colour on edges or joints is the cheapest way to make a skin pop.
 - One dark, plain preview screen per skin, with the name big and the weapon it belongs to right under it, so players know which roll shows it ([[RV-Weapon-Loadout-Customize-Screen]]).
-- Open: their skins come with matching tracers and death effects; ours change only the look. Whether a skin should also change shot or kill effects is not decided (a question for [[Core]]).
+- Open: their skins come with matching tracers and death effects; [[Core]] only says ours change one weapon's look. Whether a skin should also change shot or kill effects is not decided (a question for [[Core]]).
 
 ## Fit with the vision
 - "It should feel like flashy and like smooth" ([[vision|Vision]]): the reshaped skins are as flashy as cosmetics get, but the busiest ones (gears, engraving, dangling ribbons) are noisy. For smooth, keep clean silhouettes and one glow colour.
@@ -37,7 +37,7 @@ Images are web links, not files in the vault (the vault repo is public). These a
 
 ### 73. Dreadhorn
 ![Dreadhorn](https://images.openai.com/static-rsc-4/x1YAijF4PK5aBIoavmqGNQUF4t6FDETPaXS-0cH5Cv2KWzo4AYH79knpTeSxTzuaZ14PzVyyPloDlrMo38T32fddHEzNRgeHey1ckBEGBXapdTv9L2kTL6K6kRtgAw9gMHApAKbGxHpPjAzFrVMr7NjJrQq51Tzzsfd6NwYlWNo?purpose=inline)
-- **Shows:** A store bundle page with an assault rifle in pearly white and pastel rainbow bands; the muzzle is a unicorn head with a spiral rainbow horn and a pink bow, and ribbon tassels hang from the stock. Below it sit a purchase button and a row of bundle item thumbnails; a side panel says the barrel and stock look is built in. The header lists rainbow tracers and a confetti death effect.
+- **Shows:** A store bundle page with an assault rifle in pearly white and pastel rainbow bands; the front is a unicorn head whose spiral rainbow horn, tied with a pink bow, forms the muzzle, and ribbon tassels hang from the stock. Below it sit a purchase button and a row of bundle item thumbnails; a side panel says the barrel and stock look is built in. The header lists rainbow tracers and a confetti death effect.
 - **Take:** Swap one whole part for the theme (here the muzzle becomes a horn). On our knife the blade is that part: it's the piece most in view in first person.
 - **Style:** #skin/fantasy #skin/cartoon
 
@@ -52,20 +52,20 @@ No image link in the source list.
 
 ### 76. Eternal Strife
 ![Eternal Strife](https://images.openai.com/static-rsc-4/sqkqQZNosEOpri0mXXf6X3EAu9c1AQj6PFw4KCkaO3qfyKgR2QlfnRLY9rCp5jjrCa6fMJf6q4psqqH-OgLnmHOT4bXM2QselsGzvteHnmWDAzHwNDtPLFaRHZOcAVjGqQz13QobrgA_x_N7Q42tfzM5xMiMGCyquldNZpxYwTU?purpose=inline)
-- **Shows:** An assault rifle on the preview screen split in two: the front is crimson and black, with spiky crystal growth bound in gold rope and a red star-shaped muzzle; the back is white and gold, with feathered wing shapes and a red gem in a gold emblem on the stock. Listed with "Duality" tracers and a death effect.
+- **Shows:** An assault rifle on the preview screen split in two: the front is crimson and black, with spiky crystal growth bound in gold rope and a red star-shaped muzzle; the back is white with red veining and gold trim, with feathered wing shapes and a red gem in a gold emblem on the stock. Listed with "Duality" tracers and a death effect.
 - **Take:** A two-sided theme along the weapon. On a knife, a dark blade and a light handle (or the reverse), so both halves are in view at once.
 - **Style:** #skin/fantasy #skin/luxury
 
 ### 77. Plated Drake
 ![Plated Drake](https://images.openai.com/static-rsc-4/0ECuyUTJ5cB4qdslCDPGqrOPj4qErBS3eGWhHbImSNhCKhZSv8kT0Re47DSZjzTX_72wTGl6b3K58R5s_wK3r-kvqeczNOKHapIH9zOgpvt3I1l_7LPqfjBecHQ5n6naaWIVOLOeFm1Xh4RP_L8fWONQ1S2-AxoSTFSd5vZ7jvw?purpose=inline)
-- **Shows:** A season banner (bamboo forest on top, black-and-gold shards below) with two unlabelled versions of one bullpup rifle sculpted with a coiled dragon: one in mossy green-bronze patina with teal accents, one in dark engraved chrome with gold and a teal furry mane at the muzzle. The image doesn't say which one is Plated Drake.
+- **Shows:** A season banner (bamboo forest on top, black-and-gold shards below) with two unlabelled versions of one bullpup rifle sculpted with a coiled dragon: one in mossy green-bronze patina with teal accents, one in dark engraved chrome with gold and a teal furry mane around the barrel just behind the muzzle. The image doesn't say which one is Plated Drake.
 - **Take:** One sculpt, two finishes: a cheap way to make two versions of one skin, for example an account-level one and a Robux one.
 - **Style:** #skin/fantasy #skin/luxury
 
 ### 78. Sin Ley
 ![Sin Ley](https://images.openai.com/static-rsc-4/HEf3LxdbavSTGcUa8Xzyw-ylu5EePCubsuG-iEFFnmhnv5QQjxj9Olv_zDU2vBjdFHi90zWVwF9tGeP2zxo6J2JKGuWDKb8DEBW76qZtL3DwGJP56aP3jTdtJhJkaUnt5hywL7lD_63NIYeOOdUn8muY2o_leOIW6MrjUhzrBn0?purpose=inline)
-- **Shows:** An in-game first-person view on a sunny villa veranda: the SMG is plain matte grey with a small stamped emblem, while the hands have glowing orange flower-line tattoos, glowing orange fingertips and stacked beaded bracelets. It doesn't clearly show a weapon skin; the look is on the arms.
-- **Take:** The arms are in view with every weapon, every round, so glowing details on them would be seen more than any single skin. We have no arm cosmetics; a question for [[Core]].
+- **Shows:** An in-game first-person view on a sunny villa veranda: the SMG is plain matte grey with a small stamped emblem, while the hands have glowing orange flower-line tattoos, glowing orange fingernails and stacked beaded bracelets. It doesn't clearly show a weapon skin; the look is on the arms.
+- **Take:** The arms are in view with every weapon, every round, so glowing details on them would be seen more than any single skin. [[Core]] has no arm cosmetics; whether to add them is a question for it.
 - **Style:** #skin/glow #skin/organic
 
 ### 79. Bellum BlackCell
@@ -78,8 +78,8 @@ No image link in the source list.
 No image link in the source list.
 
 ## Related
-- [[_Feel]]: the knife sits low and right of centre and must be big enough to show its skin; these skins show which shapes and palettes survive that size
+- [[_Feel]]: the suggested knife framing, low and right of centre and big enough to show its skin; these skins show which shapes and palettes survive that size
 - [[RV-Shop-Skin-Bundles]]: 73 is a store bundle page with item thumbnails and a purchase button
 - [[RV-Weapon-Loadout-Customize-Screen]]: a per-weapon preview screen, like the dark preview screens here
 - [[Skin-Refs-COD-Mobile]]: the mobile game's skins, for comparison
-- [[Core]]: the Decided skin and wrap split, and the open questions on shot effects and arm cosmetics
+- [[Core]]: the Decided skin and wrap split; shot effects and arm cosmetics are questions for it

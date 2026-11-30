@@ -5,10 +5,10 @@ Source: RIVALS screenshot (cafinnell, 2026-11-30) · [[Teammate-References-Break
 ![[RV-Duel-HUD-Loadout-Hotbar.png]]
 
 ## What it shows
-The same dockyard duel at 3-2, an hourglass "1.5" between the scores (unclear what it counts). Left: "Daily Tasks" ("Play duels" 1 / 5, "Eliminations" 1 / 15, "Win duels" 0 / 2), paying what look like gold keys ×1-×3. Bottom right, "Revolver" sits over four slots: a gold SMG-like gun "30" (small "65"), the highlighted revolver "6" (small "16"), a long curved-blade tool (scythe or pick, unclear) and a red-and-white canister (looks like an air horn) under a stopwatch icon and bar. The held item shows only as a dark sliver.
+Likely the same dockyard duel at 3-2, an hourglass "1.5" between the scores (unclear what it counts). Left: "Daily Tasks" ("Play duels" 1 / 5, "Eliminations" 1 / 15, "Win duels" 0 / 2), paying what look like gold keys ×1-×3. Bottom right, "Revolver" sits over four slots: a gold SMG-like gun "30" (small "65"), the highlighted revolver "6" (small "16"), a scythe-like blade on a brown handle and a red-and-white canister (looks like an air horn) under a stopwatch icon and bar. A dark sliver low in view may be the held item.
 
 ## What's good
-- The whole loadout reads at a glance: four icons, the held one darker and named.
+- The whole loadout reads at a glance: four icons, the selected one darker and named.
 - Big magazine number, small one beside it (looks like reserve ammo); the stopwatch bar looks like a cooldown.
 
 ## What we take

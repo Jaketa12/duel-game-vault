@@ -17,12 +17,12 @@ A third-person lobby in a Medal clip. "cafinnell" (badge "73", unclear) stands i
 - Question: a streak flame on name tags and the player list?
 
 ## Fit with the vision
-- Coin tasks would feed the [[vision|Vision]]'s unlocks ("skin crates, wraps"), since coins buy wraps. Pads plus Play match "lobby pads or a menu"; the party "+" fits parties in every mode (all Decided).
+- Coin tasks would feed the [[vision|Vision]]'s wraps, since coins buy wraps; crates are Robux-only (Decided). Pads plus Play match "lobby pads or a menu" (Decided); a party "+" would fit parties in every mode (Decided).
 - Clash: we pay in coins, our one currency, not keys; a "Weapons" tab hints at owned weapons, but we have no fixed owned-weapon picker (Decided).
 - The sci-fi look isn't ours: our style follows the Knife Tools map references, in our own assets (Decided).
 
 ## Related
 - [[KT-Lobby-Quests-Currency]]: same three quests, paid in coins
 - [[KT-Lobby-Mode-Pads-Teleport]]: Knife Tools' mode pads
-- [[RV-Lobby-Runway-Team-Pads]]: this lobby's 2v2/3v3 pads
+- [[RV-Lobby-Runway-Team-Pads]]: this lobby's team pads, 7 seconds later
 - [[RV-Daily-Tasks-Streak-Event]]: the full daily tasks screen
