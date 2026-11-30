@@ -18,7 +18,7 @@ Another lobby area, mid-queue: the player walks a chevron runway between pads si
 
 ## Fit with the vision
 - Matches the [[vision|Vision]]'s modes: 2v2, 3v3 and 4v4 visible; the vision also lists 1v1, FFA and Ranked.
-- A quick teleport would fit "fast" (total countdown not shown), and no loadout pick suits a loadout randomized on load-in.
+- A quick teleport would fit "fast" (total countdown not shown), and no loadout pick suits a randomized loadout (Decided: re-rolled every round, see [[Decisions]]).
 
 ## Related
 - [[KT-Lobby-Matchmaking-Queue]]: same queue flow

@@ -29,9 +29,9 @@ Knife Tools is an existing Roblox knife-duel game we mine for ideas, never its a
 
 - [[KT-4v4-Team-Bar-HUD]]: the 1v1-4v4 modes and the win rule (wipe the team, or most total team health at time-out).
 - [[KT-Pre-Match-Map-Vote]]: "anticipating and fun" build-up before a match. Decided: map vote in all modes, and the loadout reveal comes just before the fight, not in the vote ([[Decisions]]).
-- [[KT-Kill-Confirm-XP-Popup]]: grinding for unlocks (Decided: ranks come from ELO/MMR per win, [[Decisions]]); weak-roll bonuses could make loadouts feel fair.
+- [[KT-Kill-Confirm-XP-Popup]]: the grind (Decided: ranks come from ELO/MMR per win, [[Decisions]]; what XP levels up is open, see [[Core]]); weak-roll bonuses could make loadouts feel fair.
 - [[KT-Rooftop-Covered-Interior-Room]]: fair random loadouts, since rooms plus lanes mean no weapon type owns the map.
-- [[KT-Lobby-Mode-Pads-Teleport]]: three of the vision's modes as pads (2v2, 3v3, 4v4), fitting the Decided pads-plus-menu queue ([[Decisions]]); take the layout, not the look, since our visual style isn't decided yet ([[Core]]).
+- [[KT-Lobby-Mode-Pads-Teleport]]: three of the vision's modes (2v2 and 3v3 pads, a 4v4 queue banner), fitting the Decided pads-plus-menu queue ([[Decisions]]); take the layout, not the look, since our visual style isn't decided yet ([[Core]]).
 - [[KT-Kill-Confirm-Hit-Feedback]]: flashy and fast.
 
 ## Where they clash with the vision

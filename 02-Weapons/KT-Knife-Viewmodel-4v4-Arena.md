@@ -13,7 +13,7 @@ A first-person 4v4 on a red and blue grid-block "PROTOTYPE" arena with a long ra
 
 ## What we take
 - The same top strip, plus a team-total-health number and a current-weapon icon.
-- One shared viewmodel framing for every random knife and gun so swaps feel smooth; track it in [[_Feel]].
+- One shared viewmodel framing for every random weapon so swaps feel smooth; track it in [[_Feel]].
 - Our own knife models, not this ring-handle design.
 
 ## Fit with the vision

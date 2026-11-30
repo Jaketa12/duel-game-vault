@@ -2,6 +2,13 @@
 
 Update at the end of every session. Newest entry on top.
 
+## 2026-11-30: Designer answered the Core questions
+- **Done:** the designer's answers to the 30 Core.md questions are folded into [[Core]] (marked "(Decided)") and logged as six entries in [[Decisions]]: rounds and matches, loadouts and weapons, modes and queue, progression and monetization, movement and feel, scope.
+- **Key decisions:** rounds have a hard 2-minute max; a match is first to N round wins; the loadout re-rolls every round with a reveal before the fight; the pool has knives, guns and other types (about 10-15 at launch, several slots); only headshots one-shot; ranked for every mode; ranks come from ELO/MMR tiers; coins are the only currency; look-changing skins cost Robux; season pass and clans are in; no trading. "Techie" means movement tech: slide, sprint and vault.
+- **Notes swept:** KT notes, [[Knife-Tools-Breakdown]] and [[_Feel]] no longer treat "techie" as a look or guns as a maybe.
+- **Open:** 24 new questions at the bottom of [[Core]]. The big ones: how the roll stays fair (Q1), loadout slots (Q2), first to how many (Q6), the vision's "match max 2-3 minutes" vs 2-minute rounds (Q7), whether skins can be earned without Robux (Q18), and the visual style (Q24).
+- **State:** vision.md is unchanged. Still nothing in [[Tasks]]; Core is still a DRAFT waiting on the teammate's references.
+
 ## 2026-11-29: Knife Tools references sorted, Core.md drafted
 - **Sorted:** all 19 "knife duels" screenshots from Knife Tools (the old `Pasted image …` files) are renamed with a `KT-` prefix and filed by topic: 3 in 02-Weapons, 5 in 03-Maps, 8 in 04-UI, 3 in 05-References. Each image has a note next to it (what it shows, what's good, what we take, fit with the [[vision|Vision]], related notes), with tags and links. Index and patterns: [[Knife-Tools-Breakdown]]. [[References unsorted]] is the inbox again, so drop new refs there.
 - **Feel:** [[_Feel]] now has knife, gun and shared feel cues. No reference shows a gun yet.

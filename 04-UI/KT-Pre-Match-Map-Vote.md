@@ -14,7 +14,7 @@ A full-screen map vote at the start of a 1v1: three cards (Cargo, Skyscraper, Ja
 ## What we take
 - A 3-map vote with a short countdown (about 5 seconds) at match start.
 - No loadout here: Decided, the roll is revealed just before the fight and re-rolls every round ([[Decisions]]).
-- Holographic cards with scan lines instead of plain photo thumbnails.
+- Animated cards instead of plain photo thumbnails (holographic with scan lines only if the style goes sci-fi; our visual style isn't decided yet, see [[Core]]).
 
 ## Fit with the vision
 - Fits "fast" only if it stays short; matches are meant to be 2-3 minutes max [[vision|Vision]], and Decided: rounds have a hard 2-minute timer (how these fit is open).

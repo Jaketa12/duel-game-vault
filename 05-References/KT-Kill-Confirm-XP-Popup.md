@@ -18,7 +18,7 @@ Right after a kill, a popup under the crosshair shows the victim's avatar, "Elim
 - Kill-type icons in the feed. Whether XP feeds level or rank isn't shown; Decided: every match pays XP and coins, ranked also pays ELO ([[Decisions]]).
 
 ## Fit with the vision
-- Feeds grinding for unlocks (skins, crates, wraps) [[vision|Vision]]; ranks come from ELO/MMR (Decided).
+- Feeds the grind in the [[vision|Vision]]; ranks come from ELO/MMR (Decided), and what XP levels up is still open (see [[Core]]).
 - Weak-roll bonuses could make randomized loadouts feel fair.
 - Plain white text isn't flashy; ours should glow and animate (visual style not decided yet, see [[Core]]).
 

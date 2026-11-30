@@ -31,5 +31,5 @@ How our weapons should feel. The vision names no weapons, only that there will b
 - How much gun recoil and camera kick before it stops feeling smooth? What should firing feel like?
 - How many loadout slots, and which weapon types go in which slot? How is the roll kept fair?
 - Which "other types" join knives and guns?
-- Visual style (a tech look or not) isn't decided yet; it shapes the arm and weapon models. See [[Core]].
+- Visual style isn't decided yet; it shapes the arm and weapon models. See [[Core]].
 - Movement is slide, sprint and vault (Decided); the designer's video references may add more and will set the feel.
