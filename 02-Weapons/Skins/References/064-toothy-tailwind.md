@@ -13,4 +13,4 @@
 - **Source:** File:FCAR TOOTHY TAILWIND.png - THE FINALS Wiki (search thumbnail)
 
 Tags: #skin #reference #the-finals
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-The-Finals#64. Toothy Tailwind|Skin-Refs-The-Finals #64]]

@@ -13,4 +13,4 @@
 - **Source:** Wishes of Sorrow — Item — Ishtar Collective — Destiny Lore by subject (search thumbnail)
 
 Tags: #skin #reference #destiny-2
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Destiny-2#98. Wishes of Sorrow|Skin-Refs-Destiny-2 #98]]

@@ -13,4 +13,4 @@
 - **Source:** Combo Bash | Warzone and Black Ops 6 Blueprint (search thumbnail)
 
 Tags: #skin #reference #call-of-duty
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Call-of-Duty#71. Combo Bash|Skin-Refs-Call-of-Duty #71]]

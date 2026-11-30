@@ -13,4 +13,4 @@
 - **Source:** COD : Mobile Season 9 Graveyard Shift | New Modes, Maps, Release Date & More (search thumbnail)
 
 Tags: #skin #reference #codm
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-COD-Mobile#41. Lethal Hollow|Skin-Refs-COD-Mobile #41]]

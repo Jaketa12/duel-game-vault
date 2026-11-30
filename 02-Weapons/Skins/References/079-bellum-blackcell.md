@@ -13,4 +13,4 @@
 - **Source:** Call of Duty®: BlackCell | Nuevo lote del Pase de batalla del multijugador (search thumbnail)
 
 Tags: #skin #reference #call-of-duty
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Call-of-Duty#79. Bellum BlackCell|Skin-Refs-Call-of-Duty #79]]

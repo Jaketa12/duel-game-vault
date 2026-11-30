@@ -13,4 +13,4 @@
 - **Source:** 10 Best Valorant Vandal skins, ranked - VideoGamer (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#4. Araxys Vandal|Skin-Refs-Valorant #4]]

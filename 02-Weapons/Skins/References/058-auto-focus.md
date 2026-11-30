@@ -13,4 +13,4 @@
 - **Source:** SR-84 - THE FINALS Wiki (search thumbnail)
 
 Tags: #skin #reference #the-finals
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-The-Finals#58. Auto Focus|Skin-Refs-The-Finals #58]]

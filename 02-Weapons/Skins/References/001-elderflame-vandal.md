@@ -13,4 +13,4 @@
 - **Source:** 2025년 최고의 발로란트 스킨: 인기 컬렉션 (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#1. Elderflame Vandal|Skin-Refs-Valorant #1]]

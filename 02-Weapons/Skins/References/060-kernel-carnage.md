@@ -13,4 +13,4 @@
 - **Source:** M11 - THE FINALS Wiki (search thumbnail)
 
 Tags: #skin #reference #the-finals
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-The-Finals#60. Kernel Carnage|Skin-Refs-The-Finals #60]]

@@ -13,4 +13,4 @@
 - **Source:** Introducing Call of Duty®: Mobile’s Double Edge Mythic Weapon Drop (search thumbnail)
 
 Tags: #skin #reference #codm
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-COD-Mobile#48. Double Edge|Skin-Refs-COD-Mobile #48]]

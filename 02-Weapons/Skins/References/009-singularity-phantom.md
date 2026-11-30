@@ -13,4 +13,4 @@
 - **Source:** 10 Best Vandal Skins in VALORANT (2022) | eSportsLatest (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#9. Singularity Phantom|Skin-Refs-Valorant #9]]

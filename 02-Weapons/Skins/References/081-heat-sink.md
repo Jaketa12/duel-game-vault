@@ -13,4 +13,4 @@
 - **Source:** Best Apex Legends Weapon Skins (2026) | 1v9 (search thumbnail)
 
 Tags: #skin #reference #apex-legends
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Apex-Legends#81. Heat Sink|Skin-Refs-Apex-Legends #81]]

@@ -13,4 +13,4 @@
 - **Source:** The Best Vandal Skins In Valorant (2026) | 1v9 (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#15. Neptune Vandal|Skin-Refs-Valorant #15]]

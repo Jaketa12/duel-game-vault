@@ -13,4 +13,4 @@
 - **Source:** Valorant: Las 15 mejores skins de Vandal en 2024 —… | EarlyGame (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#25. Oni Vandal|Skin-Refs-Valorant #25]]

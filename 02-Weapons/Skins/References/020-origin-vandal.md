@@ -13,4 +13,4 @@
 - **Source:** VALORANT Vandal skins (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#20. Origin Vandal|Skin-Refs-Valorant #20]]

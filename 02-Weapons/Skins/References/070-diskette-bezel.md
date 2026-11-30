@@ -13,4 +13,4 @@
 - **Source:** CB-01 Repeater - THE FINALS Wiki (search thumbnail)
 
 Tags: #skin #reference #the-finals
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-The-Finals#70. Diskette Bezel|Skin-Refs-The-Finals #70]]

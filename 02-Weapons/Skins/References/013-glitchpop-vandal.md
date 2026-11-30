@@ -13,4 +13,4 @@
 - **Source:** The 10 best Vandal skins in Valorant - Gamepur (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#13. Glitchpop Vandal|Skin-Refs-Valorant #13]]

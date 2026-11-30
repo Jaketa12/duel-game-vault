@@ -13,4 +13,4 @@
 - **Source:** VALKYRIE2.7182 (@valkyrie2dot718) on X (search thumbnail)
 
 Tags: #skin #reference #codm
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-COD-Mobile#34. Nebula's Brush|Skin-Refs-COD-Mobile #34]]

@@ -13,4 +13,4 @@
 - **Source:** The Finals is still missing this awesome Call of Duty style skin (search thumbnail)
 
 Tags: #skin #reference #the-finals
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-The-Finals#62. Ray Gun 51|Skin-Refs-The-Finals #62]]

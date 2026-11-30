@@ -13,4 +13,4 @@
 - **Source:** Lvl 150+, diamond every season, 1.6kd, glaciers etc - EpicNPC (search thumbnail)
 
 Tags: #skin #reference #rainbow-six-siege
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Rainbow-Six-Siege#91. Glacier|Skin-Refs-Rainbow-Six-Siege #91]]

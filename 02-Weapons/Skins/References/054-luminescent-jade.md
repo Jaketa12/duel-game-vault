@@ -13,4 +13,4 @@
 - **Source:** Leakers On Duty (@LeakersOnDuty) on X (search thumbnail)
 
 Tags: #skin #reference #codm
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-COD-Mobile#54. Luminescent Jade|Skin-Refs-COD-Mobile #54]]

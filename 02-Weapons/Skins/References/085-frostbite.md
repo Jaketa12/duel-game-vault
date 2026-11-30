@@ -13,4 +13,4 @@
 - **Source:** Frostbite Peacekeeper Weapon Skin - Apex Legends | MySkins (search thumbnail)
 
 Tags: #skin #reference #apex-legends
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Apex-Legends#85. Frostbite|Skin-Refs-Apex-Legends #85]]

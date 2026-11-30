@@ -13,4 +13,4 @@
 - **Source:** The 10 Best R-99 Skins of Apex Legends in 2024 - GameRiv (search thumbnail)
 
 Tags: #skin #reference #apex-legends
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Apex-Legends#83. Cutting Edge|Skin-Refs-Apex-Legends #83]]

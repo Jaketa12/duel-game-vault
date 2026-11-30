@@ -10,3 +10,4 @@ Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Done
 - [x] Sort the references inbox (17 screenshots, 100-skin list) into topic notes — @cafinnell — branch: main (vault repo)
+- [x] Link the two skin reference sets (Skin-Refs per game ↔ Skins/References per skin) and log where they disagree — @cafinnell — branch: main (vault repo)

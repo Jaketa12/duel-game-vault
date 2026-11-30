@@ -13,4 +13,4 @@
 - **Source:** Call of Duty: Mobile (@PlayCODMobile) on X (search thumbnail)
 
 Tags: #skin #reference #codm
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-COD-Mobile#32. Grim Ending|Skin-Refs-COD-Mobile #32]]

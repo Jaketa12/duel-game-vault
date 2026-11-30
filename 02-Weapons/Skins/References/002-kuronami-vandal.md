@@ -13,4 +13,4 @@
 - **Source:** Las Skins de Valorant más Caras en 2025 — ¿Valen su Precio? (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#2. Kuronami Vandal|Skin-Refs-Valorant #2]]

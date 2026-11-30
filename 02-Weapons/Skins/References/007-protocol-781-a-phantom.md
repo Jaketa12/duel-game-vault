@@ -13,4 +13,4 @@
 - **Source:** [게임] 발로란트 추천하는 TOP5 팬텀 | 밸류체인타임스 : 밸류체인타임스 시사 (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#7. Protocol 781-A Phantom|Skin-Refs-Valorant #7]]

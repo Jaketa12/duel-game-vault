@@ -13,4 +13,4 @@
 - **Source:** [GARENA] MAX MYTHIC KILO 141 DEMONSONG FULL DRAW WITH 4 LEGENDARY GUNS (search thumbnail)
 
 Tags: #skin #reference #codm
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-COD-Mobile#38. Demonsong|Skin-Refs-COD-Mobile #38]]

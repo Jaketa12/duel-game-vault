@@ -13,4 +13,4 @@
 - **Source:** Here's what's in BlackCell and the battle pass in Season 5 of Call of Duty: Black Ops 6 & Warzone (search thumbnail)
 
 Tags: #skin #reference #call-of-duty
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Call-of-Duty#77. Plated Drake|Skin-Refs-Call-of-Duty #77]]

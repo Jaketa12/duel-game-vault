@@ -13,4 +13,4 @@
 - **Source:** Apex Legends Best Iron Sights for Every Weapon | Gamers Decide (search thumbnail)
 
 Tags: #skin #reference #apex-legends
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Apex-Legends#82. Heavy Metal|Skin-Refs-Apex-Legends #82]]

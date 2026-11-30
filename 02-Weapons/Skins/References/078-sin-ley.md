@@ -13,4 +13,4 @@
 - **Source:** Steam :: Call of Duty® :: Black Ops 6 Season 01: What You Need to Know, Part 4 (search thumbnail)
 
 Tags: #skin #reference #call-of-duty
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Call-of-Duty#78. Sin Ley|Skin-Refs-Call-of-Duty #78]]

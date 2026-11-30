@@ -13,4 +13,4 @@
 - **Source:** 10 Vandal Skin đẹp nhất, được yêu thích nhất trong Valorant (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#19. ChronoVoid Vandal|Skin-Refs-Valorant #19]]

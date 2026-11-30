@@ -28,32 +28,39 @@ Images are web links, not files in the vault (the vault repo is public). These a
 - **Shows:** The "Weapon Skins" menu showing "Glacier" (R4-C skin, Ash), side-on against a pale blue-white backdrop. The receiver, handguard, magazine and grip are near-white with faint grey marbled streaks, the stock is black with grey swirls, and a gold badge sits on the receiver; no glow.
 - **Take:** A light skin needs a dark edge or a bright accent: here only the black stock and gold badge stand out from the pale backdrop. Test light knife skins against bright skyline backdrops like the map references.
 - **Style:** #skin/minimal #skin/elemental
+- **Teammate note:** [[091-glacier]] (their per-skin note, with the downloaded image)
 
 ### 92. Black Ice
 ![Black Ice](https://images.openai.com/static-rsc-4/3DhPu1ycioe5zm74we1OhLsQluQ87v1vxGAZqqXxaXUIKus7e9Be4-JnoIlnGoJ7mzrUf61xXBkCe2sLEwnnOIFsPDBi-kYrrsqne43u268vAOCjjyGL56N-BF_X-8mbOonZExAn-9xlZc9Agh224N3Qy7QmlaPVANuDL5cnGFI?purpose=inline)
 - **Shows:** An R4-C in the Operators weapon screen, side-on on a dark backdrop; the header reads only "R4-C", so the skin's name is not on screen. The receiver, handguard, grip and stock are icy teal with white frost streaks and darker teal patches; the magazine stays tan-grey and the foregrip and scope black. No glow.
 - **Take:** A frost texture in one strong hue covers the whole gun yet reads as a single colour from afar: one hue for the glance, texture for close-up detail.
 - **Style:** #skin/elemental #skin/pattern
+- **Teammate note:** [[092-black-ice]] (their per-skin note, with the downloaded image)
 
 ### 93. Gold Dust
 ![Gold Dust](https://images.openai.com/static-rsc-4/63KapccPXoyAKI3T_pjOCYfAmdTyuU1zmCPikeyBay9TIsIwAt7rjyWmQtLn3Yg57KZbw5Yc-6HC_KREyKXY88Nwa_MvYDcTyvxQiJUyEEV-fK-8aCbeG9SadnXneWm2mH8F4N4gTZGxcl81St5i3rVe19x2F4FB6kpjIpKDJFc?purpose=inline)
 - **Shows:** The Operators menu showing "Gold Dust" (R4-C skin, Ash) on a pale backdrop. The receiver, handguard and stock are dark grey carbon-fibre weave with thin gold trim lines along the top of the handguard and on the receiver; the magazine, grip and foregrip are dark. No glow.
 - **Take:** The gold lines are thin and easy to miss even in the menu. A gold accent on our viewmodels needs width: a gold blade edge or a gold band on the knife handle.
 - **Style:** #skin/luxury #skin/pattern
+- **Teammate note:** [[093-gold-dust]] (their per-skin note, with the downloaded image)
 
 ### 94. Blue Nebula
 ![Blue Nebula](https://images.openai.com/static-rsc-4/Qw2iQ4Ez_1WvSuGV318RtEotXF4gGi3Fr5Fi4DFD2yXYB64pSLu--7Zen7fSy5fwnFViNS6Vzk_FMmOZeXxQE96xYl5VAAgbOPMxysw3rsMC_RwhJrtFL21KVgK1g04L3qso7k_rLMMTynI2ZUngUwdR80vqenovaTqwrVBAiyY?purpose=inline)
 - **Shows:** The Operators menu showing "Blue Nebula", labelled "Weapon Skin" and "Universal", on the same carbine model as the R4-C shots (no weapon name on screen), with "Equip" and "Equip to all" buttons. The receiver, handguard and stock are flat bright cyan with no pattern; the magazine, grip, foregrip and sight are black. No glow.
 - **Take:** A model for our universal wraps: one plain bright colour that fits every model, with an "Equip to all" button so a player dresses the whole pool at once.
 - **Style:** #skin/minimal
+- **Teammate note:** [[094-blue-nebula]] (their per-skin note, with the downloaded image)
 
 ### 95. Onami
 ![Onami](https://images.openai.com/static-rsc-4/sy1Lg2enlGi49qcg3u_Oq9ukCXoB8OhGA14zvj46y6NZgDT7WPyHAUZ7M3na2tGs6tiEuqd7sh7-484I5YlE6IOqeGc1fQDG1ud0ZTlItOmAqwJoMmzHv3FLNORto4FwgjYygwgG9WNoT0BcsLQPA72GIVjuBTtf0y4jpjODPF0?purpose=inline)
 - **Shows:** A shop screen ("Shop / ... / Sea Spray Bundle / View bundle content") showing "Onami", tagged Rare, Weapon Skin and Seasonal, part of the Sea Spray Bundle, on an assault rifle with a skeleton stock. The handguard, the top of the upper and the stock tube are sand-tan; the lower receiver (its waves rising onto the upper's side), pistol grip, a strip along the handguard and the buttplate carry a navy Japanese-woodblock-style wave print with white foam crests. Black magazine, no glow.
 - **Take:** Put the print on a few parts over a plain base: the gun stays readable and the motif becomes the focal point. On our knife, a print of our own on the handle or one blade face.
 - **Style:** #skin/pattern #skin/elemental
+- **Teammate note:** [[095-onami]] (their per-skin note, with the downloaded image)
 
 ## Related
+- [[Skins-Breakdown]]: the teammate's parallel sort of the same list, one note per skin with downloaded images; each entry above links its note
+- [[Skin-Design-Guide]]: the teammate's skin rules, tier ladder, original concepts and Blender pipeline (recommendations pending the designer)
 - [[_Feel]]: the knife sits low in the viewmodel and its skin is the most-seen cosmetic; these show which finishes survive at small size (one hue, bold print) and which don't (thin lines, faint marbling).
 - [[RV-Weapon-Loadout-Customize-Screen]]: the RIVALS per-weapon cosmetic screen reference; ours could add a first-person preview and an "Equip to all" for universal wraps, as in Blue Nebula.
 - [[RV-Shop-Skin-Bundles]]: Onami is sold inside a themed bundle, like the RIVALS bundles.

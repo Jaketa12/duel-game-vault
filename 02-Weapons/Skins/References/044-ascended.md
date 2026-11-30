@@ -13,4 +13,4 @@
 - **Source:** Guide to 'Call of Duty Mobile' Mythic Fennec Ascended | eBaum's World (search thumbnail)
 
 Tags: #skin #reference #codm
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-COD-Mobile#44. Ascended|Skin-Refs-COD-Mobile #44]]

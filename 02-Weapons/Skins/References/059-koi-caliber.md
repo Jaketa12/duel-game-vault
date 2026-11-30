@@ -13,4 +13,4 @@
 - **Source:** KOI CALIBER SET (15851) (search thumbnail)
 
 Tags: #skin #reference #the-finals
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-The-Finals#59. Koi Caliber|Skin-Refs-The-Finals #59]]

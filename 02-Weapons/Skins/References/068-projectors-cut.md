@@ -13,4 +13,4 @@
 - **Source:** Events - THE FINALS Wiki (search thumbnail)
 
 Tags: #skin #reference #the-finals
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-The-Finals#68. Projector's Cut|Skin-Refs-The-Finals #68]]

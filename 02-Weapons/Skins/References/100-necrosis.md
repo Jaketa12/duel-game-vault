@@ -13,4 +13,4 @@
 - **Source:** Nerium Oleander - Destiny 2 DB (search thumbnail)
 
 Tags: #skin #reference #destiny-2
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Destiny-2#100. Necrosis|Skin-Refs-Destiny-2 #100]]

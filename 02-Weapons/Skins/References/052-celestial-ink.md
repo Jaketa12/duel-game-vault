@@ -13,4 +13,4 @@
 - **Source:** - YouTube (search thumbnail)
 
 Tags: #skin #reference #codm
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-COD-Mobile#52. Celestial Ink|Skin-Refs-COD-Mobile #52]]

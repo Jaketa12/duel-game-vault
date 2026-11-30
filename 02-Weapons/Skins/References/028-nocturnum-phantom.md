@@ -13,4 +13,4 @@
 - **Source:** Valorant: As melhores skins de Phantom (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#28. Nocturnum Phantom|Skin-Refs-Valorant #28]]

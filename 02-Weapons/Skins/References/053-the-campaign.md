@@ -13,4 +13,4 @@
 - **Source:** | Maxed MG42 The Campaign| Maxed Oden Divine Smite| 255 Mythic Cards Available | 2 Legendary Guns With M4 COURT JESTER | (search thumbnail)
 
 Tags: #skin #reference #codm
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-COD-Mobile#53. The Campaign|Skin-Refs-COD-Mobile #53]]

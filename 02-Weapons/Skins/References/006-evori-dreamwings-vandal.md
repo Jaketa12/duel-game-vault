@@ -13,4 +13,4 @@
 - **Source:** EarlyGame | Valorant: The 15 Best Vandal Skins In 2024 — Ranked From… (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#6. Evori Dreamwings Vandal|Skin-Refs-Valorant #6]]

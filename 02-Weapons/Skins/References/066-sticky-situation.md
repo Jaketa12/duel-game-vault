@@ -13,4 +13,4 @@
 - **Source:** Best Medium Builds in The Finals | The Nerd Stash (search thumbnail)
 
 Tags: #skin #reference #the-finals
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-The-Finals#66. Sticky Situation|Skin-Refs-The-Finals #66]]

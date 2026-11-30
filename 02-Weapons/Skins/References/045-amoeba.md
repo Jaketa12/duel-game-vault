@@ -13,4 +13,4 @@
 - **Source:** PapaJoe YouTube (@CodmJoe) on X (search thumbnail)
 
 Tags: #skin #reference #codm
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-COD-Mobile#45. Amoeba|Skin-Refs-COD-Mobile #45]]

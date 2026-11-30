@@ -13,4 +13,4 @@
 - **Source:** Рынок Steam в Counter-Strike продолжает падать после обновления CS 2 — Игромания (search thumbnail)
 
 Tags: #skin #reference #cs2
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Counter-Strike-2#90. Gungnir|Skin-Refs-Counter-Strike-2 #90]]

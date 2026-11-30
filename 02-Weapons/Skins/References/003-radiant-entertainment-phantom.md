@@ -13,4 +13,4 @@
 - **Source:** 15 Best Phantom Skins in Valorant (Ranked) | Beebom (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#3. Radiant Entertainment Phantom|Skin-Refs-Valorant #3]]

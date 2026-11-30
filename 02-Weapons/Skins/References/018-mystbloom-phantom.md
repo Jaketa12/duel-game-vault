@@ -13,4 +13,4 @@
 - **Source:** Valorant: The Best Phantom Skins (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#18. Mystbloom Phantom|Skin-Refs-Valorant #18]]

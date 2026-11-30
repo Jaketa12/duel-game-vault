@@ -13,4 +13,4 @@
 - **Source:** CS2 versus VALORANT: Is the legacy of CS holding strong in the face of its rival? (search thumbnail)
 
 Tags: #skin #reference #cs2
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Counter-Strike-2#86. Dragon Lore|Skin-Refs-Counter-Strike-2 #86]]

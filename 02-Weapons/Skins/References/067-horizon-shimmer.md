@@ -13,4 +13,4 @@
 - **Source:** R .357 - THE FINALS Wiki (search thumbnail)
 
 Tags: #skin #reference #the-finals
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-The-Finals#67. Horizon Shimmer|Skin-Refs-The-Finals #67]]

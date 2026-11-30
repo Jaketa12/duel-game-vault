@@ -13,4 +13,4 @@
 - **Source:** 15 Best Cheap Skins Under $200 in CS2 | 1v9 (search thumbnail)
 
 Tags: #skin #reference #cs2
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Counter-Strike-2#89. Printstream|Skin-Refs-Counter-Strike-2 #89]]
