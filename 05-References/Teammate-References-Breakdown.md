@@ -67,8 +67,8 @@ Both sets describe the same 98 images. On 2026-11-30 every pair was compared, an
   - The image backs the teammate's note (9). The image alone can't confirm the name for COD Mobile 42, 45, 50, 51, 55 and Apex 81. COD Mobile 54 has a jade seal in a gold ring and jade pieces on the gun. The Finals 65's base is pale sage, not tan. Destiny 2 100 has rounded spots, not tiger stripes.
   - Both partly right (2). Valorant 15 has one long glass tank over the handguard and upper receiver, with a solid blue magazine. Valorant 25 has a white swirl at the front and a small red oni mask at the back.
   - Neither right (1). The Finals 68's grip is tan.
-- **Ours was right (1), and their note needs a fix:** [[001-elderflame-vandal]] (the teeth glow gold; only the claws and horns are ivory).
-- **Also wrong in their notes (2 of the 12 above), left for Jaketa12 to check:** [[015-neptune-vandal]] (the magazine is solid blue with a seaweed drawing, not a glass tank), [[068-projectors-cut]] (the grip is tan with a thin cream rim).
+- **Ours was right (1), and their note needs a fix:** [[001-elderflame-vandal]] (the teeth glow gold; only the claws and horns are ivory). Fixed 2026-11-30.
+- **Also wrong in their notes (2 of the 12 above), fixed in Jaketa12's notes 2026-11-30:** [[015-neptune-vandal]] (the magazine is solid blue with a seaweed drawing, not a glass tank), [[068-projectors-cut]] (the grip is tan with a thin cream rim).
 - **Can't be settled from the image (5, on 4 skins):** The Finals 61 and 67, Apex 84 (twice: its name, and whether the stock is cropped), Counter-Strike 2 89. Nothing in the picture names the skin; our notes now say so, as theirs do.
 - **Design, not images:** the [[Skin-Design-Guide]] keeps one base mesh per weapon, so its skins don't reshape a weapon, while idea 7 above draws the skin/wrap line by shape. Both are suggestions; Q26 in [[Core]] asks the designer.
 

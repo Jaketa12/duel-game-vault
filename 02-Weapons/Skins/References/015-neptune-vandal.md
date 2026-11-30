@@ -4,7 +4,7 @@
 - **Game:** Valorant · #15 in the list
 - **Theme:** Aquarium and nautical.
 - **Colors:** Navy and dark grey, gold accents, neon pink, green and orange plants and fish.
-- **Pattern:** Utilitarian grey stock with an anchor badge and gold stripes; clear glass receiver and magazine as fish tanks.
+- **Pattern:** Utilitarian grey stock with an anchor badge and gold stripes; one long clear glass tank over the handguard and upper receiver; a solid blue magazine with a seaweed drawing.
 - **Effects:** Bright plants and tiny fish inside the clear receiver, a small creature perched on top. Animated / reactive: can't tell from a still.
 - **Tier as sold:** unknown
 - **Why it's appealing:** A cute diorama inside the gun, so there is always something to look at.

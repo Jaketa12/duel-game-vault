@@ -2,6 +2,14 @@
 
 Update at the end of every session. Newest entry on top.
 
+## 2026-11-30: Skin images, breakdown and design guide (Jaketa12)
+- **Done:** 98 of the 100 skin images are downloaded as PNGs into 02-Weapons/Skins/References (named like `071-combo-bash.png`, about 60 MB), each with a note next to it: theme, colors, pattern, effects, tier as sold (only where known), appeal, what we can take, and an image check. #75 Arcade Rhythm and #80 Emberscald had no image link in the list. Overview: [[Skins-Breakdown]] (themes, color combos, effect types, basic vs premium, tiers, image issues, index).
+- **Design guide:** [[Skin-Design-Guide]] has rules for our skins, a skins-vs-wraps mapping, 5 rarity tiers (Street, Tuned, Charged, Overclocked, Flagship), 15 original concepts with build method and Roblox-side effects, and the Blender Pipeline: procedural nodes on a shared base model per gun, baked to Color/Normal/Roughness/Metalness at 1024×1024, used as a SurfaceAppearance on the gun's MeshPart, with effects done in Roblox and textures in `assets/skins/<gun>/<skin-name>/` in the duel-game repo. The tiers, the mapping and an optional emissive map are pending the designer's OK.
+- **Reconciled with cafinnell's sort:** fixed the three notes their check flagged: 001 (gold teeth), 015 (solid blue magazine) and 068 (tan grip).
+- **Watch out for:** the Obsidian auto-backup pushed this work mid-run (5f21e5d and nearby commits), before the last review fixes. The vault repo is public, so the 98 downloaded images of other games' skins are public too; cafinnell's Skin-Refs notes deliberately keep web links instead.
+- **Open:** which concept to build first; Q26 in [[Core]] (one base mesh per weapon vs skins that reshape a weapon); the guide's own open questions.
+- **State:** vision.md is unchanged. Nothing added to [[Tasks]] by this session.
+
 ## 2026-11-30: Skin sets linked
 - **Done:** both skin sorts are kept and linked. Every entry in the 8 Skin-Refs notes links its per-skin note in 02-Weapons/Skins/References, and each of those 98 notes links back on its Related line. [[Skins-Breakdown]], [[Skin-Design-Guide]] and the Skin-Refs notes point at each other. All 926 links in the changed notes resolve.
 - **Disagreements:** every pair was compared and each clash checked against the downloaded image: 18 on 17 skins. 12 needed fixes in our notes, and they are done. 1 needs a fix only in Jaketa12's note: 001, teeth colour. Two of our 12 also need a fix in theirs, left for them to check: 015, magazine, and 068, grip. 5, on 4 skins, can't be settled from the image. The list is in [[Teammate-References-Breakdown]] under "Where the two skin sets disagree". The flagged-image count is now 24, matching the teammate's Image issues list.
