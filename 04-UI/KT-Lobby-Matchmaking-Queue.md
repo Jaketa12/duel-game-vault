@@ -14,13 +14,13 @@ A third-person lobby hub during a 1v1 search: a toast reads "Searching for playe
 
 ## What we take
 - A small queue toast (mode, timer, cancel) that stays up while players walk the lobby.
-- Daily quests (play / kills / wins) paying soft currency; a ranked board in the lobby.
-- Bottom nav (Shop, Pass, Skins, Settings) in our dark, neon-line style.
+- Daily quests (play / kills / wins) paying coins; a ranked board in the lobby.
+- Bottom nav: Shop, Pass, Skins, Clans, Settings.
 
 ## Fit with the vision
-- Supports skins, ranks, crates and wraps: currencies, Pass and ELO board are that grind loop. [[vision|Vision]]
-- "Knives" implies an owned weapon; our loadout is randomized, so ours is a skins/wraps tab.
-- Clans and Trade aren't in the vision; the warm lobby doesn't read techie.
+- Supports skins, ranks, crates and wraps: coins, Pass and ELO board are that grind loop. [[vision|Vision]]
+- "Knives" implies an owned weapon; Decided: none; each skin shows when you roll its weapon ([[Decisions]]). Ours is a skins/wraps tab.
+- Decided: clans yes, trading no.
 
 ## Related
 - [[KT-Lobby-Quests-Currency]]: same lobby, idle state

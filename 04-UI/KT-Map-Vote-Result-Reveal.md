@@ -14,11 +14,11 @@ The vote result: one Skyscraper card (rooftop with two towers and a skyline) cen
 ## What we take
 - Collapse to the winning card for about a second as the bridge into the arena.
 - Make it flashy: card zoom, glitch or scan effect, a sound sting.
-- Show each player's rolled loadout next to the map name here.
+- Keep the loadout off this card: Decided, it's revealed just before the fight and re-rolls every round ([[Decisions]]).
 
 ## Fit with the vision
 - Supports "flashy, smooth, fast" if short and animated; a still can't show whether theirs animates. [[vision|Vision]]
-- A loadout reveal here adds anticipation to the randomized loadouts.
+- The loadout reveal still adds anticipation, just later: right before each round's fight.
 
 ## Related
 - [[KT-Pre-Match-Map-Vote]]: the vote this result comes from

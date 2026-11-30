@@ -17,9 +17,9 @@ First-person at round start on the Skyscraper map: a big white "3" in the centre
 - Same low framing for every random weapon at spawn; see [[_Feel]].
 
 ## Fit with the vision
-- Win rule differs: first to 6 points here; ours is team wipe or most total team health at time-out. Six points may not fit 2-3 minutes. [[vision|Vision]]
+- First to 6 points here; Decided: ours is first to a set score of round wins, 2-minute max per round ([[Decisions]]). Six may not fit the [[vision|Vision]]'s 2-3 minute match.
 - A knife here; our loadout is randomized but fair.
-- Short countdown into combat fits "fast"; flat white arms aren't flashy or techie.
+- Short countdown into combat fits "fast"; flat white arms aren't flashy.
 
 ## Related
 - [[KT-Duel-HUD-Timer-Scoreboard]]: same HUD, round live

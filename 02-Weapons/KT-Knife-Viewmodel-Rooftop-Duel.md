@@ -16,8 +16,8 @@ A first-person 1v1 on a rooftop ringed by orange netting and skyscrapers. A serr
 - Compact top duel bar plus one wide numbered HP bar.
 
 ## Fit with the vision
-- Supports the flashy, smooth, techie feel: clean screen, but the plain arms need a techie restyle. See [[_Feel]].
-- Knife-only here; our randomized but fair loadouts need a HUD slot for the rolled weapon(s). [[vision|Vision]]
+- Supports the flashy, smooth feel: clean screen. Techie means movement tech (Decided); our visual style isn't decided yet (see [[Core]]). See [[_Feel]].
+- Knife-only here; our random, fair loadouts ([[vision|Vision]]) have several slots, re-rolled every round (Decided, see [[Decisions]]); the HUD must show them.
 - Team modes and the most-total-team-health time-out need a team HP total.
 
 ## Related

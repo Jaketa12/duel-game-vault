@@ -17,7 +17,7 @@ Round end: a big green "ROUND WON" banner, a recap line (who killed whom "in 27 
 - Death icon over dead players' portraits; kill feed with killer, weapon, victim.
 
 ## Fit with the vision
-- Supports the flashy, fast feel; a 27-second kill suits matches capped at 2-3 minutes. [[vision|Vision]]
+- Supports the flashy, fast feel [[vision|Vision]]; a 27-second kill suits the hard 2-minute round timer (Decided, see [[Decisions]]).
 - Fits the team-wipe win; we also need a "most total team health" time-out version.
 - Randomized loadouts: show the rolled weapon in recap and feed.
 

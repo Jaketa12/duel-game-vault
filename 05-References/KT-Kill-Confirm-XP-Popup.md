@@ -15,12 +15,12 @@ Right after a kill, a popup under the crosshair shows the victim's avatar, "Elim
 ## What we take
 - Fast animated popup: victim icon, name, stacked XP lines per bonus (kill, headshot, our own like a weak-roll kill).
 - Sound cue per line; see [[_Feel]].
-- Kill-type icons in the feed. Whether XP feeds level or rank isn't shown; we decide.
+- Kill-type icons in the feed. Whether XP feeds level or rank isn't shown; Decided: every match pays XP and coins, ranked also pays ELO ([[Decisions]]).
 
 ## Fit with the vision
-- Feeds grinding for ranks and unlocks (skins, crates, wraps). [[vision|Vision]]
+- Feeds grinding for unlocks (skins, crates, wraps) [[vision|Vision]]; ranks come from ELO/MMR (Decided).
 - Weak-roll bonuses could make randomized loadouts feel fair.
-- Plain white text isn't flashy or techie; ours should glow and animate.
+- Plain white text isn't flashy; ours should glow and animate (visual style not decided yet, see [[Core]]).
 
 ## Related
 - [[KT-Kill-Confirm-Hit-Feedback]]: other kill-confirm feel

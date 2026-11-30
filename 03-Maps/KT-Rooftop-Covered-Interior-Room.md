@@ -18,7 +18,7 @@ The same 1v1 match at 0:53, inside a covered beige concrete room on the rooftop 
 ## Fit with the vision
 - [[vision|Vision]]: randomized loadouts must be fair. Rooms plus lanes mean no weapon type owns the whole map.
 - Compact spaces suit 2-3 minute matches.
-- Beige realistic concrete is not techie; use clean geometry and emissive trim.
+- Our visual style isn't decided yet (see [[Core]]); take the layout, not the look.
 
 ## Related
 - [[KT-Rooftop-Sightline-Raised-Platform]]: the open, long-range side of this map

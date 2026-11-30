@@ -17,7 +17,7 @@ Mid-round, looking up at a tall tower on the rooftop: grey and beige walls, redd
 
 ## Fit with the vision
 - Supports the vision's max 2-3 minute matches and fast feel. [[vision|Vision]]
-- The realistic construction look doesn't fit the techie feel; take the layout, not the look.
+- Our visual style isn't decided yet (see [[Core]]); take the layout, not the look.
 - 3v3, 4v4 and FFA may need a bigger version.
 
 ## Related

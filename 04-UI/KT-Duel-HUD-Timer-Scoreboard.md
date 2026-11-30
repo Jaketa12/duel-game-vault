@@ -18,8 +18,8 @@ A first-person 1v1 duel on a concrete rooftop map. A small top-centre block puts
 
 ## Fit with the vision
 - [[vision|Vision]]: most total team health at time-out wins; this HUD shows only your own HP.
-- A short clock (0:56 left; start time unknown) fits the 2-3 minute match cap (round or match timer: unclear).
-- Flat and plain, not flashy or techie; restyle with glow and animated numbers.
+- A short clock (0:56 left; start time unknown; round or match timer: unclear) fits our hard 2-minute round timer (Decided, see [[Decisions]]).
+- Flat and plain, not flashy; add glow and animated numbers. Our visual style isn't decided yet (see [[Core]]); take the layout, not the look.
 
 ## Related
 - [[KT-4v4-Team-Bar-HUD]]: same HUD for 4v4 teams

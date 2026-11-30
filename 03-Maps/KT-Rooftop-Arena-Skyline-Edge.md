@@ -12,12 +12,12 @@ Mid-round, looking out from the rooftop edge over a skyline of tall white-and-bl
 - Simple, flat-looking buildings keep the view readable and are likely cheap to render.
 
 ## What we take
-- Frame small arenas with a bold, low-detail backdrop (for us, a tech city) that also marks the play edge.
+- Frame small arenas with a bold, low-detail backdrop that also marks the play edge.
 - Keep backdrop geometry simple to protect frame rate.
 
 ## Fit with the vision
 - Supports the smooth, fast feel: clean visuals and high fps. [[vision|Vision]]
-- A daytime realistic city doesn't fit the techie feel as-is; we'd restyle it.
+- Our visual style isn't decided yet (see [[Core]]); take the framing, not the look.
 
 ## Related
 - [[KT-Rooftop-Arena-Central-Tower]]: same arena, its landmark tower

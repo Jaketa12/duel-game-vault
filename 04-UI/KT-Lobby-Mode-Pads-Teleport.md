@@ -13,8 +13,8 @@ Another lobby area, mid-queue: the player walks a chevron runway between pads si
 
 ## What we take
 - A top queue banner (mode, countdown, cancel) and the PLAY/CANCEL toggle.
-- Pads for 1v1, 2v2, 3v3, 4v4, FFA and Ranked, alongside a menu.
-- Push the glass, chevron and light-strip look further for a techie lobby, with our own models.
+- Pads for 1v1, 2v2, 3v3, 4v4 and FFA, alongside a menu (Decided: both, with ranked in every mode; see [[Decisions]]).
+- Our visual style isn't decided yet (see [[Core]]); take the pad layout, not their glass, chevron and light-strip look.
 
 ## Fit with the vision
 - Matches the [[vision|Vision]]'s modes: 2v2, 3v3 and 4v4 visible; the vision also lists 1v1, FFA and Ranked.

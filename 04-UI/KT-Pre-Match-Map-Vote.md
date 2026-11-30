@@ -13,13 +13,13 @@ A full-screen map vote at the start of a 1v1: three cards (Cargo, Skyscraper, Ja
 
 ## What we take
 - A 3-map vote with a short countdown (about 5 seconds) at match start.
-- Tease the randomized loadout roll in the same pre-match slot, right after the vote.
+- No loadout here: Decided, the roll is revealed just before the fight and re-rolls every round ([[Decisions]]).
 - Holographic cards with scan lines instead of plain photo thumbnails.
 
 ## Fit with the vision
-- Fits "fast" only if it stays short; matches are meant to be 2-3 minutes max. [[vision|Vision]]
-- A loadout reveal here builds the "anticipating and fun" side of randomized loadouts.
-- Open question (ours, not the vision's): skip or shorten the vote in ranked or FFA.
+- Fits "fast" only if it stays short; matches are meant to be 2-3 minutes max [[vision|Vision]], and Decided: rounds have a hard 2-minute timer (how these fit is open).
+- The loadout reveal builds the "anticipating and fun" side of randomized loadouts, but comes just before the fight, not here.
+- Decided: map vote in all modes, ranked included.
 
 ## Related
 - [[KT-Map-Vote-Result-Reveal]]: the screen right after the vote

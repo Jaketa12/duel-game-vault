@@ -16,35 +16,35 @@ Knife Tools is an existing Roblox knife-duel game we mine for ideas, never its a
 ## Ideas worth taking
 
 1. **Team health on the HUD.** A tile per player that flips to dead, plus a team-total health number, since our time-out rule depends on it. [[KT-4v4-Team-Bar-HUD]], [[KT-Duel-HUD-Timer-Scoreboard]]
-2. **Loadout reveal before the fight.** Show each player's rolled loadout beside the winning map card, right after a short three-map vote. [[KT-Pre-Match-Map-Vote]], [[KT-Map-Vote-Result-Reveal]]
+2. **Loadout reveal before the fight.** Decided: the loadout re-rolls every round and is revealed just before each fight ([[Decisions]]), for example with the 3-2-1 countdown rather than on the map vote or winning map card. [[KT-Pre-Match-Map-Vote]], [[KT-Map-Vote-Result-Reveal]], [[KT-Round-Start-Countdown]]
 3. **One shared viewmodel framing** for every random weapon: low, dot crosshair, big enough to show skins and wraps. Track it in [[_Feel]]. [[KT-Knife-Viewmodel-Rooftop-Lane]], [[KT-Knife-Viewmodel-4v4-Arena]]
 4. **Layered kill-confirm** with itemised XP, our own bonuses (such as a weak-roll kill) and a sound per line. [[KT-Kill-Confirm-Hit-Feedback]], [[KT-Kill-Confirm-XP-Popup]]
 5. **Rolled weapon in the kill feed and round recap**, plus how fast the kill was. [[KT-Round-Won-Banner-Kill-Feed]]
 6. **3-2-1 countdown with our win rule on screen**: wipe them or lead team health. [[KT-Round-Start-Countdown]]
 7. **Map recipe**: one landmark, low cover, ramps, covered rooms with 2+ entrances, 1-2 long sightlines with cover nearby, a simple backdrop for frame rate. [[KT-Rooftop-Arena-Central-Tower]], [[KT-Rooftop-Covered-Interior-Room]], [[KT-Rooftop-Sightline-Raised-Platform]], [[KT-Rooftop-Arena-Skyline-Edge]]
-8. **Queue toast and mode pads** for 1v1, 2v2, 3v3, 4v4, FFA and Ranked, with a PLAY/CANCEL toggle. [[KT-Lobby-Matchmaking-Queue]], [[KT-Lobby-Mode-Pads-Teleport]]
-9. **Progression hub**: soft and premium currency, a level bar previewing the next reward, daily quests (play, kill, win), a ranked board. [[KT-Lobby-Quests-Currency]]
+8. **Queue toast and mode pads** for 1v1, 2v2, 3v3, 4v4 and FFA, with a PLAY/CANCEL toggle. Decided: queue from pads and a menu, with ranked in every mode ([[Decisions]]). [[KT-Lobby-Matchmaking-Queue]], [[KT-Lobby-Mode-Pads-Teleport]]
+9. **Progression hub**: coins (Decided: our only in-game currency; Robux buys are separate, [[Decisions]]), a level bar previewing the next reward, daily quests (play, kill, win), a ranked board. [[KT-Lobby-Quests-Currency]]
 
 ## Best support for the vision
 
 - [[KT-4v4-Team-Bar-HUD]]: the 1v1-4v4 modes and the win rule (wipe the team, or most total team health at time-out).
-- [[KT-Pre-Match-Map-Vote]]: "anticipating and fun" randomized loadouts, via a reveal in the pre-match slot.
-- [[KT-Kill-Confirm-XP-Popup]]: grinding for ranks and unlocks; weak-roll bonuses could make loadouts feel fair.
+- [[KT-Pre-Match-Map-Vote]]: "anticipating and fun" build-up before a match. Decided: map vote in all modes, and the loadout reveal comes just before the fight, not in the vote ([[Decisions]]).
+- [[KT-Kill-Confirm-XP-Popup]]: grinding for unlocks (Decided: ranks come from ELO/MMR per win, [[Decisions]]); weak-roll bonuses could make loadouts feel fair.
 - [[KT-Rooftop-Covered-Interior-Room]]: fair random loadouts, since rooms plus lanes mean no weapon type owns the map.
-- [[KT-Lobby-Mode-Pads-Teleport]]: three of the vision's modes as pads (2v2, 3v3, 4v4), in a glass, chevron and light-strip style we can push toward techie.
+- [[KT-Lobby-Mode-Pads-Teleport]]: three of the vision's modes as pads (2v2, 3v3, 4v4), fitting the Decided pads-plus-menu queue ([[Decisions]]); take the layout, not the look, since our visual style isn't decided yet ([[Core]]).
 - [[KT-Kill-Confirm-Hit-Feedback]]: flashy and fast.
 
 ## Where they clash with the vision
 
-- **Knife-only.** Only knives seen, plus a "Knives" lobby tab; the vision wants a lot of weapons in a randomized but fair loadout. Their Knives tab becomes our skins/wraps tab. [[KT-Lobby-Quests-Currency]], [[KT-Lobby-Matchmaking-Queue]]
-- **Possible one-hit kills.** The "999" damage number hints at instant kills (unclear if real). With one-hit kills, everyone alive has full health, so "most total health at time-out" turns into "most players alive". [[KT-Kill-Confirm-Hit-Feedback]]
-- **Win rule and length.** "FIRST TO 6 POINTS" vs our wipe or most total health; six points may not fit 2-3 minutes. [[KT-Round-Start-Countdown]]
+- **Knife-only.** Only knives seen, plus a "Knives" lobby tab; the vision wants a lot of weapons in a randomized but fair loadout. Decided: the pool has knives, guns and other weapon types, and no mode lets players pick a fixed owned weapon ([[Decisions]]). Their Knives tab becomes our skins/wraps tab; each skin belongs to one weapon and shows when you roll it. [[KT-Lobby-Quests-Currency]], [[KT-Lobby-Matchmaking-Queue]]
+- **Possible one-hit kills.** The "999" damage number hints at instant kills (unclear if real; that kill was a headshot). Decided: only headshots can kill in one shot ([[Decisions]]), so body hits keep health meaningful and "most total health at time-out" doesn't turn into "most players alive". [[KT-Kill-Confirm-Hit-Feedback]]
+- **Win rule and length.** "FIRST TO 6 POINTS" vs our wipe or most total health per round. Decided: our match is also first to a set score of round wins (the score is open), with a hard 2-minute timer per round ([[Decisions]]). How that fits the vision's 2-3 minute match is open. [[KT-Round-Start-Countdown]]
 - **Own HP only.** The duel HUD shows only your own HP; no clear team-health readout (the 4v4 tile strips may or may not be health). [[KT-Duel-HUD-Timer-Scoreboard]], [[KT-4v4-Team-Bar-HUD]]
-- **Not techie (if techie means a look).** Construction rooftops, beige concrete, greybox grids, plain arms, flat white text. Keep layouts, restyle the look. The vision says "techie" right after movement, so it may mean movement tech instead; see Q25 in [[Core]]. [[KT-Rooftop-Arena-Central-Tower]], [[KT-Rooftop-Covered-Interior-Room]], [[KT-Blockout-Arena-Cover-Layout]], [[KT-Knife-Viewmodel-Rooftop-Duel]], [[KT-Kill-Confirm-XP-Popup]]
-- **Extras.** Clans and Trade aren't in the vision. [[KT-Lobby-Matchmaking-Queue]]
-- **Ranged fairness.** If guns are in the pool (the repo brief says knife/gun; the vision names no weapons), long sightlines and open lanes may need more cover. [[KT-Rooftop-Sightline-Raised-Platform]], [[KT-Blockout-Arena-Cover-Layout]]
+- **Techie is movement, not a look.** Decided: "techie" means movement tech: slide, sprint and vault ([[Decisions]]). Their look is construction rooftops, beige concrete, greybox grids, plain arms and flat white text; our visual style isn't decided yet (see [[Core]]), so keep layouts, not the look. [[KT-Rooftop-Arena-Central-Tower]], [[KT-Rooftop-Covered-Interior-Room]], [[KT-Blockout-Arena-Cover-Layout]], [[KT-Knife-Viewmodel-Rooftop-Duel]], [[KT-Kill-Confirm-XP-Popup]]
+- **Extras.** Clans and Trade aren't in the vision. Decided: clans are in, trading is out ([[Decisions]]). [[KT-Lobby-Matchmaking-Queue]]
+- **Ranged fairness.** Guns and other weapon types are in the pool (Decided, [[Decisions]]), so long sightlines and open lanes may need more cover. [[KT-Rooftop-Sightline-Raised-Platform]], [[KT-Blockout-Arena-Cover-Layout]]
 
-Settle these in [[Decisions]].
+Settle the rest in [[Decisions]].
 
 ## Gaps
 

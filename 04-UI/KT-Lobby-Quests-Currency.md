@@ -12,13 +12,13 @@ A third-person lobby: the player stands on a glowing pad behind a big green PLAY
 - The party invite "+" sits right above PLAY.
 
 ## What we take
-- Soft and premium currency top centre; a level bar previewing the next reward.
+- Coins top centre (Decided: one currency; Robux buys are separate, see [[Decisions]]); a level bar previewing the next reward.
 - Three daily quests tied to duel actions (play, kill, win) with a reset timer.
-- Short nav: Shop, Arsenal (knife and gun skins, wraps), Pass, Settings; a ranked board in the lobby.
+- Short nav: Shop, Arsenal (weapon skins, wraps), Pass, Clans, Settings; a ranked board in the lobby.
 
 ## Fit with the vision
 - Supports the skins, ranks, crates and wraps grind in the [[vision|Vision]]; the ELO board fits ranked.
-- Clash: "Knives" is knife-only; the vision wants a lot of weapons. Clans and Trade aren't in the vision, and the warm courtyard isn't techie.
+- Clash: "Knives" is knife-only; the vision wants a lot of weapons. Decided: clans yes, trading no, and no fixed owned weapon.
 
 ## Related
 - [[KT-Lobby-Matchmaking-Queue]]: what PLAY leads to

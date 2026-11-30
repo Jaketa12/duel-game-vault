@@ -20,7 +20,7 @@ A 4v4 round in first person. A top bar holds four tiles per team around a 0:47 t
 ## Fit with the vision
 - Fits 1v1-4v4 and the win rule: wipe the team, or most total team health when time runs out. [[vision|Vision]]
 - Feed skin icons show off skins and wraps.
-- Only knives seen, grey arms aren't flashy or techie; ours need random loadouts and our own style.
+- Only knives seen, grey arms aren't flashy; our pool has knives, guns and other types (Decided, [[Decisions]]), and our visual style isn't decided yet ([[Core]]).
 
 ## Related
 - [[KT-Knife-Viewmodel-4v4-Arena]]: same match, weapon

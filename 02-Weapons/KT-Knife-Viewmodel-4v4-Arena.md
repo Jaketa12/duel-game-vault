@@ -17,7 +17,7 @@ A first-person 4v4 on a red and blue grid-block "PROTOTYPE" arena with a long ra
 - Our own knife models, not this ring-handle design.
 
 ## Fit with the vision
-- 4v4 and a 0:55 timer fit the [[vision|Vision]]'s modes and 2-3 minute matches (round or match time unclear).
+- 4v4 fits the [[vision|Vision]]'s modes; the 0:55 timer fits our hard 2-minute round max (Decided, see [[Decisions]]).
 - The HP bar supports the most-total-team-health time-out rule.
 - Clash: knife-only vs our randomized but fair loadouts; the greybox look isn't flashy yet.
 
