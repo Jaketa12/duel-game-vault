@@ -10,7 +10,7 @@
 - **Why it's appealing:** Engraving plus red heat reads as ornate but deadly, and the spike row adds aggression.
 - **What we can take:** Fine engraved filigree only on the stock and grip, letting a glowing receiver carry the rest.
 - **Image check:** Promo graphic showing four copies of the gun at different angles with a season logo; no single clean view or name label.
-- **Source:** Introducing Call of Duty: Mobile's Double Edge Mythic Weapon Drop (search thumbnail)
+- **Source:** Introducing Call of Duty®: Mobile’s Double Edge Mythic Weapon Drop (search thumbnail)
 
 Tags: #skin #reference #codm
 Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]

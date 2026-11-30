@@ -5,7 +5,7 @@
 - **Theme:** Holy vs demonic duality
 - **Colors:** White, crimson red, gold, black
 - **Pattern:** Rear half is white marble-like angel wings with gold trim; barrel is red crystal with black demonic horns wrapped in gold chain; star-shaped crystal muzzle
-- **Effects:** Red crystal parts look lit. The card lists Reactive, Duality Tracers and Holy Annihilation Death FX, so it changes in play, but the still doesn't show how
+- **Effects:** Red crystal parts look lit. The card lists Reactive, Duality Tracers and Holy Annihilation Death FX. Animated / reactive: the card says Reactive; how it changes can't be told from a still
 - **Tier as sold:** Ultra blueprint, Mastercraft, Reactive (shown on the in-game card)
 - **Why it's appealing:** Two opposing themes on one gun tell a story; strong red/white contrast.
 - **What we can take:** A two-material "duality" skin split at a seam, with glow color that could swap between rounds.

@@ -9,7 +9,7 @@
 - **Tier as sold:** Premium Edition (known from the game)
 - **Why it's appealing:** Gold trim on clean white and black is a classic "expensive" look.
 - **What we can take:** Thin gold edge trim plus one cut-out area (like the skeletal stock) painted in metallic gold.
-- **Image check:** May not be the named skin: the source page is about the 2026 Give Back charity bundle, so this could be a different skin. It looks like a white-and-gold Prime-style design, but I can't confirm.
+- **Image check:** May not be the named skin: the source page is about the 2026 Give Back charity bundle. It looks Prime-like (white, black and gold), but I can't confirm.
 - **Source:** Give Back 2026 Bundle sets new charity record for VALORANT | VALORANT Esports News | THESPIKE.GG (search thumbnail)
 
 Tags: #skin #reference #valorant

@@ -7,9 +7,9 @@
 - **Pattern:** Scaled dark metal with a phoenix head at the muzzle; the body is wrapped in flame.
 - **Effects:** Heavy fire, flame trails and embers streaming off the gun, plus a glowing eye on the phoenix head. Animated / reactive: can't tell from a still; CODM Mythics have animated effects (known from the game, not visible here).
 - **Tier as sold:** Mythic (labelled "Mythic Blueprints" on this fan graphic; known from the game)
-- **Why it's appealing:** The gun looks alive and burning; the flames turn it into a creature.
+- **Why it's appealing:** The flames make the gun look alive, like a creature.
 - **What we can take:** Flame and ember particles trailing from the gun as a top-tier Roblox effect, kept out of the texture.
-- **Image check:** Fan-made graphic with creator name and text overlay; the fire hides most of the gun.
+- **Image check:** Fan-made graphic with text overlay; the fire hides most of the gun.
 - **Source:** 𝕏𝖎𝖆 (@praty75602) on X (search thumbnail)
 
 Tags: #skin #reference #codm

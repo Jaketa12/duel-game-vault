@@ -10,7 +10,7 @@
 - **Why it's appealing:** Gold, white and black is a classic premium combo, and the exposed glowing core adds tech.
 - **What we can take:** A transparent shell over a lit core, framed by a black skeletal chassis.
 - **Image check:** Clean render with no name; the source page is unrelated, so I can't confirm this is Divine Smite.
-- **Source:** Call of Duty: Mobile lanza en Latinoamérica el Reto: Conexión 10/14 (search thumbnail)
+- **Source:** Call of Duty: Mobile lanza en Latinoamérica el “Reto: Conexión 10/14” (search thumbnail)
 
 Tags: #skin #reference #codm
 Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
