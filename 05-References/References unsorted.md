@@ -1,4 +1,15 @@
 Drop new references here; they get sorted into the topic folders.
-
+![[Pasted image 20261130163000.png]]
+![[Pasted image 20261130162949.png]]
+![[Pasted image 20261130162922.png]]
+![[Pasted image 20261130162902.png]]
+![[Pasted image 20261130162845.png]]
+![[Pasted image 20261130162836.png]]
+![[Pasted image 20261130162825.png]]
+![[Pasted image 20261130162812.png]]
+![[Pasted image 20261130162758.png]]
+![[Pasted image 20261130162739.png]]
+![[Pasted image 20261130162640.png]]
+![[Pasted image 20261130162656.png]]
 ## Sorted
 - 2026-11-29: 19 "knife duels" screenshots from Knife Tools → [[Knife-Tools-Breakdown]]
