@@ -7,10 +7,11 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 ## 2026-11-30 — Rounds and matches
 - A match is first to 5 round wins. (round 2, answer 6)
 - Rounds are 2 minutes, and a match is first to 5 rounds. (round 2, answer 7)
-- reading: the [[vision|Vision]]'s "A match should be max 2 to 3 minutes" is taken as the round length, and a match has no separate cap. Needs confirming. A 5-4 match is 9 rounds: up to 18 minutes of round time, plus votes, reveals and countdowns. (round 2, answer 7)
+- reading: the [[vision|Vision]]'s "A match should be max 2 to 3 minutes" is taken as the round length, and a match has no separate cap. Needs confirming. In team modes a 5-4 match is 9 rounds: up to 18 minutes of round time, plus votes, reveals and countdowns. Free-for-all with N players can run up to 4N+1 rounds before anyone reaches 5 wins, and drawn rounds that score nobody add more. Open: whether free-for-all needs its own target or a cap. (round 2, answer 7)
 - Free-for-all: the last player alive wins; at time-out, the player who dealt the most damage wins. The designer didn't object to this reading, so it is confirmed. (round 2, answer 8)
 - Free-for-all: a damage tie at time-out is a draw. (round 2, answer 8)
 - Team time-out: the team with the highest total health wins; if tied, damage dealt decides. Kills are not used. This replaces round 1's "kills or damage dealt" (answer 17). (round 2, answer 9)
+- Open: a team time-out with equal total health and equal damage dealt has no rule yet. (round 2, answer 9)
 - Why: designer's answers to the Core.md open questions (round 2).
 - Decided by: Jaketa12 (designer)
 
@@ -29,6 +30,7 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 
 ## 2026-11-30 — Modes and queue
 - Parties can queue in ranked team modes and in free-for-all. (round 2, answer 5)
+- Open: whether that includes ranked free-for-all, where a party can team up on solo players. (round 2, answer 5)
 - The map vote happens once per match. (round 2, answer 10)
 - Why: designer's answers to the Core.md open questions (round 2).
 - Decided by: Jaketa12 (designer)
@@ -52,15 +54,15 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 - XP levels up an account level. (round 2, answer 21)
 - Open: what advances the season pass, and what account levels give. (round 2, answer 21)
 - The season pass has a free track and a paid Robux track. (round 2, answer 22)
-- Open: what coins buy. The designer is unsure and asked for Claude's view. (round 2, answer 15)
-- Recommended, not decided (Claude's recommendation, pending the designer's OK): every weapon can be rolled by every player. Coins buy cosmetics only: wraps, and anything else cosmetic. Don't sell weapons into your roll pool or better odds, for coins or Robux. Either one would break the [[vision|Vision]]'s "it has to be fair" and make ranked pay-to-win. Buying better odds with Robux would also be an "enhancement item" under Roblox's paid random items rules. (round 2, answer 15)
-- Platform rule (Roblox): anything random bought directly or indirectly with Robux, or with in-game currency bought with Robux, must show every possible outcome with numerical odds summing to 100% before purchase. Re-roll purchases are explicitly covered. Odds-boosting items must explain the boosted odds. For players whose PolicyService `GetPolicyInfoForPlayerAsync` returns `ArePaidRandomItemsRestricted = true`, the feature must be hidden or removed, or the purchase blocked, or offered through a free earnable path or direct purchase instead. So the Robux skin crates and the paid loadout reroll both need odds shown and restricted players handled. This is Roblox policy, not a design choice. Source: https://create.roblox.com/docs/production/monetization/paid-random-items
+- Open: what coins buy beyond wraps. The designer is unsure whether every weapon should be rollable by everyone, or players buy weapons into their roll pool or better odds, and asked for Claude's view. (round 2, answer 15)
+- Recommended, not decided (Claude's recommendation, pending the designer's OK): every weapon can be rolled by every player. Coins buy cosmetics only: wraps, and anything else cosmetic. Don't sell weapons into your roll pool or better odds, for coins or Robux. Either one would break the [[vision|Vision]]'s "it has to be fair" and make ranked pay-to-win. Buying better odds with Robux would also be a "probability modifier item" under Roblox's paid random items rules: its effect must be explained in numbers before purchase, and the shown odds updated while it is active. (round 2, answer 15)
+- Platform rule (Roblox): anything random bought directly or indirectly with Robux, or with in-game currency bought with Robux, must show every possible outcome with numerical odds summing to 100% before purchase. Re-roll purchases are explicitly covered. Odds-boosting items ("probability modifier items") must explain their effect in numbers before purchase, and the shown odds must update while they are active. For players whose PolicyService `GetPolicyInfoForPlayerAsync` returns `ArePaidRandomItemsRestricted = true`, the game must use one of the policy's options, such as hiding or removing the feature, blocking the purchase, or offering a free earnable path or direct purchase instead. So the Robux skin crates and the paid loadout reroll both need odds shown and restricted players handled. This is Roblox policy, not a design choice. Source: https://create.roblox.com/docs/production/monetization/paid-random-items
 - Why: designer's answers to the Core.md open questions (round 2).
-- Decided by: Jaketa12 (designer)
+- Decided by: Jaketa12 (designer), except the coin recommendation (Claude, pending the designer's OK) and the platform rule (Roblox policy).
 
 ## 2026-11-30 — Look
-- reading: the visual style is like the Knife Tools reference screenshots for now, and the designer will add references from other games. Needs confirming: "the examples" could mean those screenshots or the question's options (sci-fi/neon, realistic, stylized). (round 2, answer 24)
-- Either way, we build our own models and assets. We take ideas from Knife Tools, never their art, names or look.
+- reading: the visual style is like the Knife Tools reference screenshots for now, and the designer will add references from other games. Needs confirming: "the examples" could mean those screenshots or the question's options (sci-fi/neon, realistic, stylized). If it means the screenshots, the rule below would become something like "a similar style, built with our own models and assets, never their art or names". (round 2, answer 24)
+- Either way, we build our own models and assets. We take ideas from Knife Tools, never their art, names or exact look.
 - Why: designer's answers to the Core.md open questions (round 2).
 - Decided by: Jaketa12 (designer)
 

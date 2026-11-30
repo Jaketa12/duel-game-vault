@@ -18,9 +18,9 @@ A wide view across an arena of red and blue grid blocks: low walls, cover cubes,
 - Our own geometry and art, not the grid look.
 
 ## Fit with the vision
-- Small, cover-dense maps suit max 2-3 minute matches and fast fights. [[vision|Vision]]
+- Small, cover-dense maps suit fast fights ([[vision|Vision]]) and 2-minute rounds (Decided, see [[Decisions]]).
 - 1v1 up to 4v4 and FFA likely need size variants.
-- Guns and other weapon types are in the pool (Decided, see [[Decisions]]), so the open lane may need more cover to stay fair.
+- Guns and gadgets/utility are in the pool (Decided, see [[Decisions]]), so the open lane may need more cover to stay fair.
 
 ## Related
 - [[KT-Knife-Viewmodel-4v4-Arena]]: same arena, weapon view

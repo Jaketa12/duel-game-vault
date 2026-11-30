@@ -16,8 +16,8 @@ Mid-round, looking up at a tall tower on the rooftop: grey and beige walls, redd
 - Short distances so players meet within seconds.
 
 ## Fit with the vision
-- Supports the vision's max 2-3 minute matches and fast feel. [[vision|Vision]]
-- Our visual style isn't decided yet (see [[Core]]); take the layout, not the look.
+- Supports 2-minute rounds (Decided, see [[Decisions]]) and the [[vision|Vision]]'s fast feel.
+- Visual style, to confirm: like these references for now, with more to come (see [[Decisions]]). Our own models, never their art or assets.
 - 3v3, 4v4 and FFA may need a bigger version.
 
 ## Related

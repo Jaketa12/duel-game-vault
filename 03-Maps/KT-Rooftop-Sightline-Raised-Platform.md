@@ -17,9 +17,9 @@ The same match at 0:45, looking across the rooftop at the opponent, who stands o
 - Backdrops that contrast with player models.
 
 ## Fit with the vision
-- [[vision|Vision]]: randomized but fair. Guns and other weapon types are in the pool (Decided, see [[Decisions]]), so long sightlines and high ground need playtesting.
-- The opponent is in view at 0:45: fast contact suits 2-3 minute matches.
-- Our visual style isn't decided yet (see [[Core]]); keep the layout, not the look.
+- [[vision|Vision]]: randomized but fair. Guns and gadgets/utility are in the pool (Decided, see [[Decisions]]), so long sightlines and high ground need playtesting.
+- The opponent is in view at 0:45: fast contact suits 2-minute rounds (Decided).
+- Visual style, to confirm: like these references for now, with more to come (see [[Decisions]]). Our own models, never their art or assets.
 
 ## Related
 - [[KT-Rooftop-Arena-Central-Tower]]: same arena's landmark and ramps

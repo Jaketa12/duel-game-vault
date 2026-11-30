@@ -17,7 +17,7 @@ Mid-round, looking out from the rooftop edge over a skyline of tall white-and-bl
 
 ## Fit with the vision
 - Supports the smooth, fast feel: clean visuals and high fps. [[vision|Vision]]
-- Our visual style isn't decided yet (see [[Core]]); take the framing, not the look.
+- Visual style, to confirm: like these references for now, with more to come (see [[Decisions]]). Our own models, never their art or assets.
 
 ## Related
 - [[KT-Rooftop-Arena-Central-Tower]]: same arena, its landmark tower
