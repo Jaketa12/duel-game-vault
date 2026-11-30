@@ -1,26 +1,26 @@
 DRAFT: waiting on teammate's references and ideas
 # Core
 
-Source of truth: [[vision|Vision]]. "(Vision)" marks the vision's words, "(Decided)" the designer's answers, "Recommendation (pending designer OK)" Claude's picks at the designer's request, and "Suggestion" a Knife Tools reference detail, with a link (overview: [[Knife-Tools-Breakdown]]). We take their ideas and a similar style to their maps, with our own models and assets, never their art or names.
+Source of truth: [[vision|Vision]]. "(Vision)" marks the vision's words, "(Decided)" the designer's answers, "Recommendation (pending designer OK)" Claude's picks, waiting for the designer's OK, and "Suggestion" a Knife Tools reference detail, with a link (overview: [[Knife-Tools-Breakdown]]). We take their ideas and a similar style to their maps, with our own models and assets, never their art or names.
 
 ## One-sentence pitch
-Randomized duels: you load in with a random loadout that "has to be fair" but also "anticipating and fun", in fast, flashy, smooth fights that need to "feel techie". (Vision) Each player rolls their own loadout every round around one standard knife, with paid rerolls; "techie" means movement tech. (Decided)
+Randomized duels: you load in with a random loadout that "has to be fair" but also "anticipating and fun", in fast, flashy, smooth fights that need to "feel techie". (Vision) Each player rolls their own loadout every round around one standard knife, with paid rerolls (casual free-for-all: Q2); "techie" means movement tech. (Decided)
 
 ## Core loop
 1. Queue from lobby pads or a menu; casual free-for-all is always running, so you just join. (Decided)
-2. Load in. (Vision) Map vote once per match. (Decided)
-3. The loadout is randomized: fair, "anticipating and fun". (Vision) Each player rolls their own slots before every round, can reroll in a 15-second window, and sees the loadout just before the fight. (Decided)
-4. Fight to 5 round wins (team modes) or for 5 rounds (ranked free-for-all). (Decided)
+2. Load in. (Vision) Map vote once per match (casual free-for-all: Q4). (Decided)
+3. The loadout is randomized: fair, "anticipating and fun". (Vision) Each player rolls their own slots before every round, can reroll in a 15-second window, and sees the loadout just before the fight (casual free-for-all: Q2). (Decided)
+4. Fight to 5 round wins (team modes), for 5 rounds (ranked free-for-all; reading: exactly 5, Q5), or drop in and play (casual free-for-all). (Decided)
 5. Rewards: XP and coins, plus ELO/MMR in ranked. (Decided)
 6. Unlocks: skins, skin crates, wraps. (Vision)
-7. Back to the lobby or requeue. (Decided)
+7. After a match, back to the lobby or requeue. (Decided)
 
 Suggestion: a top banner (mode, timer, cancel) and PLAY turning into CANCEL. [[KT-Lobby-Mode-Pads-Teleport]], [[KT-Lobby-Matchmaking-Queue]]
 
 ## Modes
 From the vision: 1v1, 2v2, 3v3, 4v4, free-for-all and ranked.
 - 1v1 to 4v4: the team win rule (Vision), first to 5 round wins (Decided).
-- Casual free-for-all: always running in each lobby, anyone can join, rewarded per placement. (Decided) With no rounds, the round rules don't apply (last player standing, most damage at time-out, drawn rounds, first to 5, the 2-minute timer); the roll window and map vote need a drop-in version (Q1-Q4).
+- Casual free-for-all: always running in each lobby, anyone can join, rewarded per placement. (Decided) With no rounds, the round rules don't apply (last player standing, most damage at time-out, drawn rounds, first to 5, the 2-minute timer); placement, the roll window, lobby size and the map vote need a drop-in version (Q1-Q4).
 - Ranked free-for-all: 5 rounds (reading: exactly 5, Q5). The last player standing wins a round; at time-out, most damage dealt wins; a tie is a drawn round and nobody scores. Placement: round wins, then damage dealt. (Decided)
 - Every mode has a ranked version. Parties can play every mode, ranked free-for-all included. (Decided) Suggestion: a "+" invite slot by PLAY. [[KT-Lobby-Matchmaking-Queue]]
 - No modes beyond these six for now. (Decided)
@@ -28,11 +28,11 @@ From the vision: 1v1, 2v2, 3v3, 4v4, free-for-all and ranked.
 
 ## Weapons at launch
 - Vision: "a lot". About 10-15 at launch. (Decided)
-- Slots: knife, primary, secondary and gadget/utility. The knife is one standard knife for everyone: not rolled, not owned, untouched by rerolls. Knife skins show on it. (Decided)
+- Weapon types: knives (the knife slot is the one standard knife), guns and gadgets/utility. Slots: knife, primary, secondary and gadget/utility. The standard knife is the same for everyone: not rolled, not owned, untouched by rerolls. Knife skins show on it. (Decided)
 - Recommendation (pending designer OK), launch gadgets (Q7): Frag grenade (area damage that chips team total health, which the time-out uses), Smoke grenade (blocks sightlines, a way out of a bad roll against a long gun), Flashbang (a short, flashy blind) and Impulse grenade (launches you; fits the movement). Test later: Med-stim (a small heal over time; it swings the health time-out, so playtest first). Pool: about 5 primaries, 4 secondaries and 4 gadgets, plus the knife (Q8).
 - Rolls and rerolls (Decided):
-  - Each player rolls their own primary, secondary and gadget/utility before every round, then has a 15-second window to reroll, in casual and ranked.
-  - Rerolls are unlimited in the window, paid per reroll (a cheap, repeatable developer product), in all modes, ranked included. Coins also buy rerolls, at a high price (prices: Q12).
+  - Each player rolls their own primary, secondary and gadget/utility before every round, then has a 15-second window to reroll, in casual and ranked (casual free-for-all: Q2).
+  - Rerolls are unlimited in the window, paid per reroll (a cheap, repeatable developer product), in all modes, ranked included (casual free-for-all: Q2). Coins also buy rerolls, at a high price (prices: Q12).
   - VIP (a game pass) gives one free reroll per round.
   - A reroll rerolls every rolled slot; the knife stays. Platform rule: see Progression.
 - The designer wants some pay-to-win ("in a way all games are like that") and chose paid rerolls in ranked. (Decided) The vision says the loadout "has to be fair".
@@ -46,9 +46,9 @@ From the vision: a match is "max 2 to 3 minutes", and rounds "work how all the o
 Decided:
 - Each round: the 15-second roll window, then a hard 2-minute max, which the health time-out uses. With no match cap, the vision's "2 to 3 minutes" is read as the round length.
 - Team time-out: the highest team total health wins; if tied, damage dealt decides; kills are not used. Equal health and damage: drawn round, nobody scores.
-- Map vote once per match, in all modes, ranked included.
+- Map vote once per match in every match-based mode, ranked included; casual free-for-all's map is open (Q4).
 
-Match length: a 5-4 team match is 9 rounds, up to about 18 minutes of fighting plus roll windows, votes and countdowns; ranked free-for-all, up to 10.
+Match length: a 5-4 team match is 9 rounds, up to about 18 minutes of fighting plus roll windows, votes and countdowns; ranked free-for-all is 5 rounds, up to about 10 minutes of fighting if it is exactly 5 (Q5).
 
 Suggested flow, from the references:
 1. Map vote: three cards for about 5 seconds, then the winner for about 1. [[KT-Pre-Match-Map-Vote]], [[KT-Map-Vote-Result-Reveal]]
@@ -66,7 +66,7 @@ Decided:
 - Coins are the one in-game currency, earned in play and also sold for Robux. They buy wraps and rerolls (rerolls at a high price).
 - No other paid edge (weapons in your pool, better odds) has been decided.
 - Skin crates are bought with Robux and contain wraps. Wraps also come from coins; some fit one weapon, universal wraps fit any.
-- Skins change one weapon's look and show when you roll it (the standard knife's, every round). They are bought with Robux or come from the season pass, not crates.
+- Skins change one weapon's look and show when you roll it (the standard knife's, always). They are bought with Robux, or come from the season pass or account levels, not crates.
 - The season pass has a free track and a paid Robux track, advanced by XP and matches played. Both have skins; the free track gets one per season, for whichever weapon we pick that season.
 - Clans give a tag, a social group and a clan leaderboard.
 
@@ -88,7 +88,7 @@ From the vision: flashy, smooth and fast, and it "needs to feel techie".
 - Suggestion: the glass-and-chevron lobby runway [[KT-Lobby-Mode-Pads-Teleport]] and rooftop skyline arenas [[KT-Rooftop-Arena-Skyline-Edge]] as layout and mood references.
 
 ## What makes us different
-- The randomized loadout "makes it different". (Vision) The references are knife-only ([[Knife-Tools-Breakdown]]); here each player rolls their own slots every round around one standard knife, with no fixed owned weapon. (Decided)
+- The randomized loadout "makes it different". (Vision) The references are knife-only ([[Knife-Tools-Breakdown]]); here each player rolls their own slots every round around one standard knife, with no fixed owned weapon (casual free-for-all: Q2). (Decided)
 - A "techie" feel (Vision), meaning movement tech. (Decided)
 - Suggestion: the roll as a reveal moment before each fight. [[KT-Map-Vote-Result-Reveal]]
 - Suggestion: team total health on the HUD, since the time-out uses it. [[KT-Duel-HUD-Timer-Scoreboard]], [[KT-4v4-Team-Bar-HUD]]
@@ -106,7 +106,7 @@ Answered 2026-11-29 and 2026-11-30 (rounds 1-4): see [[Decisions]].
 
 ### Drop-in free-for-all (casual)
 1. How is placement measured (and so when rewards pay)? a) Kills in a set time window (e.g. every 5 minutes) b) Best streak in one life c) Leaderboard snapshot when you leave
-2. When do players roll? a) On every respawn, with the 15-second window b) On every respawn, with a shorter window c) An instant roll, with rerolls from the respawn screen. VIP's free reroll would become one per respawn.
+2. When do players roll? a) On every respawn, with the 15-second window b) On every respawn, with a shorter window c) An instant roll, with rerolls from the respawn screen. If players roll on respawn, does VIP's free reroll become one per respawn?
 3. How many players per lobby?
 4. Which map? a) One map per lobby b) Rotates on a timer c) A vote every so often (this mode never ends, so a once-per-match vote can't work)
 

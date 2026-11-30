@@ -2,7 +2,7 @@
 
 Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
-"(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762). Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" mean a round 4 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that is still pending the designer's OK. "reading:" marks a reading of an answer that still needs the designer's confirmation.
+"(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762). Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" mean a round 4 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that is still pending the designer's OK. A bare "→ 2026-11-30 (round 4):" notes what a round 4 answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation.
 
 ## 2026-11-30 — Loadout and rerolls (round 4)
 - The knife slot holds one standard knife, the same for everyone. It is not rolled and not owned, and a reroll doesn't change it. Knife skins show on it, since each skin belongs to one weapon. (round 4, answer 1)
@@ -20,6 +20,7 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 ## 2026-11-30 — Free-for-all (round 4)
 - Casual free-for-all is an always-running, drop-in free-for-all in each lobby. Anyone can join, and players are rewarded per placement. (round 4, answer 8)
 - Ranked free-for-all is 5 rounds. reading: exactly 5 rounds, not first to 5 round wins, with players placed by round wins, then damage dealt (the round 3 placement rule). Needs confirming. (round 4, answer 8)
+- Open (in [[Core]]): casual free-for-all has no rounds or match end, so how placement is measured, when players roll and reroll, how many players a lobby holds and how its map is chosen are open. (round 4, answer 8)
 - The free-for-all round rules decided earlier (the last player standing wins, the most damage dealt wins at time-out, a drawn round scores nobody) now apply to ranked free-for-all only. (round 4, answer 8)
 - Team modes are unchanged: still first to 5 round wins. (round 4, answer 8)
 - Why: designer's answers to the Core.md open questions (round 4).
@@ -45,7 +46,7 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 - Open: whether the knife is rolled from a pool of knives or is one standard knife. No mode lets players pick a fixed owned weapon (2026-11-29 Scope entry). (round 3, answer 2) → decided 2026-11-30 (round 4): one standard knife for everyone, not rolled and not owned
 - Open: which gadgets/utility items are at launch. The designer doesn't know yet. (round 3, answer 3) → recommended 2026-11-30 (round 4): frag, smoke, flashbang and impulse grenades, with a med-stim to test; still pending the designer's OK
 - Every weapon kills with one headshot. The answer was "yes prob all"; treated as decided. (round 3, answer 4)
-- Before each round there is a roll time window, and players can reroll during it, in standard (casual) and ranked. (round 3, preamble)
+- Before each round there is a roll time window, and players can reroll during it, in standard (casual) and ranked. (round 3, preamble) → 2026-11-30 (round 4): casual free-for-all has no rounds, so when its players roll and reroll is open (open in [[Core]])
 - Open: how long the roll window is. (round 3, preamble) → decided 2026-11-30 (round 4): 15 seconds
 - The paid reroll is allowed in all modes, ranked included. This is the designer's call. The [[vision|Vision]] says the randomized loadout "has to be fair". (round 3, answer 5)
 - The reroll is paid per reroll: a repeatable developer product. (round 3, answer 6) → decided 2026-11-30 (round 4): unlimited paid rerolls within the roll window, bought with Robux or with coins (coin rerolls are expensive)
@@ -80,7 +81,7 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 - For players Roblox restricts from paid random items, the reroll and the crates are hidden. (round 3, answer 8)
 - Platform rule (Roblox), updated: coins are sold for Robux, so anything random bought with coins is covered by the paid random items rules (odds shown before purchase, restricted players handled). VIP is bought with Robux, so its free reroll is likely an indirect paid random item too. This coverage is Roblox policy, not a design choice. The designer chose to hide the reroll and crates from restricted players (answer 8, above), so restricted VIP players wouldn't get the free reroll. Open: say so in VIP's description, or give them something else instead (open in [[Core]]). The rest of the Platform rule bullet in the earlier 2026-11-30 Monetization and cosmetics entry stands. (round 3, answers 6, 8 and 16) → decided 2026-11-30 (round 4): restricted VIP players get something else instead (what is Claude's recommendation, pending), and coin rerolls are hidden from restricted players too
 - Why: the designer's round 3 preamble ("it needs to be pay to win in a way all games are like that") and answers to the Core.md open questions (round 3).
-- Decided by: Jaketa12 (designer), except the platform rule (Roblox policy) and the coin recommendation (Claude, still pending).
+- Decided by: Jaketa12 (designer), except the platform rule (Roblox policy) and the coin recommendation (Claude, replaced in round 4).
 
 ## 2026-11-30 — Look (round 3)
 - The visual style follows the Knife Tools map references: [[KT-Rooftop-Arena-Central-Tower]], [[KT-Rooftop-Arena-Skyline-Edge]], [[KT-Rooftop-Covered-Interior-Room]], [[KT-Rooftop-Sightline-Raised-Platform]] and [[KT-Blockout-Arena-Cover-Layout]]. The answer was "the map reference". (round 3, answer 20)
@@ -113,9 +114,9 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 - Decided by: Jaketa12 (designer)
 
 ## 2026-11-30 — Modes and queue
-- Parties can queue in ranked team modes and in free-for-all. (round 2, answer 5)
+- Parties can queue in ranked team modes and in free-for-all. (round 2, answer 5) → 2026-11-30 (round 4): casual free-for-all is joined in the lobby, not queued
 - Open: whether that includes ranked free-for-all, where a party can team up on solo players. (round 2, answer 5) → decided 2026-11-30 (round 3): yes, ranked free-for-all included
-- The map vote happens once per match. (round 2, answer 10)
+- The map vote happens once per match. (round 2, answer 10) → 2026-11-30 (round 4): casual free-for-all has no matches, so how its map is chosen is open (open in [[Core]])
 - Why: designer's answers to the Core.md open questions (round 2).
 - Decided by: Jaketa12 (designer)
 
@@ -131,9 +132,9 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 ## 2026-11-30 — Monetization and cosmetics
 - Skin crates are bought with Robux. (round 2, answer 16)
 - Crates contain wraps. (round 2, answer 17)
-- Look-changing skins are bought with Robux and also come from the season pass, not from crates. (round 2, answer 18)
+- Look-changing skins are bought with Robux and also come from the season pass, not from crates. (round 2, answer 18) → decided 2026-11-30 (round 4): account levels also give skins
 - Open: which pass track gives skins (free, paid or both). This decides whether skins can be earned without Robux; the [[vision|Vision]] says "Players unlock skins". (round 2, answer 18) → decided 2026-11-30 (round 3): both tracks, but only 1 skin on the free track
-- Wraps come from coins and from crates. (round 2, answer 19)
+- Wraps come from coins and from crates. (round 2, answer 19) → decided 2026-11-30 (round 4): account levels also give wraps
 - There are per-weapon wraps, and also universal wraps that work on any weapon. (round 2, answer 20)
 - XP levels up an account level. (round 2, answer 21)
 - Open: what advances the season pass, and what account levels give. (round 2, answer 21) → decided 2026-11-30 (round 3): XP and matches played advance the pass; account levels give cosmetic looks (which kinds still open) → decided 2026-11-30 (round 4): account levels give skins, wraps, and titles or banners
@@ -142,7 +143,7 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 - Recommended, not decided (Claude's recommendation, pending the designer's OK): every weapon can be rolled by every player. Coins buy cosmetics only: wraps, and anything else cosmetic. Don't sell weapons into your roll pool or better odds, for coins or Robux. Either one would break the [[vision|Vision]]'s "it has to be fair" and make ranked pay-to-win. Buying better odds with Robux would also be a "probability modifier item" under Roblox's paid random items rules: its effect must be explained in numbers before purchase, and the shown odds updated while it is active. (round 2, answer 15) → replaced 2026-11-30 (round 3): the designer wants some pay-to-win (round 3, preamble), so the recommendation is now: coins buy cosmetics, and rerolls only if the designer says coins can buy rerolls; not weapons in your roll pool or better odds; rerolls stay the paid edge (2026-11-30 Monetization and the pass (round 3) entry). What else coins buy is still open, and this recommendation is still pending the designer's OK. → replaced 2026-11-30 (round 4): coins buy wraps and rerolls
 - Platform rule (Roblox): anything random bought directly or indirectly with Robux, or with in-game currency bought with Robux, must show every possible outcome with numerical odds summing to 100% before purchase. Re-roll purchases are explicitly covered. Odds-boosting items ("probability modifier items") must explain their effect in numbers before purchase, and the shown odds must update while they are active. For players whose PolicyService `GetPolicyInfoForPlayerAsync` returns `ArePaidRandomItemsRestricted = true`, the game must use one of the policy's options, such as hiding or removing the feature, blocking the purchase, or offering a free earnable path or direct purchase instead. So the Robux skin crates and the paid loadout reroll both need odds shown and restricted players handled. This is Roblox policy, not a design choice. Source: https://create.roblox.com/docs/production/monetization/paid-random-items → decided 2026-11-30 (round 3): restricted players get the reroll and crates hidden; coins and VIP are covered in the round 3 Platform rule bullet
 - Why: designer's answers to the Core.md open questions (round 2).
-- Decided by: Jaketa12 (designer), except the coin recommendation (Claude, pending the designer's OK) and the platform rule (Roblox policy).
+- Decided by: Jaketa12 (designer), except the coin recommendation (Claude, replaced in round 4) and the platform rule (Roblox policy).
 
 ## 2026-11-30 — Look
 - reading: the visual style is like the Knife Tools reference screenshots for now, and the designer will add references from other games. Needs confirming: "the examples" could mean those screenshots or the question's options (sci-fi/neon, realistic, stylized). If it means the screenshots, the rule below would become something like "a similar style, built with our own models and assets, never their art or names". (round 2, answer 24) → decided 2026-11-30 (round 3): the Knife Tools map references
@@ -177,7 +178,7 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 - After a match the player picks: back to the lobby or requeue. (answer 2)
 - Ranked exists for every mode: 1v1, 2v2, 3v3, 4v4 and free-for-all. (answer 4)
 - Parties can queue in all team modes. Ranked team modes and free-for-all are open (open in [[Core]]). (answer 5) → decided 2026-11-30 (whether that includes ranked free-for-all still open) → decided 2026-11-30 (round 3): ranked free-for-all included
-- Map vote in all modes, ranked included. How often (once per match or every round) is open (open in [[Core]]). (answer 18) → decided 2026-11-30
+- Map vote in all modes, ranked included. How often (once per match or every round) is open (open in [[Core]]). (answer 18) → decided 2026-11-30 → 2026-11-30 (round 4): casual free-for-all is drop-in; its map choice is open in [[Core]]
 - Why: designer's answers to the Core.md open questions.
 - Decided by: Jaketa12 (designer)
 
@@ -185,8 +186,8 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 - Ranks come from ELO/MMR: you gain ELO/MMR per win, and set ELO/MMR thresholds give set ranks. ELO loss, tiers, one ELO or one per mode, and ranked free-for-all gains are open (open in [[Core]]). (answer 19) → decided 2026-11-30 (tier count probably 6-7; names still open) → decided 2026-11-30 (round 3): 7 tiers; names later
 - Casual matches pay XP and coins; ranked matches pay XP, coins and ELO. What XP levels up is open (open in [[Core]]). (answer 23) → decided 2026-11-30
 - One in-game currency: coins. Robux purchases are separate. What coins buy is open (open in [[Core]]). (answer 21) → partly decided 2026-11-30 (coins buy wraps; the rest is open, Claude's recommendation pending) → decided 2026-11-30 (round 3): coins are also sold for Robux; what else coins buy is still open → decided 2026-11-30 (round 4): coins also buy rerolls, which are expensive
-- Skins that change a weapon's look (as opposed to wraps) are bought with Robux. How crates and wraps are obtained is open (open in [[Core]]). The [[vision|Vision]] says players "unlock skins"; whether look-changing skins can also be earned is open (open in [[Core]]). (answer 20) → decided 2026-11-30 (which pass track gives skins still open) → decided 2026-11-30 (round 3): both tracks, but only 1 skin on the free track
-- Each skin belongs to one weapon and shows when you roll that weapon. (answer 24)
+- Skins that change a weapon's look (as opposed to wraps) are bought with Robux. How crates and wraps are obtained is open (open in [[Core]]). The [[vision|Vision]] says players "unlock skins"; whether look-changing skins can also be earned is open (open in [[Core]]). (answer 20) → decided 2026-11-30 (which pass track gives skins still open) → decided 2026-11-30 (round 3): both tracks, but only 1 skin on the free track → decided 2026-11-30 (round 4): account levels also give skins
+- Each skin belongs to one weapon and shows when you roll that weapon. (answer 24) → decided 2026-11-30 (round 4): the standard knife isn't rolled, so its skin always shows
 - There is a season pass. Free and paid tracks are open (open in [[Core]]). (answer 22) → decided 2026-11-30
 - Why: designer's answers to the Core.md open questions.
 - Decided by: Jaketa12 (designer)

@@ -2,6 +2,13 @@
 
 Update at the end of every session. Newest entry on top.
 
+## 2026-11-30: Round 4 answers folded in
+- **Done:** round-4 answers are in [[Core]] with four new "(round 4)" entries at the top of [[Decisions]]. Earlier entries are marked where round 4 decided, replaced or touched them. KT notes, [[_Feel]] and [[Knife-Tools-Breakdown]] are swept.
+- **Key decisions:** one standard knife for everyone, never rolled. A 15-second roll window with unlimited paid rerolls, VIP gets one free per round, and coin rerolls cost more. Coins buy wraps and rerolls. Casual free-for-all is an always-running drop-in mode in each lobby, rewarded per placement; ranked free-for-all is 5 rounds. The top rank tier is the top 1,000 players. Account levels give skins, wraps and titles/banners. The pass's free track gets one skin per season.
+- **Claude's picks (pending the designer's OK):** launch gadgets Frag, Smoke, Flashbang and Impulse grenade (Med-stim to test); about 5 primaries, 4 secondaries and 4 gadgets; ranks Bronze, Silver, Gold, Platinum, Diamond, Master, Apex (top 1,000); bonus XP for restricted VIP players instead of the free reroll.
+- **Open:** 12 questions in [[Core]], mostly how the drop-in free-for-all works (placement, rolls, lobby size, map) and OKs on the picks.
+- **State:** vision.md is unchanged. Nothing in [[Tasks]] yet. Core is still a DRAFT waiting on the teammate's references. The core round loop (team modes, first to 5, 2-minute rounds, roll window) is settled enough to start planning tasks when you're ready.
+
 ## 2026-11-30: Round 3 answers folded in
 - **Done:** round-3 answers are in [[Core]] (marked "(Decided)") with five new "(round 3)" entries at the top of [[Decisions]]. Earlier entries are marked where round 3 decided or replaced them. KT notes, [[_Feel]] and [[Knife-Tools-Breakdown]] are swept.
 - **Key decisions:** the designer wants some pay-to-win: paid rerolls (cheap, per reroll, a developer product) during a roll window before each round, in standard and ranked; VIP gets a free reroll; a reroll rerolls all slots. Each player rolls their own loadout. Slots are now a guaranteed knife slot plus primary, secondary and gadget/utility. Every weapon one-shots on a headshot. No match cap. 7 rank tiers. Coins are earned and sold for Robux. The pass advances with XP and matches played. Visual style follows the Knife Tools **map** references, built with our own models and assets, never their art or names.
