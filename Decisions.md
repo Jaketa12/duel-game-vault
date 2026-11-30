@@ -71,7 +71,7 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 - Each round has a hard max timer, not a target length. (answer 14)
 - The round timer is 2 minutes. (answer 15)
 - The health time-out is triggered by the per-round timer (answer 16). Whether a match also has a cap is open (open in [[Core]]). → answered 2026-11-30 as a reading (no cap); needs confirming
-- A total-health tie at time-out is broken by kills or damage dealt. Which comes first is open (open in [[Core]]). (answer 17) → decided 2026-11-30
+- A total-health tie at time-out is broken by kills or damage dealt. Which comes first is open (open in [[Core]]). (answer 17) → replaced 2026-11-30: if tied, damage dealt decides; kills are not used
 - Free-for-all winner, reading: the last player alive wins; if the round timer runs out, the player who dealt the most damage wins. Needs confirmation (the answer was "last alive with damage dealt"), and a damage tie has no rule yet (open in [[Core]]). (answer 3) → decided 2026-11-30
 - Unresolved: the [[vision|Vision]] says "A match should be max 2 to 3 minutes". 2-minute rounds with first-to-N means a match can run longer than that. Not settled yet (open in [[Core]]). → answered 2026-11-30 as a reading (it means per round); needs confirming
 - Why: designer's answers to the Core.md open questions.
@@ -92,15 +92,15 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 - Players queue from lobby pads and from a menu. (answer 1)
 - After a match the player picks: back to the lobby or requeue. (answer 2)
 - Ranked exists for every mode: 1v1, 2v2, 3v3, 4v4 and free-for-all. (answer 4)
-- Parties can queue in all team modes. Ranked team modes and free-for-all are open (open in [[Core]]). (answer 5) → decided 2026-11-30
+- Parties can queue in all team modes. Ranked team modes and free-for-all are open (open in [[Core]]). (answer 5) → decided 2026-11-30 (whether that includes ranked free-for-all still open)
 - Map vote in all modes, ranked included. How often (once per match or every round) is open (open in [[Core]]). (answer 18) → decided 2026-11-30
 - Why: designer's answers to the Core.md open questions.
 - Decided by: Jaketa12 (designer)
 
 ## 2026-11-29 — Progression and monetization
-- Ranks come from ELO/MMR: you gain ELO/MMR per win, and set ELO/MMR thresholds give set ranks. ELO loss, tiers, one ELO or one per mode, and ranked free-for-all gains are open (open in [[Core]]). (answer 19) → decided 2026-11-30 (tier names still open)
+- Ranks come from ELO/MMR: you gain ELO/MMR per win, and set ELO/MMR thresholds give set ranks. ELO loss, tiers, one ELO or one per mode, and ranked free-for-all gains are open (open in [[Core]]). (answer 19) → decided 2026-11-30 (tier count probably 6-7; names still open)
 - Casual matches pay XP and coins; ranked matches pay XP, coins and ELO. What XP levels up is open (open in [[Core]]). (answer 23) → decided 2026-11-30
-- One in-game currency: coins. Robux purchases are separate. What coins buy is open (open in [[Core]]). (answer 21)
+- One in-game currency: coins. Robux purchases are separate. What coins buy is open (open in [[Core]]). (answer 21) → partly decided 2026-11-30 (coins buy wraps; the rest is open, Claude's recommendation pending)
 - Skins that change a weapon's look (as opposed to wraps) are bought with Robux. How crates and wraps are obtained is open (open in [[Core]]). The [[vision|Vision]] says players "unlock skins"; whether look-changing skins can also be earned is open (open in [[Core]]). (answer 20) → decided 2026-11-30 (which pass track gives skins still open)
 - Each skin belongs to one weapon and shows when you roll that weapon. (answer 24)
 - There is a season pass. Free and paid tracks are open (open in [[Core]]). (answer 22) → decided 2026-11-30

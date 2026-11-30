@@ -2,6 +2,13 @@
 
 Update at the end of every session. Newest entry on top.
 
+## 2026-11-30: Round 2 answers folded in
+- **Done:** the designer's answers to the 24 round-2 questions are in [[Core]] (marked "(Decided)"), with six new 2026-11-30 entries in [[Decisions]]. Round-1 entries are marked where round 2 decided or replaced them. KT notes, [[_Feel]] and [[Knife-Tools-Breakdown]] are swept to match.
+- **Key decisions:** three slots (primary, secondary, gadget/utility), each rolled before every round; a cheap paid reroll; 2-minute rounds, first to 5; team time-out goes to highest total health, then damage (kills not used); map vote once per match; lose ELO on a loss, one ELO per mode, probably 6-7 tiers; Robux crates hold wraps; skins come from Robux and the pass; universal wraps exist; clans get tags and a leaderboard.
+- **Platform rule:** Roblox's paid random items policy covers the Robux crates and the paid reroll. Odds must be shown before purchase, and players flagged `ArePaidRandomItemsRestricted` must be handled. Details and link are in [[Core]] under Progression.
+- **Open:** 20 questions at the bottom of [[Core]]. The big ones: whether players roll their own loadouts or share a roll (Q1), the paid reroll in ranked vs "it has to be fair" (Q5), match length with no cap (Q9), what coins buy (Q15, Claude's recommendation pending), and visual style "like the examples" vs our "never their look" rule (Q20).
+- **State:** vision.md is unchanged. Nothing in [[Tasks]] yet. Core is still a DRAFT waiting on the teammate's references.
+
 ## 2026-11-30: Designer answered the Core questions
 - **Done:** the designer's answers to the 30 Core.md questions are folded into [[Core]] (marked "(Decided)") and logged as six entries in [[Decisions]]: rounds and matches, loadouts and weapons, modes and queue, progression and monetization, movement and feel, scope.
 - **Key decisions:** rounds have a hard 2-minute max; a match is first to N round wins; the loadout re-rolls every round with a reveal before the fight; the pool has knives, guns and other types (about 10-15 at launch, several slots); only headshots one-shot; ranked for every mode; ranks come from ELO/MMR tiers; coins are the only currency; look-changing skins cost Robux; season pass and clans are in; no trading. "Techie" means movement tech: slide, sprint and vault.
