@@ -412,6 +412,11 @@ Drop new references here; they get sorted into the topic folders.
 **100. Necrosis**
 
 ## Screenshots (added 2026-11-30)
+![[Pasted image 20261130163913.png]]
+![[Pasted image 20261130163900.png]]
+![[Pasted image 20261130163837.png]]
+![[Pasted image 20261130163824.png]]
+![[Pasted image 20261130163801.png]]
 ![[Pasted image 20261130163000.png]]
 ![[Pasted image 20261130162949.png]]
 ![[Pasted image 20261130162922.png]]
