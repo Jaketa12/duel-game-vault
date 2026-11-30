@@ -2,35 +2,74 @@
 
 Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
-"(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762). Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" mean a round 4 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that is still pending the designer's OK. A bare "→ 2026-11-30 (round 4):" notes what a round 4 answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation.
+"(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation.
+
+## 2026-11-30 — Free-for-all (round 5)
+- Ranked free-for-all is one 5-minute round, with no rounds. This replaces "5 rounds (reading: exactly 5)". (round 5, preamble and answer 5)
+- The earlier ranked free-for-all round rules no longer apply anywhere: the last player standing wins a round, the most damage dealt wins at time-out, a drawn round scores nobody, and players are placed by round wins, then damage dealt. The one 5-minute round replaces them. (round 5, preamble and answer 5)
+- Ranked free-for-all ELO/MMR comes from kills. This replaces ELO/MMR by placement (round wins, then damage dealt). Open: how kills turn into ELO/MMR. (round 5, preamble)
+- reading: players respawn during the 5 minutes, since ELO/MMR comes from kills and loadouts change every minute. Needs confirming. (round 5, preamble)
+- reading: 12 players per ranked free-for-all match. The answer was "6,12."; the designer writes each answer straight after its number, so it reads as answer 6 = 12. Needs confirming. (round 5, answer 6)
+- In ranked free-for-all the whole match votes on the map, once per match as before. (round 5, answer 4)
+- Casual free-for-all still goes on forever (the designer's words: "casual just goes on forever"). (round 5, preamble)
+- Casual free-for-all placement is calculated from kills and damage. Open: when placement rewards pay out. (round 5, answer 1)
+- Casual free-for-all has no player cap of its own: anyone in the lobby can join. reading: the real cap is the lobby server's max players. Needs confirming. Open: how many players a lobby server should hold. (round 5, answer 3)
+- Platform fact (Roblox): 200 players per server is the highest Max Players value every creator can set. A beta allows up to 700, but it isn't open to everyone. Max Players is set per place on the Creator Dashboard and is read-only in scripts. The smallest value you can set is unconfirmed. This is a Roblox limit, not a design choice. Sources: https://devforum.roblox.com/t/experience-join-improvements-server-size-join-queues-and-social-slots-reservations/2294621 (official, April 13, 2023); https://create.roblox.com/docs/reference/engine/classes/Players
+- In casual free-for-all the map changes every 30 minutes: a rotation on a timer, not a vote. (round 5, answer 4)
+- Team modes are unchanged: first to 5 round wins, 2-minute rounds, the highest team total health wins at time-out, and a roll plus 15-second reroll window before each round. The 2-minute round limit now applies to team modes only. (round 5, preamble and answer 5)
+- Why: designer's answers to the Core.md open questions (round 5).
+- Decided by: Jaketa12 (designer), except the platform fact (Roblox).
+
+## 2026-11-30 — Loadout and rerolls (round 5)
+- In casual free-for-all, every player's rolled slots (primary, secondary and gadget/utility, never the knife) are rerolled for free every minute, whether they want it or not. (round 5, preamble and answer 2)
+- reading: the every-minute reroll applies to ranked free-for-all too, and not to team modes, which keep the roll plus 15-second reroll window before each round. Needs confirming. (round 5, preamble)
+- Launch gadgets, decided for now (the designer's words: "gadgets are good for now"): Frag grenade, Smoke grenade, Flashbang and Impulse grenade, with a Med-stim to test later. This was Claude's round 4 recommendation; the designer OK'd it. (round 5, answer 7)
+- Weapon pool split: about 5 primaries, 4 secondaries and 4 gadgets, plus the standard knife. This was Claude's round 4 recommendation; the designer OK'd it ("sure"). (round 5, answer 8)
+- Reroll prices in Robux and in coins were not answered and stay open (can wait).
+- Why: designer's answers to the Core.md open questions (round 5).
+- Decided by: Jaketa12 (designer); the gadget list and the split are Claude's round 4 picks, OK'd by the designer.
+
+## 2026-11-30 — Ranks (round 5)
+- Rank names, lowest to highest: Bronze, Silver, Gold, Platinum, Diamond, Master, Apex. This was Claude's round 4 recommendation; the designer OK'd it ("good"). (round 5, answer 9)
+- The top tier (Apex) is counted per mode. For now it is the top 100 in each mode; it switches to the top 1,000 per mode once the game is popular. Open: when and how the switch happens. (round 5, answer 10)
+- Why: designer's answers to the Core.md open questions (round 5).
+- Decided by: Jaketa12 (designer); the rank names are Claude's round 4 pick, OK'd by the designer.
+
+## 2026-11-30 — VIP (round 5)
+- All VIP get more XP, more coins and more rerolls. (round 5, answer 11)
+- VIP players in restricted countries (ArePaidRandomItemsRestricted) get no rerolls, so VIP is cheaper for them; they still get the extra XP and coins. This replaces Claude's round 4 recommendation (bonus XP per match instead of the free reroll). (round 5, answer 11)
+- Open: how many free rerolls VIP gets (it was one per round; "more rerolls" may mean that, or more), and how VIP's free rerolls work in free-for-all, where everyone is rerolled every minute. The bonus sizes and both VIP prices are open too and can wait, with reroll prices. (round 5, answer 11)
+- Platform rule (Roblox): one pass can't be priced differently for players or groups we choose, such as restricted players. Each pass has one default price, and Roblox's regional pricing (on by default for passes) lowers it by a player's economic location, to between 30% and 100% of the default, not by ArePaidRandomItemsRestricted. So a cheaper VIP for restricted players needs a second pass: for example "VIP" (more XP, coins and rerolls) and a lower-priced "VIP Lite" (more XP and coins, no rerolls). No Roblox rule we found forbids this, but none explicitly allows it either (unconfirmed); describe the cheaper pass accurately. Rerolls that come with a paid pass are very likely an indirect paid random item (inferred from the policy's "re-roll tokens" example, unconfirmed), and leaving them out for restricted players matches the policy's "remove or hide" option. Implementation: on the server, check PolicyService:GetPolicyInfoForPlayerAsync once per session (in pcall, cached) and grant perks by the pass owned and the player's current policy. Full VIP gives rerolls only when ArePaidRandomItemsRestricted is false, so a restricted full-VIP owner gets the Lite perks. Roblox can't hide a pass by country; only our own shop can show VIP Lite to restricted players and VIP to everyone else. Roblox publishes no list of restricted countries, so check the flag per player. This is Roblox policy and implementation, not a design choice. Sources: https://devforum.roblox.com/t/introducing-regional-pricing-for-passes/3621382 ; https://create.roblox.com/docs/production/monetization/regional-pricing ; https://create.roblox.com/docs/production/monetization/paid-random-items ; https://create.roblox.com/docs/reference/engine/classes/PolicyService
+- Why: designer's answers to the Core.md open questions (round 5).
+- Decided by: Jaketa12 (designer), except the platform rule (Roblox policy).
 
 ## 2026-11-30 — Loadout and rerolls (round 4)
 - The knife slot holds one standard knife, the same for everyone. It is not rolled and not owned, and a reroll doesn't change it. Knife skins show on it, since each skin belongs to one weapon. (round 4, answer 1)
-- The roll window before each round is 15 seconds. (round 4, answer 3)
+- The roll window before each round is 15 seconds. (round 4, answer 3) → replaced 2026-11-30 (round 5), free-for-all only: every player's rolled slots are rerolled for free every minute (decided for casual; reading: ranked too); team modes keep the 15-second window before each round
 - Paid rerolls are unlimited within the roll window. (round 4, answer 4)
-- VIP gives one free reroll per round. (round 4, answer 5)
-- Restricted VIP players (who can't see rerolls) get something else instead of the free reroll. What they get is not decided. (round 4, answer 6)
+- VIP gives one free reroll per round. (round 4, answer 5) → 2026-11-30 (round 5): VIP gets more rerolls; how many is open
+- Restricted VIP players (who can't see rerolls) get something else instead of the free reroll. What they get is not decided. (round 4, answer 6) → replaced 2026-11-30 (round 5): all VIP get more XP, coins and rerolls; restricted players get no rerolls, so VIP is cheaper for them, and they keep the extra XP and coins
 - Rerolls can be bought with Robux and with coins. Coin rerolls are expensive. Prices are not decided. (round 4, answer 7)
 - Platform rule (Roblox): coin rerolls count as paid random items, because coins are sold for Robux. So restricted players get them hidden too, like the Robux reroll and the crates (round 3, answer 8), and their odds are shown before purchase. This coverage is Roblox policy, not a design choice. (round 4, answer 7)
-- Recommended, not decided (Claude's pick, pending the designer's OK; the designer said "you tell me"): 4 launch gadgets for the gadget/utility slot. Frag grenade: area damage that chips team total health, which the time-out rule uses. Smoke grenade: blocks sightlines, a way out of a bad roll against a long gun. Flashbang: a short blind, flashy. Impulse grenade: a blast that launches you, which fits the slide, sprint and vault movement. A 5th to test later: Med-stim, a small heal over time. It swings the most-total-health time-out, so playtest it before launch. With 10-15 weapons in total, that could be about 5 primaries, 4 secondaries and 4 gadgets. (round 4, answer 2)
-- Recommended, not decided (Claude's pick, pending the designer's OK): instead of the free reroll, restricted VIP players get a fixed, non-random perk, such as bonus XP per match. It keeps VIP worth buying without a paid random item. (round 4, answer 6)
+- Recommended, not decided (Claude's pick, pending the designer's OK; the designer said "you tell me"): 4 launch gadgets for the gadget/utility slot. Frag grenade: area damage that chips team total health, which the time-out rule uses. Smoke grenade: blocks sightlines, a way out of a bad roll against a long gun. Flashbang: a short blind, flashy. Impulse grenade: a blast that launches you, which fits the slide, sprint and vault movement. A 5th to test later: Med-stim, a small heal over time. It swings the most-total-health time-out, so playtest it before launch. With 10-15 weapons in total, that could be about 5 primaries, 4 secondaries and 4 gadgets. (round 4, answer 2) → decided 2026-11-30 (round 5): the designer OK'd the 4 gadgets for now (Med-stim to test later) and the split of about 5 primaries, 4 secondaries and 4 gadgets
+- Recommended, not decided (Claude's pick, pending the designer's OK): instead of the free reroll, restricted VIP players get a fixed, non-random perk, such as bonus XP per match. It keeps VIP worth buying without a paid random item. (round 4, answer 6) → replaced 2026-11-30 (round 5): all VIP get more XP, coins and rerolls; restricted players get no rerolls, so VIP is cheaper for them
 - Why: designer's answers to the Core.md open questions (round 4).
-- Decided by: Jaketa12 (designer), except the platform rule (Roblox policy) and Claude's recommendations (pending).
+- Decided by: Jaketa12 (designer), except the platform rule (Roblox policy) and Claude's recommendations (pending). → 2026-11-30 (round 5): the gadget recommendation was OK'd and the restricted VIP one replaced
 
 ## 2026-11-30 — Free-for-all (round 4)
-- Casual free-for-all is an always-running, drop-in free-for-all in each lobby. Anyone can join, and players are rewarded per placement. (round 4, answer 8)
-- Ranked free-for-all is 5 rounds. reading: exactly 5 rounds, not first to 5 round wins, with players placed by round wins, then damage dealt (the round 3 placement rule). Needs confirming. (round 4, answer 8)
-- Open (in [[Core]]): casual free-for-all has no rounds or match end, so how placement is measured, when players roll and reroll, how many players a lobby holds and how its map is chosen are open. (round 4, answer 8)
-- The free-for-all round rules decided earlier (the last player standing wins, the most damage dealt wins at time-out, a drawn round scores nobody) now apply to ranked free-for-all only. (round 4, answer 8)
+- Casual free-for-all is an always-running, drop-in free-for-all in each lobby. Anyone can join, and players are rewarded per placement. (round 4, answer 8) → decided 2026-11-30 (round 5): placement is calculated from kills and damage; no player cap of its own
+- Ranked free-for-all is 5 rounds. reading: exactly 5 rounds, not first to 5 round wins, with players placed by round wins, then damage dealt (the round 3 placement rule). Needs confirming. (round 4, answer 8) → replaced 2026-11-30 (round 5): ranked free-for-all is one 5-minute round, with no rounds, and ELO/MMR comes from kills
+- Open (in [[Core]]): casual free-for-all has no rounds or match end, so how placement is measured, when players roll and reroll, how many players a lobby holds and how its map is chosen are open. (round 4, answer 8) → decided 2026-11-30 (round 5): placement is calculated from kills and damage (when rewards pay out is still open); every player's rolled slots are rerolled for free every minute; no player cap of its own (reading: the lobby server's max players is the cap; how many a server holds is open); the map changes every 30 minutes
+- The free-for-all round rules decided earlier (the last player standing wins, the most damage dealt wins at time-out, a drawn round scores nobody) now apply to ranked free-for-all only. (round 4, answer 8) → replaced 2026-11-30 (round 5): ranked free-for-all is one 5-minute round, with no rounds, so these round rules no longer apply anywhere
 - Team modes are unchanged: still first to 5 round wins. (round 4, answer 8)
 - Why: designer's answers to the Core.md open questions (round 4).
 - Decided by: Jaketa12 (designer)
 
 ## 2026-11-30 — Ranks (round 4)
-- The top tier is the top 1,000 players (the designer's words: "like the top 1k players"). reading: per mode, since each mode has its own ELO/MMR. Needs confirming. (round 4, answer 9)
-- Recommended, not decided (Claude's pick, pending the designer's OK; the designer said "you tell me"): the 7 tiers, lowest to highest, are Bronze, Silver, Gold, Platinum, Diamond, Master, and Apex for the top 1,000. Classic metal names read instantly for new players, and Apex is a leaderboard spot, not an ELO/MMR threshold. (round 4, answer 9)
+- The top tier is the top 1,000 players (the designer's words: "like the top 1k players"). reading: per mode, since each mode has its own ELO/MMR. Needs confirming. (round 4, answer 9) → replaced 2026-11-30 (round 5): counted per mode; the top 100 in each mode for now, switching to the top 1,000 per mode once the game is popular
+- Recommended, not decided (Claude's pick, pending the designer's OK; the designer said "you tell me"): the 7 tiers, lowest to highest, are Bronze, Silver, Gold, Platinum, Diamond, Master, and Apex for the top 1,000. Classic metal names read instantly for new players, and Apex is a leaderboard spot, not an ELO/MMR threshold. (round 4, answer 9) → decided 2026-11-30 (round 5): the designer OK'd the names; the top tier is the top 100 per mode for now
 - Why: designer's answers to the Core.md open questions (round 4).
-- Decided by: Jaketa12 (designer), except the tier names (Claude's recommendation, pending).
+- Decided by: Jaketa12 (designer), except the tier names (Claude's recommendation, pending). → decided 2026-11-30 (round 5)
 
 ## 2026-11-30 — Coins, levels and the pass (round 4)
 - Coins buy rerolls as well as wraps. Coin rerolls are expensive (see Loadout and rerolls (round 4)). This replaces Claude's pending coin recommendation. (round 4, answer 10)
@@ -44,29 +83,29 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 - Each player rolls their own slots. (round 3, answer 1)
 - There is a separate knife slot, so every player is guaranteed a knife every round. Loadout slots are now knife, primary, secondary and gadget/utility. (round 3, answer 2)
 - Open: whether the knife is rolled from a pool of knives or is one standard knife. No mode lets players pick a fixed owned weapon (2026-11-29 Scope entry). (round 3, answer 2) → decided 2026-11-30 (round 4): one standard knife for everyone, not rolled and not owned
-- Open: which gadgets/utility items are at launch. The designer doesn't know yet. (round 3, answer 3) → recommended 2026-11-30 (round 4): frag, smoke, flashbang and impulse grenades, with a med-stim to test; still pending the designer's OK
+- Open: which gadgets/utility items are at launch. The designer doesn't know yet. (round 3, answer 3) → recommended 2026-11-30 (round 4): frag, smoke, flashbang and impulse grenades, with a med-stim to test; still pending the designer's OK → decided 2026-11-30 (round 5): the designer OK'd that list for now
 - Every weapon kills with one headshot. The answer was "yes prob all"; treated as decided. (round 3, answer 4)
-- Before each round there is a roll time window, and players can reroll during it, in standard (casual) and ranked. (round 3, preamble) → 2026-11-30 (round 4): casual free-for-all has no rounds, so when its players roll and reroll is open (open in [[Core]])
+- Before each round there is a roll time window, and players can reroll during it, in standard (casual) and ranked. (round 3, preamble) → 2026-11-30 (round 4): casual free-for-all has no rounds, so when its players roll and reroll is open (open in [[Core]]) → replaced 2026-11-30 (round 5), free-for-all only: every player's rolled slots are rerolled for free every minute (decided for casual; reading: ranked too); team modes keep the roll window
 - Open: how long the roll window is. (round 3, preamble) → decided 2026-11-30 (round 4): 15 seconds
 - The paid reroll is allowed in all modes, ranked included. This is the designer's call. The [[vision|Vision]] says the randomized loadout "has to be fair". (round 3, answer 5)
 - The reroll is paid per reroll: a repeatable developer product. (round 3, answer 6) → decided 2026-11-30 (round 4): unlimited paid rerolls within the roll window, bought with Robux or with coins (coin rerolls are expensive)
-- VIP (a game pass) gives a free reroll. Open: how often (per round, per match or per day). (round 3, answer 6) → decided 2026-11-30 (round 4): one free reroll per round
+- VIP (a game pass) gives a free reroll. Open: how often (per round, per match or per day). (round 3, answer 6) → decided 2026-11-30 (round 4): one free reroll per round → 2026-11-30 (round 5): VIP gets more rerolls; how many is open
 - A reroll rerolls all slots. reading: that includes the knife slot if knives are rolled. Needs confirming along with the knife question. (round 3, answer 7) → decided 2026-11-30 (round 4): the knife is one standard knife, so a reroll doesn't touch it
 - Why: the designer's round 3 preamble ("it needs to be pay to win in a way all games are like that") and answers to the Core.md open questions (round 3).
 - Decided by: Jaketa12 (designer)
 
 ## 2026-11-30 — Matches and free-for-all (round 3)
 - No match cap. (round 3, answer 9)
-- reading: "last one standing" means free-for-all rounds are won by the last player standing, and free-for-all keeps first to 5 round wins like the other modes, since the drawn-round and placement answers assume several free-for-all rounds. Needs confirming. (round 3, answer 9) → replaced 2026-11-30 (round 4): casual free-for-all is an always-running, drop-in free-for-all in each lobby, rewarded per placement; ranked free-for-all is 5 rounds (reading: exactly 5) and keeps the last-player-standing round rule
-- A drawn free-for-all round: nobody scores. (round 3, answer 10) → replaced 2026-11-30 (round 4): applies to ranked free-for-all only
+- reading: "last one standing" means free-for-all rounds are won by the last player standing, and free-for-all keeps first to 5 round wins like the other modes, since the drawn-round and placement answers assume several free-for-all rounds. Needs confirming. (round 3, answer 9) → replaced 2026-11-30 (round 4): casual free-for-all is an always-running, drop-in free-for-all in each lobby, rewarded per placement; ranked free-for-all is 5 rounds (reading: exactly 5) and keeps the last-player-standing round rule → replaced 2026-11-30 (round 5): ranked free-for-all is one 5-minute round, with no rounds, and ELO/MMR comes from kills
+- A drawn free-for-all round: nobody scores. (round 3, answer 10) → replaced 2026-11-30 (round 4): applies to ranked free-for-all only → replaced 2026-11-30 (round 5): no longer applies; ranked free-for-all has no rounds
 - Team time-out with equal total health and equal damage dealt: drawn round, nobody scores. (round 3, answer 11)
 - Parties can queue in ranked free-for-all too. (round 3, answer 12)
 - Why: designer's answers to the Core.md open questions (round 3).
 - Decided by: Jaketa12 (designer)
 
 ## 2026-11-30 — Ranks (round 3)
-- 7 rank tiers. Names come later. (round 3, answer 13) → decided 2026-11-30 (round 4): the top tier is the top 1,000 players (reading: per mode); tier names are Claude's recommendation, still pending the designer's OK
-- Ranked free-for-all placement: round wins first, then damage dealt. (round 3, answer 14)
+- 7 rank tiers. Names come later. (round 3, answer 13) → decided 2026-11-30 (round 4): the top tier is the top 1,000 players (reading: per mode); tier names are Claude's recommendation, still pending the designer's OK → decided 2026-11-30 (round 5): names are Bronze, Silver, Gold, Platinum, Diamond, Master and Apex; the top tier is counted per mode, the top 100 for now (the top 1,000 once the game is popular)
+- Ranked free-for-all placement: round wins first, then damage dealt. (round 3, answer 14) → replaced 2026-11-30 (round 5): ranked free-for-all ELO/MMR comes from kills, and there are no rounds
 - Why: designer's answers to the Core.md open questions (round 3).
 - Decided by: Jaketa12 (designer)
 
@@ -79,7 +118,7 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 - The season pass advances with XP and with matches played. (round 3, answer 18)
 - Account levels give cosmetic looks. Open: which kinds (skins, wraps, titles, banners). (round 3, answer 19) → decided 2026-11-30 (round 4): all three: skins, wraps, and titles or banners
 - For players Roblox restricts from paid random items, the reroll and the crates are hidden. (round 3, answer 8)
-- Platform rule (Roblox), updated: coins are sold for Robux, so anything random bought with coins is covered by the paid random items rules (odds shown before purchase, restricted players handled). VIP is bought with Robux, so its free reroll is likely an indirect paid random item too. This coverage is Roblox policy, not a design choice. The designer chose to hide the reroll and crates from restricted players (answer 8, above), so restricted VIP players wouldn't get the free reroll. Open: say so in VIP's description, or give them something else instead (open in [[Core]]). The rest of the Platform rule bullet in the earlier 2026-11-30 Monetization and cosmetics entry stands. (round 3, answers 6, 8 and 16) → decided 2026-11-30 (round 4): restricted VIP players get something else instead (what is Claude's recommendation, pending), and coin rerolls are hidden from restricted players too
+- Platform rule (Roblox), updated: coins are sold for Robux, so anything random bought with coins is covered by the paid random items rules (odds shown before purchase, restricted players handled). VIP is bought with Robux, so its free reroll is likely an indirect paid random item too. This coverage is Roblox policy, not a design choice. The designer chose to hide the reroll and crates from restricted players (answer 8, above), so restricted VIP players wouldn't get the free reroll. Open: say so in VIP's description, or give them something else instead (open in [[Core]]). The rest of the Platform rule bullet in the earlier 2026-11-30 Monetization and cosmetics entry stands. (round 3, answers 6, 8 and 16) → decided 2026-11-30 (round 4): restricted VIP players get something else instead (what is Claude's recommendation, pending), and coin rerolls are hidden from restricted players too → replaced 2026-11-30 (round 5), restricted VIP: all VIP get more XP, coins and rerolls; restricted players get no rerolls, so VIP is cheaper for them (see the platform rule in VIP (round 5))
 - Why: the designer's round 3 preamble ("it needs to be pay to win in a way all games are like that") and answers to the Core.md open questions (round 3).
 - Decided by: Jaketa12 (designer), except the platform rule (Roblox policy) and the coin recommendation (Claude, replaced in round 4).
 
@@ -90,11 +129,11 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 - Decided by: Jaketa12 (designer)
 
 ## 2026-11-30 — Rounds and matches
-- A match is first to 5 round wins. (round 2, answer 6) → replaced 2026-11-30 (round 4), free-for-all only: casual free-for-all is an always-running, drop-in mode and ranked free-for-all is 5 rounds; team modes stay first to 5
-- Rounds are 2 minutes, and a match is first to 5 rounds. (round 2, answer 7) → replaced 2026-11-30 (round 4), free-for-all only: ranked free-for-all is 5 rounds; team modes stay first to 5
-- reading: the [[vision|Vision]]'s "A match should be max 2 to 3 minutes" is taken as the round length, and a match has no separate cap. Needs confirming. In team modes a 5-4 match is 9 rounds: up to 18 minutes of round time, plus votes, reveals and countdowns. Free-for-all with N players can run up to 4N+1 rounds before anyone reaches 5 wins, and drawn rounds that score nobody add more. Open: whether free-for-all needs its own target or a cap. (round 2, answer 7) → decided 2026-11-30 (round 3): no match cap, and free-for-all has no separate cap (reading: it keeps first to 5) → replaced 2026-11-30 (round 4): casual free-for-all is an always-running, drop-in free-for-all in each lobby, rewarded per placement; ranked free-for-all is 5 rounds (reading: exactly 5)
-- Free-for-all: the last player alive wins; at time-out, the player who dealt the most damage wins. The designer didn't object to this reading, so it is confirmed. (round 2, answer 8) → replaced 2026-11-30 (round 4): applies to ranked free-for-all only
-- Free-for-all: a damage tie at time-out is a draw. (round 2, answer 8) → decided 2026-11-30 (round 3): a drawn free-for-all round scores nobody → replaced 2026-11-30 (round 4): applies to ranked free-for-all only
+- A match is first to 5 round wins. (round 2, answer 6) → replaced 2026-11-30 (round 4), free-for-all only: casual free-for-all is an always-running, drop-in mode and ranked free-for-all is 5 rounds; team modes stay first to 5 → replaced 2026-11-30 (round 5): ranked free-for-all is one 5-minute round, with no rounds
+- Rounds are 2 minutes, and a match is first to 5 rounds. (round 2, answer 7) → replaced 2026-11-30 (round 4), free-for-all only: ranked free-for-all is 5 rounds; team modes stay first to 5 → replaced 2026-11-30 (round 5), free-for-all only: ranked free-for-all is one 5-minute round; 2-minute rounds are for team modes only
+- reading: the [[vision|Vision]]'s "A match should be max 2 to 3 minutes" is taken as the round length, and a match has no separate cap. Needs confirming. In team modes a 5-4 match is 9 rounds: up to 18 minutes of round time, plus votes, reveals and countdowns. Free-for-all with N players can run up to 4N+1 rounds before anyone reaches 5 wins, and drawn rounds that score nobody add more. Open: whether free-for-all needs its own target or a cap. (round 2, answer 7) → decided 2026-11-30 (round 3): no match cap, and free-for-all has no separate cap (reading: it keeps first to 5) → replaced 2026-11-30 (round 4): casual free-for-all is an always-running, drop-in free-for-all in each lobby, rewarded per placement; ranked free-for-all is 5 rounds (reading: exactly 5) → replaced 2026-11-30 (round 5): ranked free-for-all is one 5-minute round, with no rounds
+- Free-for-all: the last player alive wins; at time-out, the player who dealt the most damage wins. The designer didn't object to this reading, so it is confirmed. (round 2, answer 8) → replaced 2026-11-30 (round 4): applies to ranked free-for-all only → replaced 2026-11-30 (round 5): no longer applies; ranked free-for-all has no rounds
+- Free-for-all: a damage tie at time-out is a draw. (round 2, answer 8) → decided 2026-11-30 (round 3): a drawn free-for-all round scores nobody → replaced 2026-11-30 (round 4): applies to ranked free-for-all only → replaced 2026-11-30 (round 5): no longer applies; ranked free-for-all has no rounds
 - Team time-out: the team with the highest total health wins; if tied, damage dealt decides. Kills are not used. This replaces round 1's "kills or damage dealt" (answer 17). (round 2, answer 9)
 - Open: a team time-out with equal total health and equal damage dealt has no rule yet. (round 2, answer 9) → decided 2026-11-30 (round 3): drawn round, nobody scores
 - Why: designer's answers to the Core.md open questions (round 2).
@@ -103,7 +142,7 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 ## 2026-11-30 — Loadouts and rerolls
 - Loadout slots: primary, secondary and gadget/utility. (round 2, answer 2) → replaced 2026-11-30 (round 3): a separate knife slot plus primary, secondary and gadget/utility, so every player is guaranteed a knife
 - The "other types" of weapons are gadgets/utility. (round 2, answer 3)
-- Before each round, each slot (primary, secondary, gadget/utility) is rolled. (round 2, answer 1) → replaced 2026-11-30 (round 3): the slots are now knife, primary, secondary and gadget/utility; whether the knife is rolled is open → decided 2026-11-30 (round 4): the knife is one standard knife for everyone, not rolled
+- Before each round, each slot (primary, secondary, gadget/utility) is rolled. (round 2, answer 1) → replaced 2026-11-30 (round 3): the slots are now knife, primary, secondary and gadget/utility; whether the knife is rolled is open → decided 2026-11-30 (round 4): the knife is one standard knife for everyone, not rolled → replaced 2026-11-30 (round 5), free-for-all only: every player's rolled slots are rerolled for free every minute (decided for casual; reading: ranked too); team modes still roll before each round
 - Open: whether each player rolls their own slots or the whole match shares one roll. (round 2, answer 1) → decided 2026-11-30 (round 3): each player rolls their own slots
 - Players can buy a cheap reroll as an impulse buy. (round 2, answer 1)
 - Open: the answer says "dev pass". Roblox calls a one-time purchase a game pass and a repeatable one a developer product; which one is meant needs confirming. (round 2, answer 1) → decided 2026-11-30 (round 3): pay per reroll, a repeatable developer product; VIP, a game pass, gives a free reroll
@@ -116,15 +155,15 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 ## 2026-11-30 — Modes and queue
 - Parties can queue in ranked team modes and in free-for-all. (round 2, answer 5) → 2026-11-30 (round 4): casual free-for-all is joined in the lobby, not queued
 - Open: whether that includes ranked free-for-all, where a party can team up on solo players. (round 2, answer 5) → decided 2026-11-30 (round 3): yes, ranked free-for-all included
-- The map vote happens once per match. (round 2, answer 10) → 2026-11-30 (round 4): casual free-for-all has no matches, so how its map is chosen is open (open in [[Core]])
+- The map vote happens once per match. (round 2, answer 10) → 2026-11-30 (round 4): casual free-for-all has no matches, so how its map is chosen is open (open in [[Core]]) → decided 2026-11-30 (round 5): casual free-for-all's map changes every 30 minutes (a timed rotation, not a vote); ranked free-for-all keeps the once-per-match vote
 - Why: designer's answers to the Core.md open questions (round 2).
 - Decided by: Jaketa12 (designer)
 
 ## 2026-11-30 — Ranks
 - Players lose ELO/MMR on a loss. (round 2, answer 11)
-- Probably 6-7 rank tiers. Names are not decided. (round 2, answer 12) → decided 2026-11-30 (round 3): 7 tiers; names later
+- Probably 6-7 rank tiers. Names are not decided. (round 2, answer 12) → decided 2026-11-30 (round 3): 7 tiers; names later → decided 2026-11-30 (round 5): names are Bronze, Silver, Gold, Platinum, Diamond, Master and Apex
 - Each mode has its own ELO/MMR. (round 2, answer 13)
-- Ranked free-for-all gives ELO/MMR by placement. (round 2, answer 14) → decided 2026-11-30 (round 3): placement is by round wins, then damage dealt
+- Ranked free-for-all gives ELO/MMR by placement. (round 2, answer 14) → decided 2026-11-30 (round 3): placement is by round wins, then damage dealt → replaced 2026-11-30 (round 5): ranked free-for-all ELO/MMR comes from kills
 - Clans give a tag and social group, and a clan leaderboard. No clan matches. (round 2, answer 23)
 - Why: designer's answers to the Core.md open questions (round 2).
 - Decided by: Jaketa12 (designer)
@@ -152,22 +191,22 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 - Decided by: Jaketa12 (designer)
 
 ## 2026-11-29 — Rounds and matches
-- A match is several rounds: first to a set score of round wins. The score is open (open in [[Core]]). (answer 12) → decided 2026-11-30
+- A match is several rounds: first to a set score of round wins. The score is open (open in [[Core]]). (answer 12) → decided 2026-11-30 → replaced 2026-11-30 (round 5), free-for-all only: ranked free-for-all is one 5-minute round, with no rounds
 - Each round has a hard max timer, not a target length. (answer 14)
-- The round timer is 2 minutes. (answer 15)
+- The round timer is 2 minutes. (answer 15) → replaced 2026-11-30 (round 5), free-for-all only: ranked free-for-all is one 5-minute round; team modes keep 2 minutes
 - The health time-out is triggered by the per-round timer (answer 16). Whether a match also has a cap is open (open in [[Core]]). → answered 2026-11-30 as a reading (no cap); needs confirming → decided 2026-11-30 (round 3): no match cap
 - A total-health tie at time-out is broken by kills or damage dealt. Which comes first is open (open in [[Core]]). (answer 17) → replaced 2026-11-30: if tied, damage dealt decides; kills are not used
-- Free-for-all winner, reading: the last player alive wins; if the round timer runs out, the player who dealt the most damage wins. Needs confirmation (the answer was "last alive with damage dealt"), and a damage tie has no rule yet (open in [[Core]]). (answer 3) → decided 2026-11-30 → replaced 2026-11-30 (round 4): applies to ranked free-for-all only; casual free-for-all is an always-running, drop-in mode rewarded per placement
+- Free-for-all winner, reading: the last player alive wins; if the round timer runs out, the player who dealt the most damage wins. Needs confirmation (the answer was "last alive with damage dealt"), and a damage tie has no rule yet (open in [[Core]]). (answer 3) → decided 2026-11-30 → replaced 2026-11-30 (round 4): applies to ranked free-for-all only; casual free-for-all is an always-running, drop-in mode rewarded per placement → replaced 2026-11-30 (round 5): no longer applies; ranked free-for-all has no rounds
 - Unresolved: the [[vision|Vision]] says "A match should be max 2 to 3 minutes". 2-minute rounds with first-to-N means a match can run longer than that. Not settled yet (open in [[Core]]). → answered 2026-11-30 as a reading (it means per round); needs confirming → decided 2026-11-30 (round 3): no match cap
 - Why: designer's answers to the Core.md open questions.
 - Decided by: Jaketa12 (designer)
 
 ## 2026-11-29 — Loadouts and weapons
 - The weapon pool has knives, guns and other weapon types. Which other types is open (open in [[Core]]). (answer 8) → decided 2026-11-30
-- About 10-15 weapons at launch. (answer 9)
+- About 10-15 weapons at launch. (answer 9) → decided 2026-11-30 (round 5): about 5 primaries, 4 secondaries and 4 gadgets, plus the standard knife
 - A loadout has several slots. How many, and which types, is open (open in [[Core]]). (answer 10) → decided 2026-11-30 → replaced 2026-11-30 (round 3): a knife slot plus primary, secondary and gadget/utility
 - Only headshots can kill in one shot. Whether every weapon's headshot does is open (open in [[Core]]). (answer 11) → answered 2026-11-30 as a reading (probably all); needs confirming → decided 2026-11-30 (round 3): every weapon kills with one headshot
-- The loadout re-rolls every round. (answer 13)
+- The loadout re-rolls every round. (answer 13) → replaced 2026-11-30 (round 5), free-for-all only: every player's rolled slots are rerolled for free every minute (decided for casual; reading: ranked too)
 - The rolled loadout is revealed just before the fight. (answer 7)
 - Still open: how the roll stays fair. The designer is not sure yet (open in [[Core]]). (answer 6) → partly decided 2026-11-30 (each slot is rolled before each round; own or shared roll still open) → decided 2026-11-30 (round 3): each player rolls their own slots, with a guaranteed knife slot
 - Why: designer's answers to the Core.md open questions.
@@ -178,12 +217,12 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 - After a match the player picks: back to the lobby or requeue. (answer 2)
 - Ranked exists for every mode: 1v1, 2v2, 3v3, 4v4 and free-for-all. (answer 4)
 - Parties can queue in all team modes. Ranked team modes and free-for-all are open (open in [[Core]]). (answer 5) → decided 2026-11-30 (whether that includes ranked free-for-all still open) → decided 2026-11-30 (round 3): ranked free-for-all included
-- Map vote in all modes, ranked included. How often (once per match or every round) is open (open in [[Core]]). (answer 18) → decided 2026-11-30 → 2026-11-30 (round 4): casual free-for-all is drop-in; its map choice is open in [[Core]]
+- Map vote in all modes, ranked included. How often (once per match or every round) is open (open in [[Core]]). (answer 18) → decided 2026-11-30 → 2026-11-30 (round 4): casual free-for-all is drop-in; its map choice is open in [[Core]] → decided 2026-11-30 (round 5): casual free-for-all's map changes every 30 minutes (a timed rotation, not a vote)
 - Why: designer's answers to the Core.md open questions.
 - Decided by: Jaketa12 (designer)
 
 ## 2026-11-29 — Progression and monetization
-- Ranks come from ELO/MMR: you gain ELO/MMR per win, and set ELO/MMR thresholds give set ranks. ELO loss, tiers, one ELO or one per mode, and ranked free-for-all gains are open (open in [[Core]]). (answer 19) → decided 2026-11-30 (tier count probably 6-7; names still open) → decided 2026-11-30 (round 3): 7 tiers; names later
+- Ranks come from ELO/MMR: you gain ELO/MMR per win, and set ELO/MMR thresholds give set ranks. ELO loss, tiers, one ELO or one per mode, and ranked free-for-all gains are open (open in [[Core]]). (answer 19) → decided 2026-11-30 (tier count probably 6-7; names still open) → decided 2026-11-30 (round 3): 7 tiers; names later → decided 2026-11-30 (round 5): tier names Bronze to Apex; ranked free-for-all ELO/MMR comes from kills
 - Casual matches pay XP and coins; ranked matches pay XP, coins and ELO. What XP levels up is open (open in [[Core]]). (answer 23) → decided 2026-11-30
 - One in-game currency: coins. Robux purchases are separate. What coins buy is open (open in [[Core]]). (answer 21) → partly decided 2026-11-30 (coins buy wraps; the rest is open, Claude's recommendation pending) → decided 2026-11-30 (round 3): coins are also sold for Robux; what else coins buy is still open → decided 2026-11-30 (round 4): coins also buy rerolls, which are expensive
 - Skins that change a weapon's look (as opposed to wraps) are bought with Robux. How crates and wraps are obtained is open (open in [[Core]]). The [[vision|Vision]] says players "unlock skins"; whether look-changing skins can also be earned is open (open in [[Core]]). (answer 20) → decided 2026-11-30 (which pass track gives skins still open) → decided 2026-11-30 (round 3): both tracks, but only 1 skin on the free track → decided 2026-11-30 (round 4): account levels also give skins

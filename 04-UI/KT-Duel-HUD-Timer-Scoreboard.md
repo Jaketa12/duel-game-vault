@@ -18,7 +18,7 @@ A first-person 1v1 duel on a concrete rooftop map. A small top-centre block puts
 
 ## Fit with the vision
 - [[vision|Vision]]: most total team health at time-out wins; this HUD shows only your own HP.
-- A short clock (0:56 left; start time unknown; round or match timer: unclear) fits our hard 2-minute round timer (Decided, see [[Decisions]]).
+- A short clock (0:56 left; start time unknown; round or match timer: unclear) fits team modes' hard 2-minute round timer (Decided, see [[Decisions]]).
 - Flat and plain, not flashy; add glow and animated numbers. Visual style follows the Knife Tools map references (03-Maps), built with our own models and assets, never their art or names (see [[Decisions]]).
 
 ## Related

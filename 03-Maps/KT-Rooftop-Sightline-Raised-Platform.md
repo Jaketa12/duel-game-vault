@@ -18,7 +18,7 @@ The same match at 0:45, looking across the rooftop at the opponent, who stands o
 
 ## Fit with the vision
 - [[vision|Vision]]: randomized but fair. Guns and gadgets/utility are in the pool (Decided, see [[Decisions]]), so long sightlines and high ground need playtesting.
-- The opponent is in view at 0:45: fast contact suits 2-minute rounds (Decided).
+- The opponent is in view at 0:45: fast contact suits team modes' 2-minute rounds (Decided).
 - Part of the style reference: our style follows the Knife Tools maps (03-Maps), built with our own models and assets, never their art or names (see [[Decisions]]).
 
 ## Related
