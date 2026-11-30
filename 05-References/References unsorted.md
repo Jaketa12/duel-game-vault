@@ -410,5 +410,20 @@ Drop new references here; they get sorted into the topic folders.
 [Nerium Oleander - Destiny 2 DB](https://images.openai.com/static-rsc-4/nmjrjuqPG4kqKnKBeDa1OCzK_R_dJkAGBWYbNHQ20YOXpgLtwIQRyOetC_VRL3gdCbo9oWGjc3Zs5j6snDfhC1a6w505-3k_P45HXauOrG2ILm9c_QzzrCbRJqZb_kJlqVEz6UK1skcEYqnMFuOrHUOIJgB2ZVWClZV5-WsbGEM?purpose=inline)
 
 **100. Necrosis**
+
+## Screenshots (added 2026-11-30)
+![[Pasted image 20261130163000.png]]
+![[Pasted image 20261130162949.png]]
+![[Pasted image 20261130162922.png]]
+![[Pasted image 20261130162902.png]]
+![[Pasted image 20261130162845.png]]
+![[Pasted image 20261130162836.png]]
+![[Pasted image 20261130162825.png]]
+![[Pasted image 20261130162812.png]]
+![[Pasted image 20261130162758.png]]
+![[Pasted image 20261130162739.png]]
+![[Pasted image 20261130162640.png]]
+![[Pasted image 20261130162656.png]]
+
 ## Sorted
 - 2026-11-29: 19 "knife duels" screenshots from Knife Tools → [[Knife-Tools-Breakdown]]
