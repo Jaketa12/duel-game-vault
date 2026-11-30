@@ -1,6 +1,6 @@
 # Knife Tools Breakdown
 
-Knife Tools is an existing Roblox knife-duel game we mine for ideas; our style is similar to its maps, built with our own models and assets, never its art or names. A teammate took 19 screenshots; each is a reference note with a KT- (Knife Tools) prefix, filed next to its image. Our goals live in [[vision|Vision]] and [[Core]], and the vision wins wherever a reference disagrees.
+Knife Tools is an existing Roblox knife-duel game we mine for ideas; our style is similar to its maps, built with our own models and assets, never its art or names. A teammate took 19 screenshots, plus 2 more on 2026-11-30 (that batch is mostly RIVALS: [[Teammate-References-Breakdown]]); each is a reference note with a KT- (Knife Tools) prefix, filed next to its image. Our goals live in [[vision|Vision]] and [[Core]], and the vision wins wherever a reference disagrees.
 
 ## Biggest patterns
 
@@ -8,7 +8,7 @@ Knife Tools is an existing Roblox knife-duel game we mine for ideas; our style i
 2. **Low, clean viewmodel.** The knife sits low near centre under a dot crosshair. [[KT-Knife-Viewmodel-Rooftop-Lane]], [[KT-Knife-Viewmodel-Rooftop-Duel]]
 3. **Fast pre-match loop.** Queue toast, three-card vote, one-card reveal, then a big centre countdown; the reveal and countdown frames sit 5 seconds apart in one clip. [[KT-Lobby-Matchmaking-Queue]], [[KT-Pre-Match-Map-Vote]], [[KT-Map-Vote-Result-Reveal]], [[KT-Round-Start-Countdown]]
 4. **Layered kill payoff.** Hit flash, damage number, "Eliminated" banner, itemised XP, and a kill feed showing the killer's skin. [[KT-Kill-Confirm-Hit-Feedback]], [[KT-Kill-Confirm-XP-Popup]], [[KT-4v4-Team-Bar-HUD]]
-5. **Lobby as progression hub.** Two currencies, level bar, daily quests, Pass, Shop, an ELO board and mode pads. [[KT-Lobby-Quests-Currency]], [[KT-Lobby-Mode-Pads-Teleport]]
+5. **Lobby as progression hub.** Two currencies, level bar, daily quests, Pass, Shop, an ELO board and mode pads, with a ranked centre lane on the pad runway. [[KT-Lobby-Quests-Currency]], [[KT-Lobby-Mode-Pads-Teleport]], [[KT-Lobby-Ranked-Runway-Quests]]
 6. **Compact arenas.** Waist-high cover, ramps, high ground, a landmark and indoor pockets, so players meet within seconds. [[KT-Blockout-Arena-Cover-Layout]], [[KT-Rooftop-Arena-Central-Tower]], [[KT-Rooftop-Covered-Interior-Room]], [[KT-Rooftop-Sightline-Raised-Platform]]
 7. **Short clocks.** Every in-match timer reads under a minute (start time unknown; round or match timer unclear), and one recap says a kill came "in 27 seconds". [[KT-Duel-HUD-Timer-Scoreboard]], [[KT-Round-Won-Banner-Kill-Feed]]
 8. **Knife-only, realistic or greybox look.** Only knives seen: the same serrated ring-handle knife in every viewmodel (other skins show only in the kill feed), on construction-site or grid-block maps. [[KT-Knife-Viewmodel-4v4-Arena]], [[KT-4v4-Team-Bar-HUD]], [[KT-Rooftop-Arena-Central-Tower]]
@@ -24,6 +24,7 @@ Knife Tools is an existing Roblox knife-duel game we mine for ideas; our style i
 7. **Map recipe**: one landmark, low cover, ramps, covered rooms with 2+ entrances, 1-2 long sightlines with cover nearby, a simple backdrop for frame rate. [[KT-Rooftop-Arena-Central-Tower]], [[KT-Rooftop-Covered-Interior-Room]], [[KT-Rooftop-Sightline-Raised-Platform]], [[KT-Rooftop-Arena-Skyline-Edge]]
 8. **Queue toast and mode pads** for 1v1, 2v2, 3v3, 4v4 and FFA, with a PLAY/CANCEL toggle. Decided: queue from pads and a menu, with ranked in every mode; casual FFA is joined, not queued, since it is always running in each lobby ([[Decisions]]). [[KT-Lobby-Matchmaking-Queue]], [[KT-Lobby-Mode-Pads-Teleport]]
 9. **Progression hub**: coins (Decided: our only in-game currency, earned in play and also sold for Robux; it buys wraps and rerolls, with coin rerolls at a high price; all VIP get more XP, coins and rerolls, and players in restricted countries get a cheaper VIP with no rerolls, [[Decisions]]), a level bar previewing the next reward, daily quests (play, kill, win), a ranked board per mode. [[KT-Lobby-Quests-Currency]]
+10. **Settings that help movement**: an Auto Sprint toggle and a mobile sprint button (sprint is Decided movement), a press-or-release throw option for our thrown gadgets, and look sensitivity, each with a one-line hint. Aim assist on mobile and console raises a platform question in [[Core]]. [[KT-Settings-Controls]]
 
 ## Best support for the vision
 
@@ -52,10 +53,10 @@ Settle the rest in [[Decisions]].
 - **No loadout roll.** No loadout pick or roll appears anywhere, so randomized-but-fair has no reference.
 - **No movement.** Stills can't show speed or smoothness; the designer's movement videos haven't arrived.
 - **No monetisation screens.** No Shop, crate opening, skin/wrap inventory or Pass; only nav buttons.
-- **Thin ranked.** Only the in-world ELO board; no rank screen or rank-up.
+- **Thin ranked.** Only the in-world ELO board and a "Ranked" lane on the lobby runway (its prompt looks like "Unlock at LV 30", unclear); no rank screen or rank-up. [[KT-Lobby-Ranked-Runway-Quests]]
 - **Missing modes.** Only 1v1 and 4v4 in play; 2v2 and 3v3 appear only as lobby pads, FFA not at all.
 - **No match end.** No time-out (most total health wins) ending or results screen; only a round-won banner.
-- **Other.** No death or spectate view, audio, or settings screen (only a Settings button).
+- **Other.** No death or spectate view, and no audio. The settings screen arrived on 2026-11-30: [[KT-Settings-Controls]].
 
 ## All references
 
@@ -77,9 +78,11 @@ Settle the rest in [[Decisions]].
 - [[KT-Lobby-Matchmaking-Queue]]: queue toast, nav bar, ELO board
 - [[KT-Lobby-Mode-Pads-Teleport]]: mode pads, teleport banner
 - [[KT-Lobby-Quests-Currency]]: currencies, daily quests, PLAY
+- [[KT-Lobby-Ranked-Runway-Quests]]: ranked lane, quests, level bar, winstreak list (added 2026-11-30)
 - [[KT-Map-Vote-Result-Reveal]]: winning map card
 - [[KT-Pre-Match-Map-Vote]]: three-map vote, countdown
 - [[KT-Round-Won-Banner-Kill-Feed]]: round-won banner, recap, kill feed
+- [[KT-Settings-Controls]]: settings: aim assist, auto sprint, instant throw (added 2026-11-30)
 
 ### 05-References
 - [[KT-Kill-Confirm-Hit-Feedback]]: hit flash, 999, Eliminated banner
