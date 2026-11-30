@@ -12,7 +12,7 @@ A third-person lobby: the player stands on a glowing pad behind a big green PLAY
 - The party invite "+" sits right above PLAY.
 
 ## What we take
-- Coins top centre (Decided: one currency; Robux buys are separate, see [[Decisions]]); a level bar previewing the next reward.
+- Coins top centre (Decided: one currency, earned in play and also sold for Robux, see [[Decisions]]); a level bar previewing the next reward.
 - Three daily quests tied to duel actions (play, kill, win) with a reset timer.
 - Short nav: Shop, a skins/wraps tab, Pass, Clans, Settings; a ranked board in the lobby.
 

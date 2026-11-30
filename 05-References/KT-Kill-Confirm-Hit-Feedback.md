@@ -12,7 +12,7 @@ A first-person kill in what looks like a 1v1 rooftop duel. The enemy flashes red
 - Itemised XP explains the reward (headshot plus kill).
 
 ## What we take
-- Layered kill-confirm (hit flash, damage number, banner, itemised XP) in our own effects (visual style, to confirm: like these references for now, see [[Decisions]]); track it in [[_Feel]].
+- Layered kill-confirm (hit flash, damage number, banner, itemised XP) in our own effects (visual style follows the Knife Tools map references, see [[Decisions]]); track it in [[_Feel]].
 - Kill-feed entries with a weapon icon, so random loadouts read at a glance.
 
 ## Fit with the vision

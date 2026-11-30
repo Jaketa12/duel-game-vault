@@ -17,7 +17,7 @@ Mid-round, looking out from the rooftop edge over a skyline of tall white-and-bl
 
 ## Fit with the vision
 - Supports the smooth, fast feel: clean visuals and high fps. [[vision|Vision]]
-- Visual style, to confirm: like these references for now, with more to come (see [[Decisions]]). Our own models, never their art or assets.
+- Part of the style reference: our style follows the Knife Tools maps (03-Maps), built with our own models and assets, never their art or names (see [[Decisions]]).
 
 ## Related
 - [[KT-Rooftop-Arena-Central-Tower]]: same arena, its landmark tower

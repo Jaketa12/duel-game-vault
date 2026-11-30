@@ -19,7 +19,7 @@ The same match at 0:45, looking across the rooftop at the opponent, who stands o
 ## Fit with the vision
 - [[vision|Vision]]: randomized but fair. Guns and gadgets/utility are in the pool (Decided, see [[Decisions]]), so long sightlines and high ground need playtesting.
 - The opponent is in view at 0:45: fast contact suits 2-minute rounds (Decided).
-- Visual style, to confirm: like these references for now, with more to come (see [[Decisions]]). Our own models, never their art or assets.
+- Part of the style reference: our style follows the Knife Tools maps (03-Maps), built with our own models and assets, never their art or names (see [[Decisions]]).
 
 ## Related
 - [[KT-Rooftop-Arena-Central-Tower]]: same arena's landmark and ramps

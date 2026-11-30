@@ -13,7 +13,7 @@ The vote result: one Skyscraper card (rooftop with two towers and a skyline) cen
 
 ## What we take
 - Collapse to the winning card for about a second as the bridge into the arena.
-- Make it flashy: card zoom and a sound sting (visual style, to confirm: like these references for now, with more to come; see [[Decisions]]).
+- Make it flashy: card zoom and a sound sting (visual style follows the Knife Tools map references in 03-Maps, never their art or names; see [[Decisions]]).
 - Keep the loadout off this card: Decided, it's revealed just before the fight and re-rolls every round ([[Decisions]]).
 
 ## Fit with the vision

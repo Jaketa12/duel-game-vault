@@ -18,8 +18,8 @@ The same match at 0:49, on a concrete walkway along the rooftop edge, with orang
 
 ## Fit with the vision
 - [[vision|Vision]]: smooth and fast. A clean, unblocked view helps.
-- One knife won't fit randomized loadouts; ours have three slots (primary, secondary, gadget/utility), each rolled before every round (Decided, see [[Decisions]]).
-- This plain knife isn't flashy. Visual style, to confirm: like these references for now, with more to come (see [[Decisions]]); our own models, never their art or assets.
+- One knife alone won't fit randomized loadouts; ours have a guaranteed knife slot plus primary, secondary and gadget/utility, each rolled before every round (Decided, see [[Decisions]]).
+- This plain knife isn't flashy. Visual style follows the Knife Tools map references (03-Maps), built with our own models and assets, never their art or names (see [[Decisions]]).
 
 ## Related
 - [[KT-Knife-Viewmodel-Rooftop-Duel]]: same knife, clearer view

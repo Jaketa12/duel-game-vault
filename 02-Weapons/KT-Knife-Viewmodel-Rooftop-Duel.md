@@ -16,8 +16,8 @@ A first-person 1v1 on a rooftop ringed by orange netting and skyscrapers. A serr
 - Compact top duel bar plus one wide numbered HP bar.
 
 ## Fit with the vision
-- Supports the flashy, smooth feel: clean screen. Techie means movement tech (Decided). Visual style, to confirm: like these references for now, with more to come (see [[Decisions]]). See [[_Feel]].
-- Knife-only here; our random, fair loadouts ([[vision|Vision]]) have three slots (primary, secondary, gadget/utility), each rolled before every round (Decided, see [[Decisions]]); the HUD must show them.
+- Supports the flashy, smooth feel: clean screen. Techie means movement tech (Decided). Visual style follows the Knife Tools maps (03-Maps), never their art or names (see [[Decisions]]). See [[_Feel]].
+- Knife-only; our random, fair loadouts ([[vision|Vision]]) have a guaranteed knife slot plus primary, secondary and gadget/utility, each rolled before every round (Decided, see [[Decisions]]), shown on the HUD.
 - Team modes and the most-total-team-health time-out need a team HP total.
 
 ## Related

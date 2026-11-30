@@ -17,7 +17,7 @@ Mid-round, looking up at a tall tower on the rooftop: grey and beige walls, redd
 
 ## Fit with the vision
 - Supports 2-minute rounds (Decided, see [[Decisions]]) and the [[vision|Vision]]'s fast feel.
-- Visual style, to confirm: like these references for now, with more to come (see [[Decisions]]). Our own models, never their art or assets.
+- Part of the style reference: our style follows the Knife Tools maps (03-Maps), built with our own models and assets, never their art or names (see [[Decisions]]).
 - 3v3, 4v4 and FFA may need a bigger version.
 
 ## Related

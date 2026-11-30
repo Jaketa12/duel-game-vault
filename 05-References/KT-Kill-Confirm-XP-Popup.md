@@ -18,9 +18,9 @@ Right after a kill, a popup under the crosshair shows the victim's avatar, "Elim
 - Kill-type icons in the feed. Whether XP feeds level or rank isn't shown; Decided: every match pays XP and coins, ranked also pays ELO ([[Decisions]]).
 
 ## Fit with the vision
-- Feeds the grind in the [[vision|Vision]]; ranks come from ELO/MMR and XP levels up an account level (Decided); what advances the season pass is still open (see [[Core]]).
+- Feeds the grind in the [[vision|Vision]]; ranks come from ELO/MMR, XP levels up an account level, and the season pass advances with XP and matches played (Decided).
 - Weak-roll bonuses could make randomized loadouts feel fair.
-- Plain white text isn't flashy; ours should glow and animate (visual style, to confirm: like these references for now, see [[Decisions]]).
+- Plain white text isn't flashy; ours should glow and animate (visual style follows the Knife Tools map references, see [[Decisions]]).
 
 ## Related
 - [[KT-Kill-Confirm-Hit-Feedback]]: other kill-confirm feel

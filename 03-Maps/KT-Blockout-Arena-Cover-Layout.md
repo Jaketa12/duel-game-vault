@@ -15,7 +15,7 @@ A wide view across an arena of red and blue grid blocks: low walls, cover cubes,
 ## What we take
 - Blockout pattern: small arena, scattered low cover, one or two ramps, open centre lane, tall boundary walls.
 - Bright outlines on some players (unclear who gets them here).
-- Our own geometry and art, not the grid look.
+- Part of the style reference: our style follows the Knife Tools maps (03-Maps), built with our own models and assets, never their art or names (see [[Decisions]]).
 
 ## Fit with the vision
 - Small, cover-dense maps suit fast fights ([[vision|Vision]]) and 2-minute rounds (Decided, see [[Decisions]]).
