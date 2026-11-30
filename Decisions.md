@@ -5,7 +5,7 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 "(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation.
 
 ## 2026-11-30 — Free-for-all (round 5)
-- Ranked free-for-all is one 5-minute round, with no rounds. This replaces "5 rounds (reading: exactly 5)". (round 5, preamble and answer 5)
+- Ranked free-for-all is one 5-minute round, with no rounds. This replaces "5 rounds (reading: exactly 5)". The [[vision|Vision]] says "A match should be max 2 to 3 minutes"; this round is longer, by the designer's call. (round 5, preamble and answer 5)
 - The earlier ranked free-for-all round rules no longer apply anywhere: the last player standing wins a round, the most damage dealt wins at time-out, a drawn round scores nobody, and players are placed by round wins, then damage dealt. The one 5-minute round replaces them. (round 5, preamble and answer 5)
 - Ranked free-for-all ELO/MMR comes from kills. This replaces ELO/MMR by placement (round wins, then damage dealt). Open: how kills turn into ELO/MMR. (round 5, preamble)
 - reading: players respawn during the 5 minutes, since ELO/MMR comes from kills and loadouts change every minute. Needs confirming. (round 5, preamble)
@@ -46,7 +46,7 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 ## 2026-11-30 — Loadout and rerolls (round 4)
 - The knife slot holds one standard knife, the same for everyone. It is not rolled and not owned, and a reroll doesn't change it. Knife skins show on it, since each skin belongs to one weapon. (round 4, answer 1)
 - The roll window before each round is 15 seconds. (round 4, answer 3) → replaced 2026-11-30 (round 5), free-for-all only: every player's rolled slots are rerolled for free every minute (decided for casual; reading: ranked too); team modes keep the 15-second window before each round
-- Paid rerolls are unlimited within the roll window. (round 4, answer 4)
+- Paid rerolls are unlimited within the roll window. (round 4, answer 4) → 2026-11-30 (round 5): free-for-all has no roll window (everyone is rerolled every minute); when paid rerolls can be bought there is open (open in [[Core]])
 - VIP gives one free reroll per round. (round 4, answer 5) → 2026-11-30 (round 5): VIP gets more rerolls; how many is open
 - Restricted VIP players (who can't see rerolls) get something else instead of the free reroll. What they get is not decided. (round 4, answer 6) → replaced 2026-11-30 (round 5): all VIP get more XP, coins and rerolls; restricted players get no rerolls, so VIP is cheaper for them, and they keep the extra XP and coins
 - Rerolls can be bought with Robux and with coins. Coin rerolls are expensive. Prices are not decided. (round 4, answer 7)
@@ -88,7 +88,7 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 - Before each round there is a roll time window, and players can reroll during it, in standard (casual) and ranked. (round 3, preamble) → 2026-11-30 (round 4): casual free-for-all has no rounds, so when its players roll and reroll is open (open in [[Core]]) → replaced 2026-11-30 (round 5), free-for-all only: every player's rolled slots are rerolled for free every minute (decided for casual; reading: ranked too); team modes keep the roll window
 - Open: how long the roll window is. (round 3, preamble) → decided 2026-11-30 (round 4): 15 seconds
 - The paid reroll is allowed in all modes, ranked included. This is the designer's call. The [[vision|Vision]] says the randomized loadout "has to be fair". (round 3, answer 5)
-- The reroll is paid per reroll: a repeatable developer product. (round 3, answer 6) → decided 2026-11-30 (round 4): unlimited paid rerolls within the roll window, bought with Robux or with coins (coin rerolls are expensive)
+- The reroll is paid per reroll: a repeatable developer product. (round 3, answer 6) → decided 2026-11-30 (round 4): unlimited paid rerolls within the roll window, bought with Robux or with coins (coin rerolls are expensive) → 2026-11-30 (round 5): free-for-all has no roll window (everyone is rerolled every minute); when paid rerolls can be bought there is open (open in [[Core]])
 - VIP (a game pass) gives a free reroll. Open: how often (per round, per match or per day). (round 3, answer 6) → decided 2026-11-30 (round 4): one free reroll per round → 2026-11-30 (round 5): VIP gets more rerolls; how many is open
 - A reroll rerolls all slots. reading: that includes the knife slot if knives are rolled. Needs confirming along with the knife question. (round 3, answer 7) → decided 2026-11-30 (round 4): the knife is one standard knife, so a reroll doesn't touch it
 - Why: the designer's round 3 preamble ("it needs to be pay to win in a way all games are like that") and answers to the Core.md open questions (round 3).
@@ -160,7 +160,7 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 - Decided by: Jaketa12 (designer)
 
 ## 2026-11-30 — Ranks
-- Players lose ELO/MMR on a loss. (round 2, answer 11)
+- Players lose ELO/MMR on a loss. (round 2, answer 11) → 2026-11-30 (round 5): ranked free-for-all ELO/MMR comes from kills; how, including any loss, is open
 - Probably 6-7 rank tiers. Names are not decided. (round 2, answer 12) → decided 2026-11-30 (round 3): 7 tiers; names later → decided 2026-11-30 (round 5): names are Bronze, Silver, Gold, Platinum, Diamond, Master and Apex
 - Each mode has its own ELO/MMR. (round 2, answer 13)
 - Ranked free-for-all gives ELO/MMR by placement. (round 2, answer 14) → decided 2026-11-30 (round 3): placement is by round wins, then damage dealt → replaced 2026-11-30 (round 5): ranked free-for-all ELO/MMR comes from kills
@@ -191,7 +191,7 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 - Decided by: Jaketa12 (designer)
 
 ## 2026-11-29 — Rounds and matches
-- A match is several rounds: first to a set score of round wins. The score is open (open in [[Core]]). (answer 12) → decided 2026-11-30 → replaced 2026-11-30 (round 5), free-for-all only: ranked free-for-all is one 5-minute round, with no rounds
+- A match is several rounds: first to a set score of round wins. The score is open (open in [[Core]]). (answer 12) → decided 2026-11-30 → replaced 2026-11-30 (round 4), free-for-all only: casual free-for-all is an always-running, drop-in mode → replaced 2026-11-30 (round 5), free-for-all only: ranked free-for-all is one 5-minute round, with no rounds; team modes stay first to 5
 - Each round has a hard max timer, not a target length. (answer 14)
 - The round timer is 2 minutes. (answer 15) → replaced 2026-11-30 (round 5), free-for-all only: ranked free-for-all is one 5-minute round; team modes keep 2 minutes
 - The health time-out is triggered by the per-round timer (answer 16). Whether a match also has a cap is open (open in [[Core]]). → answered 2026-11-30 as a reading (no cap); needs confirming → decided 2026-11-30 (round 3): no match cap
@@ -207,7 +207,7 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 - A loadout has several slots. How many, and which types, is open (open in [[Core]]). (answer 10) → decided 2026-11-30 → replaced 2026-11-30 (round 3): a knife slot plus primary, secondary and gadget/utility
 - Only headshots can kill in one shot. Whether every weapon's headshot does is open (open in [[Core]]). (answer 11) → answered 2026-11-30 as a reading (probably all); needs confirming → decided 2026-11-30 (round 3): every weapon kills with one headshot
 - The loadout re-rolls every round. (answer 13) → replaced 2026-11-30 (round 5), free-for-all only: every player's rolled slots are rerolled for free every minute (decided for casual; reading: ranked too)
-- The rolled loadout is revealed just before the fight. (answer 7)
+- The rolled loadout is revealed just before the fight. (answer 7) → 2026-11-30 (round 5): in free-for-all the rolled slots also change every minute, mid-fight (decided for casual; reading: ranked too)
 - Still open: how the roll stays fair. The designer is not sure yet (open in [[Core]]). (answer 6) → partly decided 2026-11-30 (each slot is rolled before each round; own or shared roll still open) → decided 2026-11-30 (round 3): each player rolls their own slots, with a guaranteed knife slot
 - Why: designer's answers to the Core.md open questions.
 - Decided by: Jaketa12 (designer)

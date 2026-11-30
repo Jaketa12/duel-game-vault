@@ -2,6 +2,14 @@
 
 Update at the end of every session. Newest entry on top.
 
+## 2026-11-30: Round 5 answers folded in
+- **Done:** round-5 answers are in [[Core]] with four new "(round 5)" entries at the top of [[Decisions]]. Earlier entries are marked where round 5 decided, replaced or touched them. KT notes, [[_Feel]] and [[Knife-Tools-Breakdown]] are swept.
+- **Key decisions:** ranked free-for-all is one 5-minute round with ELO from kills; the whole match votes on the map. Casual free-for-all never ends, places by kills and damage, changes map every 30 minutes, and rerolls everyone's slots every minute. The 2-minute round, first to 5 and the 15-second roll window are team-mode rules now. Claude's gadgets, the 5/4/4 split and the rank names (Bronze to Apex) are OK'd. Apex is per mode: top 100 for now, top 1,000 once the game is popular. All VIP get more XP, coins and rerolls; restricted players get a cheaper VIP with no rerolls.
+- **Platform:** Roblox servers cap at 200 players for everyone (700 only in a closed beta), so "infinite" casual lobbies top out there. A pass has one price, so the cheaper restricted VIP needs a second pass ("VIP Lite") shown by our own shop. Details and sources are in [[Core]] and [[Decisions]].
+- **Open:** 10 questions in [[Core]]: readings to confirm (every-minute reroll in ranked, respawns, 12 players), paid reroll timing in free-for-all, casual payout timing and lobby size, how kills become ELO, the top-100 switch, VIP reroll count, prices.
+- **New in the inbox:** [[References unsorted]] now holds about 100 skin references from other games (Valorant, COD Mobile, The Finals, Call of Duty, Apex Legends, CS2, Rainbow Six Siege, Destiny 2). Not sorted yet.
+- **State:** vision.md is unchanged. Nothing in [[Tasks]] yet. Core is still a DRAFT waiting on the teammate's references.
+
 ## 2026-11-30: Round 4 answers folded in
 - **Done:** round-4 answers are in [[Core]] with four new "(round 4)" entries at the top of [[Decisions]]. Earlier entries are marked where round 4 decided, replaced or touched them. KT notes, [[_Feel]] and [[Knife-Tools-Breakdown]] are swept.
 - **Key decisions:** one standard knife for everyone, never rolled. A 15-second roll window with unlimited paid rerolls, VIP gets one free per round, and coin rerolls cost more. Coins buy wraps and rerolls. Casual free-for-all is an always-running drop-in mode in each lobby, rewarded per placement; ranked free-for-all is 5 rounds. The top rank tier is the top 1,000 players. Account levels give skins, wraps and titles/banners. The pass's free track gets one skin per season.

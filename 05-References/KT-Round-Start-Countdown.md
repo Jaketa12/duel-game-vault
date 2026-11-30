@@ -18,7 +18,7 @@ First-person at round start on the Skyscraper map: a big white "3" in the centre
 
 ## Fit with the vision
 - First to 6 points here; Decided: team modes are first to 5 round wins, 2-minute max per round; ranked free-for-all is one 5-minute round ([[Decisions]]).
-- A knife here; our loadout is randomized but fair ([[vision|Vision]]): one standard knife for everyone plus a rolled primary, secondary and gadget/utility per round, or per minute in free-for-all (Decided).
+- A knife here; our loadout is randomized but fair ([[vision|Vision]]): one standard knife for everyone plus a rolled primary, secondary and gadget/utility per round, or per minute in casual free-for-all (Decided; reading: ranked too).
 - Short countdown into combat fits "fast"; flat white arms aren't flashy.
 
 ## Related
