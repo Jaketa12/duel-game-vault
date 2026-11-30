@@ -2,6 +2,12 @@
 
 Update at the end of every session. Newest entry on top.
 
+## 2026-11-30: Skin sets linked
+- **Done:** both skin sorts are kept and linked. Every entry in the 8 Skin-Refs notes links its per-skin note in 02-Weapons/Skins/References, and each of those 98 notes links back on its Related line. [[Skins-Breakdown]], [[Skin-Design-Guide]] and the Skin-Refs notes point at each other. All 926 links in the changed notes resolve.
+- **Disagreements:** every pair was compared and each clash checked against the downloaded image: 18 on 17 skins. 12 needed fixes in our notes, and they are done. 1 needs a fix only in Jaketa12's note: 001, teeth colour. Two of our 12 also need a fix in theirs, left for them to check: 015, magazine, and 068, grip. 5, on 4 skins, can't be settled from the image. The list is in [[Teammate-References-Breakdown]] under "Where the two skin sets disagree". The flagged-image count is now 24, matching the teammate's Image issues list.
+- **Design clash:** the [[Skin-Design-Guide]] keeps one base mesh per weapon, so its skins don't reshape a weapon, while our references suggestion draws the skin/wrap line by shape. Both are suggestions. New Q26 in [[Core]] asks the designer, and [[_Feel]] notes both.
+- **State:** no Decided item changed and vision.md is unchanged. The task is under Done in [[Tasks]].
+
 ## 2026-11-30: Teammate references sorted
 - **Done:** [[References unsorted]] is empty again. cafinnell's 17 screenshots are renamed and filed, each with a note next to it: 15 from RIVALS, a Roblox gun-duel game (RV-: 2 in 02-Weapons, 3 in 03-Maps, 10 in 04-UI), and 2 more from Knife Tools (KT-, 04-UI). The 100-skin list is now 8 notes in 02-Weapons, one per game (Skin-Refs-), with every image viewed and described. Overview: [[Teammate-References-Breakdown]]. [[Knife-Tools-Breakdown]] lists the 2 new KT notes.
 - **Skins stay links:** in the Skin-Refs notes, the skin images are web links (images.openai.com), not files, because the vault repo is public. If those links expire, the descriptions remain.

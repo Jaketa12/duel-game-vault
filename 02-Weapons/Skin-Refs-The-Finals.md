@@ -60,7 +60,7 @@ Images are web links, not files in the vault (the vault repo is public). These a
 
 ### 61. Dough Wrangler
 ![Dough Wrangler](https://images.openai.com/static-rsc-4/SUqD_8tsMsvIcHhEuhmkTumSSoMuqgPCe4y-NMejRJG59pgJRB9PmmNNvRbCxyOJIFqe5TsSi24Va5InX9JZH6BhlGFrWLL9iYjousXIaNr0AANbcVlffzVA7bCoihZ1RpZZSfXGN5ygyY-shBHc2WJG_E1DayjOqqUe7nP1GvM?purpose=inline)
-- **Shows:** A short lever-action shotgun with a receiver covered in gold and silver scrollwork engraving, polished orange-brown wood carved with scroll patterns, and dark barrels with gold bands, on a white panel.
+- **Shows:** A short lever-action shotgun with a receiver covered in gold and silver scrollwork engraving, polished orange-brown wood carved with scroll patterns, and dark barrels with gold bands, on a white panel. Nothing in the image names the skin, and the teammate's note says its source was a Model 1887 guide, so this can't be confirmed.
 - **Take:** Gold engraving on dark metal plus warm wood is an instant "premium" read; for the knife, an engraved guard and bolster, kept bold enough to survive viewmodel size.
 - **Style:** #skin/luxury #skin/pattern
 - **Teammate note:** [[061-dough-wrangler]] (their per-skin note, with the downloaded image)
@@ -88,7 +88,7 @@ Images are web links, not files in the vault (the vault repo is public). These a
 
 ### 65. Memo Mayhem
 ![Memo Mayhem](https://images.openai.com/static-rsc-4/cfh9QRjaaOiL4ohFNS6Fs8f0BKRhYPfZcIR-P99wInALYo53-vAOuLddjMypuHnIwlXH0gXN0P4jxYdAzI8JIl8K-Jqnc66HqsqynFzE6MyAkUveq8InXp8dcg9IEgedmXNUUQh7IZehQteiESktEZY2026-AeGHLDuCP4vTuyY?purpose=inline)
-- **Shows:** The same rifle model as 64 in tan, covered in overlapping sticky notes in neon green, pink, orange and blue with handwritten scribbles, plus paper clips and a pencil tied to the stock with red string. On white.
+- **Shows:** The same rifle model as 64 in pale sage green, covered in overlapping sticky notes in neon green, pink, orange and blue with handwritten scribbles, plus paper clips and a pencil tied to the stock with red string. On white.
 - **Take:** A "covered in objects" look that could lay over any weapon: a strong universal wrap idea.
 - **Style:** #skin/cartoon #skin/pattern
 - **Teammate note:** [[065-memo-mayhem]] (their per-skin note, with the downloaded image)
@@ -102,14 +102,14 @@ Images are web links, not files in the vault (the vault repo is public). These a
 
 ### 67. Horizon Shimmer
 ![Horizon Shimmer](https://images.openai.com/static-rsc-4/9bcJMhdTdn240AGDWeTEh-aS_F3lBDrBnurHMO4PL47okulqHPRiug9956wakHaMiFQYjz7cMqMqFM68OYW3QCb63ArS8YM1OU0FSZh8uv_4ESPpSaqgMUSlk2HHB3GNN1ZJHImstK-1Dj0VhUE1twskM_Ifbi6m6rKDlcAUDBk?purpose=inline)
-- **Shows:** A long-barrel revolver in pearly white with a lilac tint, a faint grid of thin pink-red lines and pinkish reflections, a black stylised wordmark on the barrel, and brass rounds in the cylinder. On white.
+- **Shows:** A long-barrel revolver in pearly white with a lilac tint, a faint grid of thin pink-red lines and pinkish reflections, a black stylised wordmark on the barrel, and brass rounds in the cylinder. On white. Nothing in the image names the skin, so this can't be confirmed.
 - **Take:** A pale pearl base with a soft lilac-pink tint reads as premium with almost no detail; a pearl-white knife blade would do the same.
 - **Style:** #skin/minimal #skin/sci-fi
 - **Teammate note:** [[067-horizon-shimmer]] (their per-skin note, with the downloaded image)
 
 ### 68. Projector's Cut
 ![Projector's Cut](https://images.openai.com/static-rsc-4/jxda5sPL2jXDMPZy9_FrHSkH3nc7Qxv1bf51ctuVNW75Vk62wjy7NipRCMH0O3On8G2KJ8epksue_OgFhSTQVaMl3CS9OuWdeTWFBu4ZQRI_shZbEWwFFotYye4-YWM9xLUG93a5NhzV9yG6ImfoB2EoOSmieMt3vE3kFP1qjLU?purpose=inline)
-- **Shows:** A small, soft image of a bipod machine gun (the same shape as 69) in matte off-white with brass bands and a brass grip, on a pale blue backdrop. No film or projector motif is visible at this size, so it doesn't clearly show this skin.
+- **Shows:** A small, soft image of a bipod machine gun (the same shape as 69) in matte off-white with brass bands and a tan grip, on a pale blue backdrop. No film or projector motif is visible at this size, so it doesn't clearly show this skin.
 - **Take:** A two-tone white-and-brass finish is a clean, calm look; nothing else new.
 - **Style:** #skin/minimal #skin/luxury
 - **Teammate note:** [[068-projectors-cut]] (their per-skin note, with the downloaded image)

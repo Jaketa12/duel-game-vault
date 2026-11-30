@@ -46,7 +46,7 @@ Images are web links, not files in the vault (the vault repo is public). These a
 
 ### 89. Printstream
 ![Printstream](https://images.openai.com/static-rsc-4/9ZlHuDwLFEVEvSXOm_4yXtT4RZTi88E1SfTwKHFKHZAQvUip2O3wjXPdF6VsnF-_HgUGiztXt83JOHT_qCO3e6k0JlBM9wMMda7LzowWIrOjb0NL4-qmPGEfj1U1gHqYnUi8-Fq8pHqpw91kr8CkHnSxIyeSd6gAaPiAU23bA2Q?purpose=inline)
-- **Shows:** An in-game first-person shot of a suppressed rifle in a pearl finish that shifts between mint, lilac and pale blue, with small black printed marks (an "XX", a heart, barcode stripes, little symbols, grid squares, short text). Industrial rooftop with a cooling tower and a direction sign behind; no name label, though the printed marks fit the name.
+- **Shows:** An in-game first-person shot of a suppressed rifle in a pearl finish that shifts between mint, lilac and pale blue, with small black printed marks (an "XX", a heart, barcode stripes, little symbols, grid squares, short text). Industrial rooftop with a cooling tower and a direction sign behind; no name label, so this can't be confirmed (the printed marks fit the name, but the teammate's note suspects another skin).
 - **Take:** A colour-shifting pearl material plus a few black graphic decals: simple to make on our own model and still stands out.
 - **Style:** #skin/minimal #skin/pattern
 - **Teammate note:** [[089-printstream]] (their per-skin note, with the downloaded image)

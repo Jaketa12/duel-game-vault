@@ -53,7 +53,7 @@ Images are web links, not files in the vault (the vault repo is public). These a
 
 ### 100. Necrosis
 ![Necrosis](https://images.openai.com/static-rsc-4/nmjrjuqPG4kqKnKBeDa1OCzK_R_dJkAGBWYbNHQ20YOXpgLtwIQRyOetC_VRL3gdCbo9oWGjc3Zs5j6snDfhC1a6w505-3k_P45HXauOrG2ILm9c_QzzrCbRJqZb_kJlqVEz6UK1skcEYqnMFuOrHUOIJgB2ZVWClZV5-WsbGEM?purpose=inline)
-- **Shows:** An SMG with a green-to-orange-to-red gradient finish and black tiger stripes, chrome spikes at the muzzle and on the frame, twisted wire wrapped around it, a curved blade under the magazine and a small reflex sight; turned three-quarter on against a grey backdrop. The image has no label and the source page is titled for a different item ("Nerium Oleander"), so it may not be this skin.
+- **Shows:** An SMG with a green-to-orange-to-red gradient finish and black rounded spots and blotches, chrome spikes at the muzzle and on the frame, twisted wire wrapped around it, a curved blade under the magazine and a small reflex sight; turned three-quarter on against a grey backdrop. The image has no label and the source page is titled for a different item ("Nerium Oleander"), so it may not be this skin.
 - **Take:** The gradient with stripes is a wrap-style finish (crates and coins); the spikes and wire are shape changes, which keep it a skin.
 - **Style:** #skin/pattern
 - **Teammate note:** [[100-necrosis]] (their per-skin note, with the downloaded image)

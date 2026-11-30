@@ -123,7 +123,7 @@ Images are web links, not files in the vault (the vault repo is public). These a
 
 ### 15. Neptune Vandal
 ![Neptune Vandal](https://images.openai.com/static-rsc-4/egl8nthr_X0htPSuY_i1nz_P9598e95gr1Xpz9gFg0s53pl2Sq_UIi0D4S5MCc7XsRLYM7Q2OCO71hPgTZ8GOGc_IPi_ThNFjNwWjAyHVSPfmOIPePRo1kczSPjA1EY_sVQ3NZ2yjqR4gjRepYxIqz91Jb6eJcr_o8jrnalT-4I?purpose=inline)
-- **Shows:** A render on an underwater backdrop with light ripples; no caption. A gunmetal rifle whose handguard is a glass tube holding bright coral, plants and small fish, a blue magazine with a seaweed drawing and a yellow stripe, an anchor badge, and yellow stripes on the grip.
+- **Shows:** A render on an underwater backdrop with light ripples; no caption. A gunmetal rifle whose handguard and upper receiver are one long glass tank holding bright coral, plants and small fish, a blue magazine with a seaweed drawing and a yellow stripe, an anchor badge, and yellow stripes on the grip.
 - **Take:** A see-through section with something living inside it; a glass knife handle with something inside would sit right in the viewmodel.
 - **Style:** #skin/cartoon #skin/organic
 - **Teammate note:** [[015-neptune-vandal]] (their per-skin note, with the downloaded image)
@@ -193,7 +193,7 @@ Images are web links, not files in the vault (the vault repo is public). These a
 
 ### 25. Oni Vandal
 ![Oni Vandal](https://images.openai.com/static-rsc-4/0Aqj2ddeVGL926oOafvH-TZFfmZSX0uNXeN1M53Z8L5tLpqcHhrqXnhxlCBaT0bqJTVOPNK_3E7nVxvVtqRHhckjtekCrFdd-pvGhCW5EhgApaZBPAdgSMoWxdtJdCsOs1h4yRgnWXy14RYXtHM0Ou6GHPGRE9zLN7mxMh50W9Y?purpose=inline)
-- **Shows:** A render on a green aurora sky with a red moon; no caption. A red and black body outlined in gold, a black magazine with carved swirl patterns, blue rope bindings on the grips and muzzle, a blue tassel hanging from the stock and a small white swirl ornament on top.
+- **Shows:** A render on a green aurora sky with a red moon; no caption. A red and black body outlined in gold, a black magazine with carved swirl patterns, blue rope bindings on the grips and muzzle, a blue tassel hanging from the stock, a small white swirl ornament on top near the front and a small red oni mask on top at the back.
 - **Take:** Rope bindings and a tassel add a hand-made texture; a short tassel on the knife pommel would show in the viewmodel.
 - **Style:** #skin/fantasy #skin/luxury
 - **Teammate note:** [[025-oni-vandal]] (their per-skin note, with the downloaded image)

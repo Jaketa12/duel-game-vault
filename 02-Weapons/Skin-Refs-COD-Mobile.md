@@ -5,10 +5,10 @@ Images are web links, not files in the vault (the vault repo is public). These a
 
 ## What stands out
 - Shape over paint: most skins rebuild the silhouette with beast heads (31, 51), spikes and blades (32, 38, 48), wings (41) or a flame bird (33). Only a few (37, 39, 44, 46) keep a plain gun outline.
-- A lit core is the recurring signature: a window or glass part with a glowing inside on 36 (purple ring), 39 (cyan tubes), 42 (amber core), 43 (pink tubes), 49 (electricity), 51 (violet rings) and 54 (gold rune disc).
+- A lit core is the recurring signature: a window or glass part with a glowing inside on 36 (purple ring), 39 (cyan tubes), 42 (amber core), 43 (pink tubes), 49 (electricity), 51 (violet rings) and 54 (a jade seal in a glowing gold ring).
 - Each skin owns one main colour: ice cyan (31), gold on black (32), fire orange (33, 35, 44, 50), magenta (36, 43), violet (51), red on black (48). The one without a bright colour, 53's grey-green wreck, is the hardest to read.
 - Some themes are an art style rather than an object: brushstroke painting (34), ink-brush (52), comic halftone (55).
-- Settings: mostly inventory screens or renders on the same crate table; two are prize-draw screens (41, 52), and only 45 and 51 show the skin in first person during play, where it fills a large part of the screen.
+- Settings: mostly inventory screens or renders on the same crate table; two are prize-draw screens (41, 52), and only 45 and 51 are first-person shots during play, where it fills a large part of the screen.
 
 ## What we take
 - Loadouts change every round and a skin shows only when its weapon is rolled, so it must read at a glance at viewmodel size: one main colour plus a lit accent (36, 44) reads; muddy greys (53) and effect clouds (33) don't.
@@ -101,7 +101,7 @@ Images are web links, not files in the vault (the vault repo is public). These a
 
 ### 42. Divine Smite
 ![Divine Smite](https://images.openai.com/static-rsc-4/oY5eq1a5jehR9xjkp7ojEjEVfvG_i--unT3umbN1XtKZ33zls-ioPwxcE5pxxG4dL4UwkNi9jabPowR058Mj1Vhrr9E2ZNaIsS87_BeGsbpCeicoN7ZJUPMY6ooqP8VfIbxqZCMx4LDdpjOtQfsqV2Vs3jZWNlRDCM7LkaKV7TQ?purpose=inline)
-- **Shows:** A cut-out render on white, with no name on screen. A long rifle in gold, white and black, with a translucent amber body showing a glowing gold core and rows of triangular gold teeth on the magazine and handguard.
+- **Shows:** A cut-out render on white, with no name on screen, so the image alone can't confirm it is this skin. A long rifle in gold, white and black, with a translucent amber body showing a glowing gold core and rows of triangular gold teeth on the magazine and handguard.
 - **Take:** Nothing new beyond 39.
 - **Style:** #skin/luxury #skin/glow #skin/sci-fi
 - **Teammate note:** [[042-divine-smite]] (their per-skin note, with the downloaded image)
@@ -122,7 +122,7 @@ Images are web links, not files in the vault (the vault repo is public). These a
 
 ### 45. Amoeba
 ![Amoeba](https://images.openai.com/static-rsc-4/3MQY3TIQlyA23BdBdk4_3RgzosEmwzSQT7vipqrHmRQXaXz3n5zNDD0g2BmP9v0nEPBaqecwaQAfGOmA7ZSVaeeVb929Ns-E2cFFIWjSOP8PrIQrruCZO3mNnUtj4aeEbDz7qLYUdD_i73m3eCwGE6ImdeZLHKl_fGCP3c9SLxE?purpose=inline)
-- **Shows:** An in-game first-person shot against a cloudy sky, with no name on screen. A gloved hand holds a white-and-silver gun with glowing blue rings and tubes, and a glass tank on the right side holding a purple organism in blue liquid.
+- **Shows:** An in-game first-person shot against a cloudy sky, with a game logo in the corner and no name on screen, so the image alone can't confirm it is this skin. A gloved hand holds a white-and-silver gun with glowing blue rings and tubes, and a glass tank on the right side holding a purple organism in blue liquid.
 - **Take:** This shows a skin in the hand: the side faces the player and the showpiece (the tank) sits at the screen edge. Put a knife skin's showpiece on the side the suggested low, right-of-centre framing would show.
 - **Style:** #skin/sci-fi #skin/organic #skin/glow
 - **Teammate note:** [[045-amoeba]] (their per-skin note, with the downloaded image)
@@ -157,14 +157,14 @@ Images are web links, not files in the vault (the vault repo is public). These a
 
 ### 50. Bright Blade
 ![Bright Blade](https://images.openai.com/static-rsc-4/o7nzKbAi87N7qyG-GX4vbXPZAAT6vCy1mzQ9n9_HRlObSp8xVkN5u_tclxo9VpY4nRAWqmbNNtr0Z_-FJrPsYHkx44wiZNSRSwzVND4nDV6eEuosylCvjUMmoyKUVohK-iHot6pFvgh9oLSffDSensY-1Zc7IZBVrxUDuM5rlSw?purpose=inline)
-- **Shows:** A render on the crate table, with no name on screen. A long rifle covered in gold and orange circuit-like plates that break apart into floating shards, with a molten orange-yellow glow running down the middle.
+- **Shows:** A render on the crate table, cropped at the muzzle, with no name on screen, so the image alone can't confirm it is this skin. A long rifle covered in gold and orange circuit-like plates that break apart into floating shards, with a molten orange-yellow glow running down the middle.
 - **Take:** Pieces floating off the body make a still weapon look in motion; on a knife they would sit behind the blade, away from the crosshair.
 - **Style:** #skin/glow #skin/sci-fi
 - **Teammate note:** [[050-bright-blade]] (their per-skin note, with the downloaded image)
 
 ### 51. Phantom's Core
 ![Phantom's Core](https://images.openai.com/static-rsc-4/EHwi9wnkW1KKXWGJ7h8YCT6YFpLzSQYJiIPb0jS-tfSexRDyCmix_FoAntOk_7_AfFhRB6rJWw7JX9q_QBXEQRYSZkOe7Ga3vJwc6tXiyLfDT9p40UVciWhl_o2gsyBTD459YC0BX0OLBqObfWgUVYA7sVPaJa8yaqRx3ScphN0?purpose=inline)
-- **Shows:** An in-game first-person shot on a snowy harbour map, with no name on screen. A large dark navy-and-violet armoured gun shaped like a mechanical beast, with an open-jawed head raised at the front, spikes down its back, a glowing violet ring core and violet lightning crackling over it; it rises from the bottom edge almost to the top and covers most of the right side of the screen.
+- **Shows:** An in-game first-person shot on a snowy harbour map, with no name on screen, so the image alone can't confirm it is this skin. A large dark navy-and-violet armoured gun shaped like a mechanical beast, with an open-jawed head raised at the front, spikes down its back, a glowing violet ring core and violet lightning crackling over it; it rises from the bottom edge almost to the top and covers most of the right side of the screen.
 - **Take:** The warning case: in first person the beast head and lightning cover much of the view. Ours would need to keep the crosshair and the sightline clear.
 - **Style:** #skin/sci-fi #skin/fantasy #skin/glow
 - **Teammate note:** [[051-phantoms-core]] (their per-skin note, with the downloaded image)
@@ -185,14 +185,14 @@ Images are web links, not files in the vault (the vault repo is public). These a
 
 ### 54. Luminescent Jade
 ![Luminescent Jade](https://images.openai.com/static-rsc-4/evSW9z2dxFs7K3m7KB48zq3xb25j0tppIKYs1ylW52c4U-JoIAfCT66FfBo5Aus7Fs6k0QNeNRrlrY2tSfv685rrbji3z2_bpkMnxUo3g1jMtQPQAf9BkWvvIkgGomCtCYLLgBNV6C8b2avrpENEBLPG6cq2YOgS__dGpd1nB4g?purpose=inline)
-- **Shows:** A leak-account graphic whose caption announces the skin, on a green backdrop with rune circles. An assault rifle in white and silver with cyan panels, blue energy wisps, a glowing gold rune disc at the receiver and gold sparkles; the jade green is in the backdrop more than on the gun.
+- **Shows:** A leak-account graphic whose caption announces the skin, on a green backdrop with rune circles. An assault rifle in white and silver with cyan panels, blue energy wisps and gold sparkles; at the receiver sits a jade-green seal with a glowing character inside a gold ring, and small jade-green pieces sit near the barrel and hang under the rear.
 - **Take:** Nothing new beyond 36.
 - **Style:** #skin/sci-fi #skin/fantasy #skin/glow
 - **Teammate note:** [[054-luminescent-jade]] (their per-skin note, with the downloaded image)
 
 ### 55. Fusion
 ![Fusion](https://images.openai.com/static-rsc-4/CuL2BVsjY0Y9_cx46F1yAg3iJklZoq9WOh8JTNi7cW9VWLNWMVR2IiZ3p4D6orobe9DbuuvISwcUqoz9MnNELfVxI_aj8eJvFo34RedcWi1rFkaTTITwRNwP2Pqel-orwDV7pR1dySseLEMMz__HhR5pGj987rIS7MoQNazKcqw?purpose=inline)
-- **Shows:** A comic-panel graphic over a blurred lobby screen, with purple-pink halftone dots and speed lines; no name on screen. A compact SMG-like gun in black with iridescent pink, purple and gold triangular panels and a blue magazine with a white web pattern.
+- **Shows:** A comic-panel graphic with a game logo over a blurred lobby screen, with purple-pink halftone dots and speed lines; no name is on screen, so the image alone can't confirm it is this skin. A compact SMG-like gun in black with iridescent pink, purple and gold triangular panels and a blue magazine with a white web pattern.
 - **Take:** Comic-art colours (halftone, flat pinks and purples) as a wrap pattern; the iridescent panels catch the eye without any glow.
 - **Style:** #skin/pattern #skin/cartoon
 - **Teammate note:** [[055-fusion]] (their per-skin note, with the downloaded image)

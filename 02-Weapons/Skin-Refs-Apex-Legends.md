@@ -8,7 +8,7 @@ Images are web links, not files in the vault (the vault repo is public). These a
 - Most use a two-tone base plus one accent colour: orange and grey with cyan (81), white with orange (82), silver with blue (85), gold with teal (84).
 - 81 and 82 share the same hexagon-panel design and lettered decal in two colourways: one model, two looks.
 - Glow is an accent, not the whole gun: thin cyan lines on 81, small blue capsules and dots on 85. 82, 83 and 84 have no glow.
-- Four of the five are showcase renders (two on the same red diamond-and-clouds store-style backdrop, one on black, one cut out on white); only 82 shows the skin in first person during a match.
+- Four of the five are showcase shots (two on the same red diamond-and-clouds store-style backdrop, one of them a soft video frame; one on black; one cut out on white); only 82 is a first-person match shot.
 
 ## What we take
 - Each skin belongs to one weapon and shows only when that weapon is rolled, and loadouts change every round, so a skin needs a clear colour identity (two tones plus one accent, like 81 or 85) that reads at a glance at viewmodel size.
@@ -25,7 +25,7 @@ Images are web links, not files in the vault (the vault repo is public). These a
 ## Skins
 ### 81. Heat Sink
 ![Heat Sink](https://images.openai.com/static-rsc-4/AuLPvuGYC2Lv0lZ_-fWGwmFIN_6_Kbwg6jsUtT8ZuNu7_vPp85w-NxRoiAulQ6ICFYk2QI1_1Ve-AW9fiji9m1JOAIEt5LGncvzWDc0eV9zMnS8XB7BCbDJ4xOiB5Sc1Q7GvFlZkp4CBm_AlJ8JOyESnPEsJzNNQreQrQBDrWhw?purpose=inline)
-- **Shows:** A side-on render of a long-barrelled gun on a store-style backdrop (dark red with large diamond shapes, a light beam and clouds). Orange-gold and dark grey panels outlined by glowing cyan hexagon and circuit lines, a gold muzzle cap and a pale grey stock.
+- **Shows:** A soft video frame of a long-barrelled gun, side-on on a store-style backdrop (dark red with large diamond shapes, a light beam and clouds), with a mouse cursor visible; nothing in the image names the skin. Orange-gold and dark grey panels outlined by glowing cyan hexagon and circuit lines, a gold muzzle cap and a pale grey stock.
 - **Take:** Glow that traces the panel lines outlines the weapon's shape, so a rolled weapon reads even when small on screen.
 - **Style:** #skin/sci-fi #skin/glow #skin/pattern
 - **Teammate note:** [[081-heat-sink]] (their per-skin note, with the downloaded image)
@@ -46,7 +46,7 @@ Images are web links, not files in the vault (the vault repo is public). These a
 
 ### 84. Golden Rampage
 ![Golden Rampage](https://images.openai.com/static-rsc-4/p3UTQF1mDDBSDxNrG9YU1OYIq-vyH5_tWwUE2v6B9hh4UBuFpFKU_FlXP12ewoQgE0J2PH39bPZdYGoKIdwRsFJ1V-CZR9vh7g5Ju0BQnK16vlaIelt1pXG0GX4dHAnm0m1Bn84bniM80qgpNOxwHkYyPmX0sulRj7Psr2kmJWo?purpose=inline)
-- **Shows:** A close, angled render on a black background. Polished gold with pearly white-and-teal striped panels, horn-like spikes at the muzzle and receiver, studded rivets, engraved filigree on the grip and magazine, small teal gem insets and a ribbed, tail-like curved stock.
+- **Shows:** A close, angled render on a black background. Polished gold with pearly white-and-teal striped panels, horn-like spikes at the muzzle and receiver, studded rivets, engraved filigree on the grip and magazine, small teal gem insets and a ribbed, tail-like curved stock. Nothing in the image names the skin, and the teammate's note says its source was about another gun whose shape doesn't clearly match, so this can't be confirmed.
 - **Take:** Sculpted add-ons change the silhouette, so the skin reads even in outline; on our knife a reshaped guard or spine could do the same, kept clear of the crosshair.
 - **Style:** #skin/luxury #skin/fantasy
 - **Teammate note:** [[084-golden-rampage]] (their per-skin note, with the downloaded image)

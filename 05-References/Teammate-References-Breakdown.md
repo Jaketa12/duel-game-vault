@@ -58,7 +58,19 @@ All suggestions until the designer decides; Core lists them as such.
 - **One mode in play.** The RIVALS duels look like 1v1s (one tile per side); team pads appear only in the lobby, and no free-for-all appears anywhere.
 - **No knife skins or knife viewmodel** in the RIVALS shots, and none of the 98 skin images shows a knife.
 - **No odds screen, and no RIVALS crate opening**, though its shop sells cases and boxes (COD Mobile's prize-draw screens, 41 and 52, are the closest).
-- **Weak skin images.** 13 skin images can't confirm the named skin or show something else (Valorant 27; COD Mobile 40; The Finals 57, 58, 62, 63, 66, 68, 69; Call of Duty 77, 78, 79; Destiny 2 100), and 2 entries (75, 80) have no image. Each is flagged in its note.
+- **Weak skin images.** 24 skin images can't confirm the named skin or show something else (Valorant 27; COD Mobile 40, 42, 45, 50, 51, 55; The Finals 57, 58, 61, 62, 63, 66, 67, 68, 69; Call of Duty 77, 78, 79; Apex 81, 82, 84; Counter-Strike 2 89; Destiny 2 100), and 2 entries (75, 80) have no image. Each is flagged in its note, and the list now matches the teammate's [[Skins-Breakdown]] "Image issues" (leaving out the images it calls hard to read).
+
+## Where the two skin sets disagree
+
+Both sets describe the same 98 images. On 2026-11-30 every pair was compared, and each disagreement was checked against the downloaded image. 18 turned up, on 17 skins:
+- **Our notes, now fixed (12).**
+  - The image backs the teammate's note (9). The image alone can't confirm the name for COD Mobile 42, 45, 50, 51, 55 and Apex 81. COD Mobile 54 has a jade seal in a gold ring and jade pieces on the gun. The Finals 65's base is pale sage, not tan. Destiny 2 100 has rounded spots, not tiger stripes.
+  - Both partly right (2). Valorant 15 has one long glass tank over the handguard and upper receiver, with a solid blue magazine. Valorant 25 has a white swirl at the front and a small red oni mask at the back.
+  - Neither right (1). The Finals 68's grip is tan.
+- **Ours was right (1), and their note needs a fix:** [[001-elderflame-vandal]] (the teeth glow gold; only the claws and horns are ivory).
+- **Also wrong in their notes (2 of the 12 above), left for Jaketa12 to check:** [[015-neptune-vandal]] (the magazine is solid blue with a seaweed drawing, not a glass tank), [[068-projectors-cut]] (the grip is tan with a thin cream rim).
+- **Can't be settled from the image (5, on 4 skins):** The Finals 61 and 67, Apex 84 (twice: its name, and whether the stock is cropped), Counter-Strike 2 89. Nothing in the picture names the skin; our notes now say so, as theirs do.
+- **Design, not images:** the [[Skin-Design-Guide]] keeps one base mesh per weapon, so its skins don't reshape a weapon, while idea 7 above draws the skin/wrap line by shape. Both are suggestions; Q26 in [[Core]] asks the designer.
 
 ## All references
 
@@ -73,6 +85,8 @@ All suggestions until the designer decides; Core lists them as such.
 - [[Skin-Refs-Counter-Strike-2]] (86-90): painted all-over art, no added parts
 - [[Skin-Refs-Rainbow-Six-Siege]] (91-95): surface repaints, a universal "Equip to all" skin
 - [[Skin-Refs-Destiny-2]] (96-100): shape-changing ornaments, placed glow
+- [[Skins-Breakdown]]: Jaketa12's per-skin set of the same list (98 notes with images): theme, colour, effect and tier counts
+- [[Skin-Design-Guide]]: Jaketa12's skin rules, tier ladder, 15 concepts and Blender pipeline (pending the designer)
 
 ### 03-Maps
 - [[RV-Dockyard-Container-Yard]]: container yard, colour cover, 3-2 top bar
