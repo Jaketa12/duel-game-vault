@@ -16,11 +16,11 @@ A first-person 1v1 on a rooftop ringed by orange netting and skyscrapers. A serr
 - Compact top duel bar plus one wide numbered HP bar.
 
 ## Fit with the vision
-- Supports the flashy, smooth feel: clean screen. Techie means movement tech (Decided). Visual style follows the Knife Tools map references (03-Maps), built with our own models and assets, never their art or names (see [[Decisions]]). See [[_Feel]].
-- Knife-only; our random, fair loadouts ([[vision|Vision]]) have a guaranteed knife slot (rolled or one standard knife: open) plus primary, secondary and gadget/utility, each rolled before every round (Decided, see [[Decisions]]), shown on the HUD.
-- Team modes and the most-total-team-health time-out need a team HP total.
+- Clean screen: flashy and smooth. Techie means movement tech (Decided). Visual style follows the Knife Tools map references (03-Maps), built with our own models and assets, never their art or names (see [[Decisions]]). See [[_Feel]].
+- Knife-only; our random, fair loadouts ([[vision|Vision]]) have a guaranteed knife slot with one standard knife for everyone (Decided, see [[Decisions]]) plus a rolled primary, secondary and gadget/utility, shown on the HUD.
+- Team modes' most-total-team-health time-out needs a team HP total.
 
 ## Related
-- [[KT-Knife-Viewmodel-Rooftop-Lane]]: same knife, same match, on the rooftop-edge walkway
+- [[KT-Knife-Viewmodel-Rooftop-Lane]]: same knife and match, rooftop-edge walkway
 - [[KT-Duel-HUD-Timer-Scoreboard]]: same 1v1 HUD in detail
 - [[KT-Knife-Viewmodel-4v4-Arena]]: knife viewmodel in 4v4

@@ -19,7 +19,7 @@ A third-person lobby hub during a 1v1 search: a toast reads "Searching for playe
 
 ## Fit with the vision
 - Supports skins, ranks, crates and wraps: coins, Pass and ELO board are that grind loop. [[vision|Vision]]
-- "Knives" implies an owned weapon; Decided: none; each skin shows when you roll its weapon ([[Decisions]]). Ours is a skins/wraps tab.
+- "Knives" implies an owned weapon; Decided: none; knife skins show every round on the standard knife, other skins when you roll their weapon ([[Decisions]]). Ours is a skins/wraps tab.
 - Decided: clans yes, trading no.
 
 ## Related

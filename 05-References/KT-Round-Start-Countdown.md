@@ -17,8 +17,8 @@ First-person at round start on the Skyscraper map: a big white "3" in the centre
 - Same low framing for every random weapon at spawn; see [[_Feel]].
 
 ## Fit with the vision
-- First to 6 points here; Decided: ours is first to 5 round wins, 2-minute max per round ([[Decisions]]).
-- A knife here; our loadout is randomized but fair ([[vision|Vision]]), each player rolls their own slots before every round, with a guaranteed knife (Decided).
+- First to 6 points here; Decided: team modes are first to 5 round wins and ranked free-for-all is 5 rounds, 2-minute max per round ([[Decisions]]).
+- A knife here; our loadout is randomized but fair ([[vision|Vision]]), each player rolls their own primary, secondary and gadget/utility before every round, plus one standard knife for everyone (Decided).
 - Short countdown into combat fits "fast"; flat white arms aren't flashy.
 
 ## Related

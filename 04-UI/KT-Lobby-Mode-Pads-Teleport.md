@@ -13,7 +13,7 @@ Another lobby area, mid-queue: the player walks a chevron runway between pads si
 
 ## What we take
 - A top queue banner (mode, countdown, cancel) and the PLAY/CANCEL toggle.
-- Pads for 1v1, 2v2, 3v3, 4v4 and FFA, alongside a menu (Decided: both, with ranked in every mode; see [[Decisions]]).
+- Pads for 1v1, 2v2, 3v3, 4v4 and FFA, alongside a menu (Decided: both, with ranked in every mode; casual FFA is always running, drop-in; see [[Decisions]]).
 - Visual style follows the Knife Tools map references (03-Maps), with our own pad models and assets, never their art or names (see [[Decisions]]).
 
 ## Fit with the vision
