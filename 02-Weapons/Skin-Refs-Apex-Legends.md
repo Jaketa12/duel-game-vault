@@ -7,18 +7,18 @@ Images are web links, not files in the vault (the vault repo is public). These a
 - Skins change the shape, not just the paint: ice crystals on 85, horns, spikes and a tail-like stock on 84, a flowing curved shell on 83.
 - Most use a two-tone base plus one accent colour: orange and grey with cyan (81), white with orange (82), silver with blue (85), gold with teal (84).
 - 81 and 82 share the same hexagon-panel design and lettered decal in two colourways: one model, two looks.
-- Glow is an accent, not the whole gun: thin cyan lines on 81, small blue capsules and dots on 85. 83 and 82 have no glow.
+- Glow is an accent, not the whole gun: thin cyan lines on 81, small blue capsules and dots on 85. 82, 83 and 84 have no glow.
 - Four of the five are showcase renders (two on the same red diamond-and-clouds store-style backdrop, one on black, one cut out on white); only 82 shows the skin in first person during a match.
 
 ## What we take
 - Each skin belongs to one weapon and shows only when that weapon is rolled, and loadouts change every round, so a skin needs a clear colour identity (two tones plus one accent, like 81 or 85) that reads at a glance at viewmodel size.
 - Everyone carries the same standard knife every round, so knife skins are the most-seen cosmetic: give them the shape changes seen on 84 and 85 (a reshaped guard or spine, crystals along the blade), not paint alone.
-- Put a skin's key detail on the faces the viewmodel shows. In 82 the top and right side of the receiver fill the screen; our framing is low, just right of centre ([[_Feel]]).
+- Put a skin's key detail on the faces the viewmodel shows. In 82 the top and right side of the receiver fill the screen; the suggested framing is low, just right of centre ([[_Feel]]).
 - One design in several colourways (81 and 82) spreads one model across sources: skins come from Robux, the season pass and account levels. Question for [[Core]]: is a colourway a skin or a wrap?
-- A colour or pattern laid over the base, like 82's white-and-orange, is what a wrap could be (wraps come from Robux crates and coins); sculpted add-ons like 84's horns or 85's crystals stay skins.
+- A colour or pattern laid over the base, like 82's white-and-orange, is what a wrap could be (wraps come from Robux crates and coins); sculpted add-ons like 84's horns or 85's crystals would stay skins.
 
 ## Fit with the vision
-- "It should feel like flashy and like smooth" ([[vision|Vision]]): 84's gold and horns and 85's crystals with blue glow are the flashiest here; 83's clean curved chrome is the calm, smooth end. A skin pool needs both, and none of them should crowd the dot crosshair.
+- "It should feel like flashy and like smooth" ([[vision|Vision]]): 84's gold and horns and 85's crystals with blue glow are the flashiest here; 83's clean curved chrome is the calm, smooth end. A skin pool needs both, and none of them should crowd the suggested dot crosshair.
 - "They can get skin crates, wraps, it's like all the good stuff" (Vision): crates contain wraps, not skins (Decided, [[Core]]), so colourway-style looks fit crates and wraps, while sculpted skins come from Robux, the pass or levels.
 - Glow accents (81, 85) are flashy, but our visual style follows the Knife Tools map references (Decided); how much glow a skin gets is open.
 
@@ -49,12 +49,12 @@ Images are web links, not files in the vault (the vault repo is public). These a
 
 ### 85. Frostbite
 ![Frostbite](https://images.openai.com/static-rsc-4/V6m3RY5wXsOqGhi3YKR8Cae3dqIHrMefaQlTuUoqEUhzneRta5HQI6rN_Qy77-KUK5H-JRvXuIEZ719pFFx8mNrpqeVGssqdr4ebYLUVfwaWWDPZcoK2ZsrXX0bnX7m2stIwsJIDH3V2WCbfrF-BBZzGyextTBQZpIy9qf4a9rY?purpose=inline)
-- **Shows:** A cut-out render on white of a long shotgun-style gun. Faceted, low-poly silver chrome with dark grey facets, clusters of pale-blue translucent ice crystals along the barrel and on top of the receiver, and glowing blue capsules and dots on the body and stock.
+- **Shows:** A cut-out render on white of a long gun. Faceted, low-poly silver chrome with dark grey facets, clusters of pale-blue translucent ice crystals along the barrel and on top of the receiver, and glowing blue capsules and dots on the body and stock.
 - **Take:** One element shown twice, as add-on pieces (crystals) and as a matching glow colour; on our knife, crystals along the blade would read at viewmodel size.
 - **Style:** #skin/elemental #skin/glow
 
 ## Related
-- [[_Feel]]: knife skins are the most-seen cosmetic, and the low viewmodel framing decides which faces of a skin players see
+- [[_Feel]]: knife skins are the most-seen cosmetic, and the suggested low viewmodel framing decides which faces of a skin players see
 - [[Core]]: Progression and unlocks (skins from Robux, the season pass and account levels; crates contain wraps)
 - [[RV-Shop-Skin-Bundles]]: a shop hero render, like the store-style backdrops of 81 and 83
 - [[RV-Weapon-Loadout-Customize-Screen]]: where skins and wraps get equipped, and where colourways would sit
