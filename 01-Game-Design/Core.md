@@ -41,7 +41,7 @@ From the vision: 1v1, 2v2, 3v3, 4v4, free-for-all and ranked.
 - Only headshots kill in one shot, and every weapon's headshot does ("yes prob all"). (Decided)
 - Stats live in config modules; the server validates every hit. [[Decisions]] Feel notes: [[_Feel]].
 - Suggestions: a low, near-centre framing with a dot crosshair that shows skins and wraps [[KT-Knife-Viewmodel-Rooftop-Lane]], [[KT-Knife-Viewmodel-Rooftop-Duel]], [[KT-Knife-Viewmodel-4v4-Arena]]; bigger headshot-kill feedback [[KT-Kill-Confirm-Hit-Feedback]]; covered rooms and long sightlines, so no range owns the map [[KT-Rooftop-Covered-Interior-Room]], [[KT-Rooftop-Sightline-Raised-Platform]].
-- Suggestions from RIVALS, whose duels show a four-slot loadout close to ours (two guns, a melee-looking tool, a utility): a bottom-right hotbar in our slot order with the held slot named, a big magazine count and small reserve, a cooldown bar on the gadget slot, and the rolled slots animating on every roll and reroll [[RV-Duel-HUD-Loadout-Hotbar]], [[RV-Wildcat-Wrap-Viewmodel-Warehouse]]; a one-line role tag per weapon ("Standard Primary") on the loadout reveal [[RV-Weapon-Loadout-Customize-Screen]]; a lobby try-out range holding the whole pool, owned by nobody, so a roll never hands you a weapon you've never held [[RV-Lobby-Weapons-Hall-Join-Duel]].
+- Suggestions from RIVALS, whose duels show a four-slot loadout close to ours (two guns, a melee-looking tool, a utility): a bottom-right hotbar in our slot order with the held slot named, a big magazine count and small reserve, a cooldown bar on the gadget slot, and the rolled slots animating on every roll and reroll [[RV-Duel-HUD-Loadout-Hotbar]], [[RV-Wildcat-Wrap-Viewmodel-Warehouse]]; a one-line role tag per weapon on the loadout reveal (RIVALS shows "Standard Primary"; ours in our own words) [[RV-Weapon-Loadout-Customize-Screen]]; a lobby try-out range holding the whole pool, owned by nobody, so a roll never hands you a weapon you've never held [[RV-Lobby-Weapons-Hall-Join-Duel]].
 
 ## Round and match flow
 From the vision: a match is "max 2 to 3 minutes", and rounds "work how all the other games do": eliminate the whole other team, or have the most total team health when time runs out.
@@ -84,14 +84,14 @@ Suggestions: daily coin quests and an XP bar showing the next reward [[KT-Lobby-
 
 Suggestions from the 2026-11-30 references ([[Teammate-References-Breakdown]]):
 - Daily tasks paying coins scaled by difficulty, with a jump-to-pads button, a 7-step streak and short timed events. [[RV-Daily-Tasks-Streak-Event]], [[RV-Lobby-1v1-Pads-Daily-Tasks]]
-- Contracts (long-term goals) worded by weapon type, slot or map, never one named weapon, so roll luck can't block them. [[RV-Contracts-Weapon-Map-Goals]]
+- Long-term goals (RIVALS calls them Contracts; our name TBD) worded by weapon type, slot or map, never one named weapon, so roll luck can't block them (open: Q20). [[RV-Contracts-Weapon-Map-Goals]]
 - A pass tooltip stating exactly what the next level needs (XP and matches played). [[RV-Season-Pass-Track]]
 - A collection screen to dress every weapon in the pool, never to pick one: set its skin and wrap, preview it side-on and in first person, and see lifetime stats per weapon. [[RV-Weapon-Loadout-Customize-Screen]]
-- Themed skin sets across the knife and several weapons, sold as bundles, since a skin shows only when its weapon is rolled; colourways of one model could fill the free track and account levels. [[RV-Shop-Skin-Bundles]], [[Skin-Refs-Valorant]], [[Skin-Refs-Apex-Legends]]
-- Draw the skin/wrap line by geometry: skins may change a weapon's shape, wraps only change its finish (universal wraps as flat colours with an "Equip to all" button). That keeps crates (wraps only) clear of look-changing skins. [[Skin-Refs-Apex-Legends]], [[Skin-Refs-Counter-Strike-2]], [[Skin-Refs-Rainbow-Six-Siege]]
-- Make knife skins the showpiece: the knife is in every round, and none of the 100 skin references is a knife. [[Skin-Refs-Call-of-Duty]], [[_Feel]]
+- Themed skin sets across the knife and several weapons, sold as bundles, since a gun or gadget skin shows only when its weapon is rolled (the knife's always shows); colourways of one model could cheaply supply account-level skins and the free track's one skin per season. [[RV-Shop-Skin-Bundles]], [[Skin-Refs-Valorant]], [[Skin-Refs-Apex-Legends]]
+- Draw the skin/wrap line by geometry: skins may change a weapon's shape, wraps only change its finish (universal wraps as flat colours, with one button to put a wrap on every weapon; Siege's says "Equip to all", ours in our own words). That keeps crates (wraps only) clear of look-changing skins. [[Skin-Refs-Apex-Legends]], [[Skin-Refs-Counter-Strike-2]], [[Skin-Refs-Rainbow-Six-Siege]]
+- Make knife skins the showpiece: the knife is in every round, and none of the 98 skin images shows a knife. [[Skin-Refs-Call-of-Duty]], [[_Feel]]
 
-Seen in RIVALS but already ruled out by Decided items: keys and gold tickets as extra currencies, weapon unlocks and per-weapon levels (with key purchases), and look-changing skins from random draws (COD Mobile). [[Teammate-References-Breakdown]]
+Seen in the references but already ruled out by Decided items: what look like extra currencies (RIVALS keys and gold tickets; coins are the one currency), and look-changing skins from random draws (COD Mobile; skins come from Robux, the season pass or account levels, not crates). Not decided: RIVALS-style weapon unlocks (weapons in your roll pool are an undecided paid edge, see above) and per-weapon levels (Q25). [[Teammate-References-Breakdown]]
 
 ## Game feel
 From the vision: flashy, smooth and fast, and it "needs to feel techie".
@@ -101,7 +101,7 @@ From the vision: flashy, smooth and fast, and it "needs to feel techie".
 - Suggestion: layered kill feedback (hit flash, damage number, "Eliminated" banner, XP lines). [[KT-Kill-Confirm-Hit-Feedback]]
 - Suggestion: compact arenas around one landmark, so players meet in seconds. [[KT-Rooftop-Arena-Central-Tower]]
 - Suggestion: the glass-and-chevron lobby runway [[KT-Lobby-Mode-Pads-Teleport]] and rooftop skyline arenas [[KT-Rooftop-Arena-Skyline-Edge]] as layout and mood references.
-- RIVALS (2026-11-30) is a layout and idea reference only; its bright, saturated look is not our style, and the Decided style above stands. [[Teammate-References-Breakdown]]
+- reading: RIVALS (2026-11-30) is a layout and idea reference, not a style reference; the Decided style (like the Knife Tools maps) stands unless the designer adds RIVALS to it. [[Teammate-References-Breakdown]]
 - Suggestion: catwalks over ground lanes and vaultable routes up to perches, with a counter for every perch (a flank, a broken sightline, cover below), so no rolled weapon owns the map and movement tech pays off; colour-coded cover as callouts. [[RV-Dockyard-Barn-Catwalk-Interior]], [[RV-Dockyard-Rooftop-Sniper-Overlook]], [[RV-Dockyard-Container-Yard]]
 - Suggestion: skins that read at viewmodel size: one dominant colour and one focal motif, small placed glow, the base outline kept. [[Skin-Refs-COD-Mobile]], [[Skin-Refs-Destiny-2]], [[_Feel]]
 - Suggestion: Auto Sprint and a mobile sprint button, so the Decided sprint is easy to hold through slides and vaults. [[KT-Settings-Controls]]
@@ -144,24 +144,25 @@ Answered 2026-11-29 and 2026-11-30 (rounds 1-5): see [[Decisions]].
 9. How many free rerolls is VIP's "more rerolls", and how do they work in free-for-all, where everyone rerolls every minute? a) 1 per team round and 1 per free-for-all minute roll b) More (how many, and per what in free-for-all?)
 10. Prices (can wait): rerolls in Robux and in coins, both VIP prices (full and restricted), and VIP's extra XP and coins.
 
-Questions 11-24 come from the 2026-11-30 references: [[Teammate-References-Breakdown]].
+Questions 11-25 come from the 2026-11-30 references: [[Teammate-References-Breakdown]].
 
 ### Weapons and gadgets
 11. Platforms: PC only, or mobile and console too? If mobile or console, do guns get aim assist, and is it on in ranked? [[KT-Settings-Controls]]
 12. Ammo: does each gun have a magazine with limited reserve ammo and reloads, or unlimited reserve? [[RV-Duel-HUD-Loadout-Hotbar]]
-13. Gadgets: single use per round, or a cooldown shown on the slot? [[RV-Duel-HUD-Loadout-Hotbar]]
+13. Gadgets: a) single use per round in team modes, and per life or per minute roll in free-for-all b) a cooldown shown on the slot in every mode c) something else? [[RV-Duel-HUD-Loadout-Hotbar]]
 14. Can the standard knife be thrown? [[KT-Settings-Controls]]
 
 ### Cosmetics
 15. Beyond skins, wraps, titles and banners, do we want any of these: charms (a small item on the weapon), finishers (a kill effect), stickers, arm or glove cosmetics, or tracers that match a skin? [[RV-Weapon-Loadout-Customize-Screen]], [[Skin-Refs-Call-of-Duty]], [[Skin-Refs-Counter-Strike-2]]
-16. Is a colourway of an existing skin (same model, new colours) a skin or a wrap? It matters because crates hold wraps only. Suggested line: skins may change shape, wraps only change the finish. [[Skin-Refs-Valorant]], [[Skin-Refs-Apex-Legends]]
+16. Is a colourway (same model, new colours) a skin or a wrap? A colourway of a reshaped skin keeps the new shape, so it stays a skin and can't be in crates (Decided). Open: colourways of paint-only skins. Suggested line: skins may change shape, wraps only change the finish. [[Skin-Refs-Valorant]], [[Skin-Refs-Apex-Legends]]
 17. Do gadgets get skins, and do skins and wraps cover attachments and magazines? [[RV-Shop-Skin-Bundles]], [[Skin-Refs-Rainbow-Six-Siege]]
 18. When a crate gives a wrap the player already owns: a) bank it to redeem for a future weapon's wrap (needs weapons added after launch, not decided) b) convert it to coins c) duplicates can't drop. The odds are shown before purchase either way (platform rule). [[RV-Backpack-Duplicate-Cosmetics]]
-19. How far may skins stray from our Knife Tools-like style (toy, comic, pastel looks), and how much glow or effect may they show in first person before they hide the target or the crosshair? [[Skin-Refs-Valorant]], [[Skin-Refs-COD-Mobile]]
+19. How far may skins stray from our Knife Tools-like style toward toy, comic or pastel looks, and how much glow or effect may they show in first person before they hide the target or the crosshair? Should heavy effects show only in menus and the loadout reveal? [[Skin-Refs-Valorant]], [[Skin-Refs-COD-Mobile]]
 
 ### Progression and lobby
-20. Contracts (long-term goals): a) by weapon type, slot or map b) by one named weapon, which depends on roll luck c) none. [[RV-Contracts-Weapon-Map-Goals]]
+20. Long-term goals (RIVALS calls them Contracts): a) by weapon type, slot or map b) by one named weapon, which depends on roll luck c) none. [[RV-Contracts-Weapon-Map-Goals]]
 21. Casual free-for-all never ends, so how does it count toward the pass's "matches played"? a) Time played b) XP only c) Something else. [[RV-Season-Pass-Track]]
-22. Ranked in the lobby: a) a ranked pad per mode b) one ranked lane with a mode pick c) the menu only. And does ranked unlock at an account level? [[KT-Lobby-Ranked-Runway-Quests]], [[RV-Lobby-Runway-Team-Pads]]
+22. Ranked in the lobby: a) a ranked pad per mode b) one ranked lane with a mode pick c) the menu only (this would narrow the decided "queue from lobby pads or a menu" for ranked). And does ranked unlock at an account level? [[KT-Lobby-Ranked-Runway-Quests]], [[RV-Lobby-Runway-Team-Pads]]
 23. Lobby extras: a join or watch button for friends' live duels, and a promo-code board? (Roblox's rules on rewarding likes are unchecked.) [[RV-Lobby-Weapons-Hall-Join-Duel]]
-24. Free random rewards, like a streak prize wheel or contract boxes: yes or no? Anything random bought with Robux, or with coins bought with Robux, must show its odds and be hidden from restricted players (Decided rule). [[RV-Daily-Tasks-Streak-Event]]
+24. Free random rewards, like a streak prize wheel or contract boxes: yes or no? Anything random bought with Robux, directly or indirectly, or with coins (which are sold for Robux) must show every outcome's odds before purchase, and restricted players need one of the rule's options: hide it, block the purchase, or offer a free earnable path or direct purchase (Decided platform rule; crates and rerolls are hidden). [[RV-Daily-Tasks-Streak-Event]]
+25. Do weapons get their own levels or mastery (RIVALS levels each weapon, with key purchases)? Decided so far: XP raises an account level. Related and still open: whether players can buy weapons into their roll pool ("No other paid edge" under Progression). [[RV-Weapon-Loadout-Customize-Screen]]
