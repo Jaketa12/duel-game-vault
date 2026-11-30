@@ -2,6 +2,13 @@
 
 Update at the end of every session. Newest entry on top.
 
+## 2026-11-30: Round 3 answers folded in
+- **Done:** round-3 answers are in [[Core]] (marked "(Decided)") with five new "(round 3)" entries at the top of [[Decisions]]. Earlier entries are marked where round 3 decided or replaced them. KT notes, [[_Feel]] and [[Knife-Tools-Breakdown]] are swept.
+- **Key decisions:** the designer wants some pay-to-win: paid rerolls (cheap, per reroll, a developer product) during a roll window before each round, in standard and ranked; VIP gets a free reroll; a reroll rerolls all slots. Each player rolls their own loadout. Slots are now a guaranteed knife slot plus primary, secondary and gadget/utility. Every weapon one-shots on a headshot. No match cap. 7 rank tiers. Coins are earned and sold for Robux. The pass advances with XP and matches played. Visual style follows the Knife Tools **map** references, built with our own models and assets, never their art or names.
+- **Platform rule:** coin-bought random items and VIP's free reroll likely fall under Roblox's paid random items rules. Restricted players get the reroll and crates hidden. Details are in [[Core]] under Progression.
+- **Open:** 12 questions at the bottom of [[Core]]. The big ones: whether the knife is rolled or standard (Q1), launch gadgets (Q2), the roll window length (Q3), and how often VIP's free reroll comes (Q5).
+- **State:** vision.md is unchanged. Nothing in [[Tasks]] yet. Core is still a DRAFT waiting on the teammate's references.
+
 ## 2026-11-30: Round 2 answers folded in
 - **Done:** the designer's answers to the 24 round-2 questions are in [[Core]] (marked "(Decided)"), with six new 2026-11-30 entries in [[Decisions]]. Round-1 entries are marked where round 2 decided or replaced them. KT notes, [[_Feel]] and [[Knife-Tools-Breakdown]] are swept to match.
 - **Key decisions:** three slots (primary, secondary, gadget/utility), each rolled before every round; a cheap paid reroll; 2-minute rounds, first to 5; team time-out goes to highest total health, then damage (kills not used); map vote once per match; lose ELO on a loss, one ELO per mode, probably 6-7 tiers; Robux crates hold wraps; skins come from Robux and the pass; universal wraps exist; clans get tags and a leaderboard.

@@ -32,11 +32,11 @@ From the vision: 1v1, 2v2, 3v3, 4v4, free-for-all and ranked.
 - Rolls and rerolls (Decided):
   - Each player rolls their own slots before every round.
   - A roll window before each round, in standard (casual) and ranked, lets players reroll. Length: Q3.
-  - Rerolls are paid per reroll (a repeatable developer product), in all modes, ranked included. Limit: Q4. Platform rule: see Progression.
+  - Rerolls are a cheap impulse buy, paid per reroll (a repeatable developer product), in all modes, ranked included. Limit: Q4. Platform rule: see Progression.
   - VIP (a game pass) gives a free reroll. How often: Q5.
   - A reroll rerolls all slots (the knife too: Q1).
 - The designer wants some pay-to-win ("in a way all games are like that") and chose paid rerolls in ranked. (Decided) The vision says the loadout "has to be fair".
-- Only headshots kill in one shot, and probably every weapon's headshot does. (Decided)
+- Only headshots kill in one shot, and every weapon's headshot does (the answer was "yes prob all"). (Decided)
 - Stats live in config modules. The server validates every hit. [[Decisions]]
 - Weapon feel notes: [[_Feel]].
 - Suggestion: one low, near-centre framing for every weapon, with a dot crosshair, big enough to show skins and wraps. [[KT-Knife-Viewmodel-Rooftop-Lane]], [[KT-Knife-Viewmodel-Rooftop-Duel]], [[KT-Knife-Viewmodel-4v4-Arena]]
@@ -59,7 +59,7 @@ Match length: a 5-4 team match is 9 rounds, up to about 18 minutes of round time
 Suggested flow, from the references:
 1. Map vote, once per match: three cards, about 5 seconds. [[KT-Pre-Match-Map-Vote]]
 2. Show the winning map for about 1 second. [[KT-Map-Vote-Result-Reveal]]
-3. Each round: reveal the rolled slots (knife, primary, secondary, gadget/utility) with a reroll button during the roll window, then a big 3-2-1 countdown with our win rule shown. [[KT-Round-Start-Countdown]]
+3. Each round: reveal the loadout (knife, primary, secondary, gadget/utility) with a reroll button during the roll window, then a big 3-2-1 countdown with our win rule shown. [[KT-Round-Start-Countdown]]
 4. Fight with one top bar (portraits, timer, score), one HP bar and team total health. [[KT-Duel-HUD-Timer-Scoreboard]], [[KT-4v4-Team-Bar-HUD]]
 5. Round banner with a one-line recap (who, how fast, what each side rolled), plus a time-out version. Kill feed with weapon icons. [[KT-Round-Won-Banner-Kill-Feed]]
 
@@ -78,9 +78,9 @@ Decided:
 - The season pass has a free track and a paid Robux track, advanced by XP and matches played. Both tracks have skins; the free track has only 1.
 - Clans give a tag, a social group and a clan leaderboard.
 
-- Platform rule (Roblox): anything random paid for with Robux, directly, indirectly or via Robux-bought currency, must show every outcome with numerical odds summing to 100% before purchase; rerolls count. Odds boosters must state their effect in numbers. If PolicyService:GetPolicyInfoForPlayerAsync returns ArePaidRandomItemsRestricted = true, use one of the policy's options (hide the feature, block the purchase, or offer a free earnable path or direct purchase). Covered here: the Robux crates, the paid reroll, anything random bought with coins (sold for Robux), and likely VIP's free reroll (VIP is bought with Robux). Restricted players get the reroll and crates hidden (Decided), so restricted VIP players lose the free reroll (Q6). https://create.roblox.com/docs/production/monetization/paid-random-items
+- Platform rule (Roblox): anything random paid for with Robux, directly, indirectly or via Robux-bought currency, must show every outcome with numerical odds summing to 100% before purchase; rerolls count. Odds boosters must state their effect in numbers before purchase, and the shown odds must update while one is active. If PolicyService:GetPolicyInfoForPlayerAsync returns ArePaidRandomItemsRestricted = true, use one of the policy's options (hide the feature, block the purchase, or offer a free earnable path or direct purchase). Covered here: the Robux crates, the paid reroll, anything random bought with coins (sold for Robux), and likely VIP's free reroll (VIP is bought with Robux). Restricted players get the reroll and crates hidden (Decided), so restricted VIP players lose the free reroll (Q6). https://create.roblox.com/docs/production/monetization/paid-random-items
 
-Recommendation (pending designer OK), for what else coins buy (Q10): cosmetics only, not weapons in your roll pool or better odds. Rerolls stay the paid edge (whether coins can buy them: Q7).
+Recommendation (pending designer OK), for what else coins buy (Q10): cosmetics, and rerolls only if Q7 says yes; not weapons in your roll pool or better odds. Rerolls stay the paid edge.
 
 Suggestions:
 - Daily quests (play, kills, wins) that pay coins. [[KT-Lobby-Quests-Currency]]
@@ -93,7 +93,7 @@ Suggestions:
 From the vision: flashy, smooth and fast, and it "needs to feel techie".
 - "Techie" means movement tech, not a visual look. (Decided)
 - Movement: slide, sprint and vault. (Decided) The designer's videos may add more.
-- Visual style: like the Knife Tools map references, built with our own models and assets, never their art or names. (Decided) [[KT-Rooftop-Arena-Central-Tower]], [[KT-Rooftop-Arena-Skyline-Edge]], [[KT-Rooftop-Covered-Interior-Room]], [[KT-Rooftop-Sightline-Raised-Platform]], [[KT-Blockout-Arena-Cover-Layout]]
+- Visual style: like the Knife Tools map references, built with our own models and assets, never their art or names. (Decided) [[KT-Rooftop-Arena-Central-Tower]], [[KT-Rooftop-Arena-Skyline-Edge]], [[KT-Rooftop-Covered-Interior-Room]], [[KT-Rooftop-Sightline-Raised-Platform]], [[KT-Blockout-Arena-Cover-Layout]] The designer may still add references from other games (round 2, see [[Decisions]]).
 - Suggestion: layered kill feedback (hit flash, damage number, "Eliminated" banner, XP lines). [[KT-Kill-Confirm-Hit-Feedback]]
 - Suggestion: compact arenas around one landmark, so players meet in seconds. [[KT-Rooftop-Arena-Central-Tower]]
 - Suggestion: the glass-and-chevron lobby runway [[KT-Lobby-Mode-Pads-Teleport]] and rooftop skyline arenas [[KT-Rooftop-Arena-Skyline-Edge]] as layout and mood references.

@@ -18,7 +18,7 @@ First-person at round start on the Skyscraper map: a big white "3" in the centre
 
 ## Fit with the vision
 - First to 6 points here; Decided: ours is first to 5 round wins, 2-minute max per round ([[Decisions]]).
-- A knife here; our loadout is randomized but fair ([[vision|Vision]]), each slot rolled before every round (Decided).
+- A knife here; our loadout is randomized but fair ([[vision|Vision]]), each player rolls their own slots before every round, with a guaranteed knife (Decided).
 - Short countdown into combat fits "fast"; flat white arms aren't flashy.
 
 ## Related

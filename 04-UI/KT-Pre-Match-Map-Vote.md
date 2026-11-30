@@ -14,7 +14,7 @@ A full-screen map vote at the start of a 1v1: three cards (Cargo, Skyscraper, Ja
 ## What we take
 - A 3-map vote with a short countdown (about 5 seconds), once per match.
 - No loadout here: Decided, the roll is revealed just before the fight and re-rolls every round ([[Decisions]]).
-- Animated cards instead of plain photo thumbnails (visual style follows the Knife Tools map references in 03-Maps, never their art or names; see [[Decisions]]).
+- Animated cards instead of plain photo thumbnails (visual style follows the Knife Tools map references in 03-Maps, built with our own models and assets, never their art or names; see [[Decisions]]).
 
 ## Fit with the vision
 - Fits "fast" ([[vision|Vision]]) only if it stays short. Decided: 2-minute rounds, first to 5 round wins.

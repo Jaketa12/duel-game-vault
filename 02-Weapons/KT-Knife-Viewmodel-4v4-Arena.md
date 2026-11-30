@@ -19,7 +19,7 @@ A first-person 4v4 on a red and blue grid-block "PROTOTYPE" arena with a long ra
 ## Fit with the vision
 - 4v4 fits the [[vision|Vision]]'s modes; the 0:55 timer fits our hard 2-minute round max (Decided, see [[Decisions]]).
 - The HP bar supports the most-total-team-health time-out rule.
-- Clash: knife-only vs our randomized but fair loadouts; the greybox look isn't flashy yet.
+- Clash: knife-only vs our randomized but fair loadouts; the greybox arena isn't a clash: visual style follows the Knife Tools map references (03-Maps), built with our own models and assets, never their art or names (see [[Decisions]]).
 
 ## Related
 - [[KT-4v4-Team-Bar-HUD]]: same team top bar

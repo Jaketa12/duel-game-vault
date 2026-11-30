@@ -20,7 +20,7 @@ Right after a kill, a popup under the crosshair shows the victim's avatar, "Elim
 ## Fit with the vision
 - Feeds the grind in the [[vision|Vision]]; ranks come from ELO/MMR, XP levels up an account level, and the season pass advances with XP and matches played (Decided).
 - Weak-roll bonuses could make randomized loadouts feel fair.
-- Plain white text isn't flashy; ours should glow and animate (visual style follows the Knife Tools map references, see [[Decisions]]).
+- Plain white text isn't flashy; ours should glow and animate (visual style follows the Knife Tools map references in 03-Maps, built with our own models and assets, never their art or names; see [[Decisions]]).
 
 ## Related
 - [[KT-Kill-Confirm-Hit-Feedback]]: other kill-confirm feel
