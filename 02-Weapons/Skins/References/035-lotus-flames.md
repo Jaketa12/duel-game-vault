@@ -13,4 +13,4 @@
 - **Source:** |Lvl 292| 7 Mythics With DLQ33 And Spectre-T-3 |12 Legendary Guns with AK117 Meltdown |4 Legendary Vehicle | 10CP|11 Times BR 5 Times MP Legendary | (search thumbnail)
 
 Tags: #skin #reference #codm
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-COD-Mobile#35. Lotus Flames|Skin-Refs-COD-Mobile #35]]

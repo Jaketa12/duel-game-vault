@@ -13,4 +13,4 @@
 - **Source:** File:Ace of Spades - Big Blind.jpg - Destinypedia, the Destiny wiki (search thumbnail)
 
 Tags: #skin #reference #destiny-2
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Destiny-2#96. Big Blind|Skin-Refs-Destiny-2 #96]]

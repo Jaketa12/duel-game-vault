@@ -13,4 +13,4 @@
 - **Source:** Valorant Phantom tier list: All skins ranked from best to worst (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#24. Radiant Crisis Phantom|Skin-Refs-Valorant #24]]

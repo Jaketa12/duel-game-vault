@@ -13,4 +13,4 @@
 - **Source:** Best Vandal Skins In Valorant - Fyuu (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#29. Arcane Vandal|Skin-Refs-Valorant #29]]

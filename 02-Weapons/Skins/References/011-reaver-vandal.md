@@ -13,4 +13,4 @@
 - **Source:** Popular Valorant Skins That Claim to Help with Aim | Dignitas (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#11. Reaver Vandal|Skin-Refs-Valorant #11]]

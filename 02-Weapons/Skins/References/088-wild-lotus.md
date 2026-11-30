@@ -13,4 +13,4 @@
 - **Source:** AK-47 | Wild Lotus - CSGOSKINS.GG (search thumbnail)
 
 Tags: #skin #reference #cs2
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Counter-Strike-2#88. Wild Lotus|Skin-Refs-Counter-Strike-2 #88]]

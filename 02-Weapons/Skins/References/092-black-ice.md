@@ -13,4 +13,4 @@
 - **Source:** The best Rainbow Six Siege skins | PC Gamer (search thumbnail)
 
 Tags: #skin #reference #rainbow-six-siege
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Rainbow-Six-Siege#92. Black Ice|Skin-Refs-Rainbow-Six-Siege #92]]

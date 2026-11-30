@@ -13,4 +13,4 @@
 - **Source:** Steam Community :: Guide :: CS2 NEW STICKER CRAFTS! (search thumbnail)
 
 Tags: #skin #reference #cs2
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Counter-Strike-2#87. Howl|Skin-Refs-Counter-Strike-2 #87]]

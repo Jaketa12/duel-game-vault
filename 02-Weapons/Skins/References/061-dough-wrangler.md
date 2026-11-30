@@ -13,4 +13,4 @@
 - **Source:** Model 1887 Guide in The Finals Stats, Skins, Pros & Cons (search thumbnail)
 
 Tags: #skin #reference #the-finals
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-The-Finals#61. Dough Wrangler|Skin-Refs-The-Finals #61]]

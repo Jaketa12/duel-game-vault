@@ -13,4 +13,4 @@
 - **Source:** 𝕏𝖎𝖆 (@praty75602) on X (search thumbnail)
 
 Tags: #skin #reference #codm
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-COD-Mobile#33. Rising Ashes|Skin-Refs-COD-Mobile #33]]

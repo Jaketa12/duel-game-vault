@@ -13,4 +13,4 @@
 - **Source:** Shopee Thailand | ซื้อขายผ่านมือถือ หรือออนไลน์ (search thumbnail)
 
 Tags: #skin #reference #the-finals
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-The-Finals#57. Type & Shoot|Skin-Refs-The-Finals #57]]

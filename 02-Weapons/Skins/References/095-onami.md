@@ -13,4 +13,4 @@
 - **Source:** Rainbow Six Siege players frustrated after the return of Onami and Aki No Tsuru skins in the in-game shop (search thumbnail)
 
 Tags: #skin #reference #rainbow-six-siege
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Rainbow-Six-Siege#95. Onami|Skin-Refs-Rainbow-Six-Siege #95]]

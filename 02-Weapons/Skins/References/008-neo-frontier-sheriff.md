@@ -13,4 +13,4 @@
 - **Source:** Top 5 Sheriff Skins in Valorant 2025 – blix.gg (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#8. Neo Frontier Sheriff|Skin-Refs-Valorant #8]]

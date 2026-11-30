@@ -13,4 +13,4 @@
 - **Source:** The 10 Best R-301 Skins of Apex Legends - GameRiv (search thumbnail)
 
 Tags: #skin #reference #apex-legends
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Apex-Legends#84. Golden Rampage|Skin-Refs-Apex-Legends #84]]

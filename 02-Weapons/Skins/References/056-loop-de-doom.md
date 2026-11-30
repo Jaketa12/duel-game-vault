@@ -13,4 +13,4 @@
 - **Source:** LOOP-DE-DOOM SET (15772) - THE FINALS Wiki (search thumbnail)
 
 Tags: #skin #reference #the-finals
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-The-Finals#56. Loop-de-Doom|Skin-Refs-The-Finals #56]]

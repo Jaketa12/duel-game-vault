@@ -13,4 +13,4 @@
 - **Source:** All You Need To Know About Skins in VALORANT - Player Assist | Game Guides & Walkthroughs (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#26. Ion Phantom|Skin-Refs-Valorant #26]]

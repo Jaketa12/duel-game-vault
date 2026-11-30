@@ -13,4 +13,4 @@
 - **Source:** Best Assault Rifle in COD Mobile Season 10 | Weapons Meta (search thumbnail)
 
 Tags: #skin #reference #codm
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-COD-Mobile#31. Ice Drake|Skin-Refs-COD-Mobile #31]]

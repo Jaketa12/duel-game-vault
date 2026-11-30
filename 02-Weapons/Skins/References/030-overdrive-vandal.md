@@ -13,4 +13,4 @@
 - **Source:** VALORANT Overdrive bundle: Skins, price, and release date (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#30. Overdrive Vandal|Skin-Refs-Valorant #30]]

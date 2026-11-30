@@ -1,6 +1,6 @@
 # Skin Design Guide
 
-How we design, build and ship weapon skins and wraps. Source of truth: [[vision|Vision]]. Patterns from the 100 references: [[Skins-Breakdown]]. Design: [[Core]]. Decisions: [[Decisions]]. Weapon feel: [[_Feel]].
+How we design, build and ship weapon skins and wraps. Source of truth: [[vision|Vision]]. Patterns from the 100 references: [[Skins-Breakdown]] (the per-game sort of the same list: [[Teammate-References-Breakdown]]). Design: [[Core]]. Decisions: [[Decisions]]. Weapon feel: [[_Feel]].
 
 Marks: "(Vision)" means the vision's own words, "(Decided)" means a designer answer in [[Decisions]], and "Recommendation (pending designer OK)" means Claude's pick, waiting for the designer. "Unconfirmed" means research couldn't confirm it.
 

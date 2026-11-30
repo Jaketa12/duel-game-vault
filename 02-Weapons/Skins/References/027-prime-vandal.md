@@ -13,4 +13,4 @@
 - **Source:** Give Back 2026 Bundle sets new charity record for VALORANT | VALORANT Esports News | THESPIKE.GG (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#27. Prime Vandal|Skin-Refs-Valorant #27]]

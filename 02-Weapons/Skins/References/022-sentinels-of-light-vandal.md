@@ -13,4 +13,4 @@
 - **Source:** ValorFeed | Valorant Sentinels of Light Bundle - Skins, Cost & More (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#22. Sentinels of Light Vandal|Skin-Refs-Valorant #22]]

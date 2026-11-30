@@ -13,4 +13,4 @@
 - **Source:** Selling - 10 cp draw Call of duty mobile account - EpicNPC (search thumbnail)
 
 Tags: #skin #reference #codm
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-COD-Mobile#36. Dual Kinetics|Skin-Refs-COD-Mobile #36]]

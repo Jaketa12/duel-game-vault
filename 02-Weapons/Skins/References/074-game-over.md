@@ -13,4 +13,4 @@
 - **Source:** Call of Duty: Warzone Meta CR-56 AMAX - wzranked (search thumbnail)
 
 Tags: #skin #reference #call-of-duty
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Call-of-Duty#74. Game Over|Skin-Refs-Call-of-Duty #74]]

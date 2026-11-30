@@ -13,4 +13,4 @@
 - **Source:** 10 Best Phantom skins in Valorant - ranking our favourites in 2024 - VideoGamer (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#14. Spectrum Phantom|Skin-Refs-Valorant #14]]

@@ -13,4 +13,4 @@
 - **Source:** Patient Zero - Destiny 2 DB (search thumbnail)
 
 Tags: #skin #reference #destiny-2
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Destiny-2#99. Patient Zero|Skin-Refs-Destiny-2 #99]]

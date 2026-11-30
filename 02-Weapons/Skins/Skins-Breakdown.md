@@ -9,6 +9,8 @@ The images are search-result thumbnails, so some show a store screen, a bundle, 
 
 These are references for ideas only. We never copy their designs or names.
 
+A second sort of the same list, made in parallel, groups the skins one note per game: [[Skin-Refs-Valorant]], [[Skin-Refs-COD-Mobile]], [[Skin-Refs-The-Finals]], [[Skin-Refs-Call-of-Duty]], [[Skin-Refs-Apex-Legends]], [[Skin-Refs-Counter-Strike-2]], [[Skin-Refs-Rainbow-Six-Siege]] and [[Skin-Refs-Destiny-2]]. Every note here links its entry there, and every entry there links back. Where the two sets read an image differently, see [[Teammate-References-Breakdown]].
+
 ## Most common themes
 Counted over the 91 notes whose image shows a theme. Left out: [[057-type-shoot]], [[058-auto-focus]], [[063-short-circuit]], [[066-sticky-situation]], [[068-projectors-cut]], [[069-mini-roulette]] and [[078-sin-ley]].
 

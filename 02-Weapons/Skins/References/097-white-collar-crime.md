@@ -13,4 +13,4 @@
 - **Source:** Witherhoard Exotic Grenade Launcher - Destiny 2 | Shacknews (search thumbnail)
 
 Tags: #skin #reference #destiny-2
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Destiny-2#97. White Collar Crime|Skin-Refs-Destiny-2 #97]]

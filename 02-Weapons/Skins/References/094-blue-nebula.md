@@ -13,4 +13,4 @@
 - **Source:** Lvl 50 smurf | Skull Rain Seasonal | Blue Nebula - EpicNPC (search thumbnail)
 
 Tags: #skin #reference #rainbow-six-siege
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Rainbow-Six-Siege#94. Blue Nebula|Skin-Refs-Rainbow-Six-Siege #94]]

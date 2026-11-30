@@ -13,4 +13,4 @@
 - **Source:** AFK Gaming | Gaming, Esports, Youth Culture (search thumbnail)
 
 Tags: #skin #reference #codm
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-COD-Mobile#49. Artifact|Skin-Refs-COD-Mobile #49]]

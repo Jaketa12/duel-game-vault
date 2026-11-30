@@ -13,4 +13,4 @@
 - **Source:** Brightmare Mastercraft bundle in Black Ops 6 and Warzone: Price, what's included, and is it worth buying? (search thumbnail)
 
 Tags: #skin #reference #call-of-duty
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Call-of-Duty#73. Dreadhorn|Skin-Refs-Call-of-Duty #73]]

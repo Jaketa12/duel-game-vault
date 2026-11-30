@@ -13,4 +13,4 @@
 - **Source:** EUROPE | Primordium Vandal | Unranked | Full Access | No Bans (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#10. Primordium Vandal|Skin-Refs-Valorant #10]]

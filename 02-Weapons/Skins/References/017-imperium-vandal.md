@@ -13,4 +13,4 @@
 - **Source:** Valorant Imperium skin collection: Release date, weapons, price, and more (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#17. Imperium Vandal|Skin-Refs-Valorant #17]]

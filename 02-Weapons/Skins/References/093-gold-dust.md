@@ -13,4 +13,4 @@
 - **Source:** Eldar (@EldarGBG) on X (search thumbnail)
 
 Tags: #skin #reference #rainbow-six-siege
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Rainbow-Six-Siege#93. Gold Dust|Skin-Refs-Rainbow-Six-Siege #93]]

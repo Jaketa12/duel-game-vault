@@ -13,4 +13,4 @@
 - **Source:** Pinterest (search thumbnail)
 
 Tags: #skin #reference #codm
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-COD-Mobile#43. Eclipse Phaser|Skin-Refs-COD-Mobile #43]]

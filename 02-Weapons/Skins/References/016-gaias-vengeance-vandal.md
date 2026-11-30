@@ -13,4 +13,4 @@
 - **Source:** Valorant Gaia's Vengeance skin bundle is infused with a dark, ancient power | ONE Esports (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#16. Gaia's Vengeance Vandal|Skin-Refs-Valorant #16]]

@@ -13,4 +13,4 @@
 - **Source:** 10 best Phantom skins in Valorant Episode 4 Act 2 Ranked (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#23. BlastX Phantom|Skin-Refs-Valorant #23]]

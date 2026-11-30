@@ -13,4 +13,4 @@
 - **Source:** Call of Duty: Mobile lanza en Latinoamérica el Reto: Conexión 10/14 (search thumbnail)
 
 Tags: #skin #reference #codm
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-COD-Mobile#42. Divine Smite|Skin-Refs-COD-Mobile #42]]

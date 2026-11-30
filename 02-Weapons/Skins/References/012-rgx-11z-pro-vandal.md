@@ -13,4 +13,4 @@
 - **Source:** 15 Best Vandal Skins in VALORANT - GameRiv (search thumbnail)
 
 Tags: #skin #reference #valorant
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-Valorant#12. RGX 11z Pro Vandal|Skin-Refs-Valorant #12]]

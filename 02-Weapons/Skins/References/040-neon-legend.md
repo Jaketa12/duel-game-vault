@@ -13,4 +13,4 @@
 - **Source:** COD Mobile (@RebelCODM_) on X (search thumbnail)
 
 Tags: #skin #reference #codm
-Related: [[Skins-Breakdown]], [[Skin-Design-Guide]]
+Related: [[Skins-Breakdown]], [[Skin-Design-Guide]], [[Skin-Refs-COD-Mobile#40. Neon Legend|Skin-Refs-COD-Mobile #40]]
