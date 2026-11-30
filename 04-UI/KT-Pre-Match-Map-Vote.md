@@ -13,13 +13,13 @@ A full-screen map vote at the start of a 1v1: three cards (Cargo, Skyscraper, Ja
 
 ## What we take
 - A 3-map vote with a short countdown (about 5 seconds), once per match.
-- No loadout here: Decided, the roll is revealed just before the fight and re-rolls every round ([[Decisions]]).
+- No loadout here: Decided, the roll is revealed just before the fight ([[Decisions]]).
 - Animated cards instead of plain photo thumbnails (visual style follows the Knife Tools map references in 03-Maps, built with our own models and assets, never their art or names; see [[Decisions]]).
 
 ## Fit with the vision
-- Fits "fast" ([[vision|Vision]]) only if it stays short. Decided: 2-minute rounds, first to 5 round wins (ranked free-for-all: 5 rounds; casual free-for-all is always running, with no rounds).
+- Fits "fast" ([[vision|Vision]]) only if it stays short. Decided: team modes play 2-minute rounds, first to 5 round wins; ranked free-for-all is one 5-minute round.
 - The loadout reveal builds the "anticipating and fun" side of randomized loadouts, just later.
-- Decided: one map vote per match, in all modes, ranked included (casual free-for-all: drop-in, see [[Core]]).
+- Decided: one map vote per match, ranked included; casual free-for-all's map changes every 30 minutes, no vote ([[Core]]).
 
 ## Related
 - [[KT-Map-Vote-Result-Reveal]]: the next screen

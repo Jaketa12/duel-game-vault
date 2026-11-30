@@ -18,7 +18,7 @@ A wide view across an arena of red and blue grid blocks: low walls, cover cubes,
 - Part of the style reference: our style follows the Knife Tools maps (03-Maps), built with our own models and assets, never their art or names (see [[Decisions]]).
 
 ## Fit with the vision
-- Small, cover-dense maps suit fast fights ([[vision|Vision]]) and 2-minute rounds (Decided, see [[Decisions]]).
+- Small, cover-dense maps suit fast fights ([[vision|Vision]]) and team modes' 2-minute rounds (Decided, see [[Decisions]]).
 - 1v1 up to 4v4 and FFA likely need size variants.
 - Guns and gadgets/utility are in the pool (Decided, see [[Decisions]]), so the open lane may need more cover to stay fair.
 

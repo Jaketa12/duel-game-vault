@@ -16,7 +16,7 @@ A first-person kill in what looks like a 1v1 rooftop duel. The enemy flashes red
 - Kill-feed entries with a weapon icon, so random loadouts read at a glance.
 
 ## Fit with the vision
-- Supports the flashy, fast feel in the [[vision|Vision]]; Decided: ranks come from ELO/MMR, gained on a win and lost on a loss ([[Decisions]]).
+- Supports the [[vision|Vision]]'s flashy, fast feel; Decided: ELO/MMR sets rank: win or loss in team modes, kills in ranked free-for-all ([[Decisions]]).
 - 999 hints at one-hit kills (unclear if real damage). Decided: only headshots can one-shot, and this kill was a headshot. Body hits must leave health meaningful, since our time-out rule uses most total team health.
 
 ## Related

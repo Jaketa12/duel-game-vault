@@ -18,7 +18,7 @@ The same match at 0:49, on a concrete walkway along the rooftop edge, with orang
 
 ## Fit with the vision
 - [[vision|Vision]]: smooth and fast. A clean, unblocked view helps.
-- One knife alone won't fit randomized loadouts; ours have a guaranteed knife slot with one standard knife for everyone (Decided, see [[Decisions]]) plus primary, secondary and gadget/utility, each rolled before every round.
+- One knife alone won't fit randomized loadouts; ours have a guaranteed knife slot with one standard knife for everyone (Decided, see [[Decisions]]) plus primary, secondary and gadget/utility, rolled each round (each minute in free-for-all).
 - This plain knife isn't flashy. Visual style follows the Knife Tools map references (03-Maps), built with our own models and assets, never their art or names (see [[Decisions]]).
 
 ## Related

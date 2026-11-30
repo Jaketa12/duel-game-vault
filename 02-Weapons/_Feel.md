@@ -1,6 +1,6 @@
 # Weapon feel
 
-How our weapons should feel. The vision names no weapons, only that there will be a lot. Decided (see [[Decisions]]): knives, guns and gadgets/utility are in the pool, about 10-15 at launch; a loadout has a guaranteed knife slot with one standard knife for everyone, plus primary, secondary and gadget/utility, each rolled before every round and revealed just before the fight; players can reroll those three slots during a 15-second roll window before each round, with unlimited paid rerolls in every mode, ranked included (the vision says the loadout "has to be fair"), VIP gets one free reroll per round, and rerolls can also be bought with coins, at a high price; every weapon kills with one headshot, and only headshots kill in one shot. "Techie" means movement tech (slide, sprint, vault), so every weapon must feel good while sliding, sprinting and vaulting. Visual style: follows the Knife Tools map references (03-Maps), built with our own models and assets, never their art or names. Numbers go in `src/shared/Weapons`; this note is the why.
+How our weapons should feel. The vision names no weapons, only that there will be a lot. Decided (see [[Decisions]]): knives, guns and gadgets/utility are in the pool, about 10-15 at launch: about 5 primaries, 4 secondaries and 4 gadgets, plus the standard knife; the launch gadgets are the Frag grenade, Smoke grenade, Flashbang and Impulse grenade, with a Med-stim to test later; a loadout has a guaranteed knife slot with one standard knife for everyone, plus primary, secondary and gadget/utility, each rolled before every round and revealed just before the fight; in free-for-all everyone's three rolled slots also reroll for free every minute, wanted or not; in team modes players can reroll those three slots during a 15-second roll window before each round, with unlimited paid rerolls in every mode, ranked included (the vision says the loadout "has to be fair"), all VIP get more rerolls (players in restricted countries get a cheaper VIP with none), and rerolls can also be bought with coins, at a high price; every weapon kills with one headshot, and only headshots kill in one shot. "Techie" means movement tech (slide, sprint, vault), so every weapon must feel good while sliding, sprinting and vaulting. Visual style: follows the Knife Tools map references (03-Maps), built with our own models and assets, never their art or names. Numbers go in `src/shared/Weapons`; this note is the why.
 
 ## Knife
 - The vision wants the whole game flashy, smooth, fast and techie; the knife should carry that.
@@ -11,7 +11,7 @@ How our weapons should feel. The vision names no weapons, only that there will b
 
 ## Gun
 - No reference shows a gun; Knife Tools is knife-only.
-- Guns are in the pool with knives and gadgets/utility (Decided, see [[Decisions]]), rolled before every round like everything else.
+- Guns are in the pool with knives and gadgets/utility (Decided, see [[Decisions]]), rolled before every round (every minute in free-for-all) like everything else.
 - Flashy, smooth and fast like the rest of the game (vision), and it must handle well while sliding, sprinting and vaulting.
 - Every gun kills with one headshot, and only headshots kill in one shot (Decided), so a body hit never kills outright and the total-health time-out stays meaningful.
 - Same low framing and dot crosshair as the knife, so going from knife to gun feels smooth: [[KT-Knife-Viewmodel-4v4-Arena]], [[KT-Knife-Viewmodel-Rooftop-Lane]].
@@ -21,6 +21,7 @@ How our weapons should feel. The vision names no weapons, only that there will b
 - Flashy, smooth, fast and techie. (vision)
 - The vision's time-out rule (most total team health wins) makes every hit count, so every hit should read, not just kills.
 - One viewmodel framing and a dot crosshair for every weapon: [[KT-Knife-Viewmodel-Rooftop-Lane]].
+- In free-for-all the loadout changes every minute, so a weapon swap has to read instantly.
 - Layered kill-confirm: red hit flash, damage number with weapon icon, "Eliminated" banner, itemised XP: [[KT-Kill-Confirm-Hit-Feedback]].
 - A sound cue per XP line; glow and animate it instead of plain white text: [[KT-Kill-Confirm-XP-Popup]].
 - Big coloured round-end banner; kill feed and recap show the rolled weapon: [[KT-Round-Won-Banner-Kill-Feed]].
@@ -29,6 +30,6 @@ How our weapons should feel. The vision names no weapons, only that there will b
 
 ## Open questions
 - How much gun recoil and camera kick before it stops feeling smooth? What should firing feel like?
-- Launch gadgets: Claude's list (frag, smoke, flashbang and impulse grenades, with a med-stim to test) is pending the designer's OK in [[Core]]. How should each one feel?
-- With the standard knife in its own slot, what can land in primary and what in secondary? Claude's split (about 5 primaries, 4 secondaries, 4 gadgets) is pending in [[Core]].
+- Launch gadgets are Decided (see [[Core]]): frag, smoke, flashbang and impulse grenades, with a med-stim to test later. How should each one feel?
+- With the standard knife in its own slot, what can land in primary and what in secondary? The split is Decided: about 5 primaries, 4 secondaries and 4 gadgets.
 - Movement is slide, sprint and vault (Decided); the designer's video references may add more and will set the feel.

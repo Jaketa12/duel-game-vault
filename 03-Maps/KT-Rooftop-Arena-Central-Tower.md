@@ -16,7 +16,7 @@ Mid-round, looking up at a tall tower on the rooftop: grey and beige walls, redd
 - Short distances so players meet within seconds.
 
 ## Fit with the vision
-- Supports 2-minute rounds (Decided, see [[Decisions]]) and the [[vision|Vision]]'s fast feel.
+- Supports team modes' 2-minute rounds (Decided, see [[Decisions]]) and the [[vision|Vision]]'s fast feel.
 - Part of the style reference: our style follows the Knife Tools maps (03-Maps), built with our own models and assets, never their art or names (see [[Decisions]]).
 - 3v3, 4v4 and FFA may need a bigger version.
 

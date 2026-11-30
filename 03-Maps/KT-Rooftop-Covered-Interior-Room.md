@@ -17,7 +17,7 @@ The same 1v1 match at 0:53, inside a covered beige concrete room on the rooftop 
 
 ## Fit with the vision
 - [[vision|Vision]]: randomized loadouts must be fair. Rooms plus lanes mean no weapon type owns the whole map.
-- Compact spaces suit 2-minute rounds (Decided).
+- Compact spaces suit team modes' 2-minute rounds (Decided).
 - Part of the style reference: our style follows the Knife Tools maps (03-Maps), built with our own models and assets, never their art or names (see [[Decisions]]).
 
 ## Related
