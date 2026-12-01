@@ -2,6 +2,27 @@
 
 Update at the end of every session. Newest entry on top.
 
+## 2026-12-01: Play-test fixes: slide steering, hand jitter, slide feel (cafinnell)
+- **Done** (branch `friend/movement`, PR #1, commit 2ba1554): fixes from the first play-test. All values and the reasons are in [[Movement]].
+  - **"Slide only turns left":** the steering code turned both ways the same (measured in Studio: D and A each turned 45°, and looking steered it). The cause was the lean. Every slide rolled the camera 6° and the arms 18° to the left, whichever way you steered, so a right turn still leaned left. They now lean into the turn you steer and stay level when sliding straight. Also, in a Studio play-test, holding Left Ctrl makes D Studio's Duplicate shortcut, so D never reaches the game: tap Ctrl or use C.
+  - **Hands jiggling on other players' screens:** the cause was conflicting animations, not animation priority, and not HipHeight (which isn't replicated). Roblox's run animation kept playing under the slide pose at 2.7× speed, and the pose only set the shoulders, so the elbows swung 5°–61°. The pose now drives every body joint, and joints it doesn't list go to rest.
+  - Slide about 30% shorter (Friction 16 → 23: about 1 s and 27 studs). Steering 70 → 100°/s, so the shorter slide can still turn about as far.
+  - Slide-jumps peak 18% above a normal jump (`SlideJump.HeightMultiplier`). Every jump also makes up the height the body is still lowered by; before, a slide-jump peaked lower than a normal jump. The server's rise check allows for it.
+  - Smoother motion: frame-rate-independent springs, eased pose blends for the arms and third-person poses, smooth bob curves, animation fade times in config.
+  - An adversarial review found three more problems, all fixed: arm sway bouncing back after fast flicks, jumps just after a slide peaking low, and the run animation showing through during a slide-into-vault.
+- **Tested (MCP play-test):**
+  - straight slide 27.2 studs; camera level
+  - D, A and looking each steer the right way, and the view leans with the turn (±5.4–6°)
+  - mid-slide elbows, wrists and ankles hold still (0.00° change per frame)
+  - normal jump 5.60, slide-jumps 6.62 and 6.86, a jump after a slide cancel 5.63
+  - the slide state reaches other clients in about 50 ms
+  - no guard strikes or script errors
+
+  Studio's window was in the background (15 render fps), which likely explains the spread in slide-jump height.
+- **Not covered:** the third-person pose from a real second player (the MCP can't run a 2-player test), and gamepad steering.
+- **Pending your pick:** how to make the first-person arms look real (options in the session's report: Blender-modelled mesh arms, AI-generated meshes in Studio, or rounded arms built from parts). Nothing built yet.
+- **Watch out for:** `ThirdPerson.PoseBlendSpeed` and `Viewmodel.StateBlend` were renamed to `PoseBlendTime` and `StateBlendTime` (seconds).
+
 ## 2026-11-30: Skins now change the whole weapon (Jaketa12)
 - **Decided:** a skin changes the whole model of a weapon or gadget and keeps its function. A wrap changes only the surface finish. The designer's example: in RIVALS the War Horn has an air horn skin (idea only, nothing copied). Entry in [[Decisions]]. Q26 in [[Core]] is gone, and the earlier "design clash" about one base mesh per weapon is settled by geometry.
 - **Done:**

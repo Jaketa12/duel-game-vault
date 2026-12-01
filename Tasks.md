@@ -7,6 +7,8 @@ Format: `- [ ] Task — @name — branch: name/feature`
 - [ ] Movement + prototype map, now on R15 with one blocky body — @cafinnell — branch: friend/movement — in review: https://github.com/Jaketa12/duel-game/pull/1 (map file still to save)
 
 ## Up next
+- [ ] Retest the play-test fixes (slide steering both ways, hands from a second player, shorter slide, slide-jump height, smoothness). The list is in [[Handoff]] (2026-12-01)
+- [ ] First-person arms that look like real arms: pick an option (Blender mesh, AI-generated mesh, or rounded parts), then build it
 - [ ] Save PrototypeMap to `assets/maps/prototype.rbxm` and commit it to friend/movement (right-click → Save to File)
 - [ ] Play-test the movement feel and tune `Config/Movement.luau` (list in [[Movement]] → What to try)
 - [ ] Mobile movement controls: thumbstick plus jump, sprint and slide buttons (the default touch controls are off)
@@ -15,5 +17,6 @@ Format: `- [ ] Task — @name — branch: name/feature`
 - [ ] Play-test R15 vault and mantle live, and look at the slide, vault and mantle poses from a second player (Studio → Test → 2 players)
 
 ## Done
+- [x] Play-test fixes: slide steers and leans both ways, no hand jitter on other players, slide 30% shorter, slide-jump 18% higher, smoother motion — @cafinnell — branch: friend/movement (commit 2ba1554)
 - [x] Sort the references inbox (17 screenshots, 100-skin list) into topic notes — @cafinnell — branch: main (vault repo)
 - [x] Link the two skin reference sets (Skin-Refs per game ↔ Skins/References per skin) and log where they disagree — @cafinnell — branch: main (vault repo)
