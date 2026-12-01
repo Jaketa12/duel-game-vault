@@ -6,7 +6,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 ## Doing
 - [ ] Movement + prototype map, now on R15 with one blocky body — @cafinnell — branch: friend/movement — in review: https://github.com/Jaketa12/duel-game/pull/1 (map file still to save)
 - [ ] 1v1 round system: two players in the arena, spawns, countdown, rounds to the match win, score UI, round reset, match end screen, leavers (placeholder kills until the knife) — @cafinnell — branch: friend/rounds — in review: https://github.com/Jaketa12/duel-game/pull/2 (stacked on PR 1; retarget to main once PR 1 is merged). How it works: [[Rounds]]
-- [ ] Knife combat: equip, swing, first- and third-person animation, server-checked hits, damage, sounds, hit marker, hit and kill effects, works while sliding and jumping, test dummy — @Jaketa12 — branch: jake/knife (stacked on friend/rounds)
+- [ ] Knife combat: equip, swing, first- and third-person animation, server-checked hits, damage, sounds, hit marker, hit and kill effects, works while sliding and jumping, test dummy, own knife slot and hotbar — @Jaketa12 — branch: jake/knife — plan approved: [[Knife-Plan]]. No code until PR 1, PR 2 and friend/arms are merged into main
 - [ ] First-person arms that look like real arms: Blender-modelled mesh arms (picked option A) and a hit animation on the punch, with a grip point and an animation hook the knife can use — @cafinnell — branch: friend/arms (stacked on friend/rounds)
 
 ## Up next

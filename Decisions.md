@@ -4,6 +4,27 @@ Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 "(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation. "→ decided 2026-11-30 (skins clarification)" means the designer's 2026-11-30 clarification of what a skin is settled the item.
 
+## 2026-12-01 — Knife slot, keys and plan
+- The knife is a separate, permanent slot with its own key, not one of the numbered gun slots. Keyboard: **Q** to start. Controller: **D-pad up** to start. The designer asked for a controller button without naming one, so D-pad up is Claude's pick. Both are set in the knife config (`src/shared/Weapons/Knife.luau`).
+- Gun slots 1, 2 and so on (keys 1 and 2: primary and secondary) are for guns and stay empty for now, ready for later.
+  - The knife key switches to the knife, and a gun slot key switches to that gun.
+  - reading: an empty gun slot does nothing, so until guns exist you always hold the knife. Needs confirming.
+- Every switch plays the equip animation and sound, then a short equip delay (`EquipTime`, in the config) before you can attack.
+- A small hotbar shows the gun slots and the separate knife slot with its key. It's simple for now; the real design comes from Figma later.
+- The server tracks what each player has out, and only allows knife hits while the knife is out and its equip delay has passed.
+- Guns plug in later without rewriting the knife or the loadout: each weapon registers with the loadout (a config, a client module and a server module). The gadget/utility slot (Decided) joins the hotbar the same way when gadgets exist.
+- **Knife plan answers** (Claude's recommendations, all accepted):
+  - Knife stats go in `src/shared/Weapons/Knife.luau`, following CLAUDE.md, rather than `src/shared/Config/Knife.lua`.
+  - A body hit does 35, so three body hits kill. A knife headshot kills in one hit, which confirms "every weapon kills with one headshot" for the knife.
+  - The standard knife can't be thrown, at least at launch. This answers [[Core]] Q14.
+  - No backstab.
+  - No right-click knife attack; right click stays free for guns.
+  - Swings are allowed in every movement state, vaulting and mantling included. They're blocked during a vault or mantle only if that looks broken with the new arms.
+  - The test dummy is a target dummy in the lobby, Studio only for now. Hits on it still go through `RoundService.canDamage`, which allows them only from players who aren't in a match.
+- The full plan is [[Knife-Plan]]. No knife code until PR #1, PR #2 and `friend/arms` are merged into `main`.
+- Why: the designer approved the knife plan, with the slot change.
+- Decided by: Jaketa12 (designer)
+
 ## 2026-12-01 — Queueing and 1v1 round rules (from the PR #2 review)
 - Nobody is queued automatically: not on joining a server, and not after a match unless they choose to requeue. This confirms answers 1 and 2 below (2026-11-29) and replaces the auto-queue built on `friend/rounds`.
 - After a match, each player chooses: requeue, or back to the lobby.

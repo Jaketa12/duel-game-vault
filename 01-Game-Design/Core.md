@@ -153,7 +153,7 @@ Questions 11-25 come from the 2026-11-30 references: [[Teammate-References-Break
 11. Platforms: PC only, or mobile and console too? If mobile or console, do guns get aim assist, and is it on in ranked? [[KT-Settings-Controls]]
 12. Ammo: does each gun have a magazine with limited reserve ammo and reloads, or unlimited reserve? [[RV-Duel-HUD-Loadout-Hotbar]]
 13. Gadgets: a) single use per round in team modes, and per life or per minute roll in free-for-all b) a cooldown shown on the slot in every mode c) something else? [[RV-Duel-HUD-Loadout-Hotbar]]
-14. Can the standard knife be thrown? [[KT-Settings-Controls]]
+14. Can the standard knife be thrown? [[KT-Settings-Controls]] → decided 2026-12-01: no, not at launch ([[Decisions]])
 
 ### Cosmetics
 15. Beyond skins, wraps, titles and banners, do we want any of these: charms (a small item on the weapon), finishers (a kill effect), stickers, arm or glove cosmetics, or tracers that match a skin? [[RV-Weapon-Loadout-Customize-Screen]], [[Skin-Refs-Call-of-Duty]], [[Skin-Refs-Counter-Strike-2]]
