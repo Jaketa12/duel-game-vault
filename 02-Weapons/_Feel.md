@@ -10,7 +10,7 @@ References: Knife Tools (KT-), RIVALS (RV-, our first gun references) and other 
 - Sits low, just right of centre, both arms in view, crosshair clear: [[KT-Knife-Viewmodel-Rooftop-Duel]].
 - Big enough to show its skin or wrap. A skin belongs to one weapon and everyone carries the knife every round, so knife skins are the most-seen cosmetic: [[KT-Knife-Viewmodel-Rooftop-Lane]].
 - Our own knife and arm models, not their ring-handle knife: [[KT-Knife-Viewmodel-4v4-Arena]], [[KT-Knife-Viewmodel-Rooftop-Duel]].
-- None of the 98 skin images shows a knife, so knife skins are ours to design. Suggestion: change the guard, handle or spine shape, and put one motif on the blade face the low framing shows: [[Skin-Refs-Valorant]], [[Skin-Refs-Call-of-Duty]], [[Skin-Refs-COD-Mobile]]. The [[Skin-Design-Guide]] instead keeps one knife mesh for every skin and uses effects such as a slash trail (Q26 in [[Core]]).
+- None of the 98 skin images shows a knife, so knife skins are ours to design. Suggestion: change the guard, handle or spine shape, and put one motif on the blade face the low framing shows: [[Skin-Refs-Valorant]], [[Skin-Refs-Call-of-Duty]], [[Skin-Refs-COD-Mobile]]. Decided 2026-11-30: a skin changes the whole model and a wrap only the finish, so a knife skin can be a whole new knife model that works the same ([[Decisions]]).
 - Suggestion: carry the knife in the lobby too, so its skin stays on show between matches: [[KT-Lobby-Ranked-Runway-Quests]].
 
 ## Gun

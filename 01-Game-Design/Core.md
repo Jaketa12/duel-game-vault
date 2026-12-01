@@ -71,7 +71,7 @@ Decided:
 - Casual pays XP and coins; ranked adds ELO/MMR. Casual free-for-all pays by placement (Q4). XP raises an account level, which gives skins, wraps, and titles or banners.
 - Coins, the one in-game currency, are earned in play and sold for Robux; they buy wraps and expensive rerolls. No other paid edge (weapons in your pool, better odds) is decided.
 - Skin crates are bought with Robux and contain wraps. Wraps also come from coins, for one weapon or universal.
-- Skins change one weapon's look and show when you roll it (the knife's, always). They come from Robux, the season pass or account levels, not crates.
+- Skins change the whole look of one weapon or gadget, its model and shape, and it works the same; wraps change only the finish. So the skin/wrap line is drawn by geometry, and the [[Skin-Design-Guide]]'s earlier 15 texture-only concepts are wraps. (The designer's example, an idea only: in RIVALS, the War Horn gadget has an air horn skin.) A skin shows when you roll its weapon (the knife's, always). Skins come from Robux, the season pass or account levels, not crates.
 - The season pass has a free and a paid Robux track, advanced by XP and matches played. Both have skins; the free track one per season, for a weapon we pick.
 - Clans give a tag, a social group and a clan leaderboard.
 - VIP (a game pass): more XP, more coins and more rerolls (rerolls: Q9; sizes and prices: Q10). Players in restricted countries get no rerolls, so their VIP is cheaper and still gives the extra XP and coins.
@@ -88,7 +88,7 @@ Suggestions from the 2026-11-30 references ([[Teammate-References-Breakdown]]):
 - A pass tooltip stating exactly what the next level needs (XP and matches played). [[RV-Season-Pass-Track]]
 - A collection screen to dress every weapon in the pool, never to pick one: set its skin and wrap, preview it side-on and in first person, and see lifetime stats per weapon. [[RV-Weapon-Loadout-Customize-Screen]]
 - Themed skin sets across the knife and several weapons, sold as bundles, since a gun or gadget skin shows only when its weapon is rolled (the knife's always shows); colourways of one model could cheaply supply account-level skins and the free track's one skin per season. [[RV-Shop-Skin-Bundles]], [[Skin-Refs-Valorant]], [[Skin-Refs-Apex-Legends]]
-- Draw the skin/wrap line by geometry: skins may change a weapon's shape, wraps only change its finish (universal wraps as flat colours, with one button to put a wrap on every weapon; Siege's says "Equip to all", ours in our own words). That keeps crates (wraps only) clear of look-changing skins. The [[Skin-Design-Guide]] recommends a different line, by effects on one shared base mesh (Q26). [[Skin-Refs-Apex-Legends]], [[Skin-Refs-Counter-Strike-2]], [[Skin-Refs-Rainbow-Six-Siege]]
+- Universal wraps as flat colours, with one button to put a wrap on every weapon (Siege's says "Equip to all", ours in our own words). The skin/wrap line itself is now Decided (above). [[Skin-Refs-Apex-Legends]], [[Skin-Refs-Counter-Strike-2]], [[Skin-Refs-Rainbow-Six-Siege]]
 - Jaketa12's [[Skin-Design-Guide]] (2026-11-30) has its own skin recommendations, all pending the designer: a five-tier ladder (Street, Tuned, Charged, Overclocked, Flagship), wraps as texture-only, an optional emissive mask for glow, per-weapon effect budgets for mobile, 15 original concepts, and 13 open questions of its own. Its patterns come from [[Skins-Breakdown]].
 - Make knife skins the showpiece: the knife is in every round, and none of the 98 skin images shows a knife. [[Skin-Refs-Call-of-Duty]], [[_Feel]]
 
@@ -123,7 +123,7 @@ The vision says "I'm not sure what I don't want". These cuts are the designer's 
 - No clan matches, and no look-changing skins in crates.
 
 ## Open questions
-Answered 2026-11-29 and 2026-11-30 (rounds 1-5): see [[Decisions]].
+Answered 2026-11-29 and 2026-11-30 (rounds 1-5, and the designer's skins clarification): see [[Decisions]].
 
 ### Free-for-all rolls and respawns
 1. Confirm the every-minute reroll covers both free-for-alls, not team modes (which keep the pre-round roll and 15-second window).
@@ -145,7 +145,7 @@ Answered 2026-11-29 and 2026-11-30 (rounds 1-5): see [[Decisions]].
 9. How many free rerolls is VIP's "more rerolls", and how do they work in free-for-all, where everyone rerolls every minute? a) 1 per team round and 1 per free-for-all minute roll b) More (how many, and per what in free-for-all?)
 10. Prices (can wait): rerolls in Robux and in coins, both VIP prices (full and restricted), and VIP's extra XP and coins.
 
-Questions 11-26 come from the 2026-11-30 references: [[Teammate-References-Breakdown]]. Q26 also draws on Jaketa12's [[Skin-Design-Guide]].
+Questions 11-25 come from the 2026-11-30 references: [[Teammate-References-Breakdown]].
 
 ### Weapons and gadgets
 11. Platforms: PC only, or mobile and console too? If mobile or console, do guns get aim assist, and is it on in ranked? [[KT-Settings-Controls]]
@@ -155,7 +155,7 @@ Questions 11-26 come from the 2026-11-30 references: [[Teammate-References-Break
 
 ### Cosmetics
 15. Beyond skins, wraps, titles and banners, do we want any of these: charms (a small item on the weapon), finishers (a kill effect), stickers, arm or glove cosmetics, or tracers that match a skin? [[RV-Weapon-Loadout-Customize-Screen]], [[Skin-Refs-Call-of-Duty]], [[Skin-Refs-Counter-Strike-2]]
-16. Is a colourway (same model, new colours) a skin or a wrap? A colourway of a reshaped skin keeps the new shape, so it stays a skin and can't be in crates (Decided). Open: colourways of paint-only skins. Suggested line: skins may change shape, wraps only change the finish (the [[Skin-Design-Guide]] draws it by effects instead, Q26, and asks how colour variants are sold, its Q12). [[Skin-Refs-Valorant]], [[Skin-Refs-Apex-Legends]]
+16. Is a colourway (same model, new colours) a skin or a wrap? A colourway of a skin keeps the skin's model, so it stays a skin and can't be in crates; a paint-only look is a wrap, since skins change the whole model and wraps only the finish (Decided). Open: how a skin's colourways are sold (the [[Skin-Design-Guide]] asks how colour variants are sold, its Q12). [[Skin-Refs-Valorant]], [[Skin-Refs-Apex-Legends]]
 17. Do gadgets get skins, and do skins and wraps cover attachments and magazines? [[RV-Shop-Skin-Bundles]], [[Skin-Refs-Rainbow-Six-Siege]]
 18. When a crate gives a wrap the player already owns: a) bank it to redeem for a future weapon's wrap (needs weapons added after launch, not decided) b) convert it to coins c) duplicates can't drop. The odds are shown before purchase either way (platform rule). [[RV-Backpack-Duplicate-Cosmetics]]
 19. How far may skins stray from our Knife Tools-like style toward toy, comic or pastel looks, and how much glow or effect may they show in first person before they hide the target or the crosshair? Should heavy effects show only in menus and the loadout reveal? [[Skin-Refs-Valorant]], [[Skin-Refs-COD-Mobile]]
@@ -167,4 +167,3 @@ Questions 11-26 come from the 2026-11-30 references: [[Teammate-References-Break
 23. Lobby extras: a join or watch button for friends' live duels, and a promo-code board? (Roblox's rules on rewarding likes are unchecked.) [[RV-Lobby-Weapons-Hall-Join-Duel]]
 24. Free random rewards, like a streak prize wheel or contract boxes: yes or no? Anything random bought with Robux, directly or indirectly, or with coins (which are sold for Robux) must show every outcome's odds before purchase, and restricted players need one of the rule's options: hide it, block the purchase, or offer a free earnable path or direct purchase (Decided platform rule; crates and rerolls are hidden). [[RV-Daily-Tasks-Streak-Event]]
 25. Do weapons get their own levels or mastery (RIVALS levels each weapon, with key purchases)? Decided so far: XP raises an account level. Related and still open: whether players can buy weapons into their roll pool ("No other paid edge" under Progression). [[RV-Weapon-Loadout-Customize-Screen]]
-26. Where is the line between a skin and a wrap? Two suggestions disagree: a) by shape: skins may reshape the weapon, wraps only change its finish ([[Teammate-References-Breakdown]]; the references' top tiers add modelled parts) b) by effects on one shared base mesh per weapon: every skin keeps the weapon's mesh and outline, wraps are textures that top out at static glow, and skins add Roblox-side effects plus, at the top tier, small parts inside the outline ([[Skin-Design-Guide]], its Q1 and Q5). b keeps every weapon instantly recognisable when loadouts change and fits one base model per gun; a allows bigger showpieces. Either way, crates hold wraps only (Decided).
