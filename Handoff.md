@@ -2,6 +2,22 @@
 
 Update at the end of every session. Newest entry on top.
 
+## 2026-11-30: Skins now change the whole weapon (Jaketa12)
+- **Decided:** a skin changes the whole model of a weapon or gadget and keeps its function. A wrap changes only the surface finish. The designer's example: in RIVALS the War Horn has an air horn skin (idea only, nothing copied). Entry in [[Decisions]]. Q26 in [[Core]] is gone, and the earlier "design clash" about one base mesh per weapon is settled by geometry.
+- **Done:**
+  - [[Skin-Design-Guide]] rewritten: 15 new whole-model skin concepts (3 knife, 4 gadgets, 8 guns by type until the weapon list exists). The old 15 texture-only concepts are kept as wraps W1–W15, with their effects taken out. The pipeline is split into wrap and skin pipelines, plus a per-weapon skin template. There are 21 open questions.
+  - New [[Skin-Concept-Prompts]]: one ChatGPT image prompt per new skin.
+  - Two critic passes (design, consistency), with fixes applied. Highlights:
+    - gadget type bands so each grenade stays readable
+    - muzzles flush, with no skin muzzle lights
+    - kill effects moved to the victim's feet
+    - machine pistol keeps its long magazine
+    - darker colours for daylight on three skins
+  - Updated to match: [[Core]], [[Skins-Breakdown]], [[_Feel]], [[Teammate-References-Breakdown]].
+  - Committed by the Obsidian auto-backups ee44fe4, aa2b9e0 and 08ea597.
+- **Pending the designer:** every rarity tier, the gadget type bands (guide Q20), core effects (Q21), and the rest of the guide's open questions.
+- **Open:** which skin to build first. Every gun skin waits on the weapon list and a base model per gun.
+
 ## 2026-11-30: Switched to R15 with one blocky body (cafinnell)
 - **Done** (branch `friend/movement`, PR #1): every player now spawns as R15 with Roblox's built-in blocky body and locked classic proportions, like RIVALS, so everyone has the same hitbox. Players keep their head, face, clothes and accessories. Decision in [[Decisions]]; how it works in [[Movement]] → Character body.
   - New `src/server/Characters/CharacterSpawner.luau` and `src/shared/Config/Avatar.luau`. Roblox's automatic spawning is off.
@@ -73,13 +89,13 @@ Update at the end of every session. Newest entry on top.
 - **Design guide:** [[Skin-Design-Guide]] has rules for our skins, a skins-vs-wraps mapping, 5 rarity tiers (Street, Tuned, Charged, Overclocked, Flagship), 15 original concepts with build method and Roblox-side effects, and the Blender Pipeline: procedural nodes on a shared base model per gun, baked to Color/Normal/Roughness/Metalness at 1024×1024, used as a SurfaceAppearance on the gun's MeshPart, with effects done in Roblox and textures in `assets/skins/<gun>/<skin-name>/` in the duel-game repo. The tiers, the mapping and an optional emissive map are pending the designer's OK.
 - **Reconciled with cafinnell's sort:** fixed the three notes their check flagged: 001 (gold teeth), 015 (solid blue magazine) and 068 (tan grip).
 - **Watch out for:** the Obsidian auto-backup pushed this work mid-run (5f21e5d and nearby commits), before the last review fixes. The vault repo is public, so the 98 downloaded images of other games' skins are public too; cafinnell's Skin-Refs notes deliberately keep web links instead.
-- **Open:** which concept to build first; Q26 in [[Core]] (one base mesh per weapon vs skins that reshape a weapon); the guide's own open questions.
+- **Open:** (superseded: Q26 is settled, see the 2026-11-30 whole-weapon skins entry) which concept to build first; Q26 in [[Core]] (one base mesh per weapon vs skins that reshape a weapon); the guide's own open questions.
 - **State:** vision.md is unchanged. Nothing added to [[Tasks]] by this session.
 
 ## 2026-11-30: Skin sets linked
 - **Done:** both skin sorts are kept and linked. Every entry in the 8 Skin-Refs notes links its per-skin note in 02-Weapons/Skins/References, and each of those 98 notes links back on its Related line. [[Skins-Breakdown]], [[Skin-Design-Guide]] and the Skin-Refs notes point at each other. All 926 links in the changed notes resolve.
 - **Disagreements:** every pair was compared and each clash checked against the downloaded image: 18 on 17 skins. 12 needed fixes in our notes, and they are done. 1 needs a fix only in Jaketa12's note: 001, teeth colour. Two of our 12 also need a fix in theirs, left for them to check: 015, magazine, and 068, grip. 5, on 4 skins, can't be settled from the image. The list is in [[Teammate-References-Breakdown]] under "Where the two skin sets disagree". The flagged-image count is now 24, matching the teammate's Image issues list.
-- **Design clash:** the [[Skin-Design-Guide]] keeps one base mesh per weapon, so its skins don't reshape a weapon, while our references suggestion draws the skin/wrap line by shape. Both are suggestions. New Q26 in [[Core]] asks the designer, and [[_Feel]] notes both.
+- **Design clash (settled 2026-11-30: skins change the whole model):** the [[Skin-Design-Guide]] keeps one base mesh per weapon, so its skins don't reshape a weapon, while our references suggestion draws the skin/wrap line by shape. Both are suggestions. New Q26 in [[Core]] asks the designer, and [[_Feel]] notes both.
 - **State:** no Decided item changed and vision.md is unchanged. The task is under Done in [[Tasks]].
 
 ## 2026-11-30: Teammate references sorted
