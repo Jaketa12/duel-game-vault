@@ -4,6 +4,20 @@ Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 "(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation. "→ decided 2026-11-30 (skins clarification)" means the designer's 2026-11-30 clarification of what a skin is settled the item.
 
+## 2026-12-01 — Queueing and 1v1 round rules (from the PR #2 review)
+- Nobody is queued automatically: not on joining a server, and not after a match unless they choose to requeue. This confirms answers 1 and 2 below (2026-11-29) and replaces the auto-queue built on `friend/rounds`.
+- After a match, each player chooses: requeue, or back to the lobby.
+- In the lobby, players queue by stepping onto a mode pad, or by going into global matchmaking with their party.
+  - reading: "global" means matchmaking across every server, not only the players in this one. Needs confirming.
+- Dying before the fight starts (prepare, roll or countdown) loses the round. Fighters are frozen and shielded then, so only a reset or a cheat can cause it.
+- A team forfeits automatically only when every player on it has left. While one is still there, the match goes on. In 1v1 the team is one fighter, so their leave is a forfeit win for the other player.
+  - reading: this replaces the rule built on `friend/rounds` that cancels the match when someone leaves before round 1's fight, so that leave is a forfeit too. Needs confirming.
+- Only time-out draws count toward DrawLimit (the drawn rounds in a row that end a match with no winner). A double knockout is still a draw that scores nobody, but it doesn't add to the run, and neither does a fighter failing to spawn. Whether DrawLimit = 3 stays is still open ([[Tasks]]).
+- 1v1 time-out: more health wins, and equal health is a draw. There is no damage-dealt tiebreak in 1v1, since damage dealt there always equals the health the other player lost. The team-mode rule for 2v2 to 4v4 (2026-11-30, round 2 answer 9) is unchanged.
+- Open: what happens when the server hasn't finished respawning a fighter on their arena spawn pad within 10 s at the start of a round. Today that fighter loses the round; Claude recommends replaying the round with no score. Not settled yet.
+- Why: designer's answers to the six round rules that Claude's PR #2 review found were not in [[Core]] or here.
+- Decided by: Jaketa12 (designer)
+
 ## 2026-12-01 — R15 with one blocky body for everyone: designer approved
 - The designer approved the 2026-11-30 switch to R15, with the same built-in blocky body for every player (entry below). It now has the designer's OK and replaces "the rig stays R6" for good.
 - Decided by: Jaketa12 (designer)
@@ -152,7 +166,7 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 - reading: the [[vision|Vision]]'s "A match should be max 2 to 3 minutes" is taken as the round length, and a match has no separate cap. Needs confirming. In team modes a 5-4 match is 9 rounds: up to 18 minutes of round time, plus votes, reveals and countdowns. Free-for-all with N players can run up to 4N+1 rounds before anyone reaches 5 wins, and drawn rounds that score nobody add more. Open: whether free-for-all needs its own target or a cap. (round 2, answer 7) → decided 2026-11-30 (round 3): no match cap, and free-for-all has no separate cap (reading: it keeps first to 5) → replaced 2026-11-30 (round 4): casual free-for-all is an always-running, drop-in free-for-all in each lobby, rewarded per placement; ranked free-for-all is 5 rounds (reading: exactly 5) → replaced 2026-11-30 (round 5): ranked free-for-all is one 5-minute round, with no rounds
 - Free-for-all: the last player alive wins; at time-out, the player who dealt the most damage wins. The designer didn't object to this reading, so it is confirmed. (round 2, answer 8) → replaced 2026-11-30 (round 4): applies to ranked free-for-all only → replaced 2026-11-30 (round 5): no longer applies; ranked free-for-all has no rounds
 - Free-for-all: a damage tie at time-out is a draw. (round 2, answer 8) → decided 2026-11-30 (round 3): a drawn free-for-all round scores nobody → replaced 2026-11-30 (round 4): applies to ranked free-for-all only → replaced 2026-11-30 (round 5): no longer applies; ranked free-for-all has no rounds
-- Team time-out: the team with the highest total health wins; if tied, damage dealt decides. Kills are not used. This replaces round 1's "kills or damage dealt" (answer 17). (round 2, answer 9)
+- Team time-out: the team with the highest total health wins; if tied, damage dealt decides. Kills are not used. This replaces round 1's "kills or damage dealt" (answer 17). (round 2, answer 9) → 2026-12-01: not in 1v1, where equal health is a draw
 - Open: a team time-out with equal total health and equal damage dealt has no rule yet. (round 2, answer 9) → decided 2026-11-30 (round 3): drawn round, nobody scores
 - Why: designer's answers to the Core.md open questions (round 2).
 - Decided by: Jaketa12 (designer)
@@ -231,8 +245,8 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 - Decided by: Jaketa12 (designer)
 
 ## 2026-11-29 — Modes and queue
-- Players queue from lobby pads and from a menu. (answer 1)
-- After a match the player picks: back to the lobby or requeue. (answer 2)
+- Players queue from lobby pads and from a menu. (answer 1) → 2026-12-01: confirmed; the menu is global matchmaking with your party, and nobody is queued automatically
+- After a match the player picks: back to the lobby or requeue. (answer 2) → 2026-12-01: confirmed; nobody is requeued without choosing
 - Ranked exists for every mode: 1v1, 2v2, 3v3, 4v4 and free-for-all. (answer 4)
 - Parties can queue in all team modes. Ranked team modes and free-for-all are open (open in [[Core]]). (answer 5) → decided 2026-11-30 (whether that includes ranked free-for-all still open) → decided 2026-11-30 (round 3): ranked free-for-all included
 - Map vote in all modes, ranked included. How often (once per match or every round) is open (open in [[Core]]). (answer 18) → decided 2026-11-30 → 2026-11-30 (round 4): casual free-for-all is drop-in; its map choice is open in [[Core]] → decided 2026-11-30 (round 5): casual free-for-all's map changes every 30 minutes (a timed rotation, not a vote)
