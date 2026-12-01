@@ -6,6 +6,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 ## Doing
 - [ ] Movement + prototype map, now on R15 with one blocky body — @cafinnell — branch: friend/movement — in review: https://github.com/Jaketa12/duel-game/pull/1 (map file still to save)
 - [ ] 1v1 round system: two players in the arena, spawns, countdown, rounds to the match win, score UI, round reset, match end screen, leavers (placeholder kills until the knife) — @cafinnell — branch: friend/rounds — in review: https://github.com/Jaketa12/duel-game/pull/2 (stacked on PR 1; retarget to main once PR 1 is merged). How it works: [[Rounds]]
+- [ ] Knife combat: equip, swing, first- and third-person animation, server-checked hits, damage, sounds, hit marker, hit and kill effects, works while sliding and jumping, test dummy — @Jaketa12 — branch: jake/knife (stacked on friend/rounds)
 
 ## Up next
 - [ ] Designer: confirm DrawLimit = 3 (three drawn rounds in a row end a 1v1 with no winner; new rule) and J / gamepad Y as the queue key. See [[Rounds]]
