@@ -26,6 +26,8 @@ Every number lives in `src/shared/Config/Movement.luau` (in game: `ReplicatedSto
 
 Mobile has no controls yet. The game switches off Roblox's default controls and reads the keys itself (`Config.Keys`), which also hides the default touch buttons.
 
+**Studio play-tests:** don't hold Left Ctrl through a slide. Ctrl+D is Studio's Duplicate shortcut, and Studio keeps keys bound to its shortcuts for itself during a play-test, so D never reaches the game and you can't steer right. Tap Ctrl, or use C. This doesn't happen in the Roblox Player.
+
 ## Character body
 Everyone spawns as R15 with Roblox's built-in blocky torso, arms and legs and classic proportions, so body hitboxes match: about 5.2 studs tall, HipHeight 2. Players keep their own head, face, skin colour, clothes and accessories. Because heads stay the player's own, head size can differ between players. Collision uses the inner box, and everyone gets Roblox's standard R15 animations (no animation packs). This is what RIVALS does.
 
@@ -52,7 +54,9 @@ Good to know:
 ## Mechanics
 
 ### Camera
-The camera is locked in first person. Your view bobs as you walk, faster and bigger the faster you go. It sways a little when you stand still (breathing). It rolls when you strafe and when you slide, and pitches down during a vault. It dips when you land from a big fall. FOV goes 80 → 88 when sprinting or flying fast, and → 92 when sliding.
+The camera is locked in first person. Your view bobs as you walk, faster and bigger the faster you go. It sways a little when you stand still (breathing). It rolls when you strafe, leans into the turn when you steer a slide (level when you slide straight), and pitches down during a vault. It dips when you land from a big fall. FOV goes 80 → 88 when sprinting or flying fast, and → 92 when sliding.
+
+All camera and arm motion runs on time and on springs solved exactly for each frame's length, so it looks the same at any frame rate. The bob follows a smooth curve, so steps don't jolt the view.
 
 | Value | Default | What it does |
 |---|---|---|
@@ -66,14 +70,14 @@ The camera is locked in first person. Your view bobs as you walk, faster and big
 | Camera.BobBlend | 10 | how fast bob fades in and out |
 | Camera.IdleSwayAmount / IdleSwayFrequency | 0.02 / 0.25 | breathing sway size and breaths per second |
 | Camera.StrafeTilt | 2.5 | roll degrees when strafing |
-| Camera.SlideTilt | 6 | roll degrees while sliding |
+| Camera.SlideTilt | 6 | degrees the view leans into a slide turn when steering fully |
 | Camera.VaultPitch | -4 | pitch degrees during a vault or mantle |
 | Camera.TiltSpringFrequency | 4 | how fast tilts settle |
 | Camera.LandDipPerSpeed / LandMinSpeed / LandDipMax | 0.012 / 20 / 0.9 | landing dip per fall speed, smallest fall that dips, biggest dip |
 | Camera.LandSpringFrequency / LandSpringDamping | 3.5 / 0.55 | how the dip springs back |
 
 ### Arms (first-person viewmodel)
-Two greybox arms sit in front of the camera. They are animated in code, so nothing needs uploading. They lag behind when you turn, bob with your steps, drop and pump while sprinting, roll during a slide, lift in the air, kick when you jump or land, and the left hand plants during a vault. When the knife and guns exist, they will be held by these arms.
+Two greybox arms sit in front of the camera. They are animated in code, so nothing needs uploading. They lag behind when you turn, bob with your steps, drop and pump while sprinting, drop and lean into the turn during a slide, lift in the air, kick when you jump or land, and the left hand plants during a vault. Each pose eases in and out over 0.2 s. When the knife and guns exist, they will be held by these arms.
 
 | Value | Default | What it does |
 |---|---|---|
@@ -82,11 +86,12 @@ Two greybox arms sit in front of the camera. They are animated in code, so nothi
 | Viewmodel.SwayAmount / SwayMax / SwaySpringFrequency | 0.035 / 0.12 / 5 | lag when turning |
 | Viewmodel.BobScale | 1.4 | arm bob compared with camera bob |
 | Viewmodel.SprintDrop / SprintTilt / SprintPump | 0.18 / 22 / 12 | sprint: lower, roll, swing per step |
-| Viewmodel.SlideTilt | 18 | roll while sliding |
+| Viewmodel.SlideTilt | 18 | degrees the arms lean into a slide turn when steering fully |
+| Viewmodel.SlideDrop | 0.1 | arms lower while sliding |
 | Viewmodel.AirLift | 0.08 | rise in the air |
 | Viewmodel.JumpKick / LandKickPerSpeed / KickSpringFrequency | 0.9 / 0.025 / 4 | jump and landing kick |
 | Viewmodel.VaultReach | 0.55 | how far the left hand reaches on a vault |
-| Viewmodel.StateBlend | 12 | how fast arm poses blend |
+| Viewmodel.StateBlendTime | 0.2 | seconds the arms take to ease from one pose to the next |
 
 ### Walk
 | Value | Default | What it does |
@@ -125,18 +130,19 @@ Light. In the air you can steer your momentum, but slowly. Holding against it br
 | Air.TurnRate | 160 | degrees per second you can turn your momentum |
 
 ### Slide
-Press C while sprinting (you must be going at least 21). You burst to 38, then slow down on flat ground. Going downhill speeds you up, to a cap of 50. Going uphill slows you faster. You can steer a little. The slide ends when you drop below 14, or when you press C again. Your body (hitbox and camera) drops by 1.4 studs, so you can slide under low gaps. A bigger drop would sink the slide pose's legs into the floor. If something is above you when the slide ends, you keep crawling until there is room to stand. Pressing C up to 0.2 s before you land starts a slide on landing.
+Press C while sprinting (you must be going at least 21). You burst to 38, then slow down on flat ground: a flat slide lasts about 1 s and covers about 27 studs. Going downhill speeds you up, to a cap of 50. Going uphill slows you faster. Steer by looking while you hold W, or with the keys you hold (W+D bends the slide 45° right, D alone 90°). The slide turns towards where you steer at up to 100° a second, the same both ways, and the view and arms lean into the turn. Let go of the keys to slide straight while you look around. The slide ends when you drop below 14, or when you press C again. Your body (hitbox and camera) drops by 1.4 studs, so you can slide under low gaps. A bigger drop would sink the slide pose's legs into the floor. If something is above you when the slide ends, you keep crawling until there is room to stand. Pressing C up to 0.2 s before you land starts a slide on landing.
 
 | Value | Default | What it does |
 |---|---|---|
 | Slide.MinEntrySpeed | 21 | must be this fast to start a slide (sprinting is, walking isn't) |
 | Slide.StartSpeed | 38 | a slide starts at this speed, or your own speed if higher |
 | Slide.MaxSpeed | 50 | cap, including speed gained downhill |
-| Slide.Friction | 16 | speed lost per second on flat ground |
+| Slide.Friction | 23 | speed lost per second on flat ground (was 16: about 1.5 s and 40 studs, now about 1 s and 27) |
 | Slide.SlopeAcceleration | 70 | speed gained per second straight down a slope, times sin(slope angle) |
 | Slide.ExitSpeed | 14 | the slide ends below this |
 | Slide.CrawlSpeed | 10 | speed while stuck low under something |
-| Slide.SteerRate | 70 | degrees per second you can turn |
+| Slide.SteerRate | 100 | degrees per second the slide turns towards where you steer (was 70; raised so the shorter slide can still turn about as far, ~105°) |
+| Slide.SteerFullAt | 30 | steering this many degrees away from the slide counts as full steering, for the camera and arm lean |
 | Slide.Cooldown | 0.6 | seconds before the next slide |
 | Slide.InputBuffer | 0.2 | a slide pressed this long before landing starts on landing |
 | Slide.LowerBy | 1.4 | how far the body drops |
@@ -144,12 +150,13 @@ Press C while sprinting (you must be going at least 21). You burst to 38, then s
 | Body.StandHeight / Width / StepAllowance | 5.3 / 1.8 / 1 | the room needed to stand up, checked before a slide ends and where a vault lands |
 
 ### Slide-jump
-Jump during a slide and you keep the slide's speed (up to 42) in the air. Light air control and drag then slowly bring you back to run speed. Landing slows you down smoothly. Slide → jump → land → slide again is the fastest way to move, and the 0.6 s slide cooldown keeps it in check.
+Jump during a slide and you keep the slide's speed (up to 42) in the air, and go higher than a normal jump: the top of a slide-jump is 18% above a normal jump's. The jump also makes up the 1.4 studs the slide lowered you, which before this change made a slide-jump peak lower than a normal one. Light air control and drag then slowly bring you back to run speed. Landing slows you down smoothly. Slide → jump → land → slide again is the fastest way to move, and the 0.6 s slide cooldown keeps it in check.
 
 | Value | Default | What it does |
 |---|---|---|
 | SlideJump.SpeedCarry | 1 | fraction of slide speed kept when you jump |
 | SlideJump.MaxCarrySpeed | 42 | cap on the carried speed |
+| SlideJump.HeightMultiplier | 1.18 | a slide-jump peaks this many times as high as a normal jump |
 
 ### Vault and mantle
 Run at cover and press Space while moving forward:
@@ -181,9 +188,12 @@ Anything under 1.25 studs you just walk or jump over. A vault needs ground withi
 ### Third-person poses (what other players see)
 Roblox's standard R15 animations still play idle, walk, run, jump and fall. While sliding, vaulting or mantling, code bends each character's joints into a pose: leaning back with a leg out for the slide, a side vault with one hand planted, and both arms up for the mantle. Each player's client reports its state to the server, which puts it on their character so everyone's clients can pose it. This is only cosmetic; the server never trusts it.
 
+While a pose is on, it drives the whole body. Body joints the pose doesn't list go to their rest pose, because Roblox's run animation keeps playing underneath a slide (sped up to the slide's speed). Before this, it showed through the elbows and hands, which flapped on other players' screens. Poses ease in and out (smoothstep), and Roblox animating far-away characters less often doesn't make them jitter.
+
 | Value | Default | What it does |
 |---|---|---|
-| ThirdPerson.PoseBlendSpeed | 14 | how fast characters blend in and out of a pose |
+| ThirdPerson.PoseBlendTime | 0.15 | seconds characters take to ease into and out of a pose |
+| ThirdPerson.TrackFadeIn / TrackFadeOut | 0.15 / 0.2 | fade times for uploaded slide, vault and mantle animations (a vault fades in faster, as it's short) |
 | Animations.Slide / Vault / Mantle | "" | optional uploaded animation ids; empty uses the code pose |
 
 To swap a code pose for a keyframed animation later:
@@ -207,6 +217,7 @@ A panel in the top-left shows:
 - whether you're on the ground
 - WalkSpeed
 - the slide cooldown
+- how hard you're steering a slide (-1 full left to +1 full right)
 - the sprint mode
 - how many times the server corrected you, and why
 
@@ -215,7 +226,7 @@ Each client moves its own character, so the server checks the result. It never t
 - **speed:** moving faster over the last 0.5 s than the fastest legit move (50, the slide cap), with extra allowed while going downhill
 - **sustained:** averaging more than 34 over 3 s (a chain of slides and slide-jumps can't)
 - **flying:** in the air without falling for more than 1 s
-- **rising:** more than a jump plus a climb above the last ground
+- **rising:** more than a jump (the higher slide-jump counts) plus a climb above the last ground
 
 Every limit is ×1.3 for lag. Three strikes within 4 s puts you back where you last were fine, and your F3 HUD shows why. When the server moves a living character (an impulse grenade, a round reset), it must call `MovementGuard.exempt(player, seconds)` first, or that will be flagged. Respawns are fine: every new character gets 2 s with no checks. Teleporting yourself from the command bar during a play-test gets you put back too, which is how you can tell the check works.
 
@@ -251,8 +262,8 @@ The map isn't synced by Rojo. Save it to the repo at `assets/maps/prototype.rbxm
 ## What to try (judging the feel)
 Press F3 to watch speed and state while you test.
 1. **SpeedPad (west):** walk, then sprint along the 10-stud lines. Does 18 feel too slow, and 26 fast enough? Is the FOV kick and arm pump too much?
-2. **Slide:** sprint, then press C. A flat slide lasts about 1.5 s and covers about 40 studs. Steer it. Press C again to stop early. Too long or too short? (Slide.Friction, Slide.StartSpeed)
-3. **Slide-jump:** slide, then press Space. Land and slide again right away; chaining these is the fastest way to move. Does it feel techie, or too strong? (SlideJump, Air.Drag)
+2. **Slide:** sprint, then press C. A flat slide lasts about 1 s and covers about 27 studs. Steer it both ways: hold W and look, or hold A or D. The view and arms should lean into the turn. Press C again to stop early. Too long or too short? Too much or too little steering? (Slide.Friction, Slide.StartSpeed, Slide.SteerRate)
+3. **Slide-jump:** slide, then press Space. It should go a bit higher than a normal jump. Land and slide again right away; chaining these is the fastest way to move. Does it feel techie, or too strong? (SlideJump, Air.Drag)
 4. **Ramps (north):** slide down the 15°, 30° and 45° ramps and feel the speed build. Try walking up the 60° ramp (you can't).
 5. **JumpVaultCourse (east):**
    - Run at the walls and press Space. 2 to 4.5 vault; 5 and 6 do nothing.
@@ -274,7 +285,8 @@ Press F3 to watch speed and state while you test.
 | `src/shared/Movement/Ledge.luau` | finds vaultable cover and climbable ledges |
 | `src/shared/Movement/Rig.luau` | R6 and R15 body measurements |
 | `src/shared/Movement/Remotes.luau` | the two RemoteEvents |
-| `src/shared/Util/Spring.luau` | the spring used by the camera and arms |
+| `src/shared/Util/Spring.luau` | the spring used by the camera and arms (solved exactly, so frame-rate independent) |
+| `src/shared/Util/Blend.luau` | eased 0-to-1 blends for arm and third-person poses |
 | `src/client/Movement/MovementController.luau` | input, states, slide, jump, air control, vault and mantle |
 | `src/client/Movement/CameraController.luau` | first-person camera, bob, tilt and FOV |
 | `src/client/Movement/Viewmodel.luau` | first-person arms |
