@@ -5,6 +5,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
 - [ ] Movement + prototype map, now on R15 with one blocky body — @cafinnell — branch: friend/movement — in review: https://github.com/Jaketa12/duel-game/pull/1 (map file still to save)
+- [ ] 1v1 round system: two players in the arena, spawns, countdown, rounds to the match win, score UI, round reset, match end screen, leavers (placeholder kills until the knife) — @cafinnell — branch: friend/rounds — planning
 
 ## Up next
 - [ ] Retest the play-test fixes (slide steering both ways, hands from a second player, shorter slide, slide-jump height, smoothness). The list is in [[Handoff]] (2026-12-01)
