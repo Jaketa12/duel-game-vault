@@ -14,7 +14,7 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
   - reading: this replaces the rule built on `friend/rounds` that cancels the match when someone leaves before round 1's fight, so that leave is a forfeit too. Needs confirming.
 - Only time-out draws count toward DrawLimit (the drawn rounds in a row that end a match with no winner). A double knockout is still a draw that scores nobody, but it doesn't add to the run, and neither does a fighter failing to spawn. Whether DrawLimit = 3 stays is still open ([[Tasks]]).
 - 1v1 time-out: more health wins, and equal health is a draw. There is no damage-dealt tiebreak in 1v1, since damage dealt there always equals the health the other player lost. The team-mode rule for 2v2 to 4v4 (2026-11-30, round 2 answer 9) is unchanged.
-- Open: what happens when the server hasn't finished respawning a fighter on their arena spawn pad within 10 s at the start of a round. Today that fighter loses the round; Claude recommends replaying the round with no score. Not settled yet.
+- If the server hasn't finished respawning a fighter on their arena spawn pad within 10 s at the start of a round (`PrepareTimeout`), that fighter loses the round, as built on `friend/rounds`. Claude had recommended replaying the round with no score instead.
 - Why: designer's answers to the six round rules that Claude's PR #2 review found were not in [[Core]] or here.
 - Decided by: Jaketa12 (designer)
 
