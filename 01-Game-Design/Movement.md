@@ -27,7 +27,7 @@ Every number lives in `src/shared/Config/Movement.luau` (in game: `ReplicatedSto
 Mobile has no controls yet. The game switches off Roblox's default controls and reads the keys itself (`Config.Keys`), which also hides the default touch buttons.
 
 ## Character body
-Everyone spawns as R15 with Roblox's built-in blocky body and classic proportions, so every player has the same hitbox: about 5.2 studs tall, HipHeight 2. Players keep their own head, face, skin colour, clothes and accessories. Collision uses the inner box, and everyone gets Roblox's standard R15 animations (no animation packs). This is what RIVALS does.
+Everyone spawns as R15 with Roblox's built-in blocky torso, arms and legs and classic proportions, so body hitboxes match: about 5.2 studs tall, HipHeight 2. Players keep their own head, face, skin colour, clothes and accessories. Because heads stay the player's own, head size can differ between players. Collision uses the inner box, and everyone gets Roblox's standard R15 animations (no animation packs). This is what RIVALS does.
 
 How it works (`src/server/Characters/CharacterSpawner.luau`):
 1. `Player:LoadCharacterWithAvatarRulesAsync` spawns the player's own avatar as R15 with the scales fixed, the inner-box collision and the standard animations. It gives R15 even though the place's Avatar Settings say R6.
@@ -37,7 +37,7 @@ Roblox's automatic spawning is off. The spawner spawns players when they join an
 
 | Value (`Config/Avatar.luau`) | Default | What it does |
 |---|---|---|
-| BodyParts.Torso / LeftArm / RightArm / LeftLeg / RightLeg | 0 | body part ids everyone gets; 0 is Roblox's built-in blocky part. Add `Head = 0` to give everyone the same head too |
+| BodyParts.Torso / LeftArm / RightArm / LeftLeg / RightLeg | 0 | body part ids everyone gets; 0 is Roblox's built-in blocky part. Add `Head = 0` to give everyone the same blocky head too (players then lose their own head) |
 | Scales.Height / Width / Depth / Head | 1 | body scales, the same for everyone |
 | Scales.BodyType / Proportion | 0 | 0 is the classic blocky shape |
 
@@ -46,7 +46,8 @@ Good to know:
 - **RIVALS** uses "Classic Blocky" parts made by a UGC creator. They are off sale, and RIVALS' torso is now blocked, so we use Roblox's built-in parts (id 0), which can't be taken down.
 - **Joints:** in this place R15 bodies are joined by AnimationConstraints (Roblox's avatar joint upgrade), not Motor6Ds. Code that bends joints must handle both, as `CharacterPoser` does.
 - **Spawn flash:** for a split second after spawning, other players can see your own avatar's body before it is swapped. This only shows for players whose avatar has a non-blocky body.
-- **Hit detection (later):** weapons should ignore accessories (hats, hair) so they don't make anyone's hitbox bigger.
+- **Hit detection (later):** weapons should ignore accessories (hats, hair), which raycasts hit by default, so they don't make anyone's hitbox bigger. A headshot is a one-shot kill, so headshot checks should use a fixed-size head hitbox (for example an invisible 1.2-stud box welded to the head) rather than the player's own head, or set `Head = 0`.
+- **Auto-spawn off:** `default.project.json` sets `Players.CharacterAutoLoads` to false, so Roblox never spawns anyone itself, not even in a Studio play-test before the scripts start.
 
 ## Mechanics
 
