@@ -150,7 +150,7 @@ Press C while sprinting (you must be going at least 21). You burst to 38, then s
 | Body.StandHeight / Width / StepAllowance | 5.3 / 1.8 / 1 | the room needed to stand up, checked before a slide ends and where a vault lands |
 
 ### Slide-jump
-Jump during a slide and you keep the slide's speed (up to 42) in the air, and go higher than a normal jump: the top of a slide-jump is 18% above a normal jump's. The jump also makes up the 1.4 studs the slide lowered you, which before this change made a slide-jump peak lower than a normal one. Light air control and drag then slowly bring you back to run speed. Landing slows you down smoothly. Slide → jump → land → slide again is the fastest way to move, and the 0.6 s slide cooldown keeps it in check.
+Jump during a slide and you keep the slide's speed (up to 42) in the air, and go higher than a normal jump: the top of a slide-jump is 18% above a normal jump's. Every jump also makes up the height your body is still lowered by: the 1.4 studs in a slide, and whatever is left while you rise back after one. Before this, a slide-jump peaked lower than a normal jump. Light air control and drag then slowly bring you back to run speed. Landing slows you down smoothly. Slide → jump → land → slide again is the fastest way to move, and the 0.6 s slide cooldown keeps it in check.
 
 | Value | Default | What it does |
 |---|---|---|
