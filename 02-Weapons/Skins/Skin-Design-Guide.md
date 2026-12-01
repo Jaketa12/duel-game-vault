@@ -83,17 +83,29 @@ Contents: [[#1. Rules for our skins and wraps|1. Rules]] · [[#2. Skins vs wraps
     - The same timings: equip, fire, reload, throw, fuse and cooldown.
     - No gameplay edge (rule 8).
 14. **Reads instantly as its weapon type.** Random loadouts, the every-minute reroll in casual free-for-all and the kill feed all depend on it (rule 3). A skin keeps:
-    - the weapon's size envelope. Recommendation (pending designer OK): within about 10% of the base weapon's bounding box on every axis, in first person and on the third-person model;
-    - where the muzzle points: a clear forward opening at the base muzzle position;
-    - a magazine or reload point wherever the base weapon has one (a battery, a plug, an eyepiece case);
+    - the weapon's size envelope. Recommendation (pending designer OK): within about 10% of the base weapon's bounding box on every axis, in first person and on the third-person model. On thin axes (a blade's thickness, a pistol's width), a round or bulky object is flattened to fit, and a mock-up checks that it still reads (Q8);
+    - where the muzzle points: a clear forward opening at the base muzzle position. No skin geometry extends in front of the base muzzle plane. The Muzzle attachment sits flush with the skin's front-most face, never recessed inside a ring, grille, cup or guard, so the muzzle flash shows from the side as well as on the base gun (rule 8);
+    - a magazine or reload point wherever the base weapon has one (a battery, a plug, an eyepiece case), at the base magazine's length and position, so a long magazine still sticks out below the grip. Any stock, foregrip or support grip the base has stays too;
     - the grip where the hand holds it, at the base grip angle;
     - for a scoped weapon, a scope-like part where the base scope is;
-    - for a gadget, a hand-sized throwable with a pin or ring for the throw animation to pull.
+    - for a non-scoped gun, a front post and a rear notch (or the base reticle) at the base sight positions, with nothing taller in the sight line. Whether guns aim down sights is still open ([[_Feel]]), and this bullet applies if they do;
+    - for a gadget, a hand-sized throwable with a pin and a ring for the throw animation to pull (the base pin-pull pose hooks a finger through a ring), plus its type band (below).
+
+    **Gadget type bands.** Recommendation (pending designer OK). Players react to a thrown grenade by its type: they run from a frag and turn away from a flashbang. So every skin of a gadget, and its base model, keeps one fixed type cue in the hand, in flight and on the floor: a full ring of the type colour round the body, about a fifth of its height or more, so it reads from any side. The band doesn't count toward rule 4's colour limit, and no other ring or large area on a skin uses another type's band colour.
+
+    | Gadget | Type band |
+    |---|---|
+    | Frag grenade | hazard yellow `#FFD000` |
+    | Smoke grenade | lime `#7CFF3A` |
+    | Flashbang | flash white `#F4F4EE` |
+    | Impulse grenade | magenta `#FF2D95` |
+
+    If a base gadget model gets a signature shape of its own, its skins keep that shape too (Q15). Whether a thrown gadget keeps its skin in flight, or switches to the base model once it leaves the hand, is open (Q20).
 
     The object should share the item's action or shape: a pump for a pump-action, a dial for a revolver cylinder, a light-maker for the flashbang. Our RIVALS research inferred this pattern from its skin names (a loud gadget becomes other loud things). It is an inference, not a rule any source states.
 15. **Same rig.** A skin keeps the weapon's hand positions (GripR, GripL), its named moving parts (Magazine, Slide, Bolt, Cylinder, Pump, Pin and so on) on the same Motor6D names, and its named attachment points (Muzzle, BladeTip, ThrowPoint and so on). One set of animations and one set of effect code then works for every skin of that weapon. Roblox animations move parts by name: "The part which is controlled depends on the name of the Pose" (https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/reference/engine/classes/Pose.yaml). The template is in the [[#Skin pipeline]].
 16. **Sound.** Recommendation (pending designer OK): a skin may layer or swap sounds only if the weapon still sounds like its type. That means the same timing and loudness, every key cue kept (equip, fire, reload, pin pull, bounce, detonation) and nothing silent. The RIVALS knife skin with a silent equip (rule 8) is the lesson.
-17. **The core effect stays the base weapon's.** The frag's explosion, the smoke cloud, the flash, the impulse burst, the muzzle flash and the tracers keep their size, colour language and timing on every skin. An Overclocked or Flagship skin may add a small garnish inside them (about 12 particles or fewer, half a second or less), but never one that resizes or recolours them. RIVALS goes further: richer skins there add their own effects, such as "custom fire and explosions" (https://techwiser.com/roblox-rivals-all-utility-skins/). We don't, because with random loadouts every effect has to read the same.
+17. **The core effect stays the base weapon's.** Recommendation (pending designer OK, Q21). The frag's explosion, the smoke cloud, the flash, the impulse burst, the muzzle flash and the tracers keep their size, colour language and timing on every skin. An Overclocked or Flagship skin may add a small garnish inside them (about 12 particles or fewer, half a second or less), but never one that resizes or recolours them. The muzzle PointLight belongs to the base weapon only, with its colour and range from config, the same on every skin: a skin never adds or tints a muzzle light. RIVALS goes further: richer skins there add their own effects, such as "custom fire and explosions" (https://techwiser.com/roblox-rivals-all-utility-skins/). We don't, because with random loadouts every effect has to read the same.
 
 ## 2. Skins vs wraps
 
@@ -113,12 +125,16 @@ Contents: [[#1. Rules for our skins and wraps|1. Rules]] · [[#2. Skins vs wraps
 | Texture maps (Color, Normal, Roughness, Metalness) | Yes | Yes |
 | Static glow (emissive mask) | Yes, top wrap tier (Charged) | Yes |
 | Colour variants (SurfaceAppearance.Color tint) | Yes | Yes |
-| Particles, beams, trails, lights | No | Overclocked and up |
+| Particles, beams, trails, lights, equip effect | No | Overclocked and up |
 | Equip or inspect flourish, kill effect | No | Flagship |
 | Sound swaps | No | Only if the designer approves rule 16 |
 | Animations | The base set | The base set (shared rig, rule 15). Custom inspect animations are open (Q17) |
 
-Why: a crate then never sells shape or effects, and every skin offers something no wrap can. Glow stays allowed on wraps because it is baked into the texture set and costs nothing at runtime ([[#Wrap pipeline]]).
+Terms:
+- **Equip effect** (Overclocked and up): one burst of 12 particles or fewer, or one light or Beam on for 0.6 s or less, at the skin's template attachments.
+- **Equip or inspect flourish** (Flagship): a longer or layered sequence than an equip effect, still within rule 9's budget and over in about 1 s (rule 1).
+
+Why: a crate then never sells shape or effects, and every skin offers something no wrap can. Glow stays allowed on wraps because it is one more baked map and needs no Roblox-side effect instances at runtime ([[#Wrap pipeline]]).
 
 ### Do skins take wraps?
 **Recommendation (pending designer OK): not at launch.** A weapon shows either its base model with a wrap, or a skin with the skin's own finish.
@@ -139,7 +155,7 @@ We have no decided rarity tiers. **Recommendation (pending designer OK):** one f
 | **Tuned** | teal `#2BB3C0` | Full pattern and material work; optional colour variants through SurfaceAppearance.Color tint | (no skins) | Coins, crates, account levels | — |
 | **Charged** | violet `#8B5CF6` | Adds static glow (emissive mask). The top wrap tier | Entry skin: a new model with the base weapon's sounds and animations, texture and optional static glow, no Roblox-side effects | Crates (rarest wraps), coins (expensive), account level milestones | Account levels, the free track's one skin per season, Robux |
 | **Overclocked** | amber `#F59E0B` | — | Adds Roblox-side effects: particles, a beam or trail, a light, an equip effect, and sound swaps if rule 16 is approved | — | The paid pass track, big account level milestones, Robux |
-| **Flagship** | crimson `#E5484D` | — | Adds a kill effect and an equip or inspect flourish; leads a themed set | — | Robux (direct purchase or bundle, never random); possibly the paid track's last reward |
+| **Flagship** | crimson `#E5484D` | — | Adds a kill effect and an equip or inspect flourish; leads a themed set (one per set) | — | Robux (direct purchase or bundle, never random); possibly the paid track's last reward |
 
 Notes:
 - Crates hold Street, Tuned and Charged wraps only, with odds shown (rule 12). No skin is ever in a crate (Decided).
@@ -155,9 +171,9 @@ Each one replaces the whole model and keeps the function (rules 13 to 17). The s
 - 1 for each launch gadget: Frag, Smoke, Flashbang and Impulse grenade.
 - 8 for gun archetypes. The primaries and secondaries aren't named yet, so each is a placeholder ("assault-rifle-type primary (weapon list pending)") until the weapon list exists (Q1).
 
-The mix: fun everyday objects in the spirit of the designer's example, plus techie and flashy machines that fit the vision. Each object shares its weapon's action or shape (rule 14). The names share no word with the 100 reference names (checked word by word) and match no RIVALS, Call of Duty or Valorant skin we know of. None uses a trademark, and none is a horn of any kind. No concept copies a single reference.
+The mix: fun everyday objects in the spirit of the designer's example, plus techie and flashy machines that fit the vision. Each object shares its weapon's action or shape (rule 14). The names share no word with any of the 100 reference names, checked word by word against all 100: the 98 notes in the References folder plus #75 Arcade Rhythm and #80 Emberscald, which exist only in [[Skin-Refs-Call-of-Duty]]. They match no skin we know of from the eight referenced games (Valorant, Call of Duty, COD Mobile, Counter-Strike 2, Apex Legends, The Finals, Rainbow Six Siege, Destiny 2) or RIVALS; a fetch of the RIVALS fan-wiki skins list found none of the 15 objects or names. A full check against every skin in those games wasn't done (Unconfirmed). None uses a trademark, and none is a horn of any kind. No concept copies a single reference.
 
-Triangle counts are targets within the per-weapon budgets in the [[#Skin pipeline]] (Recommendation, pending). Every texture is 1024×1024, made in the [[#Wrap pipeline]]'s bake.
+Triangle counts are targets at or under about 80% of the per-weapon caps in the [[#Skin pipeline]], to leave headroom (Recommendation, pending). Every texture is 1024×1024, made in the [[#Wrap pipeline]]'s bake.
 
 | # | Name | Weapon | Becomes | Tier |
 |---|---|---|---|---|
@@ -168,41 +184,41 @@ Triangle counts are targets within the per-weapon budgets in the [[#Skin pipelin
 | 5 | Hive Hush | Smoke grenade | A beekeeper's smoker | Charged |
 | 6 | Lantern Room | Flashbang | A hand-sized lighthouse lantern | Overclocked |
 | 7 | Pop Kicker | Impulse grenade | A pinball pop bumper | Overclocked |
-| 8 | Quadfold | Assault-rifle-type primary (weapon list pending) | A folded racing drone | Flagship |
+| 8 | Quadfold | Assault-rifle-type primary (weapon list pending) | A folded racing drone | Overclocked |
 | 9 | Soft Peaks | SMG-type primary (weapon list pending) | A retro hand mixer | Charged |
 | 10 | Presta Pump | Shotgun-type primary (weapon list pending) | A workshop bike pump | Charged |
 | 11 | Meridian Tube | Sniper-type primary (weapon list pending) | A brass refracting telescope | Overclocked |
 | 12 | Needle Drop | LMG-type primary (weapon list pending) | A chrome-and-walnut jukebox | Flagship |
 | 13 | Bad Hair Day | Pistol-type secondary (weapon list pending) | A salon hair dryer | Charged |
-| 14 | Collect Call | Revolver- or hand-cannon-type secondary (weapon list pending) | A rotary telephone | Overclocked |
+| 14 | Collect Call | Revolver- or hand-cannon-type secondary (weapon list pending) | A rotary telephone | Flagship |
 | 15 | Price Check | Machine-pistol-type secondary (weapon list pending) | A checkout barcode scanner | Overclocked |
 
-Suggestion: three themed sets, each with a knife ([[RV-Shop-Skin-Bundles]]). **Home:** Pomade Flick, Pip Pin, Hive Hush, Soft Peaks, Presta Pump, Bad Hair Day, Collect Call. **Machine:** Hot Section, Lantern Room, Quadfold, Meridian Tube. **Arcade:** Left Click, Pop Kicker, Needle Drop, Price Check.
+Suggestion: three themed sets, each with a knife and one Flagship lead ([[RV-Shop-Skin-Bundles]]). **Home** (lead: Collect Call): Pomade Flick, Pip Pin, Hive Hush, Soft Peaks, Presta Pump, Bad Hair Day, Collect Call. **Machine** (lead: Hot Section): Hot Section, Lantern Room, Quadfold, Meridian Tube. **Funhouse** (lead: Needle Drop): Left Click, Pop Kicker, Needle Drop, Price Check. The set names share no word with the 100 reference names; they weren't checked against RIVALS bundle names (Unconfirmed).
 
 ### 1. Hot Section
 - **Weapon:** the standard knife.
-- **Becomes:** a single jet-engine turbine blade snapped off its rotor: a twisted, ceramic-white airfoil chipped at the tip to show heat-tinted metal, with its stepped root wrapped in black tape as the handle.
+- **Becomes:** a single jet-engine turbine blade snapped off its rotor: a slightly twisted, ceramic-white airfoil chipped at the tip to show heat-tinted metal, with its stepped root wrapped in black tape as the handle.
 - **Theme:** a jet engine's hot section. Speed for "fast", engineering for "techie".
-- **Still reads as a knife:** the airfoil fills the base blade's outline, tip forward, with its leading edge on the cutting side. The taped root sits where the base handle is, and the root's flat platform reads as a guard.
-- **Colours:** thermal-coat white `#E6DFD0` (main: the airfoil), dark nickel `#5E6168` (main: the root; the tape `#1C1C1E` is a darker tone), cooling-hole orange `#FF7A2E` (accent: a row of tiny holes along the leading edge), heat tint `#4B5FC8` to `#D9A94E` (detail: the chipped tip only).
+- **Still reads as a knife:** the airfoil fills the base blade's outline, tip forward, with its leading edge on the cutting side. The taped root sits where the base handle is, and the root's flat platform reads as a guard. The airfoil is flattened to the base blade's thickness, so its twist is shallow; a mock-up checks that it still reads as a turbine blade (rule 14).
+- **Colours:** thermal-coat white `#F2F5F8` (main: the airfoil, a cool bright white that stands out from beige walls), dark nickel `#5E6168` (main: the root; the tape `#1C1C1E` is a darker tone), cooling-hole orange `#FF7A2E` (accent: a row of tiny holes along the leading edge), heat tint `#4B5FC8` to `#D9A94E` (detail: the chipped tip only). Flagged for the in-map lighting test (rule 6).
 - **Materials:** matte ceramic coat (roughness about 0.6, non-metal), bare alloy at the chips and root (metal, roughness about 0.35), cloth tape (roughness about 0.9).
 - **Roblox-side effects:**
   - Emissive mask on the cooling holes.
-  - Equip: an orange glow runs from base to tip (a Beam between BladeBase and BladeTip, enabled for about 0.4 s).
-  - A pale orange slash Trail (rule 7's exception: Lifetime about 0.15 s or less, own viewmodel only).
-  - Kill effect: a small ring of orange sparks at the victim (24 particles or fewer, 1 s or less).
+  - Equip: a quick puff of orange sparks at Guard (an Emit() burst of 12 particles or fewer).
+  - A pale orange slash Trail (rule 7's exception: Lifetime about 0.15 s or less, own viewmodel only). It is the skin's one Beam or Trail (rule 9).
+  - Kill effect: a flat ring of orange sparks at the victim's feet (24 particles or fewer, 0.5 s or less, rule 7).
 - **Sound:** keep the base knife's. Swap idea (pending, rule 16): a faint turbine spool layered under the equip sound, same length and loudness.
-- **Tier:** Flagship.
+- **Tier:** Flagship. Leads the Machine set.
 - **Build:**
-  - Blender: the airfoil from a lofted cross-section (a curve with a bevel profile, or a bevelled plane given a Simple Deform twist), the root as an extruded stepped profile, and the tape as a Screw-modifier spiral. One mesh plus the invisible Root. About 3,000 triangles (knife budget 3,000).
+  - Blender: the airfoil from a lofted cross-section (a curve with a bevel profile, or a bevelled plane given a shallow Simple Deform twist), the root as an extruded stepped profile, and the tape as a Screw-modifier spiral of a closed flat-rectangle profile, so it stays watertight. One mesh plus the invisible Root. About 2,400 triangles (knife cap 3,000).
   - Texture: procedural bake. A Noise and tip-distance mask for the chips, a ColorRamp for the heat tint, a row of dots (Brick Texture squashed to dots) masked to the leading edge for the cooling holes, and Wave for the tape. No decal: nothing needs text or exact placement.
 - **Animation fit:** GripR on the taped root at the base grip point. BladeBase and BladeTip at the airfoil's root and tip, so the slash Trail spans the base arc. Guard on the root platform.
 
 ### 2. Left Click
 - **Weapon:** the standard knife.
-- **Becomes:** a chunky 3D desktop pointer arrow that seems to have fallen out of a screen, glossy white with a thick black rim, its point the blade and its stubby tail wrapped in a grey grip.
+- **Becomes:** a 3D desktop pointer arrow that seems to have fallen out of a screen, glossy white with a black rim, its point the blade and its stubby tail wrapped in a grey grip.
 - **Theme:** the desktop interface: techie, and a bit silly.
-- **Still reads as a knife:** the arrow is stretched to the base blade's length and thinness, point forward, with one long edge on the base cutting edge. The tail is the handle, and the notch where the tail meets the head reads as a guard.
+- **Still reads as a knife:** the arrow is stretched to the base blade's length and flattened to its thickness, point forward, with one long edge on the base cutting edge. The black rim is a bevel band inside that thickness. The tail is the handle, and the notch where the tail meets the head reads as a guard. A mock-up checks that the thin arrow still reads as a pointer (rule 14).
 - **Colours:** pointer white `#F5F6F8` (main), rim black `#121316` (main; the grip `#3A3D44` is a lighter tone of it), selection blue `#2F7BFF` (accent: a thin inner line).
 - **Materials:** glossy plastic (roughness about 0.25), soft rubber grip (about 0.85).
 - **Roblox-side effects:**
@@ -212,17 +228,17 @@ Suggestion: three themed sets, each with a knife ([[RV-Shop-Skin-Bundles]]). **H
 - **Sound:** keep the base knife's. Swap idea (pending): a soft click layered under the equip sound, same timing.
 - **Tier:** Overclocked.
 - **Build:**
-  - Blender: a 2D pointer outline drawn as a curve, extruded and bevelled so the black rim is the bevel band; the grip wrap as a Screw spiral. About 1,500 triangles.
+  - Blender: a 2D pointer outline drawn as a curve, extruded and bevelled so the black rim is the bevel band; the grip wrap as a Screw spiral of a closed profile, so it stays watertight. About 1,500 triangles.
   - Texture: procedural bake: flat colours from the part mask, a little gloss on the edges. No decal.
 - **Animation fit:** GripR on the tail. BladeBase and BladeTip at the head's base and point. Guard at the notch.
 
 ### 3. Pomade Flick
 - **Weapon:** the standard knife.
-- **Becomes:** a greaser's flick comb locked open like a switchblade: a chrome spine tapering to a point, a fan of tortoiseshell teeth along one edge, and a chrome handle with a cherry-red inlay.
+- **Becomes:** a greaser's flick comb locked open like a switchblade: a chrome spine tapering to a point, a fan of tortoiseshell teeth along one edge, and a black-chrome handle with a cherry-red inlay.
 - **Theme:** the old-school barbershop. An everyday object that already pretends to be a knife.
 - **Still reads as a knife:** the spine runs along the base blade's spine to the same point. The teeth sit inside the blade's outline and read as a serrated edge. The handle and its flick lever sit where the base handle and guard are. It is modelled open, since the base knife has no fold joint; if the knife's rig gets one, the comb could flick open on equip.
-- **Colours:** tortoiseshell amber `#B5651D` mottled with `#3B1F0E` (main: one pattern), chrome `#C9CED6` (main: spine and handle), cherry red `#C8102E` (accent: the inlay).
-- **Materials:** glossy celluloid (roughness about 0.2), polished chrome (metal, about 0.1).
+- **Colours:** tortoiseshell amber `#B5651D` mottled with `#3B1F0E` (main: one pattern), black chrome `#2F3236` (main: the handle, a dark grip for rule 6; the spine is a bright chrome tone of it, `#C9CED6`), cherry red `#C8102E` (accent: the inlay). Flagged for the in-map lighting test (rule 6).
+- **Materials:** glossy celluloid (roughness about 0.2), polished chrome on the spine (metal, about 0.1), black chrome on the handle (metal, about 0.2).
 - **Roblox-side effects:** none. An entry skin: the new model is the whole reward.
 - **Sound:** keep the base knife's.
 - **Tier:** Charged. Suggestion: an account-level reward, or the free track's one skin of a season.
@@ -233,57 +249,57 @@ Suggestion: three themed sets, each with a knife ([[RV-Shop-Skin-Bundles]]). **H
 
 ### 4. Pip Pin
 - **Weapon:** Frag grenade.
-- **Becomes:** a ripe pomegranate, its leathery red rind cracked open on one side to show glossy seeds, with its spiky crown as the pin and its stalk and leaf as the lever.
+- **Becomes:** a ripe pomegranate, its leathery red rind cracked open on one side to show glossy seeds, bound round its middle with hazard-yellow twine, with a second twine loop tied through its spiky crown. The crown and loop are the pin, and the stalk and leaf are the lever.
 - **Theme:** fruit, and a nod to the word itself: "grenade" comes from the French word for pomegranate (general knowledge).
-- **Still reads as a frag:** a round, hand-sized throwable at the base frag's size. The crown is the Pin part the throw animation pulls, and the leaf lies where the base lever is. The explosion is the base frag's (rule 17).
-- **Colours:** rind red `#A3162B` (main; the cracks a darker tone, `#5E0B17`), pith cream `#F1E3C6` (main: the inner rind at the crack), seed red `#E8344E` (accent: the seeds), leaf green `#4E7A2E` (detail).
-- **Materials:** waxy rind (roughness about 0.45), glassy seeds (about 0.08), matte leaf.
-- **Roblox-side effects:** on detonation, a garnish of about 12 seed-red particles inside the base explosion, half a second or less, never resizing or recolouring it (rule 17). The explosion is out in the world, away from the crosshair (rule 7). Nothing in the hand.
+- **Still reads as a frag:** a round, hand-sized throwable at the base frag's size. The twine round its middle is the frag type band (hazard yellow, rule 14), so it reads as a frag in the hand, in flight and on the floor. The crown is the Pin part the throw animation pulls, with the twine loop at the base ring's position, and the leaf lies where the base lever is. The explosion is the base frag's (rule 17).
+- **Colours:** rind red `#A3162B` (main; the cracks a darker tone, `#5E0B17`), pith cream `#F1E3C6` (main: the inner rind at the crack), seed red `#E8344E` (accent: the seeds), leaf green `#4E7A2E` (detail), plus the frag type band, hazard yellow `#FFD000` (the twine and its loop).
+- **Materials:** waxy rind (roughness about 0.45), glassy seeds (about 0.08), matte leaf, rough twine (about 0.9).
+- **Roblox-side effects:** on detonation, a garnish of about 12 leaf-green (`#4E7A2E`) particles inside the base explosion, half a second or less, never resizing or recolouring it (rule 17). Green, not red, because frags land where players aim, and red specks on a target would look like hit feedback (rule 7). Other players see the garnish too (rule 9). Nothing in the hand.
 - **Sound:** keep the base pin pull, bounce and explosion. Swap idea (pending): a juicy pop layered on the pin pull, same timing.
 - **Tier:** Overclocked.
 - **Build:**
-  - Blender: a UV sphere with a six-point crown extruded, the crack cut and sculpted, and seeds as instanced low-poly spheres merged into the crack. The crown is a separate Pin object. About 2,500 triangles (gadget budget 2,500).
-  - Texture: procedural bake: Noise for the rind's blotches, Voronoi cells for the seeds, baked into the normal map. No decal.
-- **Animation fit:** GripR at the base hand-hold. Pin is the crown, on the base Pin's Motor6D. ThrowPoint at the centre.
+  - Blender: a UV sphere with a six-point crown extruded, the crack cut and sculpted, and seeds as instanced low-poly spheres merged into the crack. The crack is closed: the seed bed is the surface that caps it, bridged to the rind's edge, so the mesh stays watertight. The twine band is a low torus, and the loop a small low-segment torus joined to the crown. The crown and loop are a separate Pin object. About 2,000 triangles (gadget cap 2,500).
+  - Texture: procedural bake: Noise for the rind's blotches, Voronoi cells for the seeds, baked into the normal map, Wave for the twine's twist. No decal.
+- **Animation fit:** GripR at the base hand-hold. Pin is the crown with its twine loop, on the base Pin's Motor6D; the loop sits where the base ring is, so the pin-pull pose hooks it. ThrowPoint at the centre.
 
 ### 5. Hive Hush
 - **Weapon:** Smoke grenade.
-- **Becomes:** a beekeeper's smoker: a smoke-blackened tin can with a pointed spout lid, a little leather bellows strapped to its side and a honey-amber honeycomb band round its middle.
+- **Becomes:** a beekeeper's smoker: a smoke-blackened tin can with a pointed spout lid carrying a little wire bail, a small leather bellows strapped to its side and a lime enamel honeycomb band round its middle.
 - **Theme:** beekeeping. A real tool whose whole job is making smoke.
-- **Still reads as a smoke grenade:** a canister at the base smoke grenade's size and shape. The spout lid is the Pin part, and the bellows lies where the base lever is. The cloud is the base smoke cloud (rule 17).
-- **Colours:** blackened tin `#3E4247` (main; dents in a worn lighter tone, `#62676D`), leather tan `#8A5A33` (main: the bellows), honey amber `#F2A900` (accent: the honeycomb band), soot `#2B2B2B` (detail, at the spout).
-- **Materials:** galvanised metal with a spangle pattern (metal, roughness about 0.5), leather (about 0.7), enamel band (about 0.3).
+- **Still reads as a smoke grenade:** a canister at the base smoke grenade's size and shape. The honeycomb band is the smoke type band (lime, rule 14), so it reads as a smoke in the hand, in flight and on the floor. The spout lid is the Pin part, with its wire bail at the base ring's position, and the bellows lies where the base lever is. The cloud is the base smoke cloud (rule 17).
+- **Colours:** blackened tin `#3E4247` (main; dents in a worn lighter tone, `#62676D`), leather tan `#8A5A33` (main: the bellows), soot `#2B2B2B` (detail, at the spout), plus the smoke type band, lime `#7CFF3A`, which is also the accent (the honeycomb band). The band is lime rather than honey amber so it can't be mistaken for the frag's yellow.
+- **Materials:** galvanised metal with a spangle pattern (metal, roughness about 0.5), leather (about 0.7), enamel band (about 0.3), steel wire bail (metal).
 - **Roblox-side effects:** none.
 - **Sound:** keep the base smoke grenade's.
 - **Tier:** Charged.
 - **Build:**
-  - Blender: a cylinder and cone lid, the bellows as two boards joined by a zig-zag accordion (Array modifier), and light dent sculpting. About 2,000 triangles.
+  - Blender: a cylinder and cone lid, the bellows as two boards joined by a zig-zag accordion (Array modifier), the wire bail as a thin bent tube on the lid, and light dent sculpting. About 2,000 triangles (gadget cap 2,500).
   - Texture: procedural bake: Voronoi cells in the roughness for the galvanised spangle, and a hex-grid node group (offset rows of cells) for the honeycomb. No built-in node makes hexagons, so the group joins the shared library. No decal.
-- **Animation fit:** GripR at the base hand-hold. Pin is the spout lid. ThrowPoint at the centre.
+- **Animation fit:** GripR at the base hand-hold. Pin is the spout lid with its wire bail; the bail sits where the base ring is, so the pin-pull pose hooks it. ThrowPoint at the centre.
 
 ### 6. Lantern Room
 - **Weapon:** Flashbang.
-- **Becomes:** the lantern room off the top of a lighthouse, shrunk to hand size: a ribbed glass lens inside a weathered brass cage, under a red cap with a ring handle.
+- **Becomes:** the lantern room off the top of a lighthouse, shrunk to hand size: a ribbed glass lens inside a blackened bronze cage with brass trim, a white-enamelled gallery rail round its base, and a dark cap with a ring handle on top.
 - **Theme:** lighthouses. A light-maker for the light-making gadget.
-- **Still reads as a flashbang:** the cage is the size of the base canister. The cap's ring handle is the Pin part (a pull ring), and a brass strap lies where the base lever is. The flash is the base flash (rule 17).
-- **Colours:** brass `#B08D57` (main; verdigris `#4E9A84` in the crevices is detail), lighthouse red `#B3261E` (main: the cap), lens amber `#FFE7A3` (accent: the lens core).
-- **Materials:** brass (metal, roughness about 0.35), red enamel (about 0.4), and glass faked with colour and the emissive core. No transparency: the Transparency alpha mode has community reports of showing black on low-end Android ([[#Wrap pipeline]], Unconfirmed 13).
+- **Still reads as a flashbang:** the cage is the size of the base canister. The gallery rail is the flashbang type band (flash white, rule 14), so it reads as a flashbang in the hand, in flight and on the floor. Its body is dark, not red, so it can't be confused with Pip Pin in flight. The cap's ring handle is the Pin part (a pull ring), and a bronze strap lies where the base lever is. The flash is the base flash (rule 17).
+- **Colours:** blackened bronze `#3B3127` (main: the cage and cap; the cap a darker tone, `#24201B`), lens amber `#FFE7A3` (accent: the lens core), brass `#B08D57` (detail: thin trim on the cage edges), verdigris `#4E9A84` (detail: in the crevices), plus the flashbang type band, flash white `#F4F4EE` (the gallery rail). The dark body with a bright lens and band follows rule 6's first recipe. Flagged for the in-map lighting test (rule 6).
+- **Materials:** blackened bronze (metal, roughness about 0.5), brass trim (metal, about 0.35), white enamel rail (about 0.4), and glass faked with colour and the emissive core. No transparency: the Transparency alpha mode has community reports of showing black on low-end Android ([[#Wrap pipeline]], Unconfirmed 13).
 - **Roblox-side effects:**
   - Emissive mask on the lens core.
   - Equip: the lens flickers on for about 0.4 s (a PointLight on Core, warm amber and never white, per rule 7; Range 4 or less, Shadows off, toggled with Enabled).
 - **Sound:** keep the base flashbang's. Swap idea (pending): a clockwork whir layered on the pin pull, same timing.
 - **Tier:** Overclocked.
 - **Build:**
-  - Blender: the lens as a Screw-modifier lathe of a sawtooth profile, the cage from a Wireframe modifier on a low-poly cylinder, the cap as a cone, and the ring as a torus (the separate Pin object). About 2,500 triangles.
-  - Texture: procedural bake: brass with cavity grime and verdigris from a cavity mask. The lens ribs come through in the normal bake. No decal.
+  - Blender: the lens as a smooth, low-segment Screw-modifier lathe; its ribs are modelled only on a separate high-poly copy (a sawtooth-profile lathe) and baked down to the normal map with Selected to Active (Bake settings step 6). The cage is simple 6-sided bars, the gallery rail a low ring, the cap a cone, and the ring a torus of about 16×6 segments (the separate Pin object). About 2,000 triangles (gadget cap 2,500).
+  - Texture: procedural bake: bronze and brass with cavity grime and verdigris from a cavity mask, and the lens ribs from the high-poly bake. No decal.
 - **Animation fit:** GripR on the cage at the base hand-hold. Pin is the ring. ThrowPoint at the lens centre.
 
 ### 7. Pop Kicker
 - **Weapon:** Impulse grenade.
 - **Becomes:** a pinball pop bumper torn off the playfield: a black base, a thin chrome skirt and a glowing cyan dome that kicks away anything that touches it.
 - **Theme:** pinball. A bumper's job is launching things, which is the Impulse grenade's job too.
-- **Still reads as an impulse grenade:** a puck-round throwable at the base size. The dome's top ring is the Pin part, and the skirt sits where the base lever is. The launch blast is the base impulse effect (rule 17).
-- **Colours:** base black `#141519` (main), dome cyan `#18C6E6` (main), rubber-ring magenta `#FF2D95` (accent), chrome `#C7CCD3` (detail: the thin skirt).
+- **Still reads as an impulse grenade:** a puck-round throwable at the base size. The magenta rubber ring round its body is the impulse type band (rule 14), so it reads as an impulse grenade in the hand, in flight and on the floor. The dome's top ring is the Pin part (a pull ring), and the skirt sits where the base lever is. The launch blast is the base impulse effect (rule 17).
+- **Colours:** base black `#141519` (main), dome cyan `#18C6E6` (main), rubber-ring magenta `#FF2D95` (accent; the rubber ring is also the impulse type band), chrome `#C7CCD3` (detail: the thin skirt).
 - **Materials:** plastic dome (roughness about 0.15), chrome (metal, about 0.1), rubber (about 0.8).
 - **Roblox-side effects:**
   - Emissive mask on the dome ring.
@@ -293,53 +309,54 @@ Suggestion: three themed sets, each with a knife ([[RV-Shop-Skin-Bundles]]). **H
 - **Tier:** Overclocked.
 - **Build:**
   - Blender: lathe profiles (Screw modifier) for the dome, skirt and base, with the top ring as the separate Pin object. About 1,800 triangles.
-  - Texture: procedural bake for the materials and the emissive ring (a radial gradient). The printed art under the dome is an image-generated decal, our own made-up graphic with no text or logos, because a crisp illustration doesn't come out of noise.
+  - Texture: procedural bake for the materials and the emissive ring (a radial gradient). The printed art on top of the dome's cap, inside the top ring, is an image-generated decal in the skin's own black, cyan and magenta, our own made-up graphic with no text or logos, because a crisp illustration doesn't come out of noise.
 - **Animation fit:** GripR at the base hand-hold. Pin is the top ring. ThrowPoint at the dome centre.
 
 ### 8. Quadfold
 - **Weapon:** assault-rifle-type primary (weapon list pending).
-- **Becomes:** a racing drone folded flat into a rifle: carbon arms swung forward along the barrel, two stopped propellers guarding the muzzle, the camera pod riding on top as the sight, and the battery pack clipped underneath as the magazine.
+- **Becomes:** a racing drone folded flat into a rifle: carbon arms swung forward along the barrel, two stopped propellers folded back along the sides behind the muzzle, the camera pod riding on top as the rear sight, and the battery pack clipped underneath as the magazine.
 - **Theme:** drone racing: speed, tech and LED glow.
-- **Still reads as a rifle:** it fills the base rifle's envelope. The muzzle is a clear bore between the prop guards. The battery is the Magazine part at the base magazine position, so a reload swaps the battery. The landing skid is the pistol grip at the base angle. The camera pod sits where the base sight is, and the sight picture stays the base rifle's (rule 8).
+- **Still reads as a rifle:** it fills the base rifle's envelope. The muzzle is a clear bore at the tip of the drone's nose, the skin's front-most point, with the props and their guards behind it (rule 14). The battery is the Magazine part at the base magazine position, so a reload swaps the battery. The landing skid is the pistol grip at the base angle.
+- **Sights:** a front post on the nose and a rear notch cut into the back edge of the camera pod, at the base sight positions. The pod is no taller than the base rear sight, so nothing rises into the sight line (rule 14).
 - **Colours:** carbon black `#17181B` (main; the weave a lighter tone, `#2A2C31`), race orange `#FF5F15` (main: arm tips and prop guards), LED cyan `#20E3FF` (accent: underglow strips).
 - **Materials:** carbon fibre (roughness about 0.3, woven normal), anodised aluminium standoffs (metal, about 0.35), rubber skid.
 - **Roblox-side effects:**
   - Emissive mask on the LED strips.
-  - Equip: a cyan chase along the top (a Beam between RailBack and RailFront, TextureSpeed about 2, enabled for 0.6 s).
-  - While sprinting or sliding: a short cyan Trail between TrailA and TrailB (Lifetime 0.2 s or less, own viewmodel and inspect only, rule 9).
-  - A cyan-tinted muzzle PointLight (Shadows off, on for a few frames).
-  - Kill effect: a small cyan ring burst at the victim (24 particles or fewer, 0.5 s).
+  - Equip: a cyan chase along the top (a Beam between RailBack and RailFront, TextureSpeed about 2, enabled for 0.6 s). It is the skin's one Beam or Trail (rule 9).
+  - While sprinting or sliding: a few cyan motes at Core, on the receiver side (a continuous ParticleEmitter with LockedToPart on, about 10 particles per second or fewer, own viewmodel and inspect only, rule 9). Locked to the viewmodel, so a flick turn can't sweep it across the screen (rule 7).
 - **Sound:** keep the base fire and reload. Swap idea (pending): a motor spin-up layered under the equip sound, never on fire.
-- **Tier:** Flagship.
+- **Tier:** Overclocked (was Flagship; Hot Section leads the Machine set).
 - **Build:**
-  - Blender: hard-surface: bevelled plates and arm strips, props as twisted planes with Solidify, and a rounded camera pod. Separate objects: Root (the body), Magazine (the battery) and any part the base rifle animates, such as a charging handle. About 8,000 triangles (primary budget 8,000).
+  - Blender: hard-surface: bevelled plates and arm strips, props as twisted planes with Solidify, and a rounded camera pod. Separate objects: Root (the body), Magazine (the battery) and any part the base rifle animates, such as a charging handle. About 6,500 triangles (primary cap 8,000).
   - Texture: procedural bake: Wave or Checker into bump for the carbon weave, and the LED mask from the part mask. No decal: no logos or text.
-- **Animation fit:** GripR on the skid. GripL on the folded front arm, where the base handguard is. MagazineAttach on the battery. Muzzle between the prop guards, at the base muzzle point.
+- **Animation fit:** GripR on the skid. GripL on the folded front arm, where the base handguard is. MagazineAttach on the battery. Muzzle at the nose tip, flush with the front, at the base muzzle point.
 
 ### 9. Soft Peaks
 - **Weapon:** SMG-type primary (weapon list pending).
-- **Becomes:** a retro hand mixer in mint enamel turned on its side: twin wire beaters point forward around the muzzle, the handle loop is the grip, and the power-cord block clicks in below as the magazine.
+- **Becomes:** a retro hand mixer in mint enamel turned on its side: twin wire beaters lie forward under the barrel and stop behind the muzzle, the handle loop is the grip, and the power-cord block clicks in below as the magazine.
 - **Theme:** a 1950s kitchen. Spinning beaters for a fast-firing gun.
-- **Still reads as an SMG:** a compact body in the base SMG envelope. The muzzle is a clear bore between the beaters, which stop short of the base barrel line. The cord block is the Magazine part at the base magazine position, and the handle loop is the grip at the base angle.
-- **Colours:** mint enamel `#9ED9C4` (main), charcoal bakelite `#2B2A2E` (main: handle and cord block, so the light body has a dark grip, rule 6), cherry red `#D7263D` (accent: the speed dial), chrome (detail: the thin beater wire).
-- **Materials:** glossy enamel (roughness about 0.3), bakelite (about 0.4), chrome wire (metal).
+- **Still reads as an SMG:** a compact body in the base SMG envelope, flattened from the mixer's round body to the base receiver's width; a mock-up checks that it still reads as a mixer (rule 14). The muzzle is a short chrome nozzle at the very front, ahead of the beater tips, so nothing surrounds it (rule 14). The cord block is the Magazine part at the base magazine position, and the handle loop is the grip at the base angle.
+- **Sights:** a front post on the nozzle and a rear notch on the top of the handle loop, at the base sight positions. The speed dial sits on the right side, below the sight line, and nothing on top of the body is taller than the sights (rule 14).
+- **Colours:** mint enamel `#9ED9C4` (main), charcoal phenolic `#2B2A2E` (main: handle and cord block, so the light body has a dark grip, rule 6), cherry red `#D7263D` (accent: the speed dial), chrome `#C9CED6` (detail: the thin beater wire and the nozzle).
+- **Materials:** glossy enamel (roughness about 0.3), phenolic resin (about 0.4), chrome wire (metal).
 - **Roblox-side effects:** none.
 - **Sound:** keep the base SMG's.
 - **Tier:** Charged.
 - **Build:**
   - Blender: a subdivided rounded body, decimated, and beaters from bevelled curves (an Array of wire loops). Magazine as a separate object. About 5,500 triangles.
   - Texture: procedural bake. The speed dial uses dots, not numbers, so no decal.
-- **Animation fit:** GripR on the handle loop. GripL on the front of the body, where the base foregrip is. MagazineAttach on the cord block. Muzzle between the beaters.
+- **Animation fit:** GripR on the handle loop. GripL on the front of the body, where the base foregrip is. MagazineAttach on the cord block. Muzzle at the nozzle tip, ahead of the beaters.
 
 ### 10. Presta Pump
 - **Weapon:** shotgun-type primary (weapon list pending).
-- **Becomes:** a chunky workshop bike pump laid on its side: the red steel tube is the barrel, a sliding rubber sleeve is the pump you rack, the pressure gauge sits on top as the sight, and the coiled hose loops along the side.
+- **Becomes:** a chunky workshop bike pump laid on its side: the red steel tube is the barrel, a sliding rubber sleeve is the pump you rack, the pressure gauge sits on the right side of the tube, angled up so the player sees its face, and the coiled hose loops along the left side.
 - **Theme:** the bike workshop. A pump for a pump-action. If the base shotgun turns out not to be a pump-action, the sleeve stays fixed.
-- **Still reads as a shotgun:** a fat tube with a wide muzzle (the valve head is a ring around a clear bore). The sleeve is the Pump part at the base pump position. The gauge sits where the base bead or sight is, shells load through the base loading port, and the folded foot bracket is the grip.
+- **Still reads as a shotgun:** a fat tube with a wide muzzle (the valve head is a ring around a clear bore, flush with the front). The sleeve is the Pump part at the base pump position. Shells load through the base loading port, and the folded foot bracket is the grip.
+- **Sights:** a bead on the valve head at the base bead position, with nothing taller along the top of the tube. The gauge sits off to the side, out of the sight line (rule 14).
 - **Colours:** workshop red `#C1272D` (main: the tube), rubber black `#161616` (main: sleeve, hose and stock), gauge yellow `#FFC300` (accent: the needle and rim), gauge white `#F2F2EE` (detail: the face).
 - **Materials:** powder-coated steel (roughness about 0.45), rubber (about 0.85), chrome valve head (metal).
 - **Roblox-side effects:** none.
-- **Sound:** keep the base shotgun's. Swap idea (pending): a short air hiss layered on the pump rack, same timing.
+- **Sound:** keep the base shotgun's (a Charged skin keeps the base sounds, section 3).
 - **Tier:** Charged.
 - **Build:**
   - Blender: cylinders, a Screw-modifier coil for the hose and a disc for the gauge, with Pump as a separate object. About 4,500 triangles.
@@ -350,7 +367,8 @@ Suggestion: three themed sets, each with a knife ([[RV-Shop-Skin-Bundles]]). **H
 - **Weapon:** sniper-type primary (weapon list pending).
 - **Becomes:** a brass refracting telescope with a midnight-blue enamel tube, its little finder scope riding on top as the sniper sight and its folded tripod legs as the stock and bipod.
 - **Theme:** an old observatory. Precise optics for the precise gun.
-- **Still reads as a sniper:** the long tube fills the base envelope, and the muzzle is the objective-lens end, with a clear bore. The finder scope sits exactly where the base scope is, and the scoped view is the base sniper's overlay (rule 8). The focus slider is the Bolt part if the base sniper has a bolt, and an eyepiece case clipped below is the Magazine.
+- **Still reads as a sniper:** the long tube fills the base envelope, and the muzzle is the objective-lens end, with a clear bore flush with the lens face; no dew shield sticks out past it (rule 14). The focus slider is the Bolt part if the base sniper has a bolt, and an eyepiece case clipped below is the Magazine.
+- **Sights:** scoped. The finder scope sits exactly where the base scope is, and the scoped view is the base sniper's overlay and zoom (rule 8).
 - **Colours:** midnight enamel `#1B2A4A` (main), brass `#C2A15A` (main: rings, finder and knobs), tick white `#F5F1E1` (accent: engraved degree ticks around the focus rings, faintly glowing).
 - **Materials:** glossy enamel (roughness about 0.25, a faint orange-peel normal), polished brass (metal, about 0.2), black leather at the grip.
 - **Roblox-side effects:**
@@ -359,7 +377,7 @@ Suggestion: three themed sets, each with a knife ([[RV-Shop-Skin-Bundles]]). **H
 - **Sound:** keep the base sniper's. Swap idea (pending): a brass click of the focus ring on the bolt cycle, same timing.
 - **Tier:** Overclocked.
 - **Build:**
-  - Blender: lathe profiles (Screw modifier) for the tube sections, rings and lens cell, and bevelled boxes for the tripod legs. Bolt and Magazine are separate objects. About 7,000 triangles.
+  - Blender: lathe profiles (Screw modifier) for the tube sections, rings and lens cell, and bevelled boxes for the tripod legs. Bolt and Magazine are separate objects. About 6,500 triangles (primary cap 8,000).
   - Texture: procedural bake: the ticks from a radial pattern in object coordinates, cavity grime on the brass. No decal.
 - **Animation fit:** GripR at the leather-wrapped rear grip. GripL on the folded tripod leg under the tube. Bolt is the focus slider. MagazineAttach on the eyepiece case. Muzzle at the objective.
 
@@ -367,59 +385,62 @@ Suggestion: three themed sets, each with a knife ([[RV-Shop-Skin-Bundles]]). **H
 - **Weapon:** LMG-type primary (weapon list pending).
 - **Becomes:** a chrome-and-walnut jukebox squeezed into a machine-gun frame: its glowing arched top is the feed cover, a strip of records feeds in like the ammo belt, and its chrome legs fold down as the bipod.
 - **Theme:** the diner jukebox: chrome and warm light.
-- **Still reads as an LMG:** a heavy body in the base LMG envelope. The arched top is the base feed-cover part and opens in the base reload. The record strip is the Belt part on the base belt path, and the record box is the Magazine. The muzzle is a chrome grille barrel around a clear bore.
+- **Still reads as an LMG:** a heavy body in the base LMG envelope. The arched top is the base feed-cover part and opens in the base reload. The record strip is the Belt part on the base belt path, and the record box is the Magazine. The muzzle is a chrome barrel whose grille shroud stops behind its tip, so the clear bore at the tip is the front-most point (rule 14).
+- **Sights:** a front post on the barrel and a rear notch on the back edge of the arch, at the base sight positions. The arch is no taller than the base feed cover and rear sight, so nothing rises into the sight line (rule 14).
 - **Colours:** walnut `#5A3A22` (main), chrome `#CBD0D7` (main), sunset gradient from orange `#FF8A00` to magenta `#E5338C` (accent: the arch, one gradient), record black `#111111` (detail).
 - **Materials:** lacquered walnut (roughness about 0.3), chrome (metal, about 0.1), vinyl (about 0.2), plastic light tubes.
 - **Roblox-side effects:**
   - Emissive mask on the arch.
-  - Equip: the arch lights chase (a Beam between RailBack and RailFront, TextureSpeed about 2, 0.8 s).
-  - A warm orange muzzle PointLight (Shadows off, on for a few frames).
-  - Kill effect: a small burst of orange-magenta ring glints at the victim (24 particles or fewer, 0.8 s).
+  - Equip flourish: the arch lights chase (a Beam between RailBack and RailFront, TextureSpeed about 2, 0.8 s).
+  - Kill effect: a flat ring of orange-magenta glints at the victim's feet (24 particles or fewer, 0.5 s or less, rule 7).
   - A Highlight in the inspect screen only.
 - **Sound:** keep the base fire and reload. Swap idea (pending): a vinyl crackle on equip and a short needle scratch at the start of the reload, same timing and loudness.
-- **Tier:** Flagship.
+- **Tier:** Flagship. Leads the Funhouse set.
 - **Build:**
-  - Blender: a bevelled walnut box, the arch from a bevelled curve, and the records as cylinders on a curve (Array plus Curve modifier) for the Belt. Separate objects: Root, FeedCover, Belt and Magazine (names follow the base rig). About 8,000 triangles.
+  - Blender: a bevelled walnut box, the arch from a bevelled curve, and the records as cylinders on a curve (Array plus Curve modifier) for the Belt. Separate objects: Root, FeedCover, Belt and Magazine (names follow the base rig). About 6,500 triangles (primary cap 8,000).
   - Texture: procedural bake: Wave and Noise for the walnut grain, with the arch gradient into the emissive mask. The record labels are plain colours, so no decal.
-- **Animation fit:** GripR on the trigger housing. GripL on the front handle. FeedCover and Belt move in the base reload. Muzzle at the grille barrel.
+- **Animation fit:** GripR on the trigger housing. GripL on the front handle. FeedCover and Belt move in the base reload. MagazineAttach on the record box. Muzzle at the barrel tip, ahead of the grille shroud.
 
 ### 13. Bad Hair Day
 - **Weapon:** pistol-type secondary (weapon list pending).
-- **Becomes:** a chunky salon hair dryer in glossy pink: the nozzle is the barrel, the handle is the grip, and the cord's plug slides into the bottom of the handle as the magazine.
+- **Becomes:** a salon hair dryer in glossy pink: the nozzle is the barrel, the handle is the grip, and the cord's plug slides into the bottom of the handle as the magazine.
 - **Theme:** the salon.
-- **Still reads as a pistol:** the dryer body fills the base pistol envelope. The nozzle is the barrel, with a clear bore inside its grille ring. The handle is the grip at the base angle, and the plug is the Magazine. The rear filter cap is the Slide part and kicks back if the base pistol animates a slide.
-- **Colours:** salon pink `#FF6FAE` (main), matte black `#1A1A1D` (main: handle and nozzle), mint `#6FE3C1` (accent: the heat switch), chrome (detail: the grille).
+- **Still reads as a pistol:** the dryer body fills the base pistol envelope, flattened from round to an oval section at the base slide's width; a mock-up checks that it still reads as a hair dryer (rule 14). The nozzle is the barrel, and its open end, a clear bore flush with the front, is the muzzle (rule 14). The handle is the grip at the base angle, and the plug is the Magazine. The rear filter cap is the Slide part and kicks back if the base pistol animates a slide; the chrome intake grille sits recessed in that cap, at the back.
+- **Sights:** a front post on the nozzle and a rear notch on the filter cap, at the base sight positions. The top of the dryer body is no higher than the base slide, so nothing rises into the sight line (rule 14).
+- **Colours:** salon pink `#FF6FAE` (main), matte black `#1A1A1D` (main: handle and nozzle), mint `#6FE3C1` (accent: the heat switch), chrome `#C9CED6` (detail: the grille).
 - **Materials:** glossy plastic (roughness about 0.2), soft-touch handle (about 0.7), chrome grille (metal).
 - **Roblox-side effects:** none.
-- **Sound:** keep the base pistol's. Swap idea (pending): a short dryer whoosh under the equip sound, same length.
+- **Sound:** keep the base pistol's (a Charged skin keeps the base sounds, section 3).
 - **Tier:** Charged.
 - **Build:**
-  - Blender: a subdivided cylinder body, the grille as an Array of rings and a bent-cylinder handle. Slide and Magazine are separate objects. About 3,500 triangles (secondary budget 5,000).
+  - Blender: a subdivided cylinder body scaled to an oval section, the grille as an Array of rings and a bent-cylinder handle. Slide and Magazine are separate objects. About 3,500 triangles (secondary cap 5,000).
   - Texture: procedural bake. No decal.
-- **Animation fit:** GripR on the handle. Slide is the filter cap. MagazineAttach on the plug. Muzzle in the nozzle.
+- **Animation fit:** GripR on the handle, and GripL on the grip if the base pistol is held two-handed. Slide is the filter cap. MagazineAttach on the plug. Muzzle at the nozzle's open end, flush with the front.
 
 ### 14. Collect Call
 - **Weapon:** revolver- or hand-cannon-type secondary (weapon list pending).
-- **Becomes:** a black bakelite rotary telephone squeezed into a revolver: the finger dial is the cylinder, the handset lies along the top as the barrel, and the curly cord loops from the grip to the frame.
+- **Becomes:** a black resin rotary telephone squeezed into a revolver: the finger dial is the cylinder, the handset lies along the top as the barrel, and the curly cord loops from the grip to the frame.
 - **Theme:** the retro telephone. A dial that turns like a cylinder.
-- **Still reads as a revolver:** the dial sits at the base cylinder's position and size. It is the Cylinder part, so it turns in the base fire animation if the base rig turns its cylinder. The handset's earpiece end is the muzzle, with a clear bore. The grip angle and size are the base's, and the hook switch is the hammer.
-- **Colours:** bakelite black `#141414` (main), dial cream `#EDE3CC` (main: the dial plate and handset caps), brass `#B99350` (accent: the finger stop and trim).
-- **Materials:** glossy bakelite (roughness about 0.25), cream enamel (about 0.35), brass (metal, about 0.3), cloth-covered cord (about 0.9).
+- **Still reads as a revolver:** the dial sits at the base cylinder's position and size. It is the Cylinder part, so it turns in the base fire animation if the base rig turns its cylinder. To turn like a cylinder it spins on the barrel axis, so its face, with the finger holes, faces the rear, toward the camera; it is thick enough that the holes also show on its rim. A mock-up checks that the holes read from the low right view (rule 4); if they don't, the dial becomes a thick drum with the holes round its rim. The muzzle is a short brass tube at the front of the handset, just past the earpiece cup, so nothing surrounds the bore (rule 14). The grip angle and size are the base's, and the hook switch is the hammer. If the base turns out to be a magazine-fed hand cannon, there is no Cylinder to map to: the dial stays fixed, and a slice of the telephone's base block becomes the Magazine in the grip.
+- **Sights:** a front post on the brass muzzle tube and a rear notch on the hook switch, at the base sight positions. The handset's earpiece and mouthpiece cups are no taller than the front post, so nothing rises into the sight line (rule 14).
+- **Colours:** phenolic black `#141414` (main), dial cream `#EDE3CC` (main: the dial plate and handset caps), brass `#B99350` (accent: the finger stop, muzzle tube and trim).
+- **Materials:** glossy phenolic resin (roughness about 0.25), cream enamel (about 0.35), brass (metal, about 0.3), cloth-covered cord (about 0.9).
 - **Roblox-side effects:**
-  - Equip: a brass glint at the dial (a burst of 6 particles or fewer at Core).
-  - A warm muzzle PointLight (Shadows off, on for a few frames).
+  - Equip flourish: two brass glint bursts at the dial a beat apart, like a phone's double ring (Emit() twice at Core, 6 particles or fewer each, about 0.8 s in all).
+  - Kill effect: a flat ring of brass glints at the victim's feet (24 particles or fewer, 0.5 s or less, rule 7).
 - **Sound:** keep the base revolver's. Swap idea (pending): the dial's ratchet tick layered on the cylinder turn, same timing.
-- **Tier:** Overclocked.
+- **Tier:** Flagship (was Overclocked). Leads the Home set.
 - **Build:**
-  - Blender: the dial as a disc with ten finger holes (Array and Boolean, then cleaned up), the handset as a bent tube, and the cord as a Screw-modifier coil along a curve. Cylinder is a separate object. About 4,500 triangles.
+  - Blender: the dial as a thick disc with ten finger holes (Array and Boolean, then cleaned up), the handset as a bent tube with a short brass muzzle tube, and the cord as a Screw-modifier coil along a curve. Cylinder is a separate object. About 4,000 triangles (secondary cap 5,000).
   - Texture: procedural bake. The dial shows dots, not numbers, so no decal.
-- **Animation fit:** GripR on the grip (GripL too, if the base holds it two-handed). Cylinder is the dial. Muzzle at the earpiece.
+- **Animation fit:** GripR on the grip (GripL too, if the base holds it two-handed). Cylinder is the dial (for a magazine-fed base: Magazine is the base-block slice, with MagazineAttach on it). Muzzle at the brass tube's tip.
 
 ### 15. Price Check
 - **Weapon:** machine-pistol-type secondary (weapon list pending).
-- **Becomes:** a rugged checkout barcode scanner in safety yellow and graphite, its scan window glowing green around the muzzle and a coiled cable dropping from the grip.
+- **Becomes:** a rugged checkout barcode scanner in safety yellow and graphite, its scan window glowing green on the front of the head just behind the muzzle, a long battery pack sticking out below the grip and a coiled cable dropping from the grip.
 - **Theme:** the supermarket checkout. Rapid beeps for a rapid-fire gun.
-- **Still reads as a machine pistol:** the scanner's pistol shape fits the base envelope, with the bore centred in the scan window. A battery brick in the base of the grip is the Magazine part, and the scan trigger is the trigger. The window glows but casts no line or beam (rule 8).
+- **Still reads as a machine pistol, not a pistol:** the scanner head is flattened to the base receiver's width and fits the base envelope; a mock-up checks that it still reads as a scanner (rule 14). The battery pack is the Magazine part, at the base machine pistol's magazine length and position, sticking out below the grip the way the base's long magazine does. Any stock, foregrip or support grip the base has stays in the same place: a folding counter stand as the stock, a rubber cable boot as the foregrip. The bore sits on a short snout just ahead of the scan window, flush with the skin's front-most point (rule 14), and the scan trigger is the trigger. The window glows but casts no line or beam (rule 8).
+- **Sights:** a front post on the snout and a rear notch on the back edge of the head, at the base sight positions, with nothing taller in the sight line (rule 14).
 - **Colours:** safety yellow `#FFC20E` (main), graphite `#2C2F33` (main), scan green `#39FF88` (accent: the window ring).
 - **Materials:** rugged plastic (roughness about 0.55, fine bump), rubber overmould (about 0.8), glass window (about 0.05).
 - **Roblox-side effects:**
@@ -430,12 +451,12 @@ Suggestion: three themed sets, each with a knife ([[RV-Shop-Skin-Bundles]]). **H
 - **Build:**
   - Blender: a bevelled hard-surface body and the cable as a Screw-modifier coil. Magazine is a separate object. About 3,500 triangles.
   - Texture: procedural bake. The barcode label is White Noise on snapped coordinates through a threshold (stripes only, no digits), so no decal.
-- **Animation fit:** GripR on the grip, and GripL where the base has a support hand. MagazineAttach on the battery. Muzzle in the window.
+- **Animation fit:** GripR on the grip, and GripL where the base has a support hand (on the cable boot, if that is the foregrip). MagazineAttach on the battery pack. Muzzle at the snout's tip, ahead of the window.
 
 ## 5. 15 wrap concepts
 
 These are the 15 concepts this guide had before the clarification. Some were labelled skins; all of them only change the texture on the base model, so they are all wraps now (Decided). Their details are kept. Changes:
-- **Effects moved out.** Under section 2, wraps keep the texture set and static glow only, so every particle, beam, trail, light, kill effect and attached part was taken out of W8 and W10 to W15. Each entry lists what was moved. Suggestion: a moved effect can come back on a skin with the same theme.
+- **Effects moved out.** Under section 2, wraps keep the texture set and static glow only, so every particle, beam, trail, light, kill effect and attached part was taken out of W8 and W10 to W15. Each entry lists what was moved. Suggestion: a moved effect can come back on a skin with the same theme, within rules 7, 9 and 17 (muzzle lights and movement Trails can't).
 - **Re-tiered.** The top wrap tier is now Charged, so the former Overclocked and Flagship concepts (W10 to W15) are Charged wraps.
 - **Wrap kinds.** The concepts that were skins (W8, W10 to W15) needed a kind, per-weapon or universal. The kinds given are Recommendations (pending designer OK).
 - **Names.** Each name was checked against the 100 reference names and the skins we know from Call of Duty and the other referenced games, and none uses a trademarked word. Smear Frame and Sky Lobby were re-checked against their closest references ([[089-printstream]], [[013-glitchpop-vandal]], [[079-bellum-blackcell]]) and changed to move away from them. Two names share a word with RIVALS skins from our research: Stuck Pixel (RIVALS has a pixel skin set) and Lampmoth (RIVALS has a lava-lamp skin). See Q19.
@@ -606,14 +627,14 @@ Both pipelines share one Blender texture workflow: procedural shader nodes baked
 
 ### Wrap pipeline
 
-**The rule.** Every wrap is made with procedural shader nodes in Blender on a shared base model of its weapon (same UVs for every wrap of that weapon). It is baked to Color, Normal, Roughness and Metalness maps at 1024×1024 and used in Roblox as a SurfaceAppearance on the weapon's MeshPart. Wraps have no Roblox-side effects (section 2).
+**The rule.** Every wrap is made with procedural shader nodes in Blender on a shared base model of its weapon (same UVs for every wrap of that weapon). It is baked to Color, Normal, Roughness and Metalness maps at 1024×1024 and used in Roblox as a SurfaceAppearance on the weapon's MeshPart. Wraps have no Roblox-side effects (Recommendation, pending: section 2, Q4).
 
 Image-generated decals (W4, W5 and W15, and skins that need one, such as Pop Kicker) go into the same node graph as an Image Texture before the bake. Their output is still the same maps.
 
 Recommendation (pending designer OK): an optional **fifth map, an emissive mask**, for Charged wraps and skins. The breakdown says the four maps have no glow channel ([[Skins-Breakdown]]). That's true of those four, but Roblox's SurfaceAppearance has had EmissiveMaskContent since it went live on 2026-02-12, so static glow lines no longer need extra parts. Roblox renders the glow; nothing animated is baked. Sources: https://devforum.roblox.com/t/emissive-masks-are-now-live-for-published-experiences/4357705 ; https://devforum.roblox.com/t/studio-beta-emissive-masks/4034414
 
 #### Base model and UV rules
-- One base mesh per weapon: each gun, the standard knife, and each gadget if universal wraps cover gadgets (Q11). Our own models. Every wrap of that weapon uses it, unchanged. The base model is also the weapon's default look, and its skin template comes from it ([[#Skin pipeline]]).
+- One base mesh per weapon: each gun, the standard knife and each gadget (its default look and the source of its skin template, [[#Skin pipeline]]). Our own models. Every wrap of that weapon uses it, unchanged. Whether wraps are baked on a gadget's base mesh depends on Q11.
 - **One UV map** with every island inside 0 to 1 and **no overlapping islands**. Roblox allows overlaps, but overlapping islands share pixels in a bake. Use near-uniform texel density: texture streaming asks for it, and atlases only for textures seen together. https://create.roblox.com/docs/art/modeling/texture-specifications ; https://devforum.roblox.com/t/introducing-texture-streaming/4144855
 - If a weapon has several MeshParts (for example a magazine for the reload), lay all of them out in one shared 0-to-1 space. One texture set then serves the whole weapon, and each part gets a clone of the same SurfaceAppearance. (Practical recommendation, untested.)
 - Export **one material** ("Mesh objects can only have one material assigned") **with tangents** ("Roblox also expects imported meshes to include tangents"). Triangulate before both baking and export so the tangent basis matches. That is common advice, unconfirmed (see Unconfirmed). https://create.roblox.com/docs/reference/engine/classes/SurfaceAppearance
@@ -719,7 +740,10 @@ Sources: https://create.roblox.com/docs/reference/engine/classes/SurfaceAppearan
 
 #### Skin template (one per weapon)
 Recommendation (pending designer OK). Built once with each base weapon, before any of its skins:
-- **Envelope:** the base weapon's bounding box as a guide object in the template `.blend`, with the rule 14 limits (about 10% either way).
+- **Envelope:** the base weapon's bounding box as a guide object in the template `.blend`, with the rule 14 limits (about 10% either way; thin axes flattened to fit).
+- **Muzzle plane:** the base muzzle plane as a guide. No skin geometry goes in front of it, and Muzzle sits flush with the skin's front-most face (rule 14).
+- **Sights:** on non-scoped guns, the base front-post and rear-notch positions and the sight line between them as guides, with nothing taller in that line (rule 14; applies if guns aim down sights).
+- **Type band:** on gadgets, the band's position on the base model (rule 14).
 - **Pivot:** Root at the grip, facing the base weapon's forward (the muzzle direction), at real-world scale with scale applied.
 - **Names:** the parts and attachments below, in the same places as on the base weapon. The base weapon's own Model follows the template too.
 
@@ -727,11 +751,10 @@ Recommendation (pending designer OK). Built once with each base weapon, before a
 |---|---|---|---|
 | `Root` | MeshPart, the Model's PrimaryPart | All | The hand joint attaches here (Motor6D Part1); invisible, or the main body |
 | `GripR`, `GripL` | Attachment | All (GripL on two-handed guns) | Hand positions; the viewmodel arms line up here |
-| `Muzzle` | Attachment | Guns | Muzzle flash, muzzle PointLight (Shadows off, toggled for a few frames), shot bursts. Effects only: the server's ray origin comes from config |
+| `Muzzle` | Attachment | Guns | The base weapon's muzzle flash and muzzle PointLight (Shadows off, toggled for a few frames; colour and range from config, the same on every skin, rule 17), shot bursts. Flush with the skin's front-most face (rule 14). Effects only: the server's ray origin comes from config |
 | `MagazineAttach` | Attachment on `Magazine` | Guns with a magazine | Reload effects |
 | `Core` | Attachment | Guns, gadgets | Idle particles, a core light, equip bursts (receiver side, away from the crosshair) |
 | `RailBack`, `RailFront` | Attachment | Guns | A Beam along the top rail (two different attachments; the beam stops if either is removed) |
-| `TrailA`, `TrailB` | Attachment | Guns | A Trail for movement streaks (width comes from their distance) |
 | `BladeBase`, `BladeTip` | Attachment | Knife | The slash Trail and a spine Beam |
 | `Guard` | Attachment | Knife | Equip burst |
 | `ThrowPoint` | Attachment | Gadgets | Throw and detonation garnish. Effects only: the throw origin comes from config |
@@ -743,14 +766,14 @@ Put each attachment on the part that carries it (Muzzle on the body, MagazineAtt
 1. Open the weapon's template `.blend` and model inside the envelope, keeping the cues in rule 14.
 2. Make every moving part a separate object, named exactly as in the template, with its origin at the template part's pivot. Merge static pieces into as few meshes as possible: draw calls scale with distinct mesh and material pairs.
 3. **Triangle budget.** Roblox's hard limit: "Individual meshes can not exceed 20,000 triangles", per MeshPart, not per model. Meshes must be watertight, with no 0-thickness faces. https://create.roblox.com/docs/art/modeling/specifications
-   Recommendation (pending designer OK), per skin, all parts together:
+   Recommendation (pending designer OK), per skin, all parts together, including Root and the moving parts. Aim for the target, about 80% of the cap, to leave headroom:
 
-   | Weapon | Triangles |
-   |---|---|
-   | Standard knife | 3,000 |
-   | Gadget | 2,500 |
-   | Secondary | 5,000 |
-   | Primary | 8,000 |
+   | Weapon | Cap (triangles) | Target |
+   |---|---|---|
+   | Standard knife | 3,000 | 2,400 |
+   | Gadget | 2,500 | 2,000 |
+   | Secondary | 5,000 | 4,000 |
+   | Primary | 8,000 | 6,500 |
 
    These are our numbers, inferred from Roblox's example for a baseline device ("stay below 1,000 draw calls and 1,000,000 triangles", https://create.roblox.com/docs/performance-optimization/design.md) and a casual free-for-all that may hold up to 200 players.
 4. **UVs:** one UV map, with all of the skin's parts sharing one 0-to-1 space, no overlaps and near-uniform texel density (the wrap pipeline's UV rules).
@@ -829,9 +852,9 @@ Recommendation (pending designer OK), from the research:
 5. **Which skin to build first?** Suggestion: a knife skin, since everyone carries the knife every round. Pomade Flick (Charged) tests the whole skin pipeline (template, model, bake, import, swap) with no effects; Hot Section then adds effects. For wraps, Traceroute tests all four maps plus the emissive mask.
 6. **Skins and wraps together** (section 2). No stacking at launch? RIVALS stacks them, but ours would need a bake per wrap and skin pair. Later, flat-colour universal wraps on skins through a tint mask?
 7. **HUD and kill feed** (rule 5). Base weapon silhouette in the cosmetic's colours in the feed, and the skin's model on the hotbar with the weapon's own name as the label?
-8. **Envelope and budgets.** Is about 10% the right size envelope (rule 14)? Are the triangle budgets OK (Skin pipeline)?
-9. **Effects on other players' weapons** (rule 9). Only the model, texture, glow, muzzle flash and kill effect, or full effects within some distance? Casual free-for-all may hold up to 200 players.
-10. **Kill effects.** Fine in ranked too? Should the victim see them?
+8. **Envelope and budgets.** Is about 10% the right size envelope (rule 14)? On thin axes (a blade's thickness, a pistol's width), is flattening the object OK, or should the rule use a per-axis tolerance, about 10% on length and height plus a small fixed allowance on width? Are the triangle caps and the 80% targets OK (Skin pipeline)?
+9. **Effects on other players' weapons** (rule 9). Only the model, texture, glow, muzzle flash, kill effect and gadget detonation garnish, or full effects within some distance? Casual free-for-all may hold up to 200 players.
+10. **Kill effects.** Fine in ranked too? Should the victim see them? Are rule 7's limits OK: at the victim's feet, a flat ring or outline, 0.5 s or less?
 11. **Universal wraps on gadgets.** Do they cover the four grenades, or only the knife and guns? (Gadgets get skins either way: Decided.)
 12. **Colour variants.** Are tint variants of a wrap or skin sold separately, unlocked inside the item, or free?
 13. **Prices** for every tier. Open ([[Core]], Q10).
@@ -839,7 +862,9 @@ Recommendation (pending designer OK), from the research:
 15. **Base models and rigs.** Each base weapon's rig (for example a Cylinder part on the revolver, a Pump on the shotgun, a Pin on every grenade) has to exist before its skins. The knife comes first.
 16. **Map lighting and Bloom.** How glow reads depends on the map's lighting and any BloomEffect, which aren't set yet.
 17. **Custom animations.** May Flagship skins add their own inspect animation (RIVALS skins add animations), or do all skins share the base set (rule 15)?
-18. **Themed sets.** Do the three suggested sets (section 4) work as bundles, and does every set get a knife skin?
+18. **Themed sets.** Do the three suggested sets (section 4) work as bundles, each with a knife skin and one Flagship lead (Collect Call, Hot Section, Needle Drop)?
 19. **Two wrap names.** Stuck Pixel and Lampmoth share a word with RIVALS skins. Rename them?
+20. **Gadget type cue** (rule 14). Is one fixed type band per gadget OK (frag hazard yellow, smoke lime, flashbang white, impulse magenta, also on the base models)? And once thrown, does a gadget keep its skin model with the band, or switch to the base model so the skin shows only in the hand?
+21. **Core effects** (rule 17). Do skins keep the base weapon's core effect (the explosion, smoke, flash, impulse burst, muzzle flash and light, and tracers), adding only a small garnish? RIVALS lets richer skins replace them.
 
 Tags: #skin #wrap #design #pipeline
