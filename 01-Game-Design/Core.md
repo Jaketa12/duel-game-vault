@@ -46,6 +46,8 @@ From the vision: 1v1, 2v2, 3v3, 4v4, free-for-all and ranked.
 ## Round and match flow
 From the vision: a match is "max 2 to 3 minutes", and rounds "work how all the other games do": eliminate the whole other team, or have the most total team health when time runs out.
 
+Built for 1v1 on `friend/rounds`: see [[Rounds]].
+
 Decided (team modes):
 - First to 5 round wins. Each round: the 15-second roll window, then a hard 2-minute max, which the health time-out uses. With no match cap, the vision's "2 to 3 minutes" is read as the round length.
 - Time-out: the highest team total health wins, then damage dealt; kills are not used. Equal on both: drawn round, nobody scores.

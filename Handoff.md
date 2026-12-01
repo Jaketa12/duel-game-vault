@@ -2,6 +2,49 @@
 
 Update at the end of every session. Newest entry on top.
 
+## 2026-12-01: 1v1 round system (cafinnell)
+- **Done** (branch `friend/rounds`, PR https://github.com/Jaketa12/duel-game/pull/2, commit 9de6a43). This is stacked on the movement PR: retarget it to `main` once PR 1 is merged. How it works, every value, and how to hook up the knife: [[Rounds]].
+  - **Match:** two players are taken from the queue, intro, then rounds of respawn on the pads (frozen and shielded), 3-2-1 and a 2-minute fight. A time-out goes to more health, then more damage, else a draw. First to 5 wins. A leave is a forfeit, or a cancel if nothing was scored yet.
+  - **Screens:**
+    - score HUD: portraits, HP, score, timer, "First to 5 · Round n"
+    - round banner with a recap
+    - end screen: VICTORY / DEFEAT / NO WINNER, round dots, Play again / Lobby
+    - lobby queue banner: **J** or gamepad Y to leave or rejoin
+  - **Kills:** a temporary server-checked punch (left click or R2, 34 damage) until the knife lands. A Studio-only practice dummy joins after 5 s alone in the queue, pathfinds to you and punches, so rounds can be tested alone.
+  - **Small movement changes:**
+    - `CharacterSpawner.spawn(player, at)`, `setRespawnFilter` and a public `place`
+    - the client ignores movement while the server sets `Frozen`, or while a gamepad is on a menu button
+    - `Workspace.RejectCharacterDeletions` is on
+  - **Review:** a four-lens review with adversarial verification. All confirmed findings are fixed:
+    - a leave after a pre-fight scored round was cancelling the match
+    - fighters could drift off their pad during the body swap
+    - a stale end-screen choice
+    - jittery cooldown drops
+    - rejoin identity
+    - gamepad end-screen movement
+    - text overflow
+    - the gamepad queue hint
+    - spawn ForceFields
+- **Tested (MCP play-test in CAF-TEST, one player plus the dummy):**
+  - **Punch:** a real click hit for 34. The server rejected NaN, infinite and over-long vectors, bad types, looking away, 10 studs away, a wall in between, and a double swing.
+  - **Time-out:** a health time-out win. Three draws ended the match.
+  - **Fighting the dummy:** the dummy pathfinds and wins. Regen is off (66 stayed 66 for 10 s).
+  - **Early elimination and leaves:** dying in the countdown loses the round. Forfeits mid-fight and after a pre-fight round both work.
+  - **Full match:** to 5 (VICTORY 5–1).
+  - **End screen and queue:** Play again and Lobby both work. The choice resets next match. J leaves and joins.
+  - **Lobby:** barriers come down and the dummy is removed after a match. A missing arena shows "Duels are off".
+  - **Console:** no MovementGuard strikes, no script errors.
+- **Play-testing found and fixed:**
+  - the dummy's punch crashing
+  - the dummy stuck on cover (now pathfinds)
+  - Roblox's deferred events scoring an extra round when someone left
+- **Not covered:** two real players (a real leave, a bystander sent out at match start), a real gamepad, small screens, rejoining mid-match.
+- **Pending the designer:** DrawLimit = 3 (new rule) and the J / Y queue key.
+- **Watch out for:**
+  - The arena is in the place, not git (`Workspace.PrototypeMap.Arena1v1` with `SpawnRed`, `SpawnBlue`, `Floor`).
+  - In Studio the dummy is your opponent whenever you're alone in the queue: press J to leave the queue if you just want to test movement.
+  - Studio's command bar gets its own copy of modules, so changing config there does nothing to the running game. Edit `Config/Rounds.luau` instead.
+
 ## 2026-12-01: Play-test fixes: slide steering, hand jitter, slide feel (cafinnell)
 - **Done** (branch `friend/movement`, PR #1, commit 2ba1554): fixes from the first play-test. All values and the reasons are in [[Movement]].
   - **"Slide only turns left":** the steering code turned both ways the same (measured in Studio: D and A each turned 45°, and looking steered it). The cause was the lean. Every slide rolled the camera 6° and the arms 18° to the left, whichever way you steered, so a right turn still leaned left. They now lean into the turn you steer and stay level when sliding straight. Also, in a Studio play-test, holding Left Ctrl makes D Studio's Duplicate shortcut, so D never reaches the game: tap Ctrl or use C.

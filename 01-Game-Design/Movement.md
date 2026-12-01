@@ -35,7 +35,7 @@ How it works (`src/server/Characters/CharacterSpawner.luau`):
 1. `Player:LoadCharacterWithAvatarRulesAsync` spawns the player's own avatar as R15 with the scales fixed, the inner-box collision and the standard animations. It gives R15 even though the place's Avatar Settings say R6.
 2. `Humanoid:ApplyDescriptionResetAsync` then swaps the torso, arms and legs for the parts in `Config/Avatar.luau`. Avatar rules can't do this step: a body-part override of 0 means "no override", not "the built-in part".
 
-Roblox's automatic spawning is off. The spawner spawns players when they join and 3 s (`Players.RespawnTime`) after they die. **Anything that respawns a player later (the round system) must call `CharacterSpawner.spawn(player)`, not `player:LoadCharacter()`,** or the player comes back with their own avatar's body.
+Roblox's automatic spawning is off. The spawner spawns players when they join and 3 s (`Players.RespawnTime`) after they die. **Anything that respawns a player later (the round system) must call `CharacterSpawner.spawn(player)`, not `player:LoadCharacter()`,** or the player comes back with their own avatar's body. `CharacterSpawner.spawn(player, at)` spawns them straight onto a CFrame, and `setRespawnFilter` lets the round system stop the automatic respawn for fighters (see [[Rounds]]). While the server sets a character's `Frozen` attribute (the round countdown), its client ignores movement input.
 
 | Value (`Config/Avatar.luau`) | Default | What it does |
 |---|---|---|

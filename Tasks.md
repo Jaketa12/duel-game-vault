@@ -5,9 +5,13 @@ Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
 - [ ] Movement + prototype map, now on R15 with one blocky body — @cafinnell — branch: friend/movement — in review: https://github.com/Jaketa12/duel-game/pull/1 (map file still to save)
-- [ ] 1v1 round system: two players in the arena, spawns, countdown, rounds to the match win, score UI, round reset, match end screen, leavers (placeholder kills until the knife) — @cafinnell — branch: friend/rounds — planning
+- [ ] 1v1 round system: two players in the arena, spawns, countdown, rounds to the match win, score UI, round reset, match end screen, leavers (placeholder kills until the knife) — @cafinnell — branch: friend/rounds — in review: https://github.com/Jaketa12/duel-game/pull/2 (stacked on PR 1; retarget to main once PR 1 is merged). How it works: [[Rounds]]
 
 ## Up next
+- [ ] Designer: confirm DrawLimit = 3 (three drawn rounds in a row end a 1v1 with no winner; new rule) and J / gamepad Y as the queue key. See [[Rounds]]
+- [ ] Play-test rounds with two real players (Studio → Test → 2 players): a real leave mid-match, a bystander sent out of the arena at match start, the queue with two people
+- [ ] When the knife deals damage: delete the placeholder punch (list in [[Rounds]] → For weapons) and use `RoundService.canDamage` for hit feedback
+- [ ] When loadouts exist: set `Config.Rounds.RollTime` to 15 and fill the Roll phase
 - [ ] Retest the play-test fixes (slide steering both ways, hands from a second player, shorter slide, slide-jump height, smoothness). The list is in [[Handoff]] (2026-12-01)
 - [ ] First-person arms that look like real arms: pick an option (Blender mesh, AI-generated mesh, or rounded parts), then build it
 - [ ] Save PrototypeMap to `assets/maps/prototype.rbxm` and commit it to friend/movement (right-click → Save to File)
