@@ -12,7 +12,7 @@ Every number lives in `src/shared/Config/Movement.luau` (in game: `ReplicatedSto
 5. No sprint stamina.
 6. PC and gamepad controls now. Mobile comes later.
 7. No fall damage.
-8. The rig stays R6 (the classic blocky avatar). The slide, vault and mantle poses are done in code for R6.
+8. ~~The rig stays R6.~~ Changed the same day: everyone is **R15 with the same blocky body**, like RIVALS, so everyone has the same hitbox. See [[#Character body]]. The slide, vault and mantle poses are done in code.
 
 ## Controls
 
@@ -25,6 +25,28 @@ Every number lives in `src/shared/Config/Movement.luau` (in game: `ReplicatedSto
 | Debug HUD | F3 | none |
 
 Mobile has no controls yet. The game switches off Roblox's default controls and reads the keys itself (`Config.Keys`), which also hides the default touch buttons.
+
+## Character body
+Everyone spawns as R15 with Roblox's built-in blocky body and classic proportions, so every player has the same hitbox: about 5.2 studs tall, HipHeight 2. Players keep their own head, face, skin colour, clothes and accessories. Collision uses the inner box, and everyone gets Roblox's standard R15 animations (no animation packs). This is what RIVALS does.
+
+How it works (`src/server/Characters/CharacterSpawner.luau`):
+1. `Player:LoadCharacterWithAvatarRulesAsync` spawns the player's own avatar as R15 with the scales fixed, the inner-box collision and the standard animations. It gives R15 even though the place's Avatar Settings say R6.
+2. `Humanoid:ApplyDescriptionResetAsync` then swaps the torso, arms and legs for the parts in `Config/Avatar.luau`. Avatar rules can't do this step: a body-part override of 0 means "no override", not "the built-in part".
+
+Roblox's automatic spawning is off. The spawner spawns players when they join and 3 s (`Players.RespawnTime`) after they die. **Anything that respawns a player later (the round system) must call `CharacterSpawner.spawn(player)`, not `player:LoadCharacter()`,** or the player comes back with their own avatar's body.
+
+| Value (`Config/Avatar.luau`) | Default | What it does |
+|---|---|---|
+| BodyParts.Torso / LeftArm / RightArm / LeftLeg / RightLeg | 0 | body part ids everyone gets; 0 is Roblox's built-in blocky part. Add `Head = 0` to give everyone the same head too |
+| Scales.Height / Width / Depth / Head | 1 | body scales, the same for everyone |
+| Scales.BodyType / Proportion | 0 | 0 is the classic blocky shape |
+
+Good to know:
+- **Avatar Settings** (File → Avatar Settings) are stored per game, not in git, and can't be changed by scripts. Ours still say R6 with outer-box collision. That doesn't matter, because the spawner overrides them. Setting them to R15 Only would only make Studio's previews match.
+- **RIVALS** uses "Classic Blocky" parts made by a UGC creator. They are off sale, and RIVALS' torso is now blocked, so we use Roblox's built-in parts (id 0), which can't be taken down.
+- **Joints:** in this place R15 bodies are joined by AnimationConstraints (Roblox's avatar joint upgrade), not Motor6Ds. Code that bends joints must handle both, as `CharacterPoser` does.
+- **Spawn flash:** for a split second after spawning, other players can see your own avatar's body before it is swapped. This only shows for players whose avatar has a non-blocky body.
+- **Hit detection (later):** weapons should ignore accessories (hats, hair) so they don't make anyone's hitbox bigger.
 
 ## Mechanics
 
@@ -102,7 +124,7 @@ Light. In the air you can steer your momentum, but slowly. Holding against it br
 | Air.TurnRate | 160 | degrees per second you can turn your momentum |
 
 ### Slide
-Press C while sprinting (you must be going at least 21). You burst to 38, then slow down on flat ground. Going downhill speeds you up, to a cap of 50. Going uphill slows you faster. You can steer a little. The slide ends when you drop below 14, or when you press C again. Your body (hitbox and camera) drops by 1.6 studs, so you can slide under low gaps. If something is above you when the slide ends, you keep crawling until there is room to stand. Pressing C up to 0.2 s before you land starts a slide on landing.
+Press C while sprinting (you must be going at least 21). You burst to 38, then slow down on flat ground. Going downhill speeds you up, to a cap of 50. Going uphill slows you faster. You can steer a little. The slide ends when you drop below 14, or when you press C again. Your body (hitbox and camera) drops by 1.4 studs, so you can slide under low gaps. A bigger drop would sink the slide pose's legs into the floor. If something is above you when the slide ends, you keep crawling until there is room to stand. Pressing C up to 0.2 s before you land starts a slide on landing.
 
 | Value | Default | What it does |
 |---|---|---|
@@ -116,9 +138,9 @@ Press C while sprinting (you must be going at least 21). You burst to 38, then s
 | Slide.SteerRate | 70 | degrees per second you can turn |
 | Slide.Cooldown | 0.6 | seconds before the next slide |
 | Slide.InputBuffer | 0.2 | a slide pressed this long before landing starts on landing |
-| Slide.LowerBy | 1.6 | how far the body drops |
+| Slide.LowerBy | 1.4 | how far the body drops |
 | Slide.LowerSpeed | 14 | how fast it drops and rises |
-| Body.StandHeight / Width / StepAllowance | 5 / 1.8 / 1 | the room needed to stand up, checked before a slide ends and where a vault lands |
+| Body.StandHeight / Width / StepAllowance | 5.3 / 1.8 / 1 | the room needed to stand up, checked before a slide ends and where a vault lands |
 
 ### Slide-jump
 Jump during a slide and you keep the slide's speed (up to 42) in the air. Light air control and drag then slowly bring you back to run speed. Landing slows you down smoothly. Slide → jump → land → slide again is the fastest way to move, and the 0.6 s slide cooldown keeps it in check.
@@ -156,7 +178,7 @@ Anything under 1.25 studs you just walk or jump over. A vault needs ground withi
 | Vault.Cooldown | 0.2 | seconds before the next vault |
 
 ### Third-person poses (what other players see)
-Roblox's built-in R6 animations still play idle, walk, run, jump and fall. While sliding, vaulting or mantling, code bends each character's joints into a pose: leaning back with a leg out for the slide, a side vault with one hand planted, and both arms up for the mantle. Each player's client reports its state to the server, which puts it on their character so everyone's clients can pose it. This is only cosmetic; the server never trusts it.
+Roblox's standard R15 animations still play idle, walk, run, jump and fall. While sliding, vaulting or mantling, code bends each character's joints into a pose: leaning back with a leg out for the slide, a side vault with one hand planted, and both arms up for the mantle. Each player's client reports its state to the server, which puts it on their character so everyone's clients can pose it. This is only cosmetic; the server never trusts it.
 
 | Value | Default | What it does |
 |---|---|---|
@@ -164,12 +186,17 @@ Roblox's built-in R6 animations still play idle, walk, run, jump and fall. While
 | Animations.Slide / Vault / Mantle | "" | optional uploaded animation ids; empty uses the code pose |
 
 To swap a code pose for a keyframed animation later:
-1. Insert an R6 rig: Avatar tab → Rig Builder → R6 → Block Rig.
+1. Insert an R15 rig: Avatar tab → Rig Builder → R15 → Block Rig.
 2. Animate it in the Animation Editor (Avatar tab). Set the priority to Action and turn Looping on for the slide.
 3. In the Animation Editor's ⋯ menu, choose Publish to Roblox. Then copy the asset id.
 4. Paste it into Config, for example `Slide = "rbxassetid://1234567890"`.
 
-The animation must be owned by whoever owns the game (the user or the group), or it won't play. The MCP's `generate_animation` only makes R15 animations, so it isn't used.
+The animation must be owned by whoever owns the game, or it won't play. The game belongs to a group, so it has to be published to the group by a member allowed to create animations there.
+
+**AI-generated starting points:** the Studio MCP's `generate_animation` made R15 slide, vault and mantle clips on 2026-11-30. They sit in the place at `ServerStorage.RBX_ASSISTANT_ANIMGEN` (KeyframeSequences named slide, vault and mantle, plus the rig they were made on), and are saved with the place when you save or publish it. They aren't usable as they are:
+- They are raw takes 4 to 6 s long, looping. Each needs trimming to the one move (the vault itself is roughly 2.0 to 3.8 s into its clip).
+- Root motion (the body travelling) must be removed, because the code already moves the character.
+- Uploading them failed: Claude's account isn't allowed to create animations for the group. A group member with that permission must publish them (step 3).
 
 ### Debug HUD (F3)
 A panel in the top-left shows:
@@ -189,7 +216,7 @@ Each client moves its own character, so the server checks the result. It never t
 - **flying:** in the air without falling for more than 1 s
 - **rising:** more than a jump plus a climb above the last ground
 
-Every limit is ×1.3 for lag. Three strikes within 4 s puts you back where you last were fine, and your F3 HUD shows why. Teleports done by the server (respawns, an impulse grenade) must call `MovementGuard.exempt(player, seconds)` first, or they'll be flagged. Teleporting yourself from the command bar during a play-test gets you put back too, which is how you can tell the check works.
+Every limit is ×1.3 for lag. Three strikes within 4 s puts you back where you last were fine, and your F3 HUD shows why. When the server moves a living character (an impulse grenade, a round reset), it must call `MovementGuard.exempt(player, seconds)` first, or that will be flagged. Respawns are fine: every new character gets 2 s with no checks. Teleporting yourself from the command bar during a play-test gets you put back too, which is how you can tell the check works.
 
 | Value | Default | What it does |
 |---|---|---|
@@ -240,6 +267,8 @@ Press F3 to watch speed and state while you test.
 | File | What it does |
 |---|---|
 | `src/shared/Config/Movement.luau` | every tunable value |
+| `src/shared/Config/Avatar.luau` | the body everyone spawns with |
+| `src/server/Characters/CharacterSpawner.luau` | spawns and respawns players with that body |
 | `src/shared/Movement/MoveState.luau` | the state names |
 | `src/shared/Movement/Ledge.luau` | finds vaultable cover and climbable ledges |
 | `src/shared/Movement/Rig.luau` | R6 and R15 body measurements |

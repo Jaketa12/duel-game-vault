@@ -2,6 +2,25 @@
 
 Update at the end of every session. Newest entry on top.
 
+## 2026-11-30: Switched to R15 with one blocky body (cafinnell)
+- **Done** (branch `friend/movement`, PR #1): every player now spawns as R15 with Roblox's built-in blocky body and locked classic proportions, like RIVALS, so everyone has the same hitbox. Players keep their head, face, clothes and accessories. Decision in [[Decisions]]; how it works in [[Movement]] → Character body.
+  - New `src/server/Characters/CharacterSpawner.luau` and `src/shared/Config/Avatar.luau`. Roblox's automatic spawning is off.
+  - `CharacterPoser` now bends R15 joints, which in this place are AnimationConstraints rather than Motor6Ds. The R15 slide pose was reworked so the legs stay on the floor.
+  - Slide drop 1.6 → 1.4 studs, stand-up room 5 → 5.3.
+- **Tested (MCP play-test, R15):**
+  - spawns as R15 with the blocky body, HipHeight 2, Health and Animate scripts
+  - sprint slide under the corridor beam: camera drops to about 3.2 and the head clears the beam
+  - poses apply to the AnimationConstraint joints
+  - ledge detection on every vault wall, cover and ledge gives the same results as on R6
+  - dying and respawning (back as the same blocky R15 body after about 3.4 s, client scripts re-attached, no false server-check strikes)
+  - the server check still catches teleports
+
+  Not covered live: a full vault and mantle on R15 (the user was playing with a gamepad at the same time, so scripted runs mixed with their input), and how the poses look from another player's view.
+- **Watch out for:**
+  - Respawns must go through `CharacterSpawner.spawn(player)`, never `player:LoadCharacter()`.
+  - The game's Avatar Settings still say R6. That's fine, because the spawner overrides them.
+  - AI-generated R15 slide, vault and mantle clips are in the place at `ServerStorage.RBX_ASSISTANT_ANIMGEN`. They need trimming and must be published by a group member with animation permission (see [[Movement]] → Third-person poses).
+
 ## 2026-11-30: Movement system and prototype map (cafinnell)
 - **Done:** first-person movement on branch `friend/movement`, in review as PR #1 (https://github.com/Jaketa12/duel-game/pull/1):
   - walk and sprint
