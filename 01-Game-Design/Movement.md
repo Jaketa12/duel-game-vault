@@ -29,11 +29,12 @@ Mobile has no controls yet. The game switches off Roblox's default controls and 
 **Studio play-tests:** don't hold Left Ctrl through a slide. Ctrl+D is Studio's Duplicate shortcut, and Studio keeps keys bound to its shortcuts for itself during a play-test, so D never reaches the game and you can't steer right. Tap Ctrl, or use C. This doesn't happen in the Roblox Player.
 
 ## Character body
-Everyone spawns as R15 with Roblox's built-in blocky torso, arms and legs and classic proportions, so body hitboxes match: about 5.2 studs tall, HipHeight 2. Players keep their own head, face, skin colour, clothes and accessories. Because heads stay the player's own, head size can differ between players. Collision uses the inner box, and everyone gets Roblox's standard R15 animations (no animation packs). This is what RIVALS does.
+Everyone spawns as R15 with Roblox's built-in blocky torso, arms and legs and classic proportions, so body hitboxes match: about 5.2 studs tall, HipHeight 2. Players keep their own head, face, skin colour, clothes and accessories. Because heads stay the player's own, head size can differ between players. Collision uses the inner box (the avatar rules' `CollisionMode = Legacy` is the inner-box setting; there's no separate inner-box option to set), and everyone gets Roblox's standard R15 animations (no animation packs). This is what RIVALS does.
 
 How it works (`src/server/Characters/CharacterSpawner.luau`):
 1. `Player:LoadCharacterWithAvatarRulesAsync` spawns the player's own avatar as R15 with the scales fixed, the inner-box collision and the standard animations. It gives R15 even though the place's Avatar Settings say R6.
 2. `Humanoid:ApplyDescriptionResetAsync` then swaps the torso, arms and legs for the parts in `Config/Avatar.luau`. Avatar rules can't do this step: a body-part override of 0 means "no override", not "the built-in part".
+3. If the load fails, the rig isn't R15, or the swap fails, the character is removed and the spawner tries again: 4 tries, waiting 0.5 s and doubling up to 2 s between them. Nobody ever plays with the wrong body or an R6 rig. If every try fails, the player gets a `SpawnFailed` attribute, and a lobby spawn starts over 10 s later.
 
 Roblox's automatic spawning is off. The spawner spawns players when they join and 3 s (`Players.RespawnTime`) after they die. **Anything that respawns a player later (the round system) must call `CharacterSpawner.spawn(player)`, not `player:LoadCharacter()`,** or the player comes back with their own avatar's body. `CharacterSpawner.spawn(player, at)` spawns them straight onto a CFrame, and `setRespawnFilter` lets the round system stop the automatic respawn for fighters (see [[Rounds]]). While the server sets a character's `Frozen` attribute (the round countdown), its client ignores movement input.
 
@@ -42,6 +43,9 @@ Roblox's automatic spawning is off. The spawner spawns players when they join an
 | BodyParts.Torso / LeftArm / RightArm / LeftLeg / RightLeg | 0 | body part ids everyone gets; 0 is Roblox's built-in blocky part. Add `Head = 0` to give everyone the same blocky head too (players then lose their own head) |
 | Scales.Height / Width / Depth / Head | 1 | body scales, the same for everyone |
 | Scales.BodyType / Proportion | 0 | 0 is the classic blocky shape |
+| Spawn.Attempts | 4 | tries (load plus body swap) before giving up for now |
+| Spawn.RetryDelay / MaxRetryDelay | 0.5 / 2 | seconds before the second try, doubling after each failed try, up to this |
+| Spawn.RetryInterval | 10 | after every try failed, seconds before a lobby spawn starts over |
 
 Good to know:
 - **Avatar Settings** (File → Avatar Settings) are stored per game, not in git, and can't be changed by scripts. Ours still say R6 with outer-box collision. That doesn't matter, because the spawner overrides them. Setting them to R15 Only would only make Studio's previews match.
@@ -54,7 +58,7 @@ Good to know:
 ## Mechanics
 
 ### Camera
-The camera is locked in first person. Your view bobs as you walk, faster and bigger the faster you go. It sways a little when you stand still (breathing). It rolls when you strafe, leans into the turn when you steer a slide (level when you slide straight), and pitches down during a vault. It dips when you land from a big fall. FOV goes 80 → 88 when sprinting or flying fast, and → 92 when sliding.
+The camera is locked in first person. Your view bobs as you walk, faster and bigger the faster you go. It sways a little when you stand still (breathing). It rolls when you strafe, leans into the turn when you steer a slide (level when you slide straight), and pitches down during a vault. It dips when you land from a big fall. FOV goes 80 → 88 when sprinting or flying fast, and → 92 when sliding. Everything resets when you respawn, so dying mid-slide doesn't carry the slide FOV or lean into the next life.
 
 All camera and arm motion runs on time and on springs solved exactly for each frame's length, so it looks the same at any frame rate. The bob follows a smooth curve, so steps don't jolt the view.
 
@@ -63,16 +67,18 @@ All camera and arm motion runs on time and on springs solved exactly for each fr
 | Camera.BaseFov | 80 | normal field of view |
 | Camera.SprintFovKick | 8 | added while sprinting |
 | Camera.SlideFovKick | 12 | added while sliding |
-| Camera.FovSpringFrequency | 3 | how fast the FOV changes |
+| Camera.FovSpringFrequency / FovSpringDamping | 3 / 1 | how fast the FOV changes, and whether it overshoots (below 1) |
+| Camera.AirFovKickShare | 0.9 | in the air, moving faster than this share of sprint speed also gets the sprint FOV kick |
 | Camera.BobAmount / BobSide / BobRoll | 0.1 / 0.05 / 0.5 | up-down studs, side studs, roll degrees per step at walk speed |
 | Camera.BobFrequency | 9 | step rhythm at walk speed |
+| Camera.BobMinSpeed / BobMinFrequencyScale | 1 / 0.3 | no bob below this speed; the step rhythm never drops below this share of BobFrequency |
 | Camera.BobMaxScale | 1.6 | bob stops growing past this many times walk speed |
 | Camera.BobBlend | 10 | how fast bob fades in and out |
-| Camera.IdleSwayAmount / IdleSwayFrequency | 0.02 / 0.25 | breathing sway size and breaths per second |
-| Camera.StrafeTilt | 2.5 | roll degrees when strafing |
-| Camera.SlideTilt | 6 | degrees the view leans into a slide turn when steering fully |
+| Camera.IdleSwayAmount / IdleSwayFrequency / IdleSwaySideShare | 0.02 / 0.25 / 0.5 | breathing sway size, breaths per second, and side sway as a share of it |
+| Camera.StrafeTilt / StrafeTiltMaxScale | 2.5 / 1.5 | roll degrees when strafing at walk speed; stops growing past this many times walk speed |
+| Camera.SlideTilt / LeanSpringDamping | 6 / 1 | degrees the view leans into a slide turn when steering fully, and how the lean settles |
 | Camera.VaultPitch | -4 | pitch degrees during a vault or mantle |
-| Camera.TiltSpringFrequency | 4 | how fast tilts settle |
+| Camera.TiltSpringFrequency / TiltSpringDamping | 4 / 0.8 | how fast tilts settle; below 1 they overshoot a little |
 | Camera.LandDipPerSpeed / LandMinSpeed / LandDipMax | 0.012 / 20 / 0.9 | landing dip per fall speed, smallest fall that dips, biggest dip |
 | Camera.LandSpringFrequency / LandSpringDamping | 3.5 / 0.55 | how the dip springs back |
 
@@ -83,13 +89,17 @@ Two greybox arms sit in front of the camera. They are animated in code, so nothi
 |---|---|---|
 | Viewmodel.SleeveColor / SkinColor | dark grey / skin | arm colours |
 | Viewmodel.RightArmOffset / LeftArmOffset | (0.62, -0.74, -1.1) / (-0.62, -0.8, -1.15) | resting position relative to the camera |
-| Viewmodel.SwayAmount / SwayMax / SwaySpringFrequency | 0.035 / 0.12 / 5 | lag when turning |
-| Viewmodel.BobScale | 1.4 | arm bob compared with camera bob |
+| Viewmodel.SwayAmount / SwayMax / SwaySpringFrequency / SwaySpringDamping | 0.035 / 0.12 / 5 / 0.7 | lag when turning |
+| Viewmodel.SwayRoll | 0.6 | arm roll per radian of sway |
+| Viewmodel.BobScale / BobSideShare | 1.4 / 0.5 | arm bob compared with camera bob, and side bob as a share of up-down bob |
 | Viewmodel.SprintDrop / SprintTilt / SprintPump | 0.18 / 22 / 12 | sprint: lower, roll, swing per step |
 | Viewmodel.SlideTilt | 18 | degrees the arms lean into a slide turn when steering fully |
 | Viewmodel.SlideDrop | 0.1 | arms lower while sliding |
 | Viewmodel.AirLift | 0.08 | rise in the air |
-| Viewmodel.JumpKick / LandKickPerSpeed / KickSpringFrequency | 0.9 / 0.025 / 4 | jump and landing kick |
+| Viewmodel.JumpKick / JumpKickPitch | 0.9 / 0.4 | jump kick (arms lag down and tip up) |
+| Viewmodel.LandKickPerSpeed / LandKickMax / LandKickPitchShare | 0.025 / 3 / 0.3 | landing kick per fall speed, biggest kick, and how much of it tips the arms down |
+| Viewmodel.VaultKick / VaultKickPitch | 0.6 / 0.5 | kick when a vault or mantle starts |
+| Viewmodel.KickSpringFrequency / KickSpringDamping | 4 / 0.5 | how kicks spring back |
 | Viewmodel.VaultReach | 0.55 | how far the left hand reaches on a vault |
 | Viewmodel.StateBlendTime | 0.2 | seconds the arms take to ease from one pose to the next |
 
@@ -127,10 +137,12 @@ Light. In the air you can steer your momentum, but slowly. Holding against it br
 | Air.Drag | 6 | carried speed lost per second, down to walk or sprint speed (keeps slide-jump momentum) |
 | Air.NoInputDrag | 12 | speed lost per second with no keys held |
 | Air.BrakeDrag | 35 | speed lost per second while holding against your momentum |
+| Air.BrakeAngle | 107.5 | holding more than this many degrees away from your momentum brakes it |
 | Air.TurnRate | 160 | degrees per second you can turn your momentum |
+| Air.FreeTurnBelow | 2 | slower than this, your air direction follows the keys at once (standing jumps) |
 
 ### Slide
-Press C while sprinting (you must be going at least 21). You burst to 38, then slow down on flat ground: a flat slide lasts about 1 s and covers about 27 studs. Going downhill speeds you up, to a cap of 50. Going uphill slows you faster. Steer by looking while you hold W, or with the keys you hold (W+D bends the slide 45° right, D alone 90°). The slide turns towards where you steer at up to 100° a second, the same both ways, and the view and arms lean into the turn. Let go of the keys to slide straight while you look around. The slide ends when you drop below 14, or when you press C again. Your body (hitbox and camera) drops by 1.4 studs, so you can slide under low gaps. A bigger drop would sink the slide pose's legs into the floor. If something is above you when the slide ends, you keep crawling until there is room to stand. Pressing C up to 0.2 s before you land starts a slide on landing.
+Press C while sprinting (you must be going at least 21). You burst to 38, then slow down on flat ground: a flat slide lasts about 1 s and covers about 27 studs. Going downhill speeds you up, to a cap of 50. Going uphill slows you faster. Steer by looking while you hold W, or with the keys you hold (W+D bends the slide 45° right, D alone 90°). The slide turns towards where you steer at up to 100° a second, the same both ways, and the view and arms lean into the turn. Let go of the keys to slide straight while you look around. The slide ends when you drop below 14, or when you press C again. Your body (hitbox and camera) drops by 1.4 studs, so you can slide under low gaps. A bigger drop would sink the slide pose's legs into the floor. If something is above you when the slide ends, you keep crawling until there is room to stand; C pressed while crawling ends the slide as soon as there's room, and you can't jump out of a crawl. Other players never count as something above you. A slide that a wall or a player stops (slower than 14 for 0.15 s) ends, or turns into a crawl if there's no room. A slide keeps going for 0.2 s off the ground (a ramp crest or a step down), then turns into a fall that keeps its speed. Pressing C up to 0.2 s before you land starts a slide on landing; if the cooldown is still running, the press waits up to 0.2 s more.
 
 | Value | Default | What it does |
 |---|---|---|
@@ -144,27 +156,32 @@ Press C while sprinting (you must be going at least 21). You burst to 38, then s
 | Slide.SteerRate | 100 | degrees per second the slide turns towards where you steer (was 70; raised so the shorter slide can still turn about as far, ~105°) |
 | Slide.SteerFullAt | 30 | steering this many degrees away from the slide counts as full steering, for the camera and arm lean |
 | Slide.Cooldown | 0.6 | seconds before the next slide |
-| Slide.InputBuffer | 0.2 | a slide pressed this long before landing starts on landing |
+| Slide.InputBuffer | 0.2 | a slide pressed this long before landing starts on landing; during the cooldown it waits this long more |
+| Slide.AirGrace | 0.2 | seconds a slide keeps going off the ground before it becomes a fall |
+| Slide.BlockedEndTime | 0.15 | seconds a slide may move slower than ExitSpeed (blocked) before it ends |
 | Slide.LowerBy | 1.4 | how far the body drops |
 | Slide.LowerSpeed | 14 | how fast it drops and rises |
-| Body.StandHeight / Width / StepAllowance | 5.3 / 1.8 / 1 | the room needed to stand up, checked before a slide ends and where a vault lands |
+| Slide.MinHipHeight | 0.2 | the slide never lowers HipHeight below this |
+| Body.StandHeight / Width / Depth / StepAllowance | 5.3 / 1.8 / 0.8 / 1 | the room needed to stand: checked before a slide ends, before a jump out of a slide and where a vault or mantle lands. The footprint turns with the body and sits just inside it, so a wall you touch doesn't count |
+| Body.GroundProbeDepth | 1.5 | how far below the feet the ground (and its slope) is looked for |
 
 ### Slide-jump
-Jump during a slide and you keep the slide's speed (up to 42) in the air, and go higher than a normal jump: the top of a slide-jump is 18% above a normal jump's. Every jump also makes up the height your body is still lowered by: the 1.4 studs in a slide, and whatever is left while you rise back after one. Before this, a slide-jump peaked lower than a normal jump. Light air control and drag then slowly bring you back to run speed. Landing slows you down smoothly. Slide → jump → land → slide again is the fastest way to move, and the 0.6 s slide cooldown keeps it in check.
+Jump during a slide and you keep the slide's speed (up to 42) in the air, and go higher than a normal jump: the top of a slide-jump is 18% above a normal jump's. Every jump also makes up the height your body is still lowered by: the 1.4 studs in a slide, and whatever is left while you rise back after one. Before this, a slide-jump peaked lower than a normal jump. Light air control and drag then slowly bring you back to run speed. Landing slows you down smoothly. Slide → jump → land → slide again is the fastest way to move (about 34 studs/s on flat ground), and the 0.6 s slide cooldown keeps it in check. A jump in the first 0.1 s of a slide waits until the slide has lasted 0.1 s, so pressing C and Space together can't give a slide-jump without a slide.
 
 | Value | Default | What it does |
 |---|---|---|
 | SlideJump.SpeedCarry | 1 | fraction of slide speed kept when you jump |
 | SlideJump.MaxCarrySpeed | 42 | cap on the carried speed |
 | SlideJump.HeightMultiplier | 1.18 | a slide-jump peaks this many times as high as a normal jump |
+| SlideJump.MinSlideTime | 0.1 | seconds of real sliding before a jump can leave a slide; an earlier press waits |
 
 ### Vault and mantle
 Run at cover and press Space while moving forward:
 - **Vault:** thin cover (up to 4 studs thick) from 1.25 to 4.5 studs tall. You go up and over and land on the other side, keeping your speed (at least 22).
 - **Mantle:** a ledge up to 7.5 studs tall, or cover too thick to vault. You climb up onto it and come out at 12.
-- **Air mantle:** hold Space in the air near a ledge, and you climb it if it's within 2.5 studs above your feet. This lets a jump reach ledges about 8 studs high.
+- **Air mantle:** press Space in the air (or hold it while falling) near a ledge, and you climb it if it's within 2.5 studs above your feet. It never climbs higher than 7.5 above the ground you last stood on, so 7.5 is the highest ledge either way; a slide-jump doesn't reach 8 or 9.
 
-Anything under 1.25 studs you just walk or jump over. A vault needs ground within 10 studs below the far side and room to stand where you land.
+Anything under 1.25 studs you just walk or jump over, on the ground or in the air. A vault needs ground within 10 studs below the far side and room to stand where you land. Before a vault or mantle starts, its whole path is checked clear, so you can't pass through fences, bars or other players. Out of a slide, a vault or mantle needs room to stand.
 
 | Value | Default | What it does |
 |---|---|---|
@@ -172,9 +189,14 @@ Anything under 1.25 studs you just walk or jump over. A vault needs ground withi
 | Vault.MinHeight | 1.25 | lower obstacles are just stepped or jumped over |
 | Vault.MaxVaultHeight | 4.5 | thin cover up to this height is vaulted |
 | Vault.MaxThickness | 4 | thicker cover is mantled instead |
-| Vault.MaxMantleHeight | 7.5 | highest ledge you can climb from the ground |
-| Vault.AirMantleReach | 2.5 | in the air, ledges this far above your feet are climbed |
+| Vault.MaxAngleFromLook | 72.5 | you only vault or mantle while moving within this angle of where you look |
+| Vault.MaxMantleHeight | 7.5 | highest ledge you can climb, from the ground or the air, measured from the ground you last stood on |
+| Vault.AirMantleReach / AirMinHeight | 2.5 / 0.3 | in the air, a ledge must be between these heights above your feet |
+| Vault.ProbeFromShare | 0.6 | the wall check starts this share of the lowest climbable height above the feet |
 | Vault.Clearance | 0.6 | how far your feet clear the top on a vault |
+| Vault.MantleClearance | 0.25 | how far your feet rise above a ledge before stepping onto it |
+| Vault.OverHeight | 2.5 | room needed above cover for the body to pass over it |
+| Vault.PathSteps | 8 | straight pieces the path is checked in before a vault or mantle starts |
 | Vault.MaxDrop | 10 | a vault needs ground within this distance below the far side |
 | Vault.LandingGap | 1.5 | how far past the far edge you land |
 | Vault.MantleInset | 1.2 | how far onto a ledge you end up |
@@ -193,7 +215,9 @@ While a pose is on, it drives the whole body. Body joints the pose doesn't list 
 | Value | Default | What it does |
 |---|---|---|
 | ThirdPerson.PoseBlendTime | 0.15 | seconds characters take to ease into and out of a pose |
-| ThirdPerson.TrackFadeIn / TrackFadeOut | 0.15 / 0.2 | fade times for uploaded slide, vault and mantle animations (a vault fades in faster, as it's short) |
+| ThirdPerson.TrackFadeIn / TrackFadeOut | 0.15 / 0.2 | fade times for uploaded slide, vault and mantle animations |
+| ThirdPerson.TrackFadeMaxShare | 0.3 | a short move (a vault) fades in for at most this share of its length |
+| ThirdPerson.StateSendInterval / MaxStateReportsPerSecond | 0.05 / 30 | how often a client sends its state, and the most reports a second the server accepts |
 | Animations.Slide / Vault / Mantle | "" | optional uploaded animation ids; empty uses the code pose |
 
 To swap a code pose for a keyframed animation later:
@@ -252,7 +276,7 @@ Every limit is ×1.3 for lag. Three strikes within 4 s puts you back where you l
   - jump boxes 1 to 8 studs tall (running at one and pressing Space mantles it; to test plain jump height, stand still next to it and jump)
   - vault walls 2 to 6 tall (4.5 is the highest vault)
   - wide covers
-  - ledges 3 to 9 tall (7.5 is the highest mantle; 8 needs a jump plus an air mantle; 9 can't be climbed)
+  - ledges 3 to 9 tall (7.5 is the highest mantle, from the ground or the air; 8 and 9 can't be climbed)
   - stairs with 0.5 to 2 stud steps
 - **Corridor**, south: 200 studs long, with numbers every 10. A yellow beam at the 150 mark leaves 3.5 studs of clearance, low enough that you can only slide under it.
 - **Arena1v1**, far south: a symmetrical 100 × 60 arena with a centre platform, low walls, crates and tall cover. Red and blue spawn pads sit at each end.
@@ -268,8 +292,7 @@ Press F3 to watch speed and state while you test.
 5. **JumpVaultCourse (east):**
    - Run at the walls and press Space. 2 to 4.5 vault; 5 and 6 do nothing.
    - On the ledges, Space climbs 3 to 7.5.
-   - For 8, jump, then hold Space near the top.
-   - 9 can't be climbed.
+   - 8 and 9 can't be climbed, even with a slide-jump and Space held.
    - Is the vault quick enough? (Vault.VaultDuration)
 6. **Corridor (south):** sprint and slide under the yellow beam at 150. You can't walk under it.
 7. **Arena (far south):** move through it like a duel. Slide between cover, vault the low walls, climb the crates.
@@ -283,11 +306,13 @@ Press F3 to watch speed and state while you test.
 | `src/server/Characters/CharacterSpawner.luau` | spawns and respawns players with that body |
 | `src/shared/Movement/MoveState.luau` | the state names |
 | `src/shared/Movement/Ledge.luau` | finds vaultable cover and climbable ledges |
-| `src/shared/Movement/Rig.luau` | R6 and R15 body measurements |
+| `src/shared/Movement/Rig.luau` | R15 body measurements and the vault pass-through collision group |
+| `src/shared/Movement/Room.luau` | the room-to-stand check, shared by the client and the server |
 | `src/shared/Movement/Remotes.luau` | the two RemoteEvents |
 | `src/shared/Util/Spring.luau` | the spring used by the camera and arms (solved exactly, so frame-rate independent) |
 | `src/shared/Util/Blend.luau` | eased 0-to-1 blends for arm and third-person poses |
-| `src/client/Movement/MovementController.luau` | input, states, slide, jump, air control, vault and mantle |
+| `src/client/Movement/MovementInput.luau` | reads keys and gamepad (blocked while typing or in menus), switches off the default controls |
+| `src/client/Movement/MovementController.luau` | states, slide, jump, air control, vault and mantle |
 | `src/client/Movement/CameraController.luau` | first-person camera, bob, tilt and FOV |
 | `src/client/Movement/Viewmodel.luau` | first-person arms |
 | `src/client/Movement/CharacterPoser.luau` | third-person slide, vault and mantle poses |
