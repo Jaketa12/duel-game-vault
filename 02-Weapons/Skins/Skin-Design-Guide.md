@@ -38,6 +38,8 @@ Contents: [[#1. Rules for our skins and wraps|1. Rules]] · [[#2. Skins vs wraps
 7. **Effects never hide hits, smoke or the crosshair.**
    - Nothing crosses the centre of the screen, and no particle drifts into the crosshair area.
    - One exception: a knife skin's slash Trail. A first-person swing sweeps across the crosshair, so the slash Trail may cross the centre during the swing only. Keep its Lifetime at about 0.15 s or less, fade it out through WidthScale and Transparency, show it on your own viewmodel only, and never draw it over hit feedback.
+   - No movement Trails on the viewmodel. A Roblox Trail leaves its segments in world space, so on a viewmodel moved to the camera every frame, a flick turn or a strafe sweeps the streak across the screen, crosshair included. A movement reaction uses something locked to the viewmodel instead, such as a ParticleEmitter with LockedToPart at Core.
+   - Kill effects. The victim is exactly where the crosshair is, and in 4v4 or a crowded free-for-all the next target is often right behind. Recommendation (pending designer OK): a kill effect plays at the victim's feet, away from head height, as a flat ring or outline that never fills the crosshair area. It lasts 0.5 s or less, never draws over a living player and always draws under hit feedback.
    - Nothing looks like game feedback: no grey clouds (Smoke grenade), no white screen flashes (Flashbang), and no red flashes or pop-ups near the crosshair (hit feedback).
    - Hit flash, damage numbers and the "Eliminated" banner always draw over skin effects ([[KT-Kill-Confirm-Hit-Feedback]]). Every hit has to read, because the time-out counts total health ([[_Feel]]).
 8. **No gameplay edge.**
@@ -58,7 +60,7 @@ Contents: [[#1. Rules for our skins and wraps|1. Rules]] · [[#2. Skins vs wraps
    | Beam or Trail | At most 1 |
    | PointLight | At most 1, Shadows off, Range 8 studs or less, toggled with Enabled |
    | Highlight | None during play. Inspect and shop screens only |
-   | Kill effect | One burst of 32 particles or fewer, 1 s or shorter, then cleaned up |
+   | Kill effect | One burst of 32 particles or fewer, 0.5 s or shorter, at the victim's feet (rule 7), then cleaned up |
 
    Why these limits:
    - One emitter makes "up to 400 particles per second (100 per second on mobile)", and large or overlapping particles cost fill rate.
@@ -68,7 +70,7 @@ Contents: [[#1. Rules for our skins and wraps|1. Rules]] · [[#2. Skins vs wraps
 
    Sources: https://create.roblox.com/docs/effects/particle-emitters ; https://create.roblox.com/docs/effects/light-sources ; https://create.roblox.com/docs/effects/highlighting ; https://create.roblox.com/docs/performance-optimization/improve
 
-   Casual free-for-all may hold up to Roblox's 200-player server cap (reading, [[Core]] Q5). Recommendation (pending designer OK): other players' weapons show only the model, texture set, glow, muzzle flash and kill effect. Continuous particles, beams and trails run only on your own viewmodel and in the inspect screen.
+   Casual free-for-all may hold up to Roblox's 200-player server cap (reading, [[Core]] Q5). Recommendation (pending designer OK): other players' weapons show only the model, texture set, glow, muzzle flash, kill effect and gadget detonation garnish (the garnish sits inside the base detonation, which everyone sees, and the thrower is rarely watching their own grenade). Continuous particles, beams and trails run only on your own viewmodel and in the inspect screen.
 10. **Everything is original.** Every design and name is our own. Never copy, trace or name-check another game's skins, including the 100 references and RIVALS. RIVALS is our reference for the skin idea only, never for a skin, a name or a model, and never the air horn. Never use trademarked words. Image-generated decals must contain no logos, real brands or text copied from anywhere.
 11. **One weapon per skin.** Each skin belongs to one weapon or gadget (Decided). Universal wraps are the only cross-weapon looks (Decided). The standard knife is carried every round, so knife skins are the most-seen cosmetic ([[_Feel]]).
 12. **Crate odds and restricted players.** Crates are bought with Robux and hold wraps (Decided). That makes them paid random items, so every wrap's odds are shown before purchase, summing to 100%. Players flagged ArePaidRandomItemsRestricted get crates hidden (Decided; platform rule in [[Core]], https://create.roblox.com/docs/production/monetization/paid-random-items). No skins go in crates (Decided). Buying a chosen wrap with coins isn't random, so it needs no odds. Duplicate wraps from crates are open ([[Core]] Q18, [[RV-Backpack-Duplicate-Cosmetics]]).

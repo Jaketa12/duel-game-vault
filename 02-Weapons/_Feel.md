@@ -10,7 +10,7 @@ References: Knife Tools (KT-), RIVALS (RV-, our first gun references) and other 
 - Sits low, just right of centre, both arms in view, crosshair clear: [[KT-Knife-Viewmodel-Rooftop-Duel]].
 - Big enough to show its skin or wrap. A skin belongs to one weapon and everyone carries the knife every round, so knife skins are the most-seen cosmetic: [[KT-Knife-Viewmodel-Rooftop-Lane]].
 - Our own knife and arm models, not their ring-handle knife: [[KT-Knife-Viewmodel-4v4-Arena]], [[KT-Knife-Viewmodel-Rooftop-Duel]].
-- None of the 98 skin images shows a knife, so knife skins are ours to design. Suggestion: change the guard, handle or spine shape, and put one motif on the blade face the low framing shows: [[Skin-Refs-Valorant]], [[Skin-Refs-Call-of-Duty]], [[Skin-Refs-COD-Mobile]]. Decided 2026-11-30: a skin changes the whole model and a wrap only the finish, so a knife skin can be a whole new knife model that works the same ([[Decisions]]).
+- None of the 98 skin images shows a knife, so knife skins are ours to design. Suggestion: put one motif on the blade face the low framing shows: [[Skin-Refs-Valorant]], [[Skin-Refs-Call-of-Duty]], [[Skin-Refs-COD-Mobile]]. Decided 2026-11-30: a skin changes the whole model and a wrap only the finish, so a knife skin is a whole new knife model that works the same ([[Decisions]]).
 - Suggestion: carry the knife in the lobby too, so its skin stays on show between matches: [[KT-Lobby-Ranked-Runway-Quests]].
 
 ## Gun
@@ -35,7 +35,7 @@ References: Knife Tools (KT-), RIVALS (RV-, our first gun references) and other 
 - Camera bob and movement can't be judged from stills: [[KT-Knife-Viewmodel-Rooftop-Lane]].
 - Suggestion: a new roll must read instantly. Animate the rolled slots changing on the hotbar at every roll and reroll, name the held weapon, and keep the viewmodel clearly framed during swaps: [[RV-Duel-HUD-Loadout-Hotbar]].
 - Suggestion: if gadgets recharge, show a cooldown bar on the gadget slot: [[RV-Wildcat-Wrap-Viewmodel-Warehouse]].
-- Suggestion: skins and wraps must read at viewmodel size. Use one dominant colour and one focal motif on the faces the low framing shows, keep glow small and placed, keep the base outline, and put nothing over the sights or the crosshair: [[Skin-Refs-Counter-Strike-2]], [[Skin-Refs-COD-Mobile]], [[Skin-Refs-Destiny-2]]. The [[Skin-Design-Guide]] (rules 3-8) adds limits on colours, detail size, daylight contrast and effects that could pass for game feedback.
+- Suggestion: skins and wraps must read at viewmodel size. Use one dominant colour and one focal motif on the faces the low framing shows, keep glow small and placed, keep the weapon recognisable (a wrap keeps the base outline; a skin keeps the weapon's size and key cues), and put nothing over the sights or the crosshair: [[Skin-Refs-Counter-Strike-2]], [[Skin-Refs-COD-Mobile]], [[Skin-Refs-Destiny-2]]. The [[Skin-Design-Guide]] (rules 3-8) adds limits on colours, detail size, daylight contrast and effects that could pass for game feedback.
 - Suggestion: settings that keep movement smooth, such as Auto Sprint, a mobile sprint button, look sensitivity and a press-or-release throw for gadgets: [[KT-Settings-Controls]].
 - Suggestion: a lobby try-out range with the whole pool, to tune feel and learn every weapon before rolling it: [[RV-Lobby-Weapons-Hall-Join-Duel]].
 
