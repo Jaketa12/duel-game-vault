@@ -41,8 +41,8 @@ The 1v1 round system, built on branch `friend/rounds` (PR https://github.com/Jak
    **End screen (10 s):** it offers Play again or Lobby, then everyone goes back to the lobby.
    - Play again puts you at the back of the queue.
    - Lobby, or no choice, leaves you unqueued (Decided 2026-12-01: nobody is requeued without choosing).
-   - Picks count only while the end screen is up (the server's MatchEnd phase), and the last one counts. A pick that reaches the server after the fighters were let go (a click in the last moment) joins or leaves the queue directly, as the end screen promised.
-   - A crashed match sends both fighters to the lobby, unqueued, even after a pick (Decided 2026-12-02).
+   - Picks count only while the end screen is up (the server's MatchEnd phase), and the last one counts. A pick that reaches the server after the fighters were let go (a click in the last moment) joins or leaves the queue directly, as the end screen promised. The server waits 1 s (`PICK_GRACE` in RoundService) before the next match takes anyone from the queue, so such a pick lands first.
+   - A crashed match sends both fighters to the lobby, unqueued, even after a pick (Decided 2026-12-02). Its end screen closes at once, and picks still on their way are dropped for 3 s (`CRASH_PICK_IGNORE`).
    - A gamepad player's end screen starts on Play again, and movement pauses while a button is selected. Keyboard and touch players get no selection.
 
 Health regen is off for fighters (not Decided). The Reset button is hidden while you fight. The HUD scales down on screens smaller than 960 × 480, using one UIScale on a full-screen root frame.
