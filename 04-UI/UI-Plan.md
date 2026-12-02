@@ -106,10 +106,10 @@ Type scale (px at 1080p, the same names as the Figma text styles):
 - **Panel:** Frame + UICorner (4 or 8) + UIStroke (2 px), 5–15 % background transparency.
 - **Button** (Primary, Secondary, Ghost, Buy × Normal, Hover, Pressed): TextButton + UICorner + UIStroke, with states tweened (rule 5). The glow is one shared soft 9-slice image behind the button.
 - **Images only for:** icons, weapon silhouettes, the glow and scene art. Everything else is frames, strokes and gradients, so it stays sharp at any scale.
-- **Icons:**
-  - masters drawn at 64 px with a 6 px stroke
-  - export them white at 128 px and tint them with ImageColor3
-  - draw our own icons only, never copied from other games
+- **Icons:** two kinds.
+  - **Menus, shop, rewards and buttons:** glossy 3D cartoon icons in our colours, made in ChatGPT from [[Icon-Art-Brief]]. They're full-colour PNGs (512 px masters, 256 px for Roblox), never tinted.
+  - **Fight HUD:** the flat line icons from the Figma file, which stay readable mid-fight. Masters are drawn at 64 px with a 6 px stroke; export them white at 128 px and tint them with ImageColor3.
+  - Both kinds are our own designs, never copied from other games.
 - **Components:** each becomes one module later.
   - IconButton (Default, Close)
   - Tab, Toggle, KeyCap, CurrencyPill
