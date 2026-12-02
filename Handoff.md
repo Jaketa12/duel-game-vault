@@ -149,7 +149,10 @@ Vault and Figma only: no code, no Studio, no teammate branches. Every decision i
 - **PR 2 (rounds): pushed 2026-12-02 without a play-test** (`friend/rounds`, 0e5f88e, 9f92c7e, c78b994, with PR 1 merged in). All of the review and Jaketa12's six decisions: the end-screen gamepad bug, the full placeholder delete list, fighters kept in the arena (`EntranceBarrier` part), `canDamage` as the one damage gate, leaves always forfeit, time-out draws only, whole-HP time-outs. [[Rounds]] is rewritten to match.
   - Merging PR 1 dropped rounds' `GuiService.SelectedObject` check from `MovementInput.blocked()` (A on Play again also jumped). Restored in 9f92c7e.
   - A round spawn's movement grace is anchored on the pad (c78b994), not where the body was when the load returned.
-  - **Still to do:** the Studio play-test (Rojo's plugin needs reconnecting to port 34872, which serves `friend/rounds`) and a comment on PR 2. Both branches build with Rojo.
+  - **Comment posted later that night:** https://github.com/Jaketa12/duel-game/pull/2#issuecomment-7361744066 (what changed for the review, at c78b994).
+    - cafinnell skipped the CAF-TEST play-test. Jaketa12's Claude play-tested c78b994 in sap-test instead (see the entry above).
+    - The comment points to Jaketa12's 2026-12-02 answers and findings as still to come.
+    - Both branches build with Rojo.
 - **Arms: pushed 2026-12-02 without a play-test** (`friend/arms`, PR 3). The fixed `friend/rounds` is merged in (c43fa95), and a new life starts with no punch playing (3ad9a74). Conflicts resolved in Viewmodel (the death reset and config springs kept with the avatar arms), Config/Movement, Config/Avatar and CharacterSpawner (`UniformBody` set after a successful swap).
 - **Tested (MCP play-tests in CAF-TEST, one player):** everything listed in the PR 1 change comment. No strikes in honest play: slide chains, slide-jumps, ramps, stairs, vaults and mantles, ledge edges, ramp side edges, and 30 s at 220 ms ping (network simulator). Hacks are put back: teleports, a 42 studs/s WalkSpeed hack, flying, sunk and crouched hitboxes, noclip, a speed hack through the spawn grace.
 - **Open:**
