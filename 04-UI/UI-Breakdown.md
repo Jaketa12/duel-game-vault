@@ -73,10 +73,11 @@ The vision asks for duels that are "flashy, smooth and fast", that "feel techie"
 
 - **Take KT's HUD layout and round flow.** KT is the closest game to ours, and its quiet dark panels keep fights readable at speed. Add our own flash on top: hit markers, the round banner and the countdown slam.
 - **Take RV's bottom-right hotbar** with the knife on its own key, and the animated slot change. A random loadout only feels fair if you can read it at once.
-- **Take MD's shop structure, but not its look.**
+- **Take MD's shop structure and its punch, on our techie base.**
   - Keep: the rail, bundles shown as parts, the daily row, rarity on cards and currency icons.
-  - Drop: the cartoon outlines, brush strokes and green-everything.
-  - Our panels are sharp and slightly chamfered, which suits "techie".
+  - Keep its punch too: chunky raised buttons, outlined white text, glowing item cards and red close buttons (the reference polish pass, see [[UI-Plan]]).
+  - Drop: brush strokes, green-everything and rounded cartoon panels.
+  - Our panels stay sharp with 4 px corners, which suits "techie".
 - **Show both rolls.** On top of the round recap, the round end screen shows both players' rolls. Players learn the pool, and losing to a roll feels explained instead of unfair.
 - **Leave out:**
   - daily tasks on the fight HUD
