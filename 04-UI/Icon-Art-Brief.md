@@ -2,7 +2,7 @@
 #ui #art
 How to make the menu and shop icons in ChatGPT so they all match. The rules they follow are in [[UI-Plan]]; why this style is in [[UI-Breakdown]].
 
-**Status (2026-12-01):** icons 1 to 32 are made and checked. #33 was added later and is still to make.
+**Status (2026-12-01):** all 33 icons are made and checked (#33, the shop-wraps spray can, was added later).
 - **Masters:** the 512 px masters are in `Icons/`.
 - **Roblox copies:** the 256 px copies are in `Icons/256/`.
 - **Originals:** the ChatGPT originals are in `Icons/raw/`.
@@ -89,5 +89,5 @@ Claude checks and finishes each icon:
 - **Roblox copies:** 256 px copies in `vault/04-UI/Icons/256/` for Roblox uploads.
 
 Then:
-- **Figma:** each icon is an `Art/` component on the Design System page (board 08 Icon Art), and the menu and shop mockups use them. The shop's Wraps tab keeps a line icon until #33 is made.
+- **Figma:** each icon is an `Art/` component on the Design System page (board 08 Icon Art), and the menu and shop mockups use them.
 - **Roblox:** each one is uploaded as an image when the UI is built. Every upload goes through Roblox moderation.

@@ -30,9 +30,9 @@ Update at the end of every session. Newest entry on top.
   - **[[UI-Breakdown]]:** patterns, layouts, colours, fonts and animations across all 31 UI references (KT, RV, MD), and which fit the vision.
   - **[[UI-Plan]]:** the Figma link, the design rules (colour jobs, fonts with Roblox enums, type scale, mobile scaling and safe box, 80 px touch targets, Figma → Roblox building blocks, motion table, HUD and shop rules) and the open questions.
   - **Figma file "Duel Game UI":** https://www.figma.com/design/LinlKiHhXgxoOu8kkVhTNV
-    - **Design System page:** colour and spacing variables, text styles (Sarpanch + Titillium Web, both Roblox fonts), button and component sets, icons, spacing and motion boards, the 32 icon-art components and the screen-part components (Slider, MapCard, PassTier, FriendRow).
+    - **Design System page:** colour and spacing variables, text styles (Sarpanch + Titillium Web, both Roblox fonts), button and component sets, icons, spacing and motion boards, the 33 icon-art components and the screen-part components (Slider, MapCard, PassTier, FriendRow).
     - **Mockups page:** 14 screens at 1920 × 1080 and 3 phone screens at 1560 × 720, each with notes, plus a click-through prototype. [[UI-Plan]] lists them.
-  - **Icons:** all 32 menu and shop icons from [[Icon-Art-Brief]] are made in ChatGPT and in the vault.
+  - **Icons:** all 33 menu and shop icons from [[Icon-Art-Brief]] are made in ChatGPT and in the vault.
     - The originals are in `04-UI/Icons/raw`.
     - The 512 px masters (trimmed and centred) are in `04-UI/Icons`, and the 256 px copies for Roblox are in `04-UI/Icons/256`.
     - They replace the line icons in the menu and shop mockups; they get uploaded to Roblox when the UI is built.
@@ -51,7 +51,6 @@ Update at the end of every session. Newest entry on top.
 - **Next:**
   - Build these as ScreenGuis in `src/client/UI` once PR 1, PR 2 and friend/arms are merged; it restyles the placeholder round screens.
   - Confirm the font weights in Studio.
-  - Make icon #33 `shop-wraps.png` ([[Icon-Art-Brief]]) for the shop's Wraps tab.
   - Prices, XP, map names and the other numbers on the new screens are placeholders.
 - **Figma:**
   - Jaketa12's account is on a paid plan now, so Claude can edit the file again.

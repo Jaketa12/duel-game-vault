@@ -27,7 +27,7 @@ Why the screens look the way they do: [[UI-Breakdown]].
 | 05 Icons | 26 UI icons and 4 weapon silhouettes |
 | 06 Spacing & Layout | Spacing scale, radii, the safe box and the scaling rule |
 | 07 Motion | One row per animation, with its TweenService settings |
-| 08 Icon Art | The 32 glossy icons from [[Icon-Art-Brief]] as `Art/` components |
+| 08 Icon Art | The 33 glossy icons from [[Icon-Art-Brief]] as `Art/` components |
 | 09 Screen Parts | Slider (5 levels), MapCard (Default, Voted, with a "Map art" swap slot), PassTier (Claimed, Current, Locked), FriendRow (Duel, Lobby, Offline), and stand-in map thumbnails (Map/Dockyard, Map/Rooftops, Map/Skyline Edge) |
 
 Effect styles: Shadow/Panel, Shadow/HUD text, Glow/Volt, Shadow/Title (hard 4 px drop under titles) and Depth/Raised (the top highlight and bottom lip on buttons and raised tiles). Rule 4 says how each one is built in Roblox.
@@ -213,7 +213,6 @@ Type scale (px at 1080p, the same names as the Figma text styles):
   - ranks screen
   - contracts and backpack
   - phone versions of the other screens (loadout, round screens, settings, pass, party)
-- **Wraps tab icon:** the shop's Wraps tab keeps a line icon until icon #33 (`shop-wraps`) is made.
 - **Game name and logo:** "DUEL//GAME" is a working title.
 
 ## Related
