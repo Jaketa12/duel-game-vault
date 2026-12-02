@@ -146,12 +146,13 @@ Light. In the air you can steer your momentum, but slowly. Holding against it br
 | Air.FreeTurnBelow | 2 | slower than this, your air direction follows the keys at once (standing jumps) |
 
 ### Slide
-Press C while sprinting (you must be going at least 21). You burst to 38, then slow down on flat ground: a flat slide lasts about 1 s and covers about 27 studs. Going downhill speeds you up, to a cap of 50. Going uphill slows you faster. Steer by looking while you hold W, or with the keys you hold (W+D bends the slide 45° right, D alone 90°). The slide turns towards where you steer at up to 100° a second, the same both ways, and the view and arms lean into the turn. Let go of the keys to slide straight while you look around. The slide ends when you drop below 14, or when you press C again. Your body (hitbox and camera) drops by 1.4 studs, so you can slide under low gaps. A bigger drop would sink the slide pose's legs into the floor. If something is above you when the slide ends, you keep crawling until there is room to stand; C pressed while crawling ends the slide as soon as there's room, and you can't jump out of a crawl. Other players never count as something above you. A slide that a wall or a player stops (slower than 14 for 0.15 s) ends, or turns into a crawl if there's no room. A crawl that a wall or a player stops (moving slower than 5 for 0.15 s) stands still instead of creeping along the wall or slowly turning (PR #9). It sets off straight where you steer once the way is clear (a player moved on), once you steer more than 40° off the wall (then it slides along it), or when you let go of the keys and press again. If it can't see what stopped it, steer 60° from where it stopped. A slide keeps going for 0.2 s off the ground (a ramp crest or a step down), then turns into a fall that keeps its speed. Pressing C up to 0.2 s before you land starts a slide on landing; if the cooldown is still running, the press waits up to 0.2 s more.
+Press C while sprinting (you must be going at least 21). There's no slide cooldown: on the ground you can always slide (PR #9). After 1.6 s of normal running since your last slide, you burst to 38; any other slide (a chained one, or one on a slide-jump's landing) starts at the speed you have and adds nothing, so chains can't stack speed. A boosted slide then slows down on flat ground: a flat slide lasts about 1 s and covers about 27 studs. Going downhill speeds you up, to a cap of 50. Going uphill slows you faster. Steer by looking while you hold W, or with the keys you hold (W+D bends the slide 45° right, D alone 90°). The slide turns towards where you steer at up to 100° a second, the same both ways, and the view and arms lean into the turn. Let go of the keys to slide straight while you look around. The slide ends when you drop below 14, or when you press C again. Your body (hitbox and camera) drops by 1.4 studs, so you can slide under low gaps. A bigger drop would sink the slide pose's legs into the floor. If something is above you when the slide ends, you keep crawling until there is room to stand; C pressed while crawling ends the slide as soon as there's room, and you can't jump out of a crawl. Other players never count as something above you. A slide that a wall or a player stops (slower than 14 for 0.15 s) ends, or turns into a crawl if there's no room. A crawl that a wall or a player stops (moving slower than 5 for 0.15 s) stands still instead of creeping along the wall or slowly turning (PR #9). It sets off straight where you steer once the way is clear (a player moved on), once you steer more than 40° off the wall (then it slides along it), or when you let go of the keys and press again. If it can't see what stopped it, steer 60° from where it stopped. A slide keeps going for 0.2 s off the ground (a ramp crest or a step down), then turns into a fall that keeps its speed. Pressing C up to 0.2 s before you land starts a slide on landing.
 
 | Value | Default | What it does |
 |---|---|---|
 | Slide.MinEntrySpeed | 21 | must be this fast to start a slide (sprinting is, walking isn't) |
-| Slide.StartSpeed | 38 | a slide starts at this speed, or your own speed if higher |
+| Slide.StartSpeed | 38 | a boosted slide (after BoostRunUp) starts at this speed, or your own speed if higher; any other slide starts at your own speed |
+| Slide.BoostRunUp | 1.6 | seconds of normal running (on the ground, no faster than walk or sprint speed once a landing's extra speed has eased off) since the last slide started before a slide gets the StartSpeed boost. Air and vault time neither count nor reset it; a new life starts with it ready. Caps the fastest flat chain at about 28.6, sprint + 10% (sim 28.60 at 60 fps, up to 29.8 over 3 s; measured 28.39 in CAF-TEST at 15 fps) (PR #9) |
 | Slide.MaxSpeed | 50 | cap, including speed gained downhill |
 | Slide.Friction | 23 | speed lost per second on flat ground (was 16: about 1.5 s and 40 studs, now about 1 s and 27) |
 | Slide.SlopeAcceleration | 70 | speed gained per second straight down a slope, times sin(slope angle) |
@@ -162,8 +163,7 @@ Press C while sprinting (you must be going at least 21). You burst to 38, then s
 | Slide.CrawlProbeDistance | 0.5 | how far in front of a stopped crawl it casts for the wall or player that stopped it |
 | Slide.SteerRate | 100 | degrees per second the slide turns towards where you steer (was 70; raised so the shorter slide can still turn about as far, ~105°) |
 | Slide.SteerFullAt | 30 | steering this many degrees away from the slide counts as full steering, for the camera and arm lean |
-| Slide.Cooldown | 2.1 | seconds before the next slide (was 0.6). Caps a slide-jump chain on flat ground at about 28.6, sprint + 10%: the chain averages 26 + 5.66 / (Cooldown + 0.1) (PR #9) |
-| Slide.InputBuffer | 0.2 | a slide pressed this long before landing starts on landing; during the cooldown it waits this long more |
+| Slide.InputBuffer | 0.2 | a slide pressed this long before it can start (before landing, say) starts as soon as it can |
 | Slide.AirGrace | 0.2 | seconds a slide keeps going off the ground before it becomes a fall |
 | Slide.BlockedEndTime | 0.15 | seconds a slide may move slower than ExitSpeed (blocked) before it ends |
 | Slide.LowerBy | 1.4 | how far the body drops |
@@ -173,7 +173,7 @@ Press C while sprinting (you must be going at least 21). You burst to 38, then s
 | Body.GroundProbeDepth | 1.5 | how far below the feet the ground (and its slope) is looked for |
 
 ### Slide-jump
-Jump during a slide and you keep the slide's speed (up to 42) in the air, and go higher than a normal jump: the top of a slide-jump is 18% above a normal jump's. Every jump also makes up the height your body is still lowered by: the 1.4 studs in a slide, and whatever is left while you rise back after one. Before this, a slide-jump peaked lower than a normal jump. Light air control and drag then slowly bring you back to run speed. Landing slows you down smoothly. Slide → jump → land → slide again is the fastest way to move, and the 2.1 s slide cooldown caps it at about 28.6 studs/s on flat ground, 10% over sprinting (it was 0.6 s and about 34 before PR #9; measured 28.1 in CAF-TEST at 15 FPS). A jump in the first 0.1 s of a slide waits until the slide has lasted 0.1 s, so pressing C and Space together can't give a slide-jump without a slide.
+Jump during a slide and you keep the slide's speed (up to 42) in the air, and go higher than a normal jump: the top of a slide-jump is 18% above a normal jump's. Every jump also makes up the height your body is still lowered by: the 1.4 studs in a slide, and whatever is left while you rise back after one. Before this, a slide-jump peaked lower than a normal jump. Light air control and drag then slowly bring you back to run speed. Landing slows you down smoothly. Slide → jump → land → slide again is the fastest way to move. Only the first slide after a 1.6 s run-up is boosted, so the best flat chain (run-up, boosted slide, slide-jump, landing slide, slide-jump, run-up again) averages about 28.6 studs/s, 10% over sprinting (PR #9; it was about 34 with the old 0.6 s cooldown; measured 28.39 in CAF-TEST at 15 fps). A jump in the first 0.1 s of a slide waits until the slide has lasted 0.1 s, so pressing C and Space together can't give a slide-jump without a slide.
 
 | Value | Default | What it does |
 |---|---|---|
@@ -247,7 +247,7 @@ A panel in the top-left shows:
 - horizontal and vertical speed
 - whether you're on the ground
 - WalkSpeed
-- the slide cooldown
+- the slide boost (ready, or the run-up seconds it still needs)
 - how hard you're steering a slide (-1 full left to +1 full right)
 - the sprint mode
 - how many times the server corrected you, and why
@@ -264,7 +264,7 @@ Every 0.25 s, each of these gives a strike:
 - **flying:** in the air without falling for more than 1 s. If there's no ground under the root's centre, it's looked for under the root's footprint plus 0.25 on each side (the Humanoid stands on a ledge until its root centre is about 0.7 past the edge), so standing on a ledge edge isn't flying.
 - **rising:** higher above the last ground than any jump plus climb
 - **sunk:** the root nearer the floor than a full slide lowers it (Humanoid.HipHeight doesn't replicate to the server, so the server measures the root's height above the floor instead of clamping it). The floor is the lowest one under the root's centre and corners, so a stair edge reads high. With the centre past a ledge edge, it's the highest floor under the footprint, followed along its slope to under the centre, so lower ground beyond the edge can't hide a sunk body. Water never counts as low.
-- **low:** lowered (sliding) with room to stand for longer than the longest slide, with time given back going downhill
+- **low:** lowered with room to stand, slower than a slide (Slide.ExitSpeed / Leeway, about 12.2), for longer than MaxLowTime, with time given back going downhill. Since PR #9 slides can follow each other with no break, so low time at slide speed is given back as when standing. That means a hacked client could hold a slide-height hitbox at 12.2+ studs/s; an honest one can already stay low at about 23-25 by tapping C (open question for Jaketa12 on PR #9)
 - **crouching:** lowered, with room to stand and nearly still, for more than 0.5 s
 - **walls:** still blocked after 0.2 s (moved through, or stuck in, a wall)
 - **body:** the head more than 3 studs, or another body part more than 4.5 studs, from the root (skipped while an emote plays)
@@ -277,14 +277,14 @@ Three strikes within 4 s puts you back where you last were fine, and your F3 HUD
 | Guard.CheckInterval | 0.25 | seconds between strike checks |
 | Guard.Leeway | 1.15 | multiplier on every speed limit, for lag |
 | Guard.ExcessDistance | 12 | studs of movement beyond the top speed before an instant put-back |
-| Guard.SustainedWindow / SustainedMaxSpeed | 3 / 34 | seconds and average speed for the sustained check. 34 was the chain's best at the old 0.6 cooldown; with 2.1 the best 3 s window is about 29.8, so it could drop to about 28.6 (open question for Jaketa12) |
-| Guard.DescentAllowance / MaxDescentBonus | 1.5 / 16 | extra sustained speed per stud/s of descent, and its cap |
+| Guard.SustainedWindow / SustainedMaxSpeed | 3 / 30 | seconds and average speed for the sustained check (was 34; PR #9). The best flat chain's 3 s window is up to about 29.8 (29.70 measured), so the room for lag comes from Leeway: flat ground allows 34.5 |
+| Guard.DescentAllowance / MaxDescentBonus | 1.5 / 20 | extra sustained speed per stud/s of descent, and its cap (Slide.MaxSpeed - SustainedMaxSpeed; was 16) |
 | Guard.SampleInterval / MinWindowCoverage | 0.1 / 0.5 | position samples while standing still; the sustained check waits for this share of its window |
 | Guard.GroundCheckDistance | 4 | ground this close below the feet counts as standing |
 | Guard.MaxHoverTime / HoverFallSpeed | 1 / 4 | seconds in the air not falling faster than this before it counts as flying |
 | Guard.RiseLeeway | 3 | extra height allowed above the highest jump plus climb |
 | Guard.LowMargin / SinkLeeway / MaxSinkTime | 0.5 / 0.4 / 0.25 | how low counts as lowered, how much lower than a slide is never legit, and for how long |
-| Guard.MaxLowTime / LowRefundPerStud / LowRecoverRate | 2.4 / 0.1 / 3 | seconds lowered with room to stand, time given back per stud descended, and per second standing |
+| Guard.MaxLowTime / LowRefundPerStud / LowRecoverRate | 2.4 / 0.1 / 3 | seconds lowered with room to stand and slower than a slide, time given back per stud descended, and per second standing or lowered at slide speed |
 | Guard.LowMinSpeed / MaxSlowLowTime | 8 / 0.5 | lowered and slower than this, with room to stand, counts as crouching, for at most this long |
 | Guard.RoomSlack | 0.2 | studs added to the body in the server's room-to-stand check |
 | Guard.MaxClipTime / ClipDetour / ClipGapTime / ClipDetourSteps | 0.2 / 2 / 0.1 / 3 | the wall check: time allowed blocked, detour size, and side detours after a gap in samples |
