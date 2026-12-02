@@ -2,6 +2,15 @@
 
 Update at the end of every session. Newest entry on top.
 
+## 2026-12-02 (night): PR 2 and PR 3 play-tested, WASD fix pushed (Jaketa12, with Claude)
+- **PR 2 and PR 3 play-tested in sap-test** for cafinnell, who couldn't connect Rojo. Nothing was pushed to `friend/rounds` or `friend/arms`.
+  - **PR 2:** one player plus the dummy, four matches. Everything on the rounds list works. **One bug:** fighters don't face the arena centre at round start, because the client camera keeps its old direction. There's also a note that the put-back warning prints every tick. Results: https://github.com/Jaketa12/duel-game/pull/2#issuecomment-7358656547
+  - **PR 3:** the arms build, rebuild with the shirt on at a round respawn, punch R then L, and hide on death. No new bugs. The grip attachment is confirmed left floating while you're dead (the `Viewmodel.isShown()` item). Results: https://github.com/Jaketa12/duel-game/pull/3#issuecomment-7358658831
+  - **Not tested:** two real players, gamepad and touch, and `PrepareTimeout`.
+- **WASD behind the menus is fixed and pushed to PR 6** (`jake/menus`, 5cd4d2a). `MovementInput.blocked()` also checks the `MenuOpen` attribute. In sap-test, with Shop, Settings or Loadout open, W, Shift+W, C and Space moved you 0 studs. Once closed, W moved you 36 studs. The console is clean. The Play panel had no button to test.
+  - **Merge note:** friend/rounds edits the same `blocked()` line (it adds `GuiService.SelectedObject`), so expect a one-line conflict. Keep both checks.
+- **Rojo** serves `jake/menus` from terminal tab c7. sap-test is connected and synced to it. The `duel-game-menus` worktree is removed.
+
 ## 2026-12-02 (evening): movement follow-ups in PR 9, notes for Jake (cafinnell, with Claude)
 - **[[Notes-for-Jake]]** is in the vault: what PR 1 to 3 changed and how to test them, for Jaketa12's Claude. A status block at the top says PR 1 is merged and decisions 1 to 3 are answered; decision 4 (`Guard.SustainedMaxSpeed`) is still open.
 - **PR 9 (`friend/movement-followups`, from main): https://github.com/Jaketa12/duel-game/pull/9.** It builds Jaketa12's PR 1 answers 1, 6 and 7 ([[Decisions]] 2026-12-02). [[Movement]] is updated to match.
