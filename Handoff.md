@@ -2,6 +2,28 @@
 
 Update at the end of every session. Newest entry on top.
 
+## 2026-12-01: First-person arms (cafinnell)
+- **Done** (branch `friend/arms`, PR https://github.com/Jaketa12/duel-game/pull/3, stacked on PR 2: retarget it once PR 2 is merged). How it works, the knife API and tuning: [[Arms]].
+  - **Look:** in first person you see your own blocky avatar arms, wearing your shirt and skin colour, as RIVALS does. The arms are copies of your character's arm parts, resized and given your shirt through a display-only Humanoid.
+  - **History:** the first version used realistic Blender-modelled sleeves and fists. The play-test showed they didn't match the game's look, so they were replaced ([[Decisions]], 2026-12-01).
+  - **Animation:** the rest pose and the punches (`PunchRight`, `PunchLeft`, 0.37 s, the hit lands at 0.17 s) are keyframed in Blender (`assets/arms/build_arms.py`) and baked into `ViewmodelArms/Clips.luau`. The placeholder punch plays them, alternating sides.
+  - **All movement motion kept:** sway, bob, sprint, slide, air, jump and land kicks, vault.
+  - **For the knife:** `Viewmodel.play`, `punch`, `getClipTiming`, and `getGrip`, a `RightGripAttachment` placed like a character's.
+  - **Server:** `CharacterSpawner.spawn` sets the `UniformBody` character attribute once the blocky body is on (`Config.Avatar.BodyReadyAttribute`), so the arms never copy your own avatar's arms during the swap.
+  - **Review:** a four-lens review with adversarial verification. All 5 confirmed findings are fixed: the spawn-time copy above, a stale comment, the vault preview, dead code, and the doc links (this page and [[Arms]]).
+- **Tested (MCP play-test in CAF-TEST):**
+  - your shirt shows on the arms
+  - built after spawn and rebuilt on every round respawn
+  - hidden on death
+  - rest pose, punch and sprint
+  - the grip attachment
+  - your character's own arms untouched
+  - The rest pose was raised during the test so the forearms come in from the bottom corners. That's now the default.
+- **Not covered:** clean screenshots of the vault and slide poses (the capture lags the input by seconds; their code is unchanged), a second player, and animation polish (next, in [[Tasks]]).
+- **Watch out for:**
+  - Studio's Rojo plugin was last connected to port 34873 (friend/arms). friend/movement serves on 34872.
+  - The realistic arm meshes uploaded to cafinnell's account for the first test are unused now. Nothing needs uploading for the arms.
+
 ## 2026-12-01: UI design pass (Jaketa12, with Claude)
 - **Done** (vault only, no game code, no Roblox UI built):
   - **References:** the 7 Murder Duels UI screenshots are sorted into `04-UI/References` with an MD- note each (screen, what's good, what we take). The Obsidian auto-backup already pushed these in commit 4f4bd92.

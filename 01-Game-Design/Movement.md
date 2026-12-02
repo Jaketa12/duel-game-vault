@@ -83,6 +83,8 @@ All camera and arm motion runs on time and on springs solved exactly for each fr
 | Camera.LandSpringFrequency / LandSpringDamping | 3.5 / 0.55 | how the dip springs back |
 
 ### Arms (first-person viewmodel)
+> [PR #3](https://github.com/Jaketa12/duel-game/pull/3) (`friend/arms`, not merged yet) replaces the greybox arms with your own blocky avatar arms, wearing your shirt, plus Blender-keyframed punches. See [[Arms]]. In that PR, `SleeveColor` becomes `ArmThickness`, `RightArmOffset` and `LeftArmOffset` become a rest pose from Blender plus `Offset`, `VaultReach` becomes `VaultPlant` and `VaultSwing`, and `ClipBlendTime` is new. The motion below stays.
+
 Two greybox arms sit in front of the camera. They are animated in code, so nothing needs uploading. They lag behind when you turn, bob with your steps, drop and pump while sprinting, drop and lean into the turn during a slide, lift in the air, kick when you jump or land, and the left hand plants during a vault. Each pose eases in and out over 0.2 s. When the knife and guns exist, they will be held by these arms.
 
 | Value | Default | What it does |

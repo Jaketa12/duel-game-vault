@@ -7,9 +7,11 @@ Format: `- [ ] Task — @name — branch: name/feature`
 - [ ] Movement + prototype map, now on R15 with one blocky body — @cafinnell — branch: friend/movement — in review: https://github.com/Jaketa12/duel-game/pull/1 (map file still to save)
 - [ ] 1v1 round system: two players in the arena, spawns, countdown, rounds to the match win, score UI, round reset, match end screen, leavers (placeholder kills until the knife) — @cafinnell — branch: friend/rounds — in review: https://github.com/Jaketa12/duel-game/pull/2 (stacked on PR 1; retarget to main once PR 1 is merged). How it works: [[Rounds]]
 - [ ] Knife combat: equip, swing, first- and third-person animation, server-checked hits, damage, sounds, hit marker, hit and kill effects, works while sliding and jumping, test dummy, own knife slot and hotbar — @Jaketa12 — branch: jake/knife — plan approved: [[Knife-Plan]]. No code until PR 1, PR 2 and friend/arms are merged into main
-- [ ] First-person arms that look like real arms: Blender-modelled mesh arms (picked option A) and a hit animation on the punch, with a grip point and an animation hook the knife can use — @cafinnell — branch: friend/arms (stacked on friend/rounds)
+- [ ] First-person arms: your own blocky avatar arms with your shirt (as RIVALS does; replaced the realistic Blender meshes after the play-test), Blender-keyframed punches, a grip point and an animation hook the knife can use — @cafinnell — branch: friend/arms — in review: https://github.com/Jaketa12/duel-game/pull/3 (stacked on PR 2; retarget once PR 2 is merged). How it works: [[Arms]]
 
 ## Up next
+- [ ] Polish the arm animations (punch timing and feel) and capture the vault and slide arm poses from a play-test; see [[Arms]]
+- [ ] When friend/arms meets friend/movement: bring the PR 1 config renames (kicks, springs, Spring:Reset) into the arms viewmodel, and watch for conflicts in `CharacterSpawner` and `Config/Avatar` (friend/arms adds the `UniformBody` attribute there)
 - [ ] Designer: confirm DrawLimit = 3 (three drawn rounds in a row end a 1v1 with no winner; new rule) and J / gamepad Y as the queue key. See [[Rounds]]
 - [ ] Play-test rounds with two real players (Studio → Test → 2 players): a real leave mid-match, a bystander sent out of the arena at match start, the queue with two people
 - [ ] When the knife deals damage: delete the placeholder punch (list in [[Rounds]] → For weapons) and use `RoundService.canDamage` for hit feedback

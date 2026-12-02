@@ -1,0 +1,58 @@
+# Arms (first-person viewmodel)
+
+> Status: in review, [PR #3](https://github.com/Jaketa12/duel-game/pull/3) (`friend/arms`, stacked on `friend/rounds`). Not merged yet.
+
+In first person you see your own blocky avatar arms, wearing your shirt and skin colour, held up in a loose guard. As in RIVALS, they're your avatar's arms, not a separate model. Only you see them, because they're parented to your camera; other players see your normal R15 character.
+
+The rest pose and the punches are keyframed in Blender. Everything that moves with your movement stays in code: sway, bob, sprint, slide, air, jump and land kicks, and vault ([[Movement#Arms (first-person viewmodel)]]).
+
+## How they're made
+- **Copied from your character:** your `RightUpperArm`, `RightLowerArm`, `RightHand` and the left ones are copied, with their joints and attachments left out.
+- **Resized:** each copy is `Viewmodel.ArmThickness` thick. It's long enough to overlap at the shoulder, elbow and wrist the way the parts overlap on your character.
+- **The shirt:** the copies go in a model with a copy of your Shirt and a display-only Humanoid. The Humanoid is what wraps the shirt around R15 parts.
+- **When they're copied:**
+  - They wait until the server has given you the uniform blocky body. `CharacterSpawner` sets the `UniformBody` attribute (`Config.Avatar.BodyReadyAttribute`) on the character once the swap has run. If the attribute never comes, the arms copy whatever is there after 5 s.
+  - They're copied again whenever your character, its arm parts, their colour or the shirt change. This covers respawns and an outfit loading late.
+- **Fallback:** a missing arm part becomes a plain block in its colour, or in `SkinColor`.
+- **Animations**, keyframed on a two-bone IK rig and baked to frames:
+  - `PunchRight`: 0.37 s, and the hit lands at 0.17 s
+  - `PunchLeft`: the same, mirrored
+  - the other arm guards slightly during each punch
+
+## For the knife (and anything held)
+`src/client/Movement/Viewmodel.luau`:
+
+| Call | What it does |
+|---|---|
+| `Viewmodel.play(name, speed?)` | Plays a baked clip, easing over from whatever was playing (`Viewmodel.ClipBlendTime`). Returns false if there's no clip with that name. |
+| `Viewmodel.punch()` | Punches right, then left, and so on. The placeholder punch (left click in a fight) calls this. |
+| `Viewmodel.getClipTiming(name)` | The clip's length and the time until it lands, so a swing sound or hit check can line up. |
+| `Viewmodel.getGrip()` | The `RightGripAttachment` at the end of the right hand, placed and turned like a character's. A tool lines up the same way it would in a character's hand: `handle.CFrame = grip.WorldCFrame * tool.Grip:Inverse()`. Look it up again each time you need it, because the arms are rebuilt when your character or shirt changes. |
+
+New attacks, such as knife slashes, are new clips: add keyframes in `build_arms.py` (see `PUNCH_KEYS` and `CLIPS`), rebuild and regenerate. There's nothing to upload.
+
+## Tuning (`Config/Movement.luau`, `Viewmodel`)
+| Value | Default | What it does |
+|---|---|---|
+| ArmThickness | 0.5 | studs; how thick the arms are. Keep `ARM_THICKNESS` in `build_arms.py` the same so the previews match. |
+| SkinColor | skin | colour for any arm part your character doesn't have |
+| Offset | (0, 0, 0) | nudges both arms from their modelled rest; X moves them apart (mirrored) |
+| VaultPlant | offset (0.12, -0.02, -0.45), angles (-55, 0, 0) | left arm reaching to plant on a vault, turned around the forearm |
+| VaultSwing | offset (0.1, -0.4, 0.3), angles (-30, 0, 20) | right arm swinging back on a vault |
+| ClipBlendTime | 0.06 | seconds a new clip takes to ease over from the last one |
+
+`SleeveColor`, `SleeveMaterial`, `RightArmOffset`, `LeftArmOffset` and `VaultReach` are gone. The arms wear your shirt now, and the rest pose comes from Blender.
+
+## Changing the pose or animations
+Everything is in `assets/arms/`. You need Blender (5.x) and Python with numpy.
+
+1. Edit `build_arms.py`. The tunables are at the top: wrist positions, arm lengths, punch keyframes and thickness.
+2. Build. This writes `arms_bake.json`, the `.blend` and preview renders into `out/`. The previews show the blocky arms from the game camera, laid out exactly as in the game.
+   `blender --background --factory-startup --python build_arms.py -- out`
+   Add `--no-render` to skip the previews.
+3. Copy `out/arms_bake.json` (and the `.blend`, to keep it) over the ones in `assets/arms/`, then regenerate the Luau:
+   `python make_luau.py arms_bake.json ../../src/client/Movement/ViewmodelArms`
+   Never edit `ViewmodelArms/Rig.luau` or `Clips.luau` by hand.
+
+## History
+- 2026-12-01: The first version used realistic Blender-modelled sleeves and fists. The play-test showed they didn't match the game's blocky look, so they became your own blocky avatar arms, as in RIVALS. The realistic meshes uploaded for testing on cafinnell's account are no longer used.
