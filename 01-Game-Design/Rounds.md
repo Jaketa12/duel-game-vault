@@ -1,6 +1,6 @@
 # Rounds
 
-The 1v1 round system, built on branch `friend/rounds` (PR https://github.com/Jaketa12/duel-game/pull/2, stacked on the movement PR). The rules come from [[Core]] → Round and match flow. Every value lives in `src/shared/Config/Rounds.luau` (in game: `ReplicatedStorage.Config.Rounds`). Rules decided on 2026-12-01 are in [[Decisions]] ("Queueing and 1v1 round rules"). The ones still open are under "Needs a decision" below.
+The 1v1 round system, built on branch `friend/rounds` (PR https://github.com/Jaketa12/duel-game/pull/2, now targeting main since PR 1 is merged). The rules come from [[Core]] → Round and match flow. Every value lives in `src/shared/Config/Rounds.luau` (in game: `ReplicatedStorage.Config.Rounds`). Rules decided on 2026-12-01 are in [[Decisions]] ("Queueing and 1v1 round rules"). Jaketa12's 2026-12-02 answers are under "Decided and open" below, with the readings still open.
 
 ## How a match goes
 1. **Queue:** nobody is queued automatically (Decided 2026-12-01).
@@ -10,7 +10,8 @@ The 1v1 round system, built on branch `friend/rounds` (PR https://github.com/Jak
    - The banner shows your place.
 2. **Intro (3 s):** the first two in the queue become fighter A (red pad) and B (blue pad). The arena's `EntranceBarrier` part(s) close the entrance. Without one, the server warns and builds fallback walls from config. Anyone else inside is sent to the lobby.
 3. **Each round:**
-   1. *Prepare:* both fighters respawn fresh on their pads, frozen and shielded.
+   1. *Prepare:* both fighters respawn fresh on their pads, frozen and shielded, facing the floor's centre.
+      - The view turns that way too, level, once per placement. The server puts the direction on the character as the `RoundFacing` attribute right after it places the body, and the client's `Rounds/RoundFacing` hands it to `CameraController.faceAlong`. Lobby spawns have none and keep Roblox's default.
       - A fighter the server hasn't respawned on their pad within 10 s (`PrepareTimeout`) loses the round (Decided 2026-12-01).
       - If neither is in time, the round is a draw that scores nobody (not Decided).
       - A fighter who is already out (died on the pad) loses the round once the other body is on its pad. Prepare waits for both bodies, so if the other one still isn't there after 10 s, both count as out and the round is a draw that doesn't add to the draw streak.
@@ -20,15 +21,18 @@ The 1v1 round system, built on branch `friend/rounds` (PR https://github.com/Jak
       - Health is compared in whole HP rounded up, as the HUD shows it (not Decided).
       - There is no damage-dealt tiebreak in 1v1 (Decided 2026-12-01). Team modes keep theirs.
    5. *Round end:* a banner (4 s) shows the result and a one-line recap. The next round respawns both fighters, which is the round reset.
+      - A fight's recap names the winner ("A eliminated B in 0:21") only if a hit of theirs landed on the loser that round. A death with no hit from the opponent reads "B was eliminated in 0:21", and an outside-arena kill reads "B stayed outside the arena too long (0:21)".
 
    While a match runs, the server checks the arena every 0.05 s:
-   - A fighter outside it (the Floor plus `BoundsMargin`, up to `BoundsHeight`) is put back on their pad.
+   - **A fighter outside it during a fight** (past the Floor plus `BoundsMargin`, above `BoundsHeight`, or fallen below the floor) gets `Arena.OutsideTime` (3 s) to come back (Decided 2026-12-02).
+     - Their HUD counts it down ("Eliminated in 3"). Coming back in cancels it. The server logs one line per stint outside.
+     - If time runs out, they're killed. That's an ordinary death: the other fighter wins the round, and both going down at once is a draw.
+     - No countdown runs before or after the fight.
    - Anyone else inside is sent to the lobby.
-
-   This is a design call that needs a decision (below).
 4. **Match end:**
    - **First to 5** round wins.
-   - **A fighter leaves:** always a forfeit win for the player who stays, in any phase, the 3 s intro included. This is a reading of the 2026-12-01 rule that needs confirming. If both leave, there is no winner.
+   - **A fighter leaves before round 1's fight begins** (the Intro, Prepare or Countdown): the match is cancelled, with no winner and no loser, and the end screen says MATCH CANCELLED (Decided 2026-12-02).
+   - **A fighter leaves after that**, or after any round has been scored: a forfeit win for the player who stays. If both leave, there is no winner.
    - **3 time-out draws in a row** end the match with no winner.
      - Only time-out draws count (Decided 2026-12-01), and a round win starts the count again.
      - Some draws score nobody but leave the count as it is (a reading): a double knockout, both fighters out before the fight, or neither spawning.
@@ -37,6 +41,8 @@ The 1v1 round system, built on branch `friend/rounds` (PR https://github.com/Jak
    **End screen (10 s):** it offers Play again or Lobby, then everyone goes back to the lobby.
    - Play again puts you at the back of the queue.
    - Lobby, or no choice, leaves you unqueued (Decided 2026-12-01: nobody is requeued without choosing).
+   - Picks count only while the end screen is up (the server's MatchEnd phase), and the last one counts. A pick that reaches the server after the fighters were let go (a click in the last moment) joins or leaves the queue directly, as the end screen promised.
+   - A crashed match sends both fighters to the lobby, unqueued, even after a pick (Decided 2026-12-02).
    - A gamepad player's end screen starts on Play again, and movement pauses while a button is selected. Keyboard and touch players get no selection.
 
 Health regen is off for fighters (not Decided). The Reset button is hidden while you fight. The HUD scales down on screens smaller than 960 × 480, using one UIScale on a full-screen root frame.
@@ -63,6 +69,7 @@ The `Arena.*` values:
 - **`FallbackBarriers`:** walls from config at fixed world positions. They're used, with a warning, when the arena has no Barrier part.
 - **`SpawnHeight`** 3.2.
 - **`BoundsMargin`** 2 and **`BoundsHeight`** 24, checked on every tick of a match.
+- **`OutsideTime`** 3: how long a fighter may be outside during a fight before they're killed (Decided 2026-12-02).
 
 ## For weapons (the knife)
 **Before dealing damage:**
@@ -71,6 +78,7 @@ The `Arena.*` values:
   - A fight is live between this match's two fighters, and neither is eliminated.
   - The victim is a model tagged `TrainingDummy`, the attacker is the character of a player who isn't fighting, and both are alive.
 - Everything else is false: lobby players, a fighter and a non-fighter, a dead attacker or victim, Prepare, Roll, Countdown and RoundEnd, and after the round is decided.
+- After a hit lands, call `RoundService.creditHit(attackerCharacter, victimCharacter)`. The round recap names the opponent only when a hit of theirs landed that round. It never yields and ignores anything that isn't this match's two fighters in a live fight.
 - The invisible `RoundShield` ForceField outside the Fight phase is only a backstop. Weapons must not rely on it.
 
 **How hits are checked:**
@@ -139,35 +147,35 @@ The arena lives in the place, not in git: `Workspace.PrototypeMap.Arena1v1` with
 | `src/server/Rounds/Queue.luau` | the queue |
 | `src/server/Rounds/StudioDummy.luau` | the Studio practice dummy |
 | `src/server/Rounds/PlaceholderAttack.luau` | TEMPORARY punch, server side |
-| `src/client/Rounds/RoundHud.luau` | top bar, countdown, banner, end screen, lobby banner |
+| `src/client/Rounds/RoundHud.luau` | top bar, countdown, outside-arena warning, banner, end screen, lobby banner |
+| `src/client/Rounds/RoundFacing.luau` | turns your view to the floor's centre when a round places you on your pad (through `CameraController.faceAlong`) |
 | `src/client/Rounds/PlaceholderInput.luau` | TEMPORARY punch, client side |
 
-Splitting RoundService (~980 lines) and RoundHud (~950 lines) into smaller files is a later cleanup.
+Splitting RoundService (~1100 lines) and RoundHud (~1000 lines) into smaller files is a later cleanup.
 
-## Needs a decision
-**Answered by Jaketa12 on 2026-12-02** ([[Decisions]], PR 2 comment). Yes to everything below except two changes to build:
-- A leave before round 1 starts cancels the match. After that, a leave is a forfeit. Round 1 starts when its fight begins, so a leave during the Intro, prepare or countdown cancels (confirmed by Jaketa12 on 2026-12-02).
-- A fighter outside the arena gets a 3 s warning countdown, then is killed. They aren't put back on their pad.
+## Decided and open
+**Answered by Jaketa12 on 2026-12-02** ([[Decisions]] "Round rules: answers to the PR #2 questions"). Every question was a yes, with two changes, both now built on `friend/rounds`:
+- A leave before round 1's fight begins (the Intro, Prepare or Countdown) cancels the match. After that, a leave is a forfeit.
+- A fighter outside the arena gets a 3 s warning countdown, then is killed, instead of being put back on their pad.
+
+Confirmed as built:
+- both leaving gives no winner
+- a draw that isn't a time-out leaves `DrawStreak` unchanged
+- neither fighter spawning is a drawn round
+- Play again puts you at the back of the queue (A, then B)
+- bystanders are sent to the lobby on every tick
+- time-outs compare whole HP rounded up, so 0.4 vs 0.9 is a draw
+- health regen is off
+- a crashed match requeues nobody
+- a gamepad player can't walk while Play again is selected
+- the values: `DrawLimit` 3; J, gamepad Y and the touch button to queue; `IntroTime` 3, `CountdownTime` 3, `RoundEndTime` 4, `MatchEndTime` 10
 
 The branch prefix is settled: `friend/` is cafinnell's and `jake/` is Jaketa12's.
 
-**Readings of the 2026-12-01 rules:**
-- A leave during the Intro, or before round 1, is a forfeit (VICTORY 0-0).
-- Both leaving gives no winner.
-- A non-time-out draw leaves `DrawStreak` unchanged.
-- Neither fighter spawning is a drawn round.
-- Play again puts you at the back of the queue (A, then B).
-
-**Arena:**
-- A fighter outside the arena is put back on their pad. The alternatives are losing the round, or a MovementGuard strike. Side effect: a noclipper gets teleported back to their pad.
-- Bystanders are sent to the lobby on every tick.
-
-**Scoring and health:**
-- The time-out compares whole HP rounded up, so 0.4 vs 0.9 is a draw.
-- Health regen is off.
-
-**Other:**
-- A crashed match requeues nobody.
-- A gamepad player can't walk while Play again is selected on the 10 s end screen.
-- Values: `DrawLimit` 3; J, gamepad Y and the touch button as the queue stand-in; `IntroTime` 3, `CountdownTime` 3, `RoundEndTime` 4, `MatchEndTime` 10.
-- For Jake: the branch name `friend/rounds` (see the PR 1 reply).
+**Readings made while building the answers (need Jaketa12's OK):**
+- A cancelled match still shows the end screen (MATCH CANCELLED, no win or loss) with Play again / Lobby. The player who stays isn't put back at the front of the queue; Play again puts them at the back like anyone.
+- The outside-arena kill is an ordinary elimination: the other fighter wins the round.
+- The outside countdown runs only during the Fight.
+- A round scored without a fight (a missed spawn, a death on the pad) also counts as the match having started, so a later leave is a forfeit, not a cancel that erases a counted round.
+- The round-start view is level, not Roblox's default 15° tilt down.
+- The recap names the opponent only when a hit of theirs landed that round.

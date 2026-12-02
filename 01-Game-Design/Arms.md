@@ -11,7 +11,7 @@ The rest pose and the punches are keyframed in Blender. Everything that moves wi
 - **Resized:** each copy is `Viewmodel.ArmThickness` thick. It's long enough to overlap at the shoulder, elbow and wrist the way the parts overlap on your character.
 - **The shirt:** the copies go in a model with a copy of your Shirt and a display-only Humanoid. The Humanoid is what wraps the shirt around R15 parts.
 - **When they're copied:**
-  - They wait until the server has given you the uniform blocky body. `CharacterSpawner` sets the `UniformBody` attribute (`Config.Avatar.BodyReadyAttribute`) on the character once the swap has run. If the attribute never comes, the arms copy whatever is there after 5 s.
+  - They wait until the server has given you the uniform blocky body. `CharacterSpawner` sets the `UniformBody` attribute (`Config.Avatar.BodyReadyAttribute`) on the character as soon as the swap has run, before the spawn's last steps (rigid joints, the movement-check grace), so a failure in those can't hold the arms back. If the attribute never comes, the arms copy whatever is there after 5 s (`BODY_WAIT`).
   - They're copied again whenever your character, its arm parts, their colour or the shirt change. This covers respawns and an outfit loading late.
 - **Fallback:** a missing arm part becomes a plain block in its colour, or in `SkinColor`.
 - **Animations**, keyframed on a two-bone IK rig and baked to frames:
@@ -24,10 +24,13 @@ The rest pose and the punches are keyframed in Blender. Everything that moves wi
 
 | Call | What it does |
 |---|---|
-| `Viewmodel.play(name, speed?)` | Plays a baked clip, easing over from whatever was playing (`Viewmodel.ClipBlendTime`). Returns false if there's no clip with that name. |
-| `Viewmodel.punch()` | Punches right, then left, and so on. The placeholder punch (left click in a fight) calls this. |
+| `Viewmodel.play(name, speed?)` | Plays a baked clip, easing over from whatever was playing (`Viewmodel.ClipBlendTime`). Returns false, and plays nothing, if there's no clip with that name or the arms are hidden, so a clip asked for while dead is never saved for the next life. |
+| `Viewmodel.punch()` | Punches right, then left, and so on. Every life (so every round) starts with the right. A punch while the arms are hidden does nothing and doesn't swap the fist. The placeholder punch (left click in a fight) calls this. |
+| `Viewmodel.isShown()` | Whether the arms are on screen. False while dead, and at the start of each life until the server has given you your body (or 5 s pass). A held item hides itself while this is false and plays its equip clip when it turns true. |
 | `Viewmodel.getClipTiming(name)` | The clip's length and the time until it lands, so a swing sound or hit check can line up. |
-| `Viewmodel.getGrip()` | The `RightGripAttachment` at the end of the right hand, placed and turned like a character's. A tool lines up the same way it would in a character's hand: `handle.CFrame = grip.WorldCFrame * tool.Grip:Inverse()`. Look it up again each time you need it, because the arms are rebuilt when your character or shirt changes. |
+| `Viewmodel.getGrip()` | The `RightGripAttachment` at the end of the right hand, placed and turned like a character's. A tool lines up the same way it would in a character's hand: `handle.CFrame = grip.WorldCFrame * tool.Grip:Inverse()`. Look it up again each time you need it, because the arms are rebuilt when your character or shirt changes. Nil while the arms are hidden: the old attachment stays where the hand was when you died. |
+
+`getGrip()` and `isShown()` are updated in the arms' render step (Camera+2), so read them from a step bound after that, or a held item lags a frame behind the hand.
 
 New attacks, such as knife slashes, are new clips: add keyframes in `build_arms.py` (see `PUNCH_KEYS` and `CLIPS`), rebuild and regenerate. There's nothing to upload.
 
