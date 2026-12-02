@@ -7,7 +7,7 @@ The knife is the one standard melee weapon everyone always has ("not rolled and 
 ## Before any code (after the three merges)
 1. Run `git pull` in `vault/` and re-read Handoff, Tasks and Decisions. Pull `main` and recreate `jake/knife` from it. Today the branch points at `friend/rounds` with no commits, so nothing is lost.
 2. Read the merged code again. Every line number here is from `friend/rounds` at `9de6a43` and will have moved.
-3. Read the `friend/arms` API and fill in the real names under "Arms contract". If it has no grip point, or no animation hook the knife can call with its own moves, stop and ask cafinnell before writing code.
+3. Read the merged `Viewmodel.luau` and check that the names under "Arms contract" still match. If the grip point or the animation hook has changed, stop and ask cafinnell before writing code.
 4. Find every leftover punch reference:
    ```
    grep -rniE 'Placeholder|punch|Attack|RoundEvent|forget|MaxAngle|TakeDamage|MouseButton1|ButtonR2' src vault/01-Game-Design
@@ -139,15 +139,17 @@ The line numbers below are stale.
 | Rounds.md (rows 34 and 51, "For weapons", code table), Tasks.md "When the knife deals damage" | Rewritten around the gate. The task is then done. |
 
 ## Arms contract (first person)
-`friend/arms` isn't pushed yet. Tasks.md says only that it adds mesh arms "with a grip point and an animation hook the knife can use". Fill in the real names after the merge. The knife needs:
-- **Grip point:** the right hand's grip, as a CFrame or Attachment, updated in the viewmodel render step.
+`friend/arms` is [PR #3](https://github.com/Jaketa12/duel-game/pull/3). The calls are in `src/client/Movement/Viewmodel.luau`, and [[Arms]] has the full table. Check the names again after the merge. The knife needs:
+- **Grip point:** `Viewmodel.getGrip()`, the `RightGripAttachment` on the first-person right hand. It's nil while the arms are hidden.
   - The first-person knife is a clone of `KnifeModel` under the camera, shown only while the knife is out.
-  - It's placed at `grip * GripOffset` every frame, right after the arms update, so it never lags a frame.
-  - No welds, because the viewmodel rig can be rebuilt.
-- **Animation hook:** plays a named move on the arms. The knife uses `Equip` (on every switch to the knife and every spawn) and `Swing` (on press).
-  - The knife PR makes those two moves. If the hook takes code keyframes, they live in the knife config under `Animations`. If it takes uploaded animation ids, they need a group member with animation permission, and until then the knife uses a simple code pose on the grip.
-  - `EquipTime` matches the equip move's length. The swing's contact frame comes early (about 0.1 s) so the server's answer lands near it. The server never depends on the animation.
-- **Death and respawn:** the knife hides and shows with the arms.
+  - It's placed at `grip.WorldCFrame * GripOffset` every frame, from a render step bound after the arms' (Camera+2), so Camera+3 or later. Otherwise it lags a frame behind the hand.
+  - Call `getGrip()` every frame and use no welds, because the arms are rebuilt when your character or shirt changes.
+- **Animation hook:** `Viewmodel.play(name, speed?)` plays a clip baked into `ViewmodelArms/Clips.luau`. The knife uses `Equip` (on every switch to the knife and every spawn) and `Swing` (on press).
+  - The knife PR makes those two clips in `assets/arms/build_arms.py` (Blender 5.x), then rebuilds and regenerates them with `make_luau.py`. Code keyframes or uploaded animation ids won't work: `play()` only knows baked clips, and warns and returns false for any other name. The script only makes punches today, so the first new clip needs its own length, its own key lists and wrist yaw and roll; [[Arms]] "For the knife" lists them.
+  - `Viewmodel.getClipTiming(name)` gives a clip's length and the time until it lands, in clip time, so with `play(name, speed)` it lands at that time divided by `speed`.
+  - `EquipTime` matches the equip move's length. The swing's contact frame comes early (about 0.1 s; the punch lands at 0.17 s) so the server's answer lands near it. The server never depends on the animation.
+  - Every clip ends at rest, and `play()` has one slot: a new clip takes over from the current one in 0.06 s. There's no hold or loop, so between swings the knife sits in the arms' fists-up guard unless the knife PR adds its own rest pose.
+- **Death and respawn:** the knife hides while `Viewmodel.isShown()` is false. It plays `Equip` on every spawn from `Viewmodel.onShown(listener)`, not when `isShown()` turns true, because a quick round respawn can hide and show the arms in one frame. `play()` returns false while the arms are hidden.
 - **The punch animation** that `friend/arms` adds goes away with the placeholder, and the knife's `Swing` replaces it.
 
 ## Third person
@@ -160,7 +162,7 @@ The line numbers below are stale.
 - **Swing pose:**
   - CharacterPoser gets its own swing layer: a right-arm swing for `SwingPoseTime`, started by the `Swing` message (your own swing starts from your press). It runs even when no movement pose is active.
   - While it plays, the slide, vault and mantle poses leave `RightShoulder`, `RightElbow` and `RightWrist` alone. Today they set or reset them, which would hide the swing.
-  - If `friend/arms` brings third-person animations, use those instead. There's no third-person equip animation in this version: the world model appearing is enough.
+  - `friend/arms` brings no third-person animations: it plays nothing on the real character, so this swing layer is needed. There's no third-person equip animation in this version: the world model appearing is enough.
 - **The Studio dummy's swing isn't posed.** CharacterPoser tracks players only, and it isn't worth new code for a Studio bot.
 
 ## Movement
