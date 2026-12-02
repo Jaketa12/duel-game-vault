@@ -245,28 +245,48 @@ A panel in the top-left shows:
 - the sprint mode
 - how many times the server corrected you, and why
 
-## Server checks (anti speed hack and fly)
-Each client moves its own character, so the server checks the result. It never trusts what the client says. Every 0.25 s, the server looks at each character's recent positions and gives a strike for:
-- **speed:** moving faster over the last 0.5 s than the fastest legit move (50, the slide cap), with extra allowed while going downhill
-- **sustained:** averaging more than 34 over 3 s (a chain of slides and slide-jumps can't)
-- **flying:** in the air without falling for more than 1 s
-- **rising:** more than a jump (the higher slide-jump counts) plus a climb above the last ground
+## Server checks (anti speed hack, teleport, fly and noclip)
+Each client moves its own character, so the server checks the result. It never trusts what the client says it is doing (the MoveState attribute is only for poses). Every check works from where the character's parts really are (`src/server/Movement/MovementGuard.luau`).
 
-Every limit is ×1.3 for lag. Three strikes within 4 s puts you back where you last were fine, and your F3 HUD shows why. When the server moves a living character (an impulse grenade, a round reset), it must call `MovementGuard.exempt(player, seconds)` first, or that will be flagged. Respawns are fine: every new character gets 2 s with no checks. Teleporting yourself from the command bar during a play-test gets you put back too, which is how you can tell the check works.
+Every frame:
+- **teleport:** movement beyond the top speed (the 50 slide cap, ×1.15 for lag = 57.5), sideways plus upward (falling is free), is added up and paid back at that speed. Past 12 studs of it you're put back at once.
+- **walls:** the root's path from its last clear spot is swept against the world. A short detour off a wall forgives cutting a corner between samples.
+
+Every 0.25 s, each of these gives a strike:
+- **sustained:** averaging more than 34 over 3 s (a chain of slides and slide-jumps can't), with up to 16 more allowed while going downhill
+- **flying:** in the air without falling for more than 1 s
+- **rising:** higher above the last ground than any jump plus climb
+- **sunk:** the root nearer the floor than a full slide lowers it (Humanoid.HipHeight doesn't replicate to the server, so the server measures the root's height above the floor instead of clamping it)
+- **low:** lowered (sliding) with room to stand for longer than the longest slide, with time given back going downhill
+- **crouching:** lowered, with room to stand and nearly still, for more than 0.5 s
+- **walls:** still blocked after 0.2 s (moved through, or stuck in, a wall)
+- **body:** the head more than 3 studs, or another body part more than 4.5 studs, from the root (skipped while an emote plays)
+- **tilt:** the root leaning more than 30° from upright
+
+Three strikes within 4 s puts you back where you last were fine, and your F3 HUD shows why. When the server moves a living character (a round reset, an impulse grenade), it must call `MovementGuard.exempt(player, seconds, at)` **right after** moving it, passing where it put the character; for a launch, `seconds` covers the whole flight. The spawner already does this after each body swap. Every new character also gets 2 s with no checks. When a grace ends, the character is judged from where it started, so a teleport during a grace is still caught. Teleporting yourself from the command bar during a play-test gets you put back, which is how you can tell the check works.
 
 | Value | Default | What it does |
 |---|---|---|
-| Guard.CheckInterval | 0.25 | seconds between checks |
-| Guard.Leeway | 1.3 | multiplier on every limit, for lag |
-| Guard.BurstWindow | 0.5 | seconds checked against the fastest move |
+| Guard.CheckInterval | 0.25 | seconds between strike checks |
+| Guard.Leeway | 1.15 | multiplier on every speed limit, for lag |
+| Guard.ExcessDistance | 12 | studs of movement beyond the top speed before an instant put-back |
 | Guard.SustainedWindow / SustainedMaxSpeed | 3 / 34 | seconds and average speed for the sustained check |
-| Guard.DescentAllowance | 1.5 | extra speed allowed per stud/s of falling |
+| Guard.DescentAllowance / MaxDescentBonus | 1.5 / 16 | extra sustained speed per stud/s of descent, and its cap |
+| Guard.SampleInterval / MinWindowCoverage | 0.1 / 0.5 | position samples while standing still; the sustained check waits for this share of its window |
 | Guard.GroundCheckDistance | 4 | ground this close below the feet counts as standing |
 | Guard.MaxHoverTime / HoverFallSpeed | 1 / 4 | seconds in the air not falling faster than this before it counts as flying |
 | Guard.RiseLeeway | 3 | extra height allowed above the highest jump plus climb |
+| Guard.LowMargin / SinkLeeway / MaxSinkTime | 0.5 / 0.4 / 0.25 | how low counts as lowered, how much lower than a slide is never legit, and for how long |
+| Guard.MaxLowTime / LowRefundPerStud / LowRecoverRate | 2.4 / 0.1 / 3 | seconds lowered with room to stand, time given back per stud descended, and per second standing |
+| Guard.LowMinSpeed / MaxSlowLowTime | 8 / 0.5 | lowered and slower than this, with room to stand, counts as crouching, for at most this long |
+| Guard.RoomSlack | 0.2 | studs added to the body in the server's room-to-stand check |
+| Guard.MaxClipTime / ClipDetour / ClipGapTime / ClipDetourSteps | 0.2 / 2 / 0.1 / 3 | the wall check: time allowed blocked, detour size, and side detours after a gap in samples |
+| Guard.MaxHeadDistance / MaxPartDistance / MaxTilt | 3 / 4.5 / 30 | body-part distances from the root, and tilt from upright |
 | Guard.StrikeLimit / StrikeWindow | 3 / 4 | strikes within that many seconds before you're put back |
 | Guard.SpawnGrace / CorrectionGrace | 2 / 1 | seconds with no checks after spawning and after being put back |
 | Guard.LogStrikes | true | print every strike in Studio's output |
+
+Known limits: a blink of 12 studs or less through a narrow obstacle right after standing still can pass, short bursts up to 57.5 pass, and a client that ignores put-backs still gets about 70 studs per correction cycle (follow-up: kick or log after repeated put-backs).
 
 ## Prototype map
 `Workspace.PrototypeMap` (grey grid parts with numbers and signs) has:
