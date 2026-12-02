@@ -4,6 +4,18 @@ Update at the end of every session. Newest entry on top.
 
 **READY TO MERGE (2026-12-02):** PR 2 (`friend/rounds`, 052ff15) https://github.com/Jaketa12/duel-game/pull/2#issuecomment-7362457089 and PR 9 (`friend/movement-followups`, 4c954a3) https://github.com/Jaketa12/duel-game/pull/9#issuecomment-7362457549. PR 3 follows once the Arms session's push is up. Merge order: PR 2, then PR 3, then PR 9.
 
+## 2026-12-02 (night, latest): PR 3's last review items pushed (cafinnell, with Claude)
+- **`friend/arms` is at c816fa1**, on top of 533b8af. The PR diff is still only its own 11 files, and it's mergeable.
+  - **`Viewmodel.onShown(listener)`:** runs each time the arms appear: every new life once the body is ready, and after being hidden. It runs after they're placed, so `getGrip()` and `play()` work inside it. A review found that on a quick round respawn the arms can hide and show again within one frame, so a knife waiting for `isShown()` to turn true would skip `Equip`. The knife plays `Equip` from `onShown` instead.
+  - **Jaketa12's review items 3–7:**
+    - `build_arms.py` takes the HitTime hand from `CLIPS`. The bake and both Luau files rebuild byte for byte in Blender 5.3.
+    - Layered clothing isn't shown in first person; noted in [[Arms]].
+    - `ViewmodelArms.blend` is removed from the repo: Blender saves local folder paths into it even with the render path cleared. It's still in git history.
+    - `assets/arms/out/`, `arms_out/` and `*.blend1` are gitignored.
+    - The PR description is rewritten: the knife calls, no `SleeveMaterial`, and the base retarget.
+- **Docs:** [[Knife-Plan]] "Arms contract" now names the real calls. The arm moves must be baked in `build_arms.py`, because `play()` can't take code keyframes or uploaded ids. [[Arms]] lists what a first new clip needs in the script.
+- **Not play-tested:** `onShown`. Studio was free, but nobody was around to connect Rojo.
+
 ## 2026-12-02 (night, later): PR 2 and PR 9 ready to merge, PR 3 next, first duel map started (cafinnell, with Claude)
 - **PR 9 reworked to Jaketa12's answers** ([[Decisions]] "No slide cooldown; the slide boost needs a run-up"). [[Movement]] is updated.
   - There's no slide cooldown. A slide is boosted to 38 only after 1.6 s of normal running (`Slide.BoostRunUp`); chained slides keep their speed and add nothing.
