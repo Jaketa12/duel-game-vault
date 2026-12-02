@@ -151,7 +151,7 @@ Questions 11-25 come from the 2026-11-30 references: [[Teammate-References-Break
 
 ### Weapons and gadgets
 11. Platforms: PC only, or mobile and console too? If mobile or console, do guns get aim assist, and is it on in ranked? [[KT-Settings-Controls]]
-12. Ammo: does each gun have a magazine with limited reserve ammo and reloads, or unlimited reserve? [[RV-Duel-HUD-Loadout-Hotbar]]
+12. Ammo: does each gun have a magazine with limited reserve ammo and reloads, or unlimited reserve? [[RV-Duel-HUD-Loadout-Hotbar]] → 2026-12-02: the sniper has a 5-round magazine, unlimited reserve and a 2.5 s reload that starts by itself when empty ([[Sniper-Plan]] Q5, Jaketa12). Other guns are still open.
 13. Gadgets: a) single use per round in team modes, and per life or per minute roll in free-for-all b) a cooldown shown on the slot in every mode c) something else? [[RV-Duel-HUD-Loadout-Hotbar]]
 14. Can the standard knife be thrown? [[KT-Settings-Controls]] → decided 2026-12-01: no, not at launch ([[Decisions]])
 

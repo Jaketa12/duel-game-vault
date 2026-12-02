@@ -1,14 +1,14 @@
 # Sniper plan
 
-**Status:** draft by Claude on 2026-12-02. Questions 10 to 31 were decided on 2026-12-02 as recommended; questions 1 to 9 are still open. No code. Building starts only after the knife PR (the loadout layer, the `Weapon` remote and the hit test), PR #2 (rounds), PR #3 (arms), PR #6 (menus: settings and `MenuOpen`) and `jake/match-hud` (https://github.com/Jaketa12/duel-game/pull/8: crosshair, hotbar and hit marker) are all merged into `main`. Task: [[Tasks]] → Sniper plan (@Jaketa12, Claude). The build gets its own task, Sniper (@Jaketa12, `jake/sniper`), added when building starts. Pattern: [[Knife-Plan]].
+**Status:** draft by Claude on 2026-12-02. Questions 10 to 31 were decided on 2026-12-02 as recommended. Jaketa12 answered questions 1 to 9 the same day: the sniper is rolled like every other weapon and never guaranteed (Q1), a body hit does 50 with 100 HP (Q2), and 3 to 9 as recommended. No code. Building starts only after the knife PR (the loadout layer, the `Weapon` remote and the hit test), PR #2 (rounds), PR #3 (arms), PR #6 (menus: settings and `MenuOpen`) and `jake/match-hud` (https://github.com/Jaketa12/duel-game/pull/8: crosshair, hotbar and hit marker) are all merged into `main`. Task: [[Tasks]] → Sniper plan (@Jaketa12, Claude). The build gets its own task, Sniper (@Jaketa12, `jake/sniper`), added when building starts. Pattern: [[Knife-Plan]].
 
-**Marks:** **Decided** means it's recorded in [[Decisions]] or [[Core]]. **Recommended** means Claude's pick, pending Jaketa12's OK. A Recommended pick tied to Q10 to Q31 is now Decided ([[Decisions]] 2026-12-02 "Sniper plan: questions 10 to 31 decided"); one tied to Q1 to Q9 is still pending. Every pick that changes how the sniper plays, or touches approved code, is also listed under "Open questions" (Q1 to Q9) or "Decided questions" (Q10 to Q31); config starting values are tuned in the play-test instead. **Qn** is question n below; **Core Qn** is one of [[Core]]'s. **reading:** means a reading to confirm. Numbers from other games are from memory, not checked against patch notes. Line numbers and names from other branches are from the heads on 2026-12-02 (`friend/rounds` c78b994, `friend/arms` 3ad9a74, `jake/menus` 289aa36) and will move.
+**Marks:** **Decided** means it's recorded in [[Decisions]] or [[Core]]. **Recommended** means Claude's pick, pending Jaketa12's OK. A Recommended pick tied to Q3 to Q31 is now Decided ([[Decisions]] 2026-12-02 "Sniper plan: questions 1 to 9 answered" and "Sniper plan: questions 10 to 31 decided"). Q1 and Q2 were answered differently: the sniper is rolled and never guaranteed, "a primary, in gun slot 1" is a reading to confirm (Q1), and body damage is 50, not 80 (Q2). Every pick that changes how the sniper plays, or touches approved code, is also listed under "Questions 1 to 9" or "Decided questions (10 to 31)"; config starting values are tuned in the play-test instead. **Qn** is question n below; **Core Qn** is one of [[Core]]'s. **reading:** means a reading to confirm. Numbers from other games are from memory, not checked against patch notes. Line numbers and names from other branches are from the heads on 2026-12-02 (`friend/rounds` c78b994, `friend/arms` 3ad9a74, `jake/menus` 289aa36) and will move.
 
-The sniper is a scoped, bolt-action, hitscan gun. Recommended: a primary, in gun slot 1 (Q1; no weapon list exists yet; the only trace is the skin guide's "Meridian Tube" concept, tagged "weapon list pending"). Its job is long sightlines: the zoom makes a small head hittable far away. It isn't the only one-shot weapon, because every weapon kills with one headshot (Decided).
+The sniper is a scoped, bolt-action, hitscan gun. Decided: it's in the roll pool like every other weapon and never guaranteed, so you only have it when the roll gives it to you (Q1). reading: it's a primary, so a rolled sniper sits in gun slot 1 (no weapon list exists yet; the only trace is the skin guide's "Meridian Tube" concept, tagged "weapon list pending"). Its job is long sightlines: the zoom makes a small head hittable far away. It isn't the only one-shot weapon, because every weapon kills with one headshot (Decided).
 
 What keeps it fair:
-- A body hit never kills, because only headshots kill in one shot (Decided). Recommended body damage: 80 (Q2).
-- Every shot unscopes you, and the bolt takes 1.25 s (Recommended, Q3 and Q10).
+- A body hit never kills, because only headshots kill in one shot (Decided). Body damage: 50 (Decided, Q2).
+- Every shot unscopes you, and the bolt takes 1.25 s (Decided, Q3 and Q10).
 - The scope glints at the player it faces, everyone sees the tracer, and the shot is heard across the map (Recommended, Q24 to Q26).
 - Smoke is "an out against a long gun" (Decided, [[Core]]). A counter for every perch (a flank, a broken sightline, cover below) is a suggestion only ([[RV-Dockyard-Rooftop-Sniper-Overlook]]). Anything 9 studs or higher can't be reached (Decided 2026-12-02), so those spots are never perches.
 - The server checks every shot (Decided: the server validates every hit).
@@ -16,17 +16,17 @@ What keeps it fair:
 ## Before any code (after the merges)
 1. Run `git pull` in `vault/` and re-read Handoff, Tasks and Decisions. Pull `main` and cut `jake/sniper` from it. Add and claim "Sniper" in Tasks.md → Doing (@Jaketa12, branch `jake/sniper`).
 2. Read the merged knife code. Every name here that comes from [[Knife-Plan]] (`Loadout.isOut`, `Loadout.setGun`, `KnifeService`, `LoadoutController`, the `Weapon` remote, the hit test) may have changed.
-3. Get answers to open questions 1 to 9 (10 to 31 are decided). Record them in [[Decisions]].
+3. Questions 1 to 31 are answered ([[Decisions]] 2026-12-02). Confirm the Q1 reading (a primary, in gun slot 1) if it isn't settled by then.
 4. Ask cafinnell for the hooks below: `CameraController.setZoom` and `CameraController.kick`, `MovementController.setScoped`, and `Viewmodel.setHidden` plus the rifle hold and clips. They're his files. If he'd rather add them himself, wait for that.
 5. Check whether Roblox's Server Authority mode (an early-access beta in 2025) is out and offers hit rewind. If it does, read it before building "Lag rewind". reading: it may still be in beta; nothing here depends on it.
 
 ## What the player gets
 All Recommended except where marked Decided.
-- **Slot:** the sniper sits in gun slot 1, key **1** (slot: Recommended, Q1; keys 1 and 2 = primary and secondary: Decided 2026-12-01). The knife stays on **Q** / **D-pad up** (Decided).
+- **Slot:** only when the roll gives it to you (Decided, Q1); it then sits in gun slot 1, key **1** (slot 1: reading, Q1; keys 1 and 2 = primary and secondary: Decided 2026-12-01). The knife stays on **Q** / **D-pad up** (Decided).
 - **Fire:** left click or R2, the same buttons as the knife swing. One press, one shot.
 - **Scope:** hold right click or L2 (Q22). Right click was kept free for guns (Decided 2026-12-01). Release to unscope.
 - **Reload:** R, or X on a controller (Q17). It also reloads by itself when the magazine runs out.
-- **Damage:** a headshot kills (Decided). A body hit does 80 (Q2), so two body hits kill, and one body hit plus one knife hit (35) kills.
+- **Damage:** a headshot kills (Decided). A body hit does 50 (Decided, Q2), so two body hits kill. A body hit plus one knife hit (35) leaves 15 HP; a second knife hit kills.
 - **Bolt:** 1.25 s between shots (Q10). Each shot unscopes you (Q3). If you still hold scope, it scopes back in when the bolt finishes.
 - **Equip:** every switch plays the equip move and sound, then `EquipTime` (Decided 2026-12-01 for every switch). Recommended: 0.75 s for the sniper (Q12).
 - **Not in this version:** a second zoom level, bullet drop, wallbangs, damage falloff, leg damage, shell casings, near-miss whizz, kill cam.
@@ -34,7 +34,7 @@ All Recommended except where marked Decided.
 ## Slots, equipping and how the sniper plugs in
 It follows the weapon module contract in [[Knife-Plan]] → "Slots, equipping and how guns plug in".
 
-**Changes to the knife** (all Recommended, Q9). The knife plan says a gun plugs in with nothing else changing. These touch approved knife code or its plan:
+**Changes to the knife** (all Decided, Q9). The knife plan says a gun plugs in with nothing else changing. These touch approved knife code or its plan:
 - **Hitbox config:** `HeadHeight`, `HeadRadius`, `SlideHeadBack`, `TorsoRadius`, `BodyDown` and `EyeHeight` move from `Knife.luau` to a shared `Hitbox.luau`. `BodyRadius` stays in `Knife.luau`.
 - **Shared modules:** the hit test moves out of `KnifeService` into `HitTest.luau`, and hit feedback out of `KnifeController` into `HitFeedback.luau` (the knife plan already moves feedback for the first gun).
 - **`onAction` stays `onAction(character, action, arg)`:** Fire sends one table as `arg`, so the contract doesn't change.
@@ -44,10 +44,10 @@ It follows the weapon module contract in [[Knife-Plan]] → "Slots, equipping an
 **How it plugs in:**
 - **Config:** `src/shared/Weapons/Sniper.luau`. Register the sniper in both loadout modules' weapon tables.
 - **Filling the slot:** `Loadout.setGun(model, "Gun1", "Sniper")`, added in this PR (the knife plan left it for the first gun).
-  - The roll doesn't exist yet (`RollTime = 0`). Until it does, `Loadout.DevGuns = { Gun1 = "Sniper" }` fills slot 1 on every spawn, in Studio only.
+  - The roll doesn't exist yet (`RollTime = 0`). Until it does, `Loadout.DevGuns = { Gun1 = "Sniper" }` fills slot 1 on every spawn, in Studio only. It's a test aid: in real matches the sniper comes only from the roll (Q1).
   - The lobby target dummy can be shot through `DevGuns`, using `canDamage`'s `TrainingDummy` case.
-- **On spawn:** the first filled gun slot comes out, so the sniper comes out, with a full magazine and unscoped (Recommended, Q14; the knife plan's server section does this, but its "Later" list leaves the choice open until slots can be filled).
-- **Free-for-all minute reroll** (Decided for casual; reading: ranked too): losing the sniper unscopes, cancels a reload and clears its bolt and ammo state. Gaining it gives a full magazine (Recommended). What comes out in its place is the Loadout's call, made when the roll exists.
+- **On spawn:** the first filled gun slot comes out, so a rolled sniper comes out, with a full magazine and unscoped (Decided, Q14; the knife plan's server section does this, but its "Later" list leaves the choice open until slots can be filled).
+- **Free-for-all minute reroll** (Decided for casual; reading: ranked too): losing the sniper unscopes, cancels a reload and clears its bolt and ammo state. Gaining it gives a full magazine (Decided, Q5). What comes out in its place is the Loadout's call, made when the roll exists.
 - **Client:** `SniperController` has `equip()` and `unequip()`, and listens for fire, scope and reload only while the sniper is out. `unequip()` unscopes and cancels a reload.
 - **Server:** `SniperService` has `attach(model)` (the world rifle) and `onAction(character, action, arg)`. Loadout only routes actions to the weapon that's out.
 - **Remote:** the knife's one `Weapon` RemoteEvent. New actions: `("Scope", on)`, `("Fire", { Origin, Aim, Scoped, ShotTime })` and `("Reload")`. Server → client: `{ Type = "Shot", ... }` (step 11 below).
@@ -64,7 +64,7 @@ It follows the weapon module contract in [[Knife-Plan]] → "Slots, equipping an
 - **Final check:** after building, `TakeDamage` appears only in `KnifeService` and `SniperService`.
 
 ## How the server checks a shot
-**What the client sends, and why it's more than a direction.** [[Rounds]] says "the client sends only a look direction". A sniper can't work that way (Recommended change, Q7):
+**What the client sends, and why it's more than a direction.** [[Rounds]] says "the client sends only a look direction". A sniper can't work that way (Decided change, Q7):
 - **Origin:** the server's copy of a moving shooter is behind them. A sliding shooter at 50 studs/s with 100 ms of lag is about 2.5 studs back on the server. A ray from there, parallel to the aim, misses a 0.7-radius head at any range. So the client sends its camera position, and the server checks it.
 - **Shot time:** the shooter aims at where they saw the victim, which is in the past. So the client sends `workspace:GetServerTimeNow()` at the moment it fired, and the server clamps it.
 - **Scoped:** which accuracy the client used. The server only accepts `true` if its own timing agrees.
@@ -79,7 +79,7 @@ The server runs these steps in order, with no yields:
 4. **Bolt, on a schedule** (the knife's rule): drop if `now < nextAt − Tolerance`, otherwise `nextAt = max(now, nextAt) + Cycle`. A miss uses the bolt too. The magazine goes down by one. The table is weak-keyed by model.
 5. **Origin and the server's eye:**
    - The server's eye is `root.Position + Vector3.yAxis * EyeHeight`. A world-up offset, never `root.CFrame * offset`, and never the Head part.
-   - The origin must be within `OriginSlack + speed × (age + 0.05 s)` of that eye, capped at `OriginMax`: 0.75 studs standing still, 3 at most. `speed` is `MovementGuard.recentSpeed(player)`, the speed between its last two samples taken after the last grace ended. It's nil during a grace window, because the guard keeps no samples then: 2 s after a spawn, 1 s after a put-back or a `CharacterSpawner.place`. The player can move during that time, so the allowance is `OriginMax` until two real samples exist (Recommended). `age` is the clamped age from "Lag rewind". A fixed 3 studs would let a player standing behind a corner shoot from 2 studs out (the body is 1.8 wide) or from 3 studs above cover.
+   - The origin must be within `OriginSlack + speed × (age + 0.05 s)` of that eye, capped at `OriginMax`: 0.75 studs standing still, 3 at most. `speed` is `MovementGuard.recentSpeed(player)`, the speed between its last two samples taken after the last grace ended. It's nil during a grace window, because the guard keeps no samples then: 2 s after a spawn, 1 s after a put-back or a `CharacterSpawner.place`. The player can move during that time, so the allowance is `OriginMax` until two real samples exist (Decided, Q7). `age` is the clamped age from "Lag rewind". A fixed 3 studs would let a player standing behind a corner shoot from 2 studs out (the body is 1.8 wide) or from 3 studs above cover.
    - Line of sight starts at the server's own eye: root → eye and eye → origin must both be clear, so the origin can't sit through a ceiling or a wall.
 6. **Accuracy:** scoped only if the client says so and the server agrees: it has the shooter scoped, and `now − ScopedSince ≥ ScopeInTime − Tolerance`. Otherwise the server picks a spread for `aim` ("Spread" below). Then the server unscopes the shooter (every shot unscopes).
 7. **World ray:** `workspace:Raycast(origin, direction * MaxRange, params)`.
@@ -97,14 +97,14 @@ The server runs these steps in order, with no yields:
 **Scope requests:** `("Scope", true)` is accepted only while the sniper is out, the character isn't `Frozen` (`MoveState.FrozenAttribute`), it isn't reloading, and the bolt is done (`now ≥ nextAt − Tolerance`). It sets `ScopedSince = max(now, nextAt)` and a server `Scoped` attribute on the character, which other clients use for the glint. Setting it from `nextAt` means `Tolerance` is only taken once: the earliest scoped follow-up the server allows is 1.45 s, against the honest client's 1.55 s. `("Scope", false)`, a shot, an unequip, a reload starting, `Frozen` and losing the sniper to a reroll all clear both. Death needs nothing, since the state is per character model.
 
 ## Spread (noscopes)
-Recommended (Q4). The server picks the spread, so the client never knows it in advance.
+Decided (Q4). The server picks the spread, so the client never knows it in advance.
 - When a shot isn't fully scoped (step 6), the server turns `aim` to an even random point inside the `UnscopedSpread` cone, using its own `Random`.
 - The client plays the muzzle flash, sound and arm clip at once, but draws its own noscope tracer and impact from `Shot.To`, one round trip later. Scoped shots have no spread, and your own tracer is skipped while scoped anyway.
 - No seed, no shot counter, nothing shared: a cheat can't predict the spread and send its aim turned the other way, and a dropped shot can't put later tracers out of step.
 - A `ponytail:` comment there says your own noscope tracer lands a round trip late; predict it only if play-tests show the delay feels bad.
 
 ## Lag rewind
-Recommended (Q6). Without it, a 100 ms player shooting a target sprinting at 26 studs/s aims about 2.6 studs behind where the server has them (more with Roblox's interpolation), and 4 to 5 studs behind a slider. A 0.7-radius head is unhittable. The knife got away without rewind thanks to short range and a generous hitbox.
+Decided (Q6). Without it, a 100 ms player shooting a target sprinting at 26 studs/s aims about 2.6 studs behind where the server has them (more with Roblox's interpolation), and 4 to 5 studs behind a slider. A 0.7-radius head is unhittable. The knife got away without rewind thanks to short range and a generous hitbox.
 - **Positions:** `MovementGuard` already keeps every player's root samples for 3.5 s, but they're private (`Track.Samples`). Add two read-only calls:
   - `MovementGuard.positionAt(player, clockTime): Vector3?`, interpolating between the two samples around that time. Nil when no two samples bracket the time: no track, a new character, or a time inside a grace window. Then the hit test uses the victim's current root, as for dummies.
     - The guard's Heartbeat clears the samples every frame while any grace lasts. A spawn (2 s), the guard's own put-back (1 s) and `MovementGuard.exempt` (which `CharacterSpawner.place` calls) each start one.
@@ -142,25 +142,25 @@ All Recommended. ADS for guns is still open ([[_Feel]]). The only traces are PR 
   - 14 is under the match HUD (`MatchHud`, 15), so the HP bar, timer, score and kill feed draw over it. The round screens (20) and the hit marker (`MatchHudCentre`, 21) are above. A shared DisplayOrder with `MatchHud` would draw in no fixed order.
   - Black with a round hole about 90% of the screen height, thin black crosshair lines and a centre dot. No mil-dots, since there's no bullet drop.
   - One uploaded image (a ring with a transparent centre) plus black Frames on the sides for wide screens. It goes in Figma first, like the other UI art.
-  - The UI rule "Clear centre: only the dot crosshair and the hit marker go there" (UI-Plan) needs a written exception for the scope (Q8).
+  - The UI rule "Clear centre: only the dot crosshair and the hit marker go there" (UI-Plan) has a written exception for the scope (Q8, added to UI-Plan on 2026-12-02).
   - While scoped, the client sets a local `Scoped` attribute on the LocalPlayer, and the match HUD hides its dot crosshair. The HP bar, timer, score, kill feed and hit marker stay.
 
 ## Damage and headshots
 - **Headshot:** `Humanoid.MaxHealth`, not a setting (Decided: every weapon kills with one headshot).
-- **Body:** 80 (Recommended, Q2). Max HP is 100 in practice (`RoundService` `DEFAULT_MAX_HEALTH`), but no decision fixes it. With 100:
+- **Body:** 50 (Decided, Q2; Claude had recommended 80). Max HP is 100 (Decided, Q2). Nothing sets it yet: it's a new Humanoid's default, which `RoundService` copies at spawn, and the two-hit kill needs it to stay exactly 100. So:
   - under 100, so a body hit never kills (the Decided rule "only headshots kill in one shot")
-  - 50 or more, so two body hits kill (Recommended floor)
-  - 65 or more, so a body hit plus a knife hit (35) kills (Recommended floor)
-  - For comparison: Counter-Strike's scout does about 88, its AWP about 115 (a body kill). Ours is a scout type, not an AWP type.
-- **The time-out:** more health wins when time runs out, and there's no regen (Decided). One body hit is an 80-health lead, so a sniper who lands one and hides can win the time-out. Watch it in play-tests (Q2).
-- **No leg zone, no falloff, no wallbangs** (Recommended, Q30). 80 at any range up to `MaxRange`. Every CanCollide part stops a shot; accessories don't.
+  - two body hits kill (exactly 100)
+  - a body hit plus a knife hit (35) doesn't kill (85); a body hit and two knife hits do (120)
+  - For comparison: Counter-Strike's scout does about 88, its AWP about 115 (a body kill). Ours is lower than both, so a body hit only sets up a kill.
+- **The time-out:** more health wins when time runs out, and there's no regen (Decided). One body hit is a 50-health lead, so a sniper who lands one and hides can still win the time-out, though by less than at 80. Watch it in play-tests (Q2).
+- **No leg zone, no falloff, no wallbangs** (Decided, Q30). 50 at any range up to `MaxRange`. Every CanCollide part stops a shot; accessories don't.
 
 ## Fire rate, bolt and ammo
-All Recommended (Q10 and Q5).
+All Decided (Q10 and Q5).
 - **Bolt:** 1.25 s shot to shot (the scout is about 1.25 s, the AWP about 1.46 s).
   - A scoped follow-up takes 1.55 s (1.25 + 0.3) for an honest client, because each shot unscopes you. The server's floor is 1.45 s ("Scope requests").
   - The fastest two-body-hit kill is 1.25 s. The knife's three body hits take 1.0 s.
-- **Magazine:** 5 rounds, unlimited reserve. Core Q12 (limited reserve or not) is open. Team-mode rounds are 2 minutes and start with a full magazine; in free-for-all each roll that hands you the sniper refills it. A limited reserve adds HUD and pickups for little gain.
+- **Magazine:** 5 rounds, unlimited reserve. This answers [[Core]] Q12 for the sniper (Q5); other guns are still open. Team-mode rounds are 2 minutes and start with a full magazine; in free-for-all each roll that hands you the sniper refills it. A limited reserve adds HUD and pickups for little gain.
 - **Reload:** 2.5 s, refilling the whole magazine at the end. It starts by itself after the bolt when the magazine is empty. A switch cancels it. An empty click plays dry fire.
 - **No quickswap trick:** the bolt keeps counting while the sniper is away. Switching to the knife and back never skips it.
 - **The server is the truth** for the magazine, the bolt and the reload. The client predicts them so they feel instant.
@@ -218,13 +218,13 @@ Hit feedback moves into `src/client/Weapons/HitFeedback.luau` now, as the knife 
 - A real mesh later replaces it with a `.rbxm` of the same name, with no code change (the knife's rule). Primary triangle cap: 8,000 (skin guide).
 
 ## Config
-All values are starting values to tune against the dummy. All Recommended except head damage.
+All values are starting values to tune against the dummy. All Recommended except head damage and `BodyDamage` (Decided, Q2); `Slot` is the Q1 reading.
 
 **`src/shared/Weapons/Sniper.luau`**, read by the client and the server:
 
 | Key | Start | What it does |
 |---|---|---|
-| Slot | Gun1 | primary |
+| Slot | Gun1 | primary (reading, Q1) |
 | FireButtons / FireKeys | MouseButton1 / ButtonR2 | fire |
 | ScopeButtons / ScopeKeys | MouseButton2 / ButtonL2 | hold to scope |
 | ReloadKeys | R, ButtonX | reload |
@@ -233,7 +233,7 @@ All values are starting values to tune against the dummy. All Recommended except
 | ScopeInTime | 0.3 s | until fully scoped and accurate; also the FOV ease time |
 | ScopedWalkSpeed | 12 | walk speed while scoped; no sprint, no slide start |
 | UnscopedSpread | 4° | cone half-angle when not fully scoped; picked by the server |
-| BodyDamage | 80 | under 100, so a body hit never kills |
+| BodyDamage | 50 | Decided (Q2): two body hits kill, one never does |
 | Head damage | MaxHealth | Decided, not a setting |
 | MaxRange | 1000 studs | ray length; no falloff |
 | Cycle | 1.25 s | bolt, shot to shot |
@@ -290,7 +290,7 @@ The scoped mouse scale isn't a key: it's worked out from `ZoomFov` and the curre
   - Sprint stops, walking is 12, a slide can't start (also when landing a slide-jump), a slide already going keeps going, a vault unscopes.
   - The overlay covers the top-bar strip, and the HP bar, timer, score and kill feed draw over it.
 - **Accuracy:** scoped shots at 300 studs land on the dot. Unscoped shots at a wall 20 studs away land within 1.4 studs of the aim point (a 2.8-stud circle). A quickscope just before 0.3 s spreads. Your own noscope tracer and impact land where the server's `To` says.
-- **Target dummy:** a body hit does 80; two kill; a headshot kills; a body hit plus a knife hit kills; a thin wall blocks; a shot through the gap hits; with `MaxRange` lowered to 200 for the test, a shot at 300 studs misses.
+- **Target dummy:** a body hit does 50; two kill; a headshot kills; a body hit plus a knife hit leaves 15 HP and a second knife hit kills; a thin wall blocks; a shot through the gap hits; with `MaxRange` lowered to 200 for the test, a shot at 300 studs misses.
 - **Fire, bolt, ammo:** spamming fire gives one shot per 1.25 s, and each shot unscopes. Holding scope re-scopes after the bolt. Five shots, then a 2.5 s reload starts by itself; a switch cancels it; an empty click plays dry fire. Switching to the knife and back doesn't skip the bolt, and the re-scope after it takes the full 0.3 s.
 - **Lag** (Studio → Test → 2 players, Incoming Replication Lag 0.1 s, then 0.2 s):
   - Headshots on the head you see land on a player sliding across. Shots clearly behind them miss. A shot through a slider's neck or shoulder is a body hit, not a headshot.
@@ -310,7 +310,7 @@ The scoped mouse scale isn't a key: it's worked out from `ZoomFov` and the curre
    - **Tasks.md:** the Sniper build task to Done with the PR link.
    - **Rounds.md → For weapons:** "the client sends only a look direction" becomes "the knife sends only a look direction; guns also send a checked origin, scope flag and shot time".
    - **Movement.md:** the controls table gets right click / L2 (scope), R / X (reload) and D-pad left / right (gun slots).
-   - **UI-Plan.md:** the "clear centre" exception for the scope, if Q8 is yes.
+   - **UI-Plan.md:** nothing to do; the scope exception to "clear centre" was added on 2026-12-02 (Q8).
    - **This plan** becomes the sniper's how-it-works note.
 
    Then commit and push the vault.
@@ -334,18 +334,18 @@ The scoped mouse scale isn't a key: it's worked out from `ZoomFov` and the curre
 - Loadout pairing rules (for example, a sniper roll with a close-range secondary), once the roll exists.
 - Sniper skins (Meridian Tube, skin guide concept 11).
 
-## Open questions
+## Questions 1 to 9 (Jaketa12's answers, 2026-12-02)
+Jaketa12 answered these on 2026-12-02 ([[Decisions]] "Sniper plan: questions 1 to 9 answered"). Claude's recommendation stays beside each answer for the record.
 
-### Needed before code
-1. **Is the sniper in the launch pool, and as a primary?** Core says about 5 primaries but names none. Recommended: yes, a primary in gun slot 1, because the skin guide already assumes it and long sightlines need a long gun. reading: asking for this plan means yes.
-2. **Body damage?** The Decided rule ("only headshots kill in one shot") caps it under 100 with 100 HP. Recommended floors: 50 (two body hits kill) and 65 (a body hit plus a knife hit kills). Recommended: 80, because both floors hold and it stays short of one shot. Drop to 70 if play-tests show one-hit time-out wins. Also confirm 100 HP as the max, since nothing records it.
-3. **Does every shot unscope you?** Recommended: yes, because it slows a scoped follow-up to 1.55 s and gives the target a moment. Holding scope re-scopes by itself.
-4. **Noscopes: spread or not?** Recommended: a 4° cone when not fully scoped, exact when fully scoped, picked by the server for each shot. No spread would make the scope optional up close, and spread the client can know in advance (its own, or from a shared seed) is easy to cancel out.
-5. **Ammo (Core Q12)?** Recommended: a 5-round magazine, unlimited reserve, a 2.5 s reload that starts by itself when empty and is cancelled by a switch, full at every spawn and every roll, because team-mode rounds are 2 minutes, in free-for-all each roll refills, and a reserve adds HUD and pickups for little gain.
-6. **Lag rewind, and how far?** Recommended: yes, `min(2 × age + 0.05, 0.3)` s, built with this PR rather than left for "Later", because without it a moving head can't be hit at range. The 0.3 s cap covers pings up to about 250 ms and caps how long after cover a victim can be hit. It adds `MovementGuard.positionAt` and `recentSpeed`.
-7. **Should the client send an origin and a shot time?** That changes the [[Rounds]] line "the client sends only a look direction". Recommended: yes for guns, both checked as above, because a long-range shot can't be fair without them. The knife keeps sending only a direction. During a MovementGuard grace window the server has no recent speed, so the origin may be up to `OriginMax` (3 studs) off for those 1 to 2 s rather than dropping an honest moving shooter's shots.
-8. **Can the scope overlay break the "clear centre" HUD rule?** Recommended: yes, a written exception in UI-Plan for the scope only, because a scope that doesn't fill the view isn't a scope. The HP bar, timer, score, kill feed and hit marker stay visible.
-9. **What changes in the knife?** The knife plan says guns plug in with nothing else changing. Recommended: the five changes under "Changes to the knife" (shared hitbox config; shared `HitTest` and `HitFeedback`; Fire's one-table `arg`; a scope-only rate cap; no rewind for the knife yet), because two weapons then read one hitbox and one hit test, while the approved contract and equip cap stay as they are. The knife still gets rewind only after a two-device test shows misses, but through the sniper's rewind (`positionAt`) instead of the knife plan's `samplesOf` window.
+1. **Is the sniper in the launch pool, and as a primary?** Core says about 5 primaries but names none. Decided: it's in the pool and rolled like everything else, never guaranteed (Jaketa12: "no sniper is guaranteed you have to roll it like everything else"). reading: it's a primary, so a rolled sniper sits in gun slot 1. Claude had recommended a primary in gun slot 1, because the skin guide already assumes it and long sightlines need a long gun.
+2. **Body damage?** The Decided rule ("only headshots kill in one shot") caps it under 100 with 100 HP. Claude's floors were 50 (two body hits kill) and 65 (a body hit plus a knife hit kills), and Claude had recommended 80, because both floors hold and it stays short of one shot. Decided: 50, with 100 HP as the max (Jaketa12). That's the two-body-hit floor: two body hits kill, a body hit plus a knife hit (85) doesn't, and a one-hit time-out lead is 50, not 80.
+3. **Does every shot unscope you?** Decided (as recommended): yes, because it slows a scoped follow-up to 1.55 s and gives the target a moment. Holding scope re-scopes by itself.
+4. **Noscopes: spread or not?** Decided (as recommended): a 4° cone when not fully scoped, exact when fully scoped, picked by the server for each shot. No spread would make the scope optional up close, and spread the client can know in advance (its own, or from a shared seed) is easy to cancel out.
+5. **Ammo (Core Q12)?** Decided (as recommended): a 5-round magazine, unlimited reserve, a 2.5 s reload that starts by itself when empty and is cancelled by a switch, full at every spawn and every roll, because team-mode rounds are 2 minutes, in free-for-all each roll refills, and a reserve adds HUD and pickups for little gain.
+6. **Lag rewind, and how far?** Decided (as recommended): yes, `min(2 × age + 0.05, 0.3)` s, built with this PR rather than left for "Later", because without it a moving head can't be hit at range. The 0.3 s cap covers pings up to about 250 ms and caps how long after cover a victim can be hit. It adds `MovementGuard.positionAt` and `recentSpeed`.
+7. **Should the client send an origin and a shot time?** That changes the [[Rounds]] line "the client sends only a look direction". Decided (as recommended): yes for guns, both checked as above, because a long-range shot can't be fair without them. The knife keeps sending only a direction. During a MovementGuard grace window the server has no recent speed, so the origin may be up to `OriginMax` (3 studs) off for those 1 to 2 s rather than dropping an honest moving shooter's shots.
+8. **Can the scope overlay break the "clear centre" HUD rule?** Decided (as recommended): yes, a written exception in UI-Plan for the scope only, because a scope that doesn't fill the view isn't a scope. The HP bar, timer, score, kill feed and hit marker stay visible.
+9. **What changes in the knife?** The knife plan says guns plug in with nothing else changing. Decided (as recommended): the five changes under "Changes to the knife" (shared hitbox config; shared `HitTest` and `HitFeedback`; Fire's one-table `arg`; a scope-only rate cap; no rewind for the knife yet), because two weapons then read one hitbox and one hit test, while the approved contract and equip cap stay as they are. The knife still gets rewind only after a two-device test shows misses, but through the sniper's rewind (`positionAt`) instead of the knife plan's `samplesOf` window.
 
 ## Decided questions (10 to 31)
 Decided on 2026-12-02 as recommended, by Claude on Jaketa12's instruction ([[Decisions]]). They keep their numbers, so the Qn marks above still point here.

@@ -187,7 +187,7 @@ Type scale (px at 1080p, the same names as the Figma text styles):
 - **Reduced motion:** honour `GuiService.ReducedMotionEnabled`. Skip scales and slides and only fade.
 
 ### 6. HUD rules
-- **Clear centre:** only the dot crosshair and the hit marker go there.
+- **Clear centre:** only the dot crosshair and the hit marker go there. One exception: the sniper's scope overlay fills the view while scoped; the HP bar, timer, score, kill feed and hit marker still draw over it ([[Sniper-Plan]] Q8, Jaketa12, 2026-12-02).
 - **Hit marker:** four bars, white on a hit, red on a kill, bigger on a headshot. No "Eliminated" text ([[Knife-Plan]]).
 - **Positions:**
   - Top centre: score bar.

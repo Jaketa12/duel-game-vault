@@ -53,7 +53,7 @@ The knife is the first weapon on a small loadout layer that guns join later with
 - **Weapon module contract:**
   - **Client:** a module with `equip()` and `unequip()`. It listens for its own attack input only while it's out.
   - **Server:** a module with `attach(model)` (world model) and `onAction(character, action, arg)`.
-  - **Adding a gun:** add its config, client module and server module, and register it in both loadout modules' weapon tables. Nothing else changes.
+  - **Adding a gun:** add its config, client module and server module, and register it in both loadout modules' weapon tables. Nothing else changes. → 2026-12-02: the sniper also moves the knife's hitbox config, hit test and hit feedback into shared `Hitbox`, `HitTest` and `HitFeedback` modules, and a later knife rewind uses the sniper's `positionAt`; the `onAction` contract and the equip cap don't change ([[Sniper-Plan]] Q9 and "Changes to the knife", Jaketa12).
 - **Remote:** one RemoteEvent, `Weapon`. Client → server sends `("Equip", slotId)` or `("Swing", direction)`; guns add their own actions. Server → client sends the swing and hit messages below. It's added to the shared `Remotes` module (one name, one typed field), whose folder is renamed from `MovementRemotes` to `Remotes`. The remote has a real server listener, so it doesn't hit the empty-listener problem the PR #2 review found on `RoundEvent`.
 
 ## canDamage gates every hit
@@ -212,7 +212,7 @@ Hit feedback lives in `KnifeController`, and the hotbar in `LoadoutController`. 
 - The Studio round dummy (`StudioDummy.Aggressive`) still works for testing the knife inside a round.
 
 ## Config
-All values are starting values to tune against the dummy.
+All values are starting values to tune against the dummy. → 2026-12-02: `HeadHeight`, `HeadRadius`, `SlideHeadBack`, `TorsoRadius`, `BodyDown` and `EyeHeight` move to a shared `Hitbox.luau` when the sniper lands; `BodyRadius` stays here ([[Sniper-Plan]] Q9).
 
 **`src/shared/Weapons/Knife.luau`** holds every knife tunable, and the client and server read the same file.
 
@@ -325,7 +325,7 @@ The Studio round dummy's pace (`StudioDummy.Cooldown`) stays in Config/Rounds wi
 ## Later
 - **Guns:** each one registers with the loadout (config, client module, server module) and gets a gun slot. Controller buttons for gun slots are picked then, along with which slot is out on spawn once slots can be filled.
 - **Gadget slot:** added to the hotbar the same way.
-- **Lag rewind:** if a real two-device test shows misses on sliders, test the victim at MovementGuard root samples from `now − min(ping + 0.05, 0.2)` to `now − ping/2`. That needs a read-only `MovementGuard.samplesOf`. A `ponytail:` comment at the hit test will point to this.
+- **Lag rewind:** if a real two-device test shows misses on sliders, test the victim at MovementGuard root samples from `now − min(ping + 0.05, 0.2)` to `now − ping/2`. That needs a read-only `MovementGuard.samplesOf`. A `ponytail:` comment at the hit test will point to this. → 2026-12-02: if it's needed, it uses the sniper's rewind (`MovementGuard.positionAt`) instead of `samplesOf` ([[Sniper-Plan]] Q9, Jaketa12).
 - **When guns and free-for-all exist:** damage numbers, an "Eliminated" banner, and a shared feedback module. Damage varies with guns, and a kill doesn't end the round in free-for-all.
 - **Hotbar:** the real design from Figma.
 - **First skin:** skin ownership and `Skin_Knife`.

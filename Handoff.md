@@ -2,6 +2,15 @@
 
 Update at the end of every session. Newest entry on top.
 
+## 2026-12-02 (evening): sniper questions 1 to 9 answered (Jaketa12, with Claude)
+- Jaketa12 answered [[Sniper-Plan]] questions 1 to 9. All 31 sniper questions are now answered ([[Decisions]] "Sniper plan: questions 1 to 9 answered").
+  - **Q1:** the sniper is rolled like every other weapon and is never guaranteed. Still to confirm: that it's a primary, so a rolled sniper sits in gun slot 1.
+  - **Q2:** a body hit does 50 (not the recommended 80), and max health is 100. Two body hits kill. A body hit plus a knife hit leaves 15 HP, so it takes a second knife hit.
+  - **Q3 to Q9:** as recommended (unscope on every shot, 4° noscope spread, 5-round magazine with unlimited reserve, 0.3 s lag rewind, origin and shot time from guns, scope exception to the clear centre, shared knife and sniper hit code).
+- Notes updated to match: [[Core]] Q12 (ammo, for the sniper), [[Rounds]] (what guns send), [[Knife-Plan]] ("Adding a gun") and [[UI-Plan]] ("Clear centre").
+- Building the sniper still waits for the knife, PR 2, PR 3, PR 6 and PR 8 to merge into main.
+- Still waiting on Jaketa12: first to 5 or first to 3 (first to 5 stays until then), the economy questions and the sound plan questions (entry below).
+
 ## 2026-12-02 (later still): sound plan, economy plan, phone frames (Claude, while Jaketa12 was out)
 Vault and Figma only: no code, no Studio, no teammate branches. Every decision is in [[Decisions]] (three new entries on top).
 - **Sound plan: [[Sound-Plan]].** Covers every sound you listed, plus the extras the plans and screens need. That's 42 sounds, each with 3 free Creator Store options and a top pick.

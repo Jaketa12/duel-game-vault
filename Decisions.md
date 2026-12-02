@@ -4,6 +4,25 @@ Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 "(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation. "→ decided 2026-11-30 (skins clarification)" means the designer's 2026-11-30 clarification of what a skin is settled the item.
 
+## 2026-12-02 — Sniper plan: questions 1 to 9 answered
+Jaketa12's answers to [[Sniper-Plan]] questions 1 to 9. With 10 to 31 (entry below), every sniper question is answered, except Q1's "as a primary" part, a reading to confirm.
+- **Q1 Launch pool:** the sniper is rolled like every other weapon and is never guaranteed ("no sniper is guaranteed you have to roll it like everything else"). Claude had recommended "a primary in gun slot 1". reading: it's still a primary, so a rolled sniper sits in gun slot 1 (Q14 assumes this); to confirm. `Loadout.DevGuns` putting it in slot 1 every spawn is a Studio-only test aid until the roll exists.
+- **Q2 Body damage: 50, and max health is 100.** Claude had recommended 80.
+  - Two body hits kill. A body hit plus a knife hit (35) leaves 15 HP, so it takes a body hit and two knife hits.
+  - A one-hit lead at the time-out is 50 HP, not 80.
+  - `BodyDamage` is 50.
+- **Q3 to Q9, as recommended:**
+  - Q3: every shot unscopes you; holding scope re-scopes after the bolt.
+  - Q4: unscoped shots spread up to 4°, picked by the server; fully scoped shots are exact.
+  - Q5: a 5-round magazine, unlimited reserve, a 2.5 s reload that starts by itself when empty and is cancelled by a switch, and full at every spawn and every roll. This answers [[Core]] Q12 for the sniper; other guns are still open.
+  - Q6: lag rewind of up to 0.3 s, built with the sniper.
+  - Q7: guns send a camera origin and shot time, both checked by the server; the knife keeps sending only a direction. This changes the [[Rounds]] line "the client sends only a look direction".
+  - Q8: the scope overlay is an exception to [[UI-Plan]]'s clear-centre rule; the HP bar, timer, score, kill feed and hit marker stay visible.
+  - Q9: the knife and sniper share a hitbox config, `HitTest` and `HitFeedback`. Those are three of the plan's five "Changes to the knife". The other two: the `onAction` contract stays (Fire sends one table), and the knife gets no rewind yet (a later one uses the sniper's `positionAt`). The sniper adds its own scope-only rate cap.
+- **Effect on 10 to 31:** none changes. Q10's and Q30's reasons need two body hits to kill, and 50 still does it (exactly 100). Q14 holds if the Q1 reading holds. Q11, Q24, Q17 and Q31 rested on Q3 to Q5, which were answered as recommended.
+- The plan, [[Core]] Q12, [[Rounds]], [[Knife-Plan]] ("Adding a gun") and [[UI-Plan]] ("Clear centre") carry the answers.
+- Decided by: Jaketa12
+
 ## 2026-12-02 — Economy and progression plan: drafted, 39 questions pending
 Jaketa12 asked Claude to write [[Economy]] while they were out: coins, prices, levels and XP, ranks, daily tasks and rarity, "fair and fun, not pay-to-win". Nothing in it changes a Decided rule. Every number is a Recommended starting value, and every pick that touches play or money is one of its 39 open questions. Claude decided only how the note is built:
 - **Kept as decided:** one currency (coins), sold for Robux, buying wraps and expensive rerolls; look-changing skins for Robux; crates hold wraps only, with odds shown and none for restricted players; the free and paid pass tracks, with one free skin a season; levels give skins; 7 ranks, Bronze to Apex, ELO per mode; the paid reroll in every mode, ranked included; no trading; the five rarity names and colours.
@@ -81,8 +100,8 @@ Jaketa12 asked Claude to decide [[Sniper-Plan]] questions 10 to 31 using the pla
   - Q10's and Q30's reasons assume two body hits kill (Q2's 80 damage).
   - Q11's reasons assume every shot unscopes (Q3) and unscoped shots spread (Q4). Q24's anti-cheat reason assumes unscoped shots spread (Q4).
   - Q17 and Q31's reload clip assume a reload exists (Q5).
-  - If those answers change, these get revisited.
-- **Still open:** questions 1 to 9, which need Jaketa12's answers before any code. Until then the plan's other **Recommended** picks tied to them stay pending. Four of them would reverse something already written down:
+  - If those answers change, these get revisited. → revisited 2026-12-02: none changes (entry "Sniper plan: questions 1 to 9 answered").
+- **Still open:** questions 1 to 9, which need Jaketa12's answers before any code. Until then the plan's other **Recommended** picks tied to them stay pending. Four of them would reverse something already written down: → answered by Jaketa12 on 2026-12-02 (entry "Sniper plan: questions 1 to 9 answered"); Q1 and Q2 differ from the recommendations, and all four below were accepted.
   - guns send a checked camera origin and shot time, not only a direction (the [[Rounds]] rule; Q7)
   - the knife's hitbox config, hit test and hit feedback become shared modules (Q9)
   - the scope overlay is an exception to [[UI-Plan]]'s clear-centre rule (Q8)
@@ -106,7 +125,7 @@ Built from the Figma frames "02 HUD", "03 Kill Feed" and "P2 Phone — HUD (touc
   - On a 16:10 or 4:3 monitor your HP moves left until it's 16 px clear of the hotbar.
   - On a phone narrower than 1560 (a 16:9 phone, an iPad) the score bar would reach into Roblox's 300 × 96 buttons. So the score bar and win rule move below the buttons, and HP and the feed go under the win rule.
 - **The desktop kill feed sits under the win rule (y 200), not at Figma 03's y 64.** Figma 03 drew it next to the narrower 2v2 bar. Next to the 1v1 bar there are only about 396 px free at 1920 wide, and a row with two long names runs over the enemy's plate. → approved 2026-12-02 by Jaketa12
-- **Red HP at 30 or less, not Figma's "under 30".** Knife body hits do 35 ([[Knife-Plan]]), so a living fighter is at 100, 65 or 30, and "under 30" would never show while you're alive. 30 is one hit from death. → approved 2026-12-02 by Jaketa12
+- **Red HP at 30 or less, not Figma's "under 30".** Knife body hits do 35 ([[Knife-Plan]]), so a living fighter is at 100, 65 or 30, and "under 30" would never show while you're alive. 30 is one hit from death. → approved 2026-12-02 by Jaketa12 → 2026-12-02: with the sniper's 50 ([[Sniper-Plan]] Q2), a fighter can also be at 50 or 15; red at 30 or less still works.
 - **Hit marker:** a 96 px box with four 6 × 34 bars 28 px out, rotated 45°. Hit is white, Kill and HeadshotKill are `Danger` red. Hit and Kill draw at 75 % size, HeadshotKill at full size. Each pops from 125 % and fades out (Quad In, 0.35 s).
 - **Colours follow the viewer, not the slot:** you are always `TeamBlue` and the enemy always `TeamRed`. The timer turns `Warn` at 0:10 and `Danger` at 0:05.
 - **Reduced motion** is read each time something animates, so turning it on mid-session counts.
