@@ -2,6 +2,17 @@
 
 Update at the end of every session. Newest entry on top.
 
+## 2026-12-02 (evening): movement follow-ups in PR 9, notes for Jake (cafinnell, with Claude)
+- **[[Notes-for-Jake]]** is in the vault: what PR 1 to 3 changed and how to test them, for Jaketa12's Claude. A status block at the top says PR 1 is merged and decisions 1 to 3 are answered; decision 4 (`Guard.SustainedMaxSpeed`) is still open.
+- **PR 9 (`friend/movement-followups`, from main): https://github.com/Jaketa12/duel-game/pull/9.** It builds Jaketa12's PR 1 answers 1, 6 and 7 ([[Decisions]] 2026-12-02). [[Movement]] is updated to match.
+  - **Answer 1:** `Slide.Cooldown` 0.6 → **2.1**. A slide-jump chain on flat ground averages 26 + 5.66 / (Cooldown + 0.1), which is about 28.6 at 2.1 (sprint + 10%). It was measured at 28.1 in CAF-TEST (at 15 FPS). 2.1 slows every slide, not just chains, and the PR lists two alternatives in case it feels bad.
+  - **Answer 6:** if all 4 tries with a player's own avatar fail, one more try uses the **default body**. It loads with no appearance, so the avatar service isn't needed, and gets the same parts, scales and inner-box collision as everyone, plus Roblox's classic colours and smile face. Nothing shows on the HUD and the queue doesn't skip them. `SpawnFailed` is set only if that fails too.
+  - **Answer 7:** a crawl pinned against a wall or a player **stops** instead of creeping or turning. It sets off when the way clears, when you steer more than 40° off the wall, or when you let go and press again. New values: `Slide.CrawlStopSpeed` 5, `CrawlAlongMargin` 10 and `CrawlProbeDistance` 0.5.
+  - **Testing:** play-tested in CAF-TEST twice, without Rojo, from temp folders; the place was never saved. The first run found two bugs: crawls at 20-25° never stopped, and the default body came out black with no face. Both are fixed and re-tested. Two players crawling into each other wasn't tested.
+  - **For Jaketa12:** confirm the 2.1 cooldown and the default body's colours (`Config.Avatar.DefaultBody`), and decide whether `Guard.SustainedMaxSpeed` drops from 34 to about 28.6.
+  - **Merge conflicts:** with PR 2 and PR 3, only in `CharacterSpawner.luau` (`tryOnce` gains both `at` and `fallback`). How to resolve it is in the PR description.
+- **Waiting:** Jaketa12's Claude is play-testing PR 2 and PR 3 in Jake's test place and will post the results as PR comments. Nothing is pushed to `friend/rounds` or `friend/arms` until those are up; then the findings get fixed.
+
 ## 2026-12-02 (evening): sniper questions 1 to 9 answered (Jaketa12, with Claude)
 - Jaketa12 answered [[Sniper-Plan]] questions 1 to 9. All 31 sniper questions are now answered ([[Decisions]] "Sniper plan: questions 1 to 9 answered").
   - **Q1:** the sniper is rolled like every other weapon and is never guaranteed. It's a primary, so a rolled sniper sits in gun slot 1 (Jaketa12 confirmed).
