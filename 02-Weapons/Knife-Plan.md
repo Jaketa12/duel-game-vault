@@ -57,10 +57,11 @@ The knife is the first weapon on a small loadout layer that guns join later with
 - **Remote:** one RemoteEvent, `Weapon`. Client → server sends `("Equip", slotId)` or `("Swing", direction)`; guns add their own actions. Server → client sends the swing and hit messages below. It's added to the shared `Remotes` module (one name, one typed field), whose folder is renamed from `MovementRemotes` to `Remotes`. The remote has a real server listener, so it doesn't hit the empty-listener problem the PR #2 review found on `RoundEvent`.
 
 ## canDamage gates every hit
-- **Startup:** `Main.server` calls `Loadout.start()` and `KnifeService.start(RoundService.canDamage)` between `RoundService.start()` and `CharacterSpawner.start()`.
+- **Startup:** `Main.server` calls `Loadout.start()` and `KnifeService.start(RoundService.canDamage, RoundService.creditHit)` between `RoundService.start()` and `CharacterSpawner.start()`.
   - Until then the gate denies everything, so an unwired knife can't hurt anyone.
   - KnifeService and Loadout never require RoundService. RoundService requires Loadout and KnifeService only for the Studio dummy, so there's no require loop.
 - **Every possible victim** passes `canDamage(attackerCharacter, victimCharacter)` before any other test. Nothing yields between that check and `Humanoid:TakeDamage`, so the round can't change in between.
+- **After a hit lands,** KnifeService calls `creditHit(attackerCharacter, victimCharacter)` (added 2026-12-02 by the fix for Jaketa12's Claude's PR #2 code review). The round recap names the opponent ("A eliminated B in 0:21") only when a hit of theirs landed that round, so without this call every knife kill reads "B was eliminated in 0:21". It never yields and ignores anything that isn't a live fight between the match's two fighters.
 - **Dummies use the same path:** hits on both dummies, and the Studio round dummy's own swings, all go through `KnifeService.swing`, so the same gate covers them.
 - **`canDamage` changes:**
   - It returns false when either fighter is eliminated, if PR #2 didn't already add that. Without this, a swing sent by a fighter who just died can still land before the next 0.05 s tick and turn a win into a draw.
@@ -134,7 +135,7 @@ The line numbers below are stale.
 | `StudioDummy.luau:7-10`, `:57-60` (`punch`) | Renamed to `swing`. Comments say knife. |
 | `RoundState.luau:22-25`, `:50` (`Requests.Attack`), `:61`/`:81`/`:94` (`RoundEvent`) | Deleted. `RoundEvent` only carried the punch's Hit event. |
 | `Main.client.luau:13`, `:20`, `:22` | `LoadoutController` replaces `PlaceholderInput`, still started with `task.spawn`. It starts `KnifeController`. |
-| `Main.server.luau` | Adds `Loadout.start()` and `KnifeService.start(RoundService.canDamage)` before `CharacterSpawner.start()`. |
+| `Main.server.luau` | Adds `Loadout.start()` and `KnifeService.start(RoundService.canDamage, RoundService.creditHit)` before `CharacterSpawner.start()`. |
 | Rounds.md (rows 34 and 51, "For weapons", code table), Tasks.md "When the knife deals damage" | Rewritten around the gate. The task is then done. |
 
 ## Arms contract (first person)

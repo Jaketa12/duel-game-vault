@@ -11,7 +11,7 @@ The rest pose and the punches are keyframed in Blender. Everything that moves wi
 - **Resized:** each copy is `Viewmodel.ArmThickness` thick. It's long enough to overlap at the shoulder, elbow and wrist the way the parts overlap on your character.
 - **The shirt:** the copies go in a model with a copy of your Shirt and a display-only Humanoid. The Humanoid is what wraps the shirt around R15 parts.
 - **When they're copied:**
-  - They wait until the server has given you the uniform blocky body. `CharacterSpawner` sets the `UniformBody` attribute (`Config.Avatar.BodyReadyAttribute`) on the character as soon as the swap has run, before the spawn's last steps (rigid joints, the movement-check grace), so a failure in those can't hold the arms back. If the attribute never comes, the arms copy whatever is there after 5 s (`BODY_WAIT`).
+  - They wait until the server has given you the uniform blocky body. `CharacterSpawner` sets the `UniformBody` attribute (`Config.Avatar.BodyReadyAttribute`) on the character as soon as the body is final (right after the swap; with PR 9's default body, after its avatar rules and face too), before the spawn's last steps (rigid joints, the movement-check grace), so a failure in those can't hold the arms back. If the attribute never comes, the arms copy whatever is there after 5 s (`BODY_WAIT`).
   - They're copied again whenever your character, its arm parts, their colour or the shirt change. This covers respawns and an outfit loading late.
 - **Fallback:** a missing arm part becomes a plain block in its colour, or in `SkinColor`.
 - **Animations**, keyframed on a two-bone IK rig and baked to frames:

@@ -59,7 +59,7 @@ It follows the weapon module contract in [[Knife-Plan]] → "Slots, equipping an
 
 ## canDamage gates every hit
 - Follows [[Rounds]] → For weapons: every hit passes `RoundService.canDamage(attackerCharacter, victimCharacter)` right before `Humanoid:TakeDamage`, with nothing that yields in between. Unlike the knife, which gates candidates first, the sniper hit-tests every other character first so a non-target blocks the shot, then gates the nearest hit (Recommended, Q28).
-- **Startup:** `Main.server` calls `SniperService.start(RoundService.canDamage)` next to `KnifeService.start`. Until then the gate denies everything. SniperService never requires RoundService.
+- **Startup:** `Main.server` calls `SniperService.start(RoundService.canDamage, RoundService.creditHit)` next to `KnifeService.start`. After a hit lands, SniperService calls `creditHit(attackerCharacter, victimCharacter)` so the round recap names who made the kill (added 2026-12-02 by the fix for Jaketa12's Claude's PR #2 code review). Until then the gate denies everything. SniperService never requires RoundService.
 - **Nothing new in `canDamage`.** It covers 1v1 fights and the lobby target dummy. Team modes and free-for-all aren't in it yet (see "Known limits").
 - **Final check:** after building, `TakeDamage` appears only in `KnifeService` and `SniperService`.
 

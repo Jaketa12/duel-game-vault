@@ -122,11 +122,11 @@ To review, use `git diff origin/friend/movement origin/friend/rounds`. Reviewing
 - **End screen:**
   - Gamepad: pressing A on Play again doesn't jump.
   - Keyboard with a pad plugged in: nothing is selected.
-- **Leaves:** a leave in every phase, including the Intro at 0-0, is a forfeit.
+- **Leaves:** a leave before round 1's fight begins cancels the match (MATCH CANCELLED); after that, it's a forfeit (changed 2026-12-02, Jaketa12's answer).
 - **Time-outs:** the HP compare, and 3 time-out draws in a row ending the match.
 - **Arena guard:**
-  - A noclipped fighter is put back on their pad.
-  - Legit vaults, mantles and slides near the walls are never put back.
+  - A fighter outside the arena during a fight gets a 3 s countdown on their HUD, then is killed (this replaced the put-back on 2026-12-02, Jaketa12's answer).
+  - Legit vaults, mantles and slides near the walls never leave the arena's bounds.
 - **Barrier:** `EntranceBarrier` collides only during a match.
 - **Damage:** `canDamage` blocks damage outside the Fight phase.
 - **Punch:** one swing per 0.6 s.
@@ -137,7 +137,8 @@ To review, use `git diff origin/friend/movement origin/friend/rounds`. Reviewing
   - It is the one damage gate. It already has the eliminated check and the TrainingDummy case.
   - Call it for each victim right before `TakeDamage`, with nothing that yields in between.
   - Tag the lobby dummy with `RoundState.TrainingDummyTag`.
-- **Wiring:** start `KnifeService.start(RoundService.canDamage)` in `Main.server` between `RoundService.start()` and `CharacterSpawner.start()`.
+- **Wiring:** start `KnifeService.start(RoundService.canDamage, RoundService.creditHit)` in `Main.server` between `RoundService.start()` and `CharacterSpawner.start()`.
+- **`RoundService.creditHit(attacker, victim)`:** call it after each hit lands. The round recap names the opponent only when a hit of theirs landed that round; without it every kill reads "B was eliminated in 0:21".
 - **Deleting the placeholder punch:** follow the delete list in the `PlaceholderAttack.luau` header (also in Rounds.md → For weapons), not Knife-Plan's table, whose line numbers are from 9de6a43. The list includes the `Viewmodel.punch()` call that friend/arms adds.
 - **Patterns to reuse:**
   - The cooldown schedule with `Tolerance`.
