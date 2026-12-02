@@ -19,6 +19,7 @@ Update at the end of every session. Newest entry on top.
 - **Watch out for:**
   - Rojo on `jake/ui-kit` serves on port 34872, the same as friend/movement. Main has no movement code yet, so syncing a place that has it makes Rojo delete those folders (Movement, Config, Util, Characters). Nothing is lost; it's all on friend/movement.
   - The components assume `ZIndexBehavior.Sibling`, which `Util.screen` sets.
+  - **New CLAUDE.md rule** (PR https://github.com/Jaketa12/duel-game/pull/5, also in PR 4): only use the Studio MCP on your own test place, never in the Team Create place ('Randomized Duels') or any other open place, subagents and review agents included, and always ask first. It was added because review agents ran test scripts in Randomized Duels and sap-test without asking (they cleaned up after themselves).
 
 ## 2026-12-01: First-person arms (cafinnell)
 - **Done** (branch `friend/arms`, PR https://github.com/Jaketa12/duel-game/pull/3, stacked on PR 2: retarget it once PR 2 is merged). How it works, the knife API and tuning: [[Arms]].
