@@ -4,6 +4,28 @@ Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 "(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation. "→ decided 2026-11-30 (skins clarification)" means the designer's 2026-11-30 clarification of what a skin is settled the item.
 
+## 2026-12-02 — Round rules: answers to the PR #2 questions
+Answers to cafinnell's [[Rounds]] → Needs a decision list (https://github.com/Jaketa12/duel-game/pull/2#issuecomment-7346252202):
+- **Leaving before round 1 starts cancels the match**, with no win or loss for anyone. Leaving after round 1 starts is a forfeit, and the other player wins. This replaces the 2026-12-01 reading below that a leave before round 1 is a forfeit too.
+  - reading: "starts" means round 1's fight begins, so a leave during the Intro, prepare or countdown cancels. That's the rule `friend/rounds` first built. Needs confirming.
+- **Both fighters leave:** nobody wins.
+- **A draw that isn't a time-out** leaves the draw streak unchanged.
+- **Neither fighter spawns:** the round is a draw.
+- **"Play again"** puts you at the back of the queue.
+- **Outside the arena:** a 3 s warning countdown, then the fighter is killed. This replaces the put-back to the pad built on `friend/rounds`.
+- **Bystanders** are sent to the lobby.
+- **Time-outs** compare whole HP rounded up, so 0.4 vs 0.9 is a draw.
+- **No health regen.**
+- **A crashed match** sends both players to the lobby, with no requeue.
+- **A gamepad player can't walk while "Play again" is selected:** fine for now.
+- **Values:** `DrawLimit` 3; J, gamepad Y or a touch button to queue; `IntroTime` 3, `CountdownTime` 3, `RoundEndTime` 4, `MatchEndTime` 10.
+- Decided by: Jaketa12 (designer)
+
+## 2026-12-02 — Branch prefixes: jake/ and friend/
+- Branches are named `<prefix>/<feature>`: `jake/` for Jaketa12 and `friend/` for cafinnell. `friend/movement`, `friend/rounds` and `friend/arms` already follow it, so nothing is renamed. CLAUDE.md says the same.
+- Why: PR #1's review flagged `friend/` as not naming whose branch it is. cafinnell pointed out that renaming an open PR's head branch closes the PR.
+- Decided by: Jaketa12
+
 ## 2026-12-02 — UI images are owned by Jaketa12's account, not the group
 - The 46 UI images in `Theme.Images` were uploaded to Jaketa12's own Roblox account. The game belongs to the group Soft Sky Studio (group 878818473), but the Studio assistant has no Open Cloud asset scopes, so it can't upload for the group.
 - If the account has Asset Privacy on, the images are Restricted and the game needs a permission grant to show them (see [[Handoff]] 2026-12-02). Moving them to the group later means re-uploading them and changing every id.
@@ -78,8 +100,8 @@ Answers to cafinnell's questions on PR #1 (https://github.com/Jaketa12/duel-game
   - reading: "global" means matchmaking across every server, not only the players in this one. Needs confirming.
 - Dying before the fight starts (prepare, roll or countdown) loses the round. Fighters are frozen and shielded then, so only a reset or a cheat can cause it.
 - A team forfeits automatically only when every player on it has left. While one is still there, the match goes on. In 1v1 the team is one fighter, so their leave is a forfeit win for the other player.
-  - reading: this replaces the rule built on `friend/rounds` that cancels the match when someone leaves before round 1's fight, so that leave is a forfeit too. Needs confirming.
-- Only time-out draws count toward DrawLimit (the drawn rounds in a row that end a match with no winner). A double knockout is still a draw that scores nobody, but it doesn't add to the run, and neither does a fighter failing to spawn. Whether DrawLimit = 3 stays is still open ([[Tasks]]).
+  - reading: this replaces the rule built on `friend/rounds` that cancels the match when someone leaves before round 1's fight, so that leave is a forfeit too. Needs confirming. → replaced 2026-12-02: a leave before round 1 starts cancels the match; after that it's a forfeit.
+- Only time-out draws count toward DrawLimit (the drawn rounds in a row that end a match with no winner). A double knockout is still a draw that scores nobody, but it doesn't add to the run, and neither does a fighter failing to spawn. Whether DrawLimit = 3 stays is still open ([[Tasks]]). → decided 2026-12-02: DrawLimit stays 3.
 - 1v1 time-out: more health wins, and equal health is a draw. There is no damage-dealt tiebreak in 1v1, since damage dealt there always equals the health the other player lost. The team-mode rule for 2v2 to 4v4 (2026-11-30, round 2 answer 9) is unchanged.
 - If the server hasn't finished respawning a fighter on their arena spawn pad within 10 s at the start of a round (`PrepareTimeout`), that fighter loses the round, as built on `friend/rounds`. Claude had recommended replaying the round with no score instead.
 - Why: designer's answers to the six round rules that Claude's PR #2 review found were not in [[Core]] or here.

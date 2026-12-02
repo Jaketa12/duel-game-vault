@@ -145,6 +145,12 @@ The arena lives in the place, not in git: `Workspace.PrototypeMap.Arena1v1` with
 Splitting RoundService (~980 lines) and RoundHud (~950 lines) into smaller files is a later cleanup.
 
 ## Needs a decision
+**Answered by Jaketa12 on 2026-12-02** ([[Decisions]], PR 2 comment). Yes to everything below except two changes to build:
+- A leave before round 1 starts cancels the match. After that, a leave is a forfeit.
+- A fighter outside the arena gets a 3 s warning countdown, then is killed. They aren't put back on their pad.
+
+The branch prefix is settled: `friend/` is cafinnell's and `jake/` is Jaketa12's.
+
 **Readings of the 2026-12-01 rules:**
 - A leave during the Intro, or before round 1, is a forfeit (VICTORY 0-0).
 - Both leaving gives no winner.

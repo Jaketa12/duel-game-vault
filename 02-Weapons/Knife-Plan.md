@@ -16,6 +16,7 @@ The knife is the one standard melee weapon everyone always has ("not rolled and 
 5. Check which review fixes landed. Anything the knife depends on that didn't land is done in the knife PR, or listed under "Known limits":
    - from PR #2: `canDamage` with the eliminated check, the complete placeholder list, the dummy's body scales
    - from PR #1: MovementGuard strikes for short teleports, a server clamp on root height, the wall-clip check
+   - from PR #1 (55f610b): the `MovementGuard.exempt` rule for any server-side move (see "Movement" below)
 
 ## What the player gets
 - **Slots:**
@@ -166,6 +167,11 @@ The line numbers below are stale.
 - **Aim:** sent from `CameraController.getBaseCFrame().LookVector`, the look without bob, slide roll or vault pitch, so sliding doesn't bend your aim.
 - **Blocking:** no swing while `Frozen` (switching is fine then). No swing or switch while dead, or while `inputBlocked()` is true (menu open, text box focused, GUI selected). Use `MovementInput.blocked()` (already exported since the PR #1 fixes) instead of copying it.
 - **Hitbox:** sliding lowers the root by 1.4 studs (HipHeight), so the eye and the body line follow it. The head's lean back is handled by `SlideHeadBack`. The vault and mantle poses tilt the head a little; that isn't adjusted in this version.
+- **MovementGuard rules (from the PR #1 fixes, 55f610b):**
+  - Any server code that moves a character must call `MovementGuard.exempt(player, seconds, at)` right after the move. That includes a lunge, knockback, putting the test dummy back, or a teleport. A launch also passes `true` as the 4th argument, otherwise its flight counts towards the 3 s average speed.
+  - Call it **after** the move, never before. `at` defaults to where the root is now, so calling it first anchors the player at the old spot, and the guard puts them back there when the grace ends. A small `MovementGuard.teleport(player, cframe)` helper that moves and exempts in one call would remove this trap (PR #1 re-review).
+  - The guard skips its head and limb check while the character plays any animation whose id isn't one of its movement animations, because it treats that as an emote (`MovementGuard.luau`, `playingEmote`). Movement means the `Animate` script's ids plus `MoveState.animationId` for each animated state. A third-person knife swing played on the character turns that check off while it plays, so add the knife's animation ids to that set.
+  - The knife plays nothing on the first-person viewmodel the server can see (it's client-only), so only third-person tracks matter here.
 
 ## Feedback
 Hit feedback lives in `KnifeController`, and the hotbar in `LoadoutController`. Both draw at DisplayOrder 21 (above RoundHud) and stay out of the 36% band where the countdown and round banner sit. Hit feedback moves into a shared module when the first gun needs it.
