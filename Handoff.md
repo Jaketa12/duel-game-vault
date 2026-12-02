@@ -18,6 +18,10 @@ Update at the end of every session. Newest entry on top.
       - match end
       - loadout (roll window)
       - shop
+  - **Icons:** all 32 menu and shop icons from [[Icon-Art-Brief]] are made in ChatGPT and in the vault.
+    - The originals are in `04-UI/Icons/raw`.
+    - The 512 px masters (trimmed and centred) are in `04-UI/Icons`, and the 256 px copies for Roblox are in `04-UI/Icons/256`.
+    - They replace the line icons in the Figma mockups and get uploaded to Roblox when the UI is built.
 - **Next:**
   - Build these as ScreenGuis in `src/client/UI` once PR 1, PR 2 and friend/arms are merged; it restyles the placeholder round screens.
   - Confirm the font weights in Studio.

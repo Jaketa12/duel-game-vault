@@ -2,6 +2,13 @@
 #ui #art
 How to make the menu and shop icons in ChatGPT so they all match. The rules they follow are in [[UI-Plan]]; why this style is in [[UI-Breakdown]].
 
+**Status (2026-12-01):** all 32 icons below are made and checked.
+- **Masters:** the 512 px masters are in `Icons/`.
+- **Roblox copies:** the 256 px copies are in `Icons/256/`.
+- **Originals:** the ChatGPT originals are in `Icons/raw/`.
+
+New icons follow the same steps.
+
 - **Scope:** menus, shop, rewards and buttons. The fight HUD keeps flat white icons, which read better mid-fight. Weapons get renders of our own models later, not drawn icons.
 - **Look:** glossy, chunky 3D cartoon, like the reference shops ([[MD-Shop-Featured-Bundle-Card]], [[MD-Shop-Coin-Packs]]), but our own designs in our colours. Never copy another game's icons ([[Decisions]]).
 
