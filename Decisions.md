@@ -7,7 +7,7 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 ## 2026-12-02 — Round rules: answers to the PR #2 questions
 Answers to cafinnell's [[Rounds]] → Needs a decision list (https://github.com/Jaketa12/duel-game/pull/2#issuecomment-7346252202):
 - **Leaving before round 1 starts cancels the match**, with no win or loss for anyone. Leaving after round 1 starts is a forfeit, and the other player wins. This replaces the 2026-12-01 reading below that a leave before round 1 is a forfeit too.
-  - reading: "starts" means round 1's fight begins, so a leave during the Intro, prepare or countdown cancels. That's the rule `friend/rounds` first built. Needs confirming.
+  - reading: "starts" means round 1's fight begins, so a leave during the Intro, prepare or countdown cancels. That's the rule `friend/rounds` first built. Needs confirming. → decided 2026-12-02: confirmed by Jaketa12; a leave during the Intro or countdown cancels the match.
 - **Both fighters leave:** nobody wins.
 - **A draw that isn't a time-out** leaves the draw streak unchanged.
 - **Neither fighter spawns:** the round is a draw.

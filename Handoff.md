@@ -14,7 +14,9 @@ Update at the end of every session. Newest entry on top.
   - Minor: `UniformBody` is only set when `settle()` succeeds; `build_arms.py` takes HitTime from the left hand for any clip not named `PunchRight`; layered-clothing sleeves aren't copied; the `.blend` holds local paths; the build output isn't gitignored; PR body wording.
   - The knife notes (grip at Camera+3, clips baked in `build_arms.py`, which needs reworking for knife clips; the server never uses HitTime) are in the comment.
 - **Knife plan:** [[Knife-Plan]] now has the `MovementGuard.exempt` rule from the PR 1 fixes (55f610b): exempt after any server-side move, `true` for launches, never before, and the knife's animation ids go in the movement set so `playingEmote` doesn't skip the tripwire.
-- **PR 1 re-review:** drafted, not posted yet (Jaketa12 to decide). Verdict: ready to merge with a merge commit (PR 2 is stacked on it). The follow-ups are already in [[Tasks]] (answers 1, 6 and 7, the guard holes, the `MenuOpen` line).
+- **PR 1 approved** (https://github.com/Jaketa12/duel-game/pull/1#pullrequestreview-6151909896): merge with "Create a merge commit" (PR 2 is stacked on it). The follow-ups are in [[Tasks]] (answers 1, 6 and 7, the guard holes, the `MenuOpen` line).
+- **Retargets:** once PR 1 merges, PR 2's base changes to `main`, and once PR 2 merges, PR 3's does. A watcher on Jaketa12's PC does this within a minute of each merge (it stops if the PC restarts; then change the base by hand: PR → Edit → base).
+- **"Starts" confirmed:** round 1 starts when its fight begins, so a leave during the Intro, prepare or countdown cancels the match ([[Decisions]], [[Rounds]]).
 
 ## 2026-12-02: UI images uploaded (Jaketa12, with Claude)
 - **All 46 `Theme.Images` slots have real ids** (`jake/menus` 289aa36, PR 6):

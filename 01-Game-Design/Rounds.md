@@ -146,7 +146,7 @@ Splitting RoundService (~980 lines) and RoundHud (~950 lines) into smaller files
 
 ## Needs a decision
 **Answered by Jaketa12 on 2026-12-02** ([[Decisions]], PR 2 comment). Yes to everything below except two changes to build:
-- A leave before round 1 starts cancels the match. After that, a leave is a forfeit.
+- A leave before round 1 starts cancels the match. After that, a leave is a forfeit. Round 1 starts when its fight begins, so a leave during the Intro, prepare or countdown cancels (confirmed by Jaketa12 on 2026-12-02).
 - A fighter outside the arena gets a 3 s warning countdown, then is killed. They aren't put back on their pad.
 
 The branch prefix is settled: `friend/` is cafinnell's and `jake/` is Jaketa12's.
