@@ -13,7 +13,7 @@ The 1v1 round system, built on branch `friend/rounds` (PR https://github.com/Jak
    1. *Prepare:* both fighters respawn fresh on their pads, frozen and shielded.
       - A fighter the server hasn't respawned on their pad within 10 s (`PrepareTimeout`) loses the round (Decided 2026-12-01).
       - If neither is in time, the round is a draw that scores nobody (not Decided).
-      - A fighter who is already out (died on the pad) loses the round, even while the other body is still loading.
+      - A fighter who is already out (died on the pad) loses the round once the other body is on its pad. Prepare waits for both bodies, so if the other one still isn't there after 10 s, both count as out and the round is a draw that doesn't add to the draw streak.
    2. *Roll:* the loadout window. It is 0 s until loadouts exist; Decided is 15 s.
    3. *Countdown:* 3-2-1. Dying before the fight (Prepare, Roll or Countdown) loses the round (Decided 2026-12-01). Both out is a draw that scores nobody.
    4. *Fight:* up to 2 minutes. On a time-out, more health wins, and equal health is a draw that scores nobody.
@@ -133,7 +133,7 @@ The arena lives in the place, not in git: `Workspace.PrototypeMap.Arena1v1` with
 |---|---|
 | `src/shared/Config/Rounds.luau` | every tunable value |
 | `src/shared/Rounds/RoundState.luau` | the replicated state (attributes on `ReplicatedStorage.RoundState`): every attribute name (`Attr`, `FighterAttr`), `MatchReasons`, `NoWinner`, `TrainingDummyTag` and the remotes |
-| `src/shared/Util/RemoteFolder.luau` | finds or creates a folder of RemoteEvents. RoundState uses it; Movement/Remotes switches over later |
+| `src/shared/Util/RemoteFolder.luau` | finds or creates a folder of RemoteEvents. RoundState and Movement/Remotes use it |
 | `src/server/Rounds/RoundService.luau` | the match loop: phases, scoring, leaves, requests, the arena guard, and `canDamage` (the damage gate) |
 | `src/server/Rounds/Arena.luau` | pads, bounds, EntranceBarrier parts (fallback walls) |
 | `src/server/Rounds/Queue.luau` | the queue |
