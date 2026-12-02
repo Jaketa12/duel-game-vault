@@ -2,6 +2,42 @@
 
 Update at the end of every session. Newest entry on top.
 
+**READY TO MERGE (2026-12-02):** PR 2 (`friend/rounds`, 052ff15) https://github.com/Jaketa12/duel-game/pull/2#issuecomment-7362457089 and PR 9 (`friend/movement-followups`, 4c954a3) https://github.com/Jaketa12/duel-game/pull/9#issuecomment-7362457549. PR 3 follows once the Arms session's push is up. Merge order: PR 2, then PR 3, then PR 9.
+
+## 2026-12-02 (night, later): PR 2 and PR 9 ready to merge, PR 3 next, first duel map started (cafinnell, with Claude)
+- **PR 9 reworked to Jaketa12's answers** ([[Decisions]] "No slide cooldown; the slide boost needs a run-up"). [[Movement]] is updated.
+  - There's no slide cooldown. A slide is boosted to 38 only after 1.6 s of normal running (`Slide.BoostRunUp`); chained slides keep their speed and add nothing.
+  - `Guard.SustainedMaxSpeed` is 34 → 30 (34.5 with Leeway), and `MaxDescentBonus` is 16 → 20.
+  - The low check now only counts time below slide speed, since back-to-back slides kept honest players low.
+  - **Measured in CAF-TEST (client at 15 fps):** the best chain was 28.39 studs/s over 6 cycles, and the best 3 s window was 29.70. Plain sprint was 26.00.
+    - Room under 30: 1.6 (5.7%) for the chain, 0.3 (1.0%) for the window.
+    - Room under 34.5: 6.1 (21.5%) and 4.8 (16.2%).
+    - Ramps peaked at 0.80–0.83 of the limit with no strikes.
+  - **Open on the PR** (not blocking):
+    - Tapping C repeatedly keeps the hitbox at slide height at about 23–25 studs/s. Is that OK?
+    - Keep `MinEntrySpeed` 21?
+- **PR 2 fixes, all pushed (`friend/rounds` 052ff15):**
+  - **Jaketa12's play-test:** fighters face the floor's centre at round start. The server sets a `RoundFacing` attribute after the pivot, and the client turns the view through `CameraController.faceAlong`. The outside warning now logs once per stint.
+  - **Jaketa12's round answers:** a leave before round 1's fight cancels the match (MATCH CANCELLED). Outside the arena, a 3 s countdown, then the fighter is killed.
+  - **Jaketa12's Claude's code review, items 1–6:**
+    - A late Play again or Lobby pick now acts on the queue.
+    - Picks only count on the end screen.
+    - A crash requeues nobody.
+    - The recap names the opponent only if their hit landed. Weapons call the new `RoundService.creditHit`; Knife-Plan, Sniper-Plan and Rounds.md say so.
+    - Long names fit the top bar.
+    - The put-back is gone.
+  - **Two follow-up edges from a second review:** a 1 s wait between matches, so a late Lobby isn't lost to an instant rematch, and in-flight picks are dropped for 3 s after a crash.
+  - **Description:** rewritten from [[Rounds]], which is updated too (its "Decided and open" section lists six readings that need Jaketa12's OK).
+  - **Tested in CAF-TEST** (four runs, the place never saved): facing, the outside countdown and kill, cancel and forfeit, recap credit, pick timing, crash handling and the between-match wait. `friend/rounds` was also smoke-tested on its own.
+- **PR 3 (`friend/arms` 533b8af), pushed:**
+  - `Viewmodel.isShown()`: no grip and no clips while the arms are hidden.
+  - `UniformBody` is set before `settle()`.
+  - Every life starts with a right punch.
+  - The rounds fixes are merged in. All of it is tested in CAF-TEST. [[Arms]] is updated.
+  - The [Arms (PR 3)] session is adding `Viewmodel.onShown` (its review found a respawn-while-alive case where `isShown()` never reads false) and Jaketa12's review items 3–7: HitTime side, layered clothing, the .blend dropped from the repo, gitignored build output, and the PR body. READY TO MERGE on PR 3 comes after that push.
+- **Merge conflict:** PR 9 against PR 2 and 3 only conflicts in `CharacterSpawner.luau`, in 4 places with `friend/rounds` and 5 with `friend/arms`. The arms one is the `UniformBody` line, which goes after the default-body block. Each resolution was checked by building the merged tree with Rojo. Steps are in PR 9's description.
+- **Next:** first duel map on `friend/map-1` (claimed in [[Tasks]]). Three layouts are being designed and judged now; the greybox gets built in CAF-TEST.
+
 ## 2026-12-02 (night): PR 2 and PR 3 play-tested, WASD fix pushed (Jaketa12, with Claude)
 - **PR 2 and PR 3 play-tested in sap-test** for cafinnell, who couldn't connect Rojo. Nothing was pushed to `friend/rounds` or `friend/arms`.
   - **PR 2:** one player plus the dummy, four matches. Everything on the rounds list works. **One bug:** fighters don't face the arena centre at round start, because the client camera keeps its old direction. There's also a note that the put-back warning prints every tick. Results: https://github.com/Jaketa12/duel-game/pull/2#issuecomment-7358656547
