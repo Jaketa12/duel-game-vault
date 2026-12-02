@@ -122,12 +122,13 @@ Hold Shift while moving forward. Sprinting only works within 50° of where you l
 | Sprint.MaxAngleFromForward | 50 | sprint only within this angle of where you look |
 
 ### Jump
-One jump per press: holding Space doesn't keep jumping. A press just before landing still counts. A normal jump carries at most run speed, so chaining jumps (bunny hopping) gains nothing.
+One jump per press: holding Space doesn't keep jumping. A press just before landing still counts. A normal jump carries at most run speed, so chaining jumps (bunny hopping) gains nothing. A jump never lifts the body more than its jump height. Roblox's Humanoid sometimes launches harder than asked: pressed against a wall, a jump rose 7.2-7.95 instead of 5.5 and landed on the 9-stud ledge. The upward speed is now capped at what would still stop at the jump height.
 
 | Value | Default | What it does |
 |---|---|---|
 | Jump.Height | 5.5 | how high your feet rise |
 | Jump.Buffer | 0.1 | a press this long before landing still jumps |
+| Jump.RiseSlack | 0.3 | how far past its jump height a jump's body may rise before its upward speed is capped |
 | World.Gravity | 220 | Roblox's default is 196.2; higher makes jumps snappier, while jump height stays Jump.Height |
 
 ### Air control
@@ -251,12 +252,12 @@ A panel in the top-left shows:
 Each client moves its own character, so the server checks the result. It never trusts what the client says it is doing (the MoveState attribute is only for poses). Every check works from where the character's parts really are (`src/server/Movement/MovementGuard.luau`).
 
 Every frame:
-- **teleport:** movement beyond the top speed (the 50 slide cap, ×1.15 for lag = 57.5), sideways plus upward (falling is free), is added up and paid back at that speed. Past 12 studs of it you're put back at once.
+- **teleport:** movement beyond the top speed (the 50 slide cap, ×1.15 for lag = 57.5), sideways plus upward (falling is free), is added up and paid back at that speed. Past 12 studs of it you're put back at once. The server sees a client's teleport smoothed over about 0.08-0.15 s, so in a Studio play-test a blink is put back from about 17-20 studs, not 12.
 - **walls:** the root's path from its last clear spot is swept against the world. A short detour off a wall forgives cutting a corner between samples.
 
 Every 0.25 s, each of these gives a strike:
 - **sustained:** averaging more than 34 over 3 s (a chain of slides and slide-jumps can't), with up to 16 more allowed while going downhill
-- **flying:** in the air without falling for more than 1 s
+- **flying:** in the air without falling for more than 1 s. The ground is looked for under the root's whole footprint, so standing on a ledge edge with the root's centre past it isn't flying.
 - **rising:** higher above the last ground than any jump plus climb
 - **sunk:** the root nearer the floor than a full slide lowers it (Humanoid.HipHeight doesn't replicate to the server, so the server measures the root's height above the floor instead of clamping it)
 - **low:** lowered (sliding) with room to stand for longer than the longest slide, with time given back going downhill
@@ -265,7 +266,7 @@ Every 0.25 s, each of these gives a strike:
 - **body:** the head more than 3 studs, or another body part more than 4.5 studs, from the root (skipped while an emote plays)
 - **tilt:** the root leaning more than 30° from upright
 
-Three strikes within 4 s puts you back where you last were fine, and your F3 HUD shows why. When the server moves a living character (a round reset, an impulse grenade), it must call `MovementGuard.exempt(player, seconds, at)` **right after** moving it, passing where it put the character; for a launch, `seconds` covers the whole flight. The spawner already does this after each body swap. Every new character also gets 2 s with no checks. When a grace ends, the character is judged from where it started, so a teleport during a grace is still caught. Teleporting yourself from the command bar during a play-test gets you put back, which is how you can tell the check works.
+Three strikes within 4 s puts you back where you last were fine, and your F3 HUD shows why. When the server moves a living character (a round reset, an impulse grenade), it must call `MovementGuard.exempt(player, seconds, at)` **right after** moving it, passing where it put the character; for a launch, `seconds` covers the whole flight. The spawner already does this after each body swap. Every new character also gets 2 s with no checks. When a grace ends, the character is judged from where it started, so a teleport during a grace is still caught. Positions seen during a grace never count towards the 3 s average: the client can still report where it was before the server moved it. So the sustained check only starts again 1.5 s after a grace. Teleporting yourself from the command bar during a play-test gets you put back, which is how you can tell the check works.
 
 | Value | Default | What it does |
 |---|---|---|
@@ -288,7 +289,7 @@ Three strikes within 4 s puts you back where you last were fine, and your F3 HUD
 | Guard.SpawnGrace / CorrectionGrace | 2 / 1 | seconds with no checks after spawning and after being put back |
 | Guard.LogStrikes | true | print every strike in Studio's output |
 
-Known limits: a blink of 12 studs or less through a narrow obstacle right after standing still can pass, short bursts up to 57.5 pass, and a client that ignores put-backs still gets about 70 studs per correction cycle (follow-up: kick or log after repeated put-backs).
+Known limits: a blink through a narrow obstacle right after standing still can pass if it's short. That's 12 studs in theory, and about 17-19 in a Studio play-test because of the smoothing above. short bursts up to 57.5 pass, and a client that ignores put-backs still gets about 70 studs per correction cycle (follow-up: kick or log after repeated put-backs).
 
 ## Prototype map
 `Workspace.PrototypeMap` (grey grid parts with numbers and signs) has:
