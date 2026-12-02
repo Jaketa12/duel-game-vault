@@ -118,14 +118,15 @@ Type scale (px at 1080p, the same names as the Figma text styles):
 ### 3. Size, spacing and mobile
 - **Design size:** design at 1920 × 1080, and build at those numbers in offset pixels.
 - **One UIScale per ScreenGui:**
-  - Desktop and console: Scale = viewport height ÷ 1080.
-  - Touch devices: Scale = viewport height ÷ 720. The centred 1560 × 720 safe box then fills a phone screen in landscape.
+  - Desktop and console: Scale = screen height ÷ 1080.
+  - Touch devices: Scale = screen height ÷ 720. The centred 1560 × 720 safe box then fills a phone screen in landscape.
+  - "Screen" means the device safe area (notch and home bar taken off), so the canvas is always exactly 1080 or 720 tall ([[Decisions]] 2026-12-02).
 - **What goes inside the safe box:** every screen's essentials (what you must read or press). Anything outside it is one of two things:
   - anchored to a screen edge: top bar, hotbar, close button
   - extra that may be cut off on a phone
 - **Top bar:**
-  - Keep the top 58 px clear on the left, where Roblox's own buttons are.
-  - Leave `ScreenGui.ScreenInsets` on CoreUISafeInsets.
+  - Keep the top 58 px clear on the left, where Roblox's own buttons are (phones: the top-left 300 × 96).
+  - `ScreenGui.ScreenInsets` is DeviceSafeInsets (`Util.screen` sets it), so the canvas includes the strip under Roblox's top bar. Was CoreUISafeInsets until 2026-12-02 ([[Decisions]]).
 - **Touch targets:** anything you can tap is at least 80 px on its short side. That's about 43 pt on a phone.
 - **Spacing:** 4, 8, 12, 16, 24, 32, 48, 64, 96.
 - **Corner radius:** 0, 4 (most panels and buttons), 8 (big cards), pill.

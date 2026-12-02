@@ -2,6 +2,43 @@
 
 Update at the end of every session. Newest entry on top.
 
+## 2026-12-02: Lobby HUD and menu overlays (Jaketa12's task, built overnight by Claude)
+- **Done** (branch `jake/menus`, PR https://github.com/Jaketa12/duel-game/pull/6, cut from main). No full-screen main menu: you spawn into the 3D lobby with a HUD around the edges, and Shop, Settings, Loadout and a Play panel open as overlays.
+  - **Figma:** new frames 15 Lobby HUD, P4 Phone — Lobby HUD, 15b Lobby — Play, 15c Lobby — Loadout, each with a notes frame.
+  - **Code** (`src/client/UI`): `Menus.client.luau` starts it. `Screens/Router` opens one overlay at a time; `Screens/LobbyHud`, `PlayPanel`, `Shop`, `Settings`, `Loadout`; `FakeData` (all placeholder data) and `SettingsStore`. New kit pieces: `CurrencyPill`, `Tag`, `Weapon` (stand-in silhouettes); `ItemCard` gets Owned / Equipped, `Button` gets `height` and `glow`.
+  - **Contracts for other code:** the `MenuOpen` player attribute is true while an overlay is open (movement and the knife should ignore input then). The `RoundSlot` attribute (from rounds) hides the HUD and closes the menus. Settings are `Setting<Name>` player attributes.
+- **Decisions made without Jaketa12** (he asked for that; all open to change):
+  - PLAY sits bottom right with a mode chip above it (opens the Play panel: mode and Casual / Ranked). The side rail is PARTY, SHOP, LOADOUT, SETTINGS. PLAY shows a "matchmaking isn't connected yet" toast.
+  - The coin pill opens the Shop. Party, What's New, buying, crate odds, item preview and the unfinished Shop / Settings tabs show "coming soon".
+  - The HUD hides while an overlay is open and in matches.
+  - Overlays: Shop and Settings are full screens at 90 % opacity (Figma 08 / 09); the Play panel and Loadout show the lobby behind a scrim (15b / 15c). The scrim is the kit's 0.4 (60 %), not the spec's 50 %. Open: the scrim fades and the content rises 24 px (none with Reduced motion).
+  - Blocking: Roblox's default controls are turned off while a menu is open and turned back on only if they were on. A Modal button frees the mouse. Backspace or gamepad B closes (Esc is Roblox's menu).
+  - Settings: APPLY saves and closes, RESET TO DEFAULT only fills in the defaults, closing without APPLY discards. Added an AUDIO page (master, music, effects volume), since the brief asked for volume and 09 had none. Controls, Video and Accessibility say "coming soon".
+  - Shop: crates hide where paid random items are restricted, and also if that check fails. Two Buy buttons moved to where Figma has them.
+  - Loadout: tap a skin to equip it; primary, secondary and gadget get a "No skin" card.
+  - The profile chip shows your real display name and headshot with fake level, rank and coins.
+  - Phone layouts for the Play panel, Settings and Loadout are derived (no Figma phone frames for them).
+  - Phone HUD on narrow screens (16:9 phones, tablets): the rank chip hides, then the profile chip, so tap targets stay 80; only tablets scale the layout down.
+  - PC: holding **Left Alt** frees the mouse in the lobby, for when the first-person camera (on the teammate branches) locks it. No hint is shown yet.
+  - Gamepad B does **not** fold the open Daily tasks list (lobby-hud spec decision 17), because B may belong to controller movement in the lobby.
+  - **Canvas change in the kit** (`Util.screen`): device safe insets, always exactly 1080 / 720 tall. See [[Decisions]] 2026-12-02; [[UI-Plan]] rule 3 updated. **Confirm this one.**
+- **Tested** (Studio MCP in sap-test; the menu code was loaded from a temporary `ReplicatedFirst.MenusTest` folder through a local file server, deleted afterwards, and the place was never saved):
+  - Desktop: every HUD button, the Play panel (switch, rows, PLAY, RB, clicks on the panel don't close it), Loadout equip and slot switch, Shop tabs, Settings (toggles, swatches, slider, APPLY writes the attributes), close buttons, Backspace, B.
+  - Movement and jumping blocked while a menu is open, also after a respawn.
+  - `RoundSlot` set: menu closes, HUD hides, menus refuse to open. Cleared: HUD returns.
+  - Phone layouts rendered with touch forced; narrow phones and 4:3 Settings simulated.
+  - No errors from this code in the console.
+  - **Not verified:** Tab for the Casual / Ranked switch (the test tool's Tab didn't reach the game), real controller selection movement, a real phone.
+  - **Bugs found and fixed:** Router parse error; the canvas stuck at 1 px scale when the camera wasn't ready; movement not blocked (the PlayerModule is in StarterPlayer now with a new API); the canvas about 1022 tall instead of 1080 (task list under the mode chip, Shop under its header); the scrim missing the top strip; the Shop glow showing on other tabs; "Parties is coming soon"; clicks on the Play panel closing it.
+  - A four-lens review (Figma HUD, Figma overlays, Luau runtime, input and platform rules) with adversarial verification: everything it confirmed is fixed except the B fold above. One suggested fix was wrong (an Active frame doesn't stop clicks reaching buttons under it) and was replaced.
+- **Open:**
+  - **No images uploaded.** Every `Theme.Images` id is empty, so stand-ins show. Also add the keys `StatDuel`, `StatHeadshot`, `MenuTrophy`, `IconChevron`, `IconRank`.
+  - The integration items in [[Tasks]] Up next: `MenuOpen` in `MovementInput.blocked()` and the knife; the lobby camera rule; rounds replacing `Router.play`; a DataStore for settings.
+  - CLAUDE.md still names the test place "jake-test"; Jaketa12's is sap-test. Rename it?
+- **Watch out for:**
+  - `rojo serve` is running again (port 34872). Syncing it into a place with movement code deletes those folders, as on `jake/ui-kit` (nothing is lost; it's on friend/movement).
+  - When testing with the Studio MCP, its mouse clicks use coordinates 58 px higher than screenshots (the top bar), so subtract 58 from a screenshot's y.
+
 ## 2026-12-01: UI kit (Jaketa12, with Claude)
 - **Done** (branch `jake/ui-kit`, PR https://github.com/Jaketa12/duel-game/pull/4, cut from main, not stacked). Reusable components that match the Figma Design System page and [[UI-Plan]]; no full screens, nothing hooked to game code.
   - `src/client/UI/Theme.luau`: every colour, tier colour, font, text style, size, effect and motion value.
