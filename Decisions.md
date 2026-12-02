@@ -4,6 +4,15 @@ Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 "(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation. "→ decided 2026-11-30 (skins clarification)" means the designer's 2026-11-30 clarification of what a skin is settled the item.
 
+## 2026-12-02 — Sniper plan: recommendations only, nothing decided
+- [[Sniper-Plan]] is a draft. Every pick in it marked **Recommended** waits for Jaketa12's OK, and each pick that changes play or touches approved code is one of its 31 open questions. Nothing from it is recorded here as decided.
+- The picks that would reverse something already written down:
+  - guns send a checked camera origin and shot time, not only a direction (the [[Rounds]] rule; Q7)
+  - the knife's hitbox config, hit test and hit feedback become shared modules (Q9)
+  - the scope overlay is an exception to [[UI-Plan]]'s clear-centre rule (Q8)
+  - lag rewind is built with the sniper, not left for "Later" (Q6)
+- Written by: Claude while Jaketa12 was out (asked for decisions without waiting).
+
 ## 2026-12-02 — In-match HUD (`jake/match-hud`, https://github.com/Jaketa12/duel-game/pull/8)
 Built from the Figma frames "02 HUD", "03 Kill Feed" and "P2 Phone — HUD (touch)", with fake data only. Code: `src/client/UI/Screens/MatchHud.luau` (draws) and `src/client/UI/MatchHud.client.luau` (shows and hides it, Studio demo).
 - **It shows only while the local player has the `RoundSlot` attribute.** PR 2 sets it on both fighters for the whole match (Intro through MatchEnd). PR 6's lobby HUD hides on the same attribute, so the two never show together. No new attribute or remote.

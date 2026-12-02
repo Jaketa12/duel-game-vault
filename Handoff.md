@@ -20,7 +20,18 @@ Update at the end of every session. Newest entry on top.
     - DisplayOrders 15 and 21
     - Theme and Util are untouched, to avoid PR 6 conflicts
   - **Merge order:** once PR 2 and PR 8 are both on main, a real match shows both HUDs until the hookup lands (task in [[Tasks]] → Up next). [[Knife-Plan]] → Feedback now says the weapon controllers call the HUD's hotbar and hit marker instead of drawing their own.
-- **Sniper plan:** [[Sniper-Plan]] (vault only, no code), in the same shape as [[Knife-Plan]], with open questions and Claude's recommendations. SNIPER_SUMMARY
+- **Sniper plan:** [[Sniper-Plan]] (vault only, no code), in the same shape as [[Knife-Plan]]. It was researched, drafted, critiqued twice (design and tech), revised, then fact-checked against the vault and the branch code. All 9 errors that check found are fixed.
+  - **The main recommendations:**
+    - a scoped, bolt-action hitscan primary in gun slot 1
+    - a headshot kills, a body hit does 80 (two body hits, or one plus a knife hit, kill)
+    - a 1.25 s bolt, and every shot unscopes
+    - 0.3 s scope-in, one 4× zoom
+    - a 5-round magazine with unlimited reserve and a 2.5 s reload
+    - noscopes spread in a 4° cone the server picks
+    - glint, tracer and a map-wide shot sound as counterplay
+  - **Server checks:** the client sends a checked camera origin and shot time (a change to the [[Rounds]] "direction only" rule). The server checks the bolt, ammo, scope timing and line of sight, rewinds the victim up to 0.3 s through MovementGuard's samples, hit-tests every other character first, then calls `canDamage` right before `TakeDamage`.
+  - **It changes approved knife code:** a shared `Hitbox`, `HitTest` and `HitFeedback`. It also needs hooks in cafinnell's camera, movement and arms files.
+  - **31 open questions**, each with a recommendation. **Questions 1 to 9 need your answers before any code.** Building waits for the knife, PR 2, PR 3, PR 6 and PR 8 to merge.
 
 ## 2026-12-02: round answers, branch prefixes and the PR 3 review (Jaketa12, with Claude)
 - **Round rules answered on PR 2:** https://github.com/Jaketa12/duel-game/pull/2#issuecomment-7346252202. Recorded in [[Decisions]] (2026-12-02) and [[Rounds]] → Needs a decision. Two changes to build on `friend/rounds` (task in [[Tasks]]):
