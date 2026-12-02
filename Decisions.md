@@ -4,6 +4,18 @@ Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 "(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation. "→ decided 2026-11-30 (skins clarification)" means the designer's 2026-11-30 clarification of what a skin is settled the item.
 
+## 2026-12-02 — Sound plan: licensed sounds only, two SoundGroups, ids in config
+Jaketa12 asked Claude to write [[Sound-Plan]] while they were out, deciding without waiting and writing every decision down. Claude decided these while writing it; the plan has the reasons:
+- **Licensed first.** Every top pick is from Pro Sound Effects, APMOfficial, Roblox or Roblox Resources. Player uploads appear only as marked fallbacks, and anything that names another game or film or says it isn't the uploader's own is never used.
+- **Two SoundGroups, `Music` and `Effects`,** matching PR #6's sliders (Master × Music, Master × Effects). UI sounds and round cues go in `Effects`; the APM win and lose stings go in `Music`.
+- **Own sounds play with `PlayLocalSound`; everyone else's are positional at the source,** as the knife and sniper plans already say.
+- **Ids live in config:** weapon sounds in `src/shared/Weapons`, the rest in one shared config module in `src/shared` (Recommended). Long clips are trimmed with `PlaybackRegion`, not re-uploaded.
+- **Scope:** every sound Jaketa12 listed, plus the extras the plans and screens need (hurt, reload, dry fire, jump, panel open and close, toggle, coin reward, level up, rank up, notification, draw, last-10-seconds tick, out-of-arena warning, match found, an optional menu loop).
+- **Nothing was auditioned.** Every pick needs a listen before it goes into config. All 152 ids were checked against the store on 2026-12-02: each exists and is free audio.
+- **Still open:** the plan's 8 questions (shared kill confirm, gore, music volume, music while queuing, a menu loop, hearing movement, sniper stand-ins, knife headshot burst), each with a recommendation pending Jaketa12's OK.
+
+**Decided by:** Claude, on Jaketa12's instruction; all pending Jaketa12's listen and OK.
+
 ## 2026-12-02 — Sniper plan: questions 10 to 31 decided, 1 to 9 still open
 Jaketa12 asked Claude to decide [[Sniper-Plan]] questions 10 to 31 using the plan's recommendations. Each is decided as recommended; the plan has the reasons.
 - **Timing**
