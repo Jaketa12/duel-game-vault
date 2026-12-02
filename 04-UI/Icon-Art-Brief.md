@@ -2,7 +2,7 @@
 #ui #art
 How to make the menu and shop icons in ChatGPT so they all match. The rules they follow are in [[UI-Plan]]; why this style is in [[UI-Breakdown]].
 
-**Status (2026-12-01):** all 32 icons below are made and checked.
+**Status (2026-12-01):** icons 1 to 32 are made and checked. #33 was added later and is still to make.
 - **Masters:** the 512 px masters are in `Icons/`.
 - **Roblox copies:** the 256 px copies are in `Icons/256/`.
 - **Originals:** the ChatGPT originals are in `Icons/raw/`.
@@ -75,6 +75,7 @@ The "//" is the one exception to "no text". It's the mark from our working-title
 | 30 | `stat-headshot.png` | Headshots | A round target, orange and white rings, with a cyan crosshair over the centre |
 | 31 | `stat-elims.png` | Eliminations | A friendly cartoon skull, white with orange eye sockets |
 | 32 | `stat-killfx.png` | Kill effects in the shop | A comic impact burst, orange and yellow, with cyan sparks |
+| 33 | `shop-wraps.png` | Shop tab: Wraps | A spray paint can in orange with a cyan nozzle and a small cyan paint splash |
 
 Not in the list on purpose:
 - **Robux:** use Roblox's official Robux icon, never a drawn one.
@@ -88,5 +89,5 @@ Claude checks and finishes each icon:
 - **Roblox copies:** 256 px copies in `vault/04-UI/Icons/256/` for Roblox uploads.
 
 Then:
-- **Figma:** the icons replace the line icons in the menu and shop mockups, once the Figma call limit resets or by hand.
+- **Figma:** each icon is an `Art/` component on the Design System page (board 08 Icon Art), and the menu and shop mockups use them. The shop's Wraps tab keeps a line icon until #33 is made.
 - **Roblox:** each one is uploaded as an image when the UI is built. Every upload goes through Roblox moderation.

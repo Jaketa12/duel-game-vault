@@ -2,7 +2,7 @@
 #ui
 Figma file: **[Duel Game UI](https://www.figma.com/design/LinlKiHhXgxoOu8kkVhTNV)**
 - Page "Design System": tokens, type, components, icons, spacing, motion.
-- Page "Mockups": 8 screens at 1920 × 1080, with notes under each.
+- Page "Mockups": 14 screens at 1920 × 1080 and 3 phone screens at 1560 × 720, with notes under each, plus a click-through prototype.
 
 Why the screens look the way they do: [[UI-Breakdown]].
 
@@ -12,8 +12,8 @@ Why the screens look the way they do: [[UI-Breakdown]].
   - one ScreenGui per screen
   - one reusable module per component
   - `friend/rounds` already has placeholder round screens (score HUD, round banner, end screen, queue banner; [[Rounds]]). Building these designs restyles them; it doesn't change how rounds work.
-- **Where the file lives:** Jaketa12's Figma drafts, on the free Starter plan. Starter allows one mode per variable collection, so the file has one mode per collection.
-- **Figma call cap:** the Figma connector's monthly tool-call cap was reached on 2026-12-01. Until it resets, Claude can't edit the file; edit it by hand in Figma.
+- **Where the file lives:** Jaketa12's Figma drafts. It was built on the free Starter plan, which allows one mode per variable collection, so each collection has one mode.
+- **Figma plan:** Jaketa12's account moved to a paid plan on 2026-12-01, which lifted the connector's monthly call cap, so Claude can edit the file again. Move the file from drafts into the team so it uses the paid plan's limits.
 
 ## What's in the file
 **Design System page**
@@ -27,6 +27,8 @@ Why the screens look the way they do: [[UI-Breakdown]].
 | 05 Icons | 26 UI icons and 4 weapon silhouettes |
 | 06 Spacing & Layout | Spacing scale, radii, the safe box and the scaling rule |
 | 07 Motion | One row per animation, with its TweenService settings |
+| 08 Icon Art | The 32 glossy icons from [[Icon-Art-Brief]] as `Art/` components |
+| 09 Screen Parts | Slider (5 levels), MapCard (Default, Voted), PassTier (Claimed, Current, Locked), FriendRow (Duel, Lobby, Offline) |
 
 **Mockups page**
 | Frame | Shows |
@@ -39,8 +41,25 @@ Why the screens look the way they do: [[UI-Breakdown]].
 | 06 Match End | VICTORY, final score, a stat card per player, round history, rewards (XP, coins, ELO), PLAY AGAIN / LOBBY |
 | 07 Loadout | The 15 s roll window: three rolled cards with role tags and stats, the fixed knife card, VIP / Robux / coin rerolls, odds link, READY, opponent status |
 | 08 Shop | Tab rail, coin pill, featured bundle shown as parts, a crate with odds on the card, daily row of item cards |
+| 09 Settings | Section nav (Gameplay, Controls, Audio, Video, Accessibility); sensitivity and FOV sliders, HUD toggles, crosshair colour with a live preview, key binds, Reduced motion; RESET / APPLY |
+| 10 Map Vote | Three map cards with live vote counts (yours framed), a timer ring and voted pips |
+| 11 Season Pass | Tier track with free and pass rows (claimed, current, locked), XP bar, "Get the pass" buy panel, how to earn XP |
+| 12 Party & Friends | Party slots with leader and READY tags, empty invite slots, the modes the party queues for; friends grouped In a duel (WATCH), In the lobby (INVITE) and Offline; Roblox invite |
+| 13 What's New | Patch-notes pop-up: season banner, changes tagged NEW, CHANGED or FIXED, GOT IT |
+| 14 Timed Offer | Pop-up pack: three fixed items joined by "+", each with its type and price alone, a timer, the struck total and one Buy button. No random items |
+| P1 Phone — Main Menu | Icon rail on the left, mode chip above a big PLAY bottom right, compact daily tasks |
+| P2 Phone — HUD (touch) | Move stick and SPRINT on the left; FIRE, AIM, JUMP, SLIDE, RELOAD on the right; health top left, tappable hotbar bottom centre, pause |
+| P3 Phone — Shop | Top tab strip, the featured bundle and crate at 115 %, the daily row scrolls up from below |
 
-Every mockup has a hidden layer, "Mobile safe box (1560×720)", to check the mobile rule below.
+Every desktop mockup has a hidden layer, "Mobile safe box (1560×720)", to check the mobile rule below. The phone frames are that box at full size, with the top-left corner kept clear for Roblox's buttons.
+
+**Prototype:** press Play on the Mockups page. It has four flows:
+- **Play a match:** Main Menu → PLAY → Loadout → READY → Round Start → HUD → Round End → Match End → LOBBY. The fight screens move on by themselves after 2.5–3 s.
+- **From the menu:** Shop, Pass, settings, the party "+" and the What's New card open their screens, and every close button returns to the menu.
+- **Ranked free-for-all vote:** Map Vote → HUD.
+- **Timed offer, Phone:** the offer pop-up on its own, and the phone menu, which links to the phone HUD and shop.
+
+Screen changes use a 0.2 s ease-out dissolve, the "Panel open" row of the motion table.
 
 ## Design rules
 
@@ -119,6 +138,7 @@ Type scale (px at 1080p, the same names as the Figma text styles):
   - KillFeedRow (Highlight off/on)
   - Panel
   - ItemCard (5 tiers)
+  - Slider, MapCard, PassTier, FriendRow
 
 ### 5. Motion
 "Smooth and fast": short ease-out tweens, with one bigger slam for the moments that matter. Every row is one TweenService call.
@@ -164,20 +184,21 @@ Type scale (px at 1080p, the same names as the Figma text styles):
   - rerolls in Robux and in coins ([[Core]] Q10)
   - how many free rerolls VIP gets (Q9)
   - crate odds
+  - the pass price, tier count, XP amounts and season length
+  - the timed offer's items and prices
+- **Other placeholder content:** map names and vote counts, the patch version and date, player names, and every default setting value.
 - **Gadget key:** the mockups use G as a placeholder. It isn't decided.
 - **Opponent during the roll window:** the mockup shows only CHOOSING… or READY, and their roll stays hidden until round end. Should we show their reroll count?
 - **Draw versions:** a drawn round and the NO WINNER match end ([[Rounds]]) aren't mocked up yet.
+- **Map vote tie:** what happens when two maps tie isn't decided.
+- **Watching friends:** WATCH on a friend's live duel (spectating) is a suggestion, not decided.
+- **Touch controls:** the phone HUD is a first pass. Should players be able to move the buttons?
 - **Not designed yet:**
-  - settings
-  - map vote
-  - pass
-  - offer pop-up
   - ranks screen
-  - mobile touch controls (fire, jump, slide, sprint, knife)
+  - contracts and backpack
+  - phone versions of the other screens (loadout, round screens, settings, pass, party)
+- **Wraps tab icon:** the shop's Wraps tab keeps a line icon until icon #33 (`shop-wraps`) is made.
 - **Game name and logo:** "DUEL//GAME" is a working title.
-- **Figma follow-ups once the call cap resets:**
-  - Check the 03 Kill Feed score-bar fix by eye.
-  - Check the stripes on the Design System cover, which may render at full opacity.
 
 ## Related
 - [[UI-Breakdown]]: patterns across the references and what we take

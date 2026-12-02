@@ -96,12 +96,15 @@ The vision asks for duels that are "flashy, smooth and fast", that "feel techie"
 | 06 Match End | [[KT-Round-Won-Banner-Kill-Feed]], [[RV-Season-Pass-Track]] (progress bars) |
 | 07 Loadout | [[RV-Duel-HUD-Loadout-Hotbar]] |
 | 08 Shop | [[MD-Shop-Featured-Bundle-Card]], [[MD-Shop-Bundle-Starter-Pack]], [[MD-Shop-Daily-Rarity-Cards]], [[MD-Shop-Coin-Packs]], [[RV-Shop-Home-Cases-Pass]] |
+| 09 Settings | [[MD-Settings-Audio-Performance]], [[KT-Settings-Controls]] |
+| 10 Map Vote | [[KT-Pre-Match-Map-Vote]], [[KT-Map-Vote-Result-Reveal]] |
+| 11 Season Pass | [[RV-Season-Pass-Track]] |
+| 12 Party & Friends | [[KT-Lobby-Matchmaking-Queue]], [[RV-Lobby-Weapons-Hall-Join-Duel]] |
+| 13 What's New | [[MD-Whats-New-Patch-Notes]] |
+| 14 Timed Offer | [[MD-Timed-Offer-Popup]], [[MD-Shop-Bundle-Starter-Pack]] |
 
 Not mocked up yet:
-- settings ([[MD-Settings-Audio-Performance]], [[KT-Settings-Controls]])
-- map vote ([[KT-Pre-Match-Map-Vote]], [[KT-Map-Vote-Result-Reveal]])
-- timed offer pop-up ([[MD-Timed-Offer-Popup]])
-- pass, contracts and backpack ([[RV-Season-Pass-Track]], [[RV-Contracts-Weapon-Map-Goals]], [[RV-Backpack-Duplicate-Cosmetics]])
+- contracts and backpack ([[RV-Contracts-Weapon-Map-Goals]], [[RV-Backpack-Duplicate-Cosmetics]])
 - lobby pads ([[KT-Lobby-Mode-Pads-Teleport]], [[KT-Lobby-Ranked-Runway-Quests]], [[RV-Lobby-Runway-Team-Pads]], [[RV-Lobby-1v1-Pads-Daily-Tasks]], [[RV-Lobby-Weapons-Hall-Join-Duel]])
 
 ## Related
