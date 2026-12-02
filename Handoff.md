@@ -9,7 +9,9 @@ Update at the end of every session. Newest entry on top.
   - **Q3 to Q9:** as recommended (unscope on every shot, 4° noscope spread, 5-round magazine with unlimited reserve, 0.3 s lag rewind, origin and shot time from guns, scope exception to the clear centre, shared knife and sniper hit code).
 - Notes updated to match: [[Core]] Q12 (ammo, for the sniper), [[Rounds]] (what guns send), [[Knife-Plan]] ("Adding a gun") and [[UI-Plan]] ("Clear centre").
 - Building the sniper still waits for the knife, PR 2, PR 3, PR 6 and PR 8 to merge into main.
-- Still waiting on Jaketa12: first to 5 or first to 3 (first to 5 stays until then), the economy questions and the sound plan questions (entry below).
+- **Match length:** first to 5, confirmed by Jaketa12 ([[Decisions]] "Match length stays first to 5"). PR 8 already shows it, so it needs no change.
+- Rojo serves `jake/match-hud` on localhost:34872 from a terminal tab; Studio still needs Connect in the Rojo plugin.
+- Still waiting on Jaketa12: the economy questions and the sound plan questions (entry below).
 
 ## 2026-12-02 (later still): sound plan, economy plan, phone frames (Claude, while Jaketa12 was out)
 Vault and Figma only: no code, no Studio, no teammate branches. Every decision is in [[Decisions]] (three new entries on top).
@@ -30,11 +32,11 @@ Vault and Figma only: no code, no Studio, no teammate branches. Every decision i
   - Claude also hid the lobby HUD under P7's sheet and fixed one line in P4's notes, so both match PR 6's code, which hides the HUD under every overlay.
   - [[UI-Plan]] lists P4–P10 now.
   - Problems found in existing frames, left alone: P2's score bar and hotbar text is under 20 px. P3's coin pill (70 px) and crate Buy button (74 px) are under the 80 px tap minimum. 15b's CASUAL label is dark text on orange.
-- **Still waiting on you:** first to 5 or first to 3 (first to 5 stays until you pick), sniper questions 1–9 (entry below), the sound plan's 8 questions, the economy plan's 39 (start with Q1 and Q32), and a look at P5–P10.
+- **Still waiting on you:** first to 5 or first to 3 (→ first to 5, Jaketa12, 2026-12-02), sniper questions 1–9 (entry below), the sound plan's 8 questions, the economy plan's 39 (start with Q1 and Q32), and a look at P5–P10.
 
 ## 2026-12-02 (later): HUD approvals, sniper decisions (Jaketa12, with Claude)
 - **HUD (PR 8):** Jaketa12 approved red HP at 30 and the kill feed under the win rule ([[Decisions]] "In-match HUD").
-  - **Match length:** Jaketa12's message left "[first to 5 / first to 3, pick one]" unpicked. First to 5 stays (the 2026-11-30 decision, and what PR 8 shows) until Jaketa12 picks.
+  - **Match length:** Jaketa12's message left "[first to 5 / first to 3, pick one]" unpicked. First to 5 stays (the 2026-11-30 decision, and what PR 8 shows) until Jaketa12 picks. → Jaketa12 picked first to 5 (2026-12-02).
 - **Sniper:** questions 10 to 31 decided as recommended, on Jaketa12's instruction ([[Decisions]] "Sniper plan: questions 10 to 31 decided"; [[Sniper-Plan]] marks them Decided). Questions 1 to 9 still need Jaketa12. In plain English:
   1. Should the sniper be one of the main guns at launch, in gun slot 1? Recommend: yes.
   2. How much damage should a body shot do? Recommend: 80, so one body shot never kills but two do (or one plus a knife hit). Also confirm everyone has 100 health.
