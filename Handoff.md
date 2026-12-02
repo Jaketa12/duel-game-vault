@@ -2,6 +2,28 @@
 
 Update at the end of every session. Newest entry on top.
 
+## 2026-12-02: UI images uploaded (Jaketa12, with Claude)
+- **All 46 `Theme.Images` slots have real ids** (`jake/menus` 289aa36, PR 6):
+  - the 33 glossy icons from `04-UI/Icons/256`
+  - four weapon silhouettes (`04-UI/Weapons`, 960 × 400)
+  - nine line icons (`04-UI/Line-Icons`, 128 px)
+  - The last two sets are exported from the Figma page 05 Icons and made white on transparent, so code can tint them.
+  - The 512 px masters and `raw/` copies aren't uploaded: they're the same 33 icons.
+- **Owner: Jaketa12's Roblox account, not the Soft Sky Studio group** that owns the game.
+  - The Studio assistant can't upload for the group because it has no Open Cloud asset scopes, so Jaketa12 chose his account.
+  - On the dashboard the uploads are named `Assistant_<hash>.png`.
+- **Watch out:** images uploaded to an account with Asset Privacy on are Restricted, and Restricted images don't load in another creator's game until that game is granted permission.
+  - Roblox turned Asset Privacy on by default for new accounts in 2025. Check it under Creator Dashboard → Settings → Advanced.
+  - If it's on, grant Randomized Duels permission for the 46 images, using the Revamped Asset Manager's bulk grant or each image's Permissions page. A game grant can't be undone.
+  - Docs: https://create.roblox.com/docs/projects/assets/privacy
+- **Moderation:** all 46 approved. Each Roblox thumbnail matches its own file.
+- **Code fixes for paths that hadn't run with a real id before** (found by a review):
+  - the Ranked icon now turns white on the selected orange segment
+  - the default Q knife slot shows its silhouette
+  - the kit preview tints the tier-card knife and leaves the Play icon off Buy buttons
+- **Not seen in Studio yet:** how the art sits in place (sizes, tints). Task in [[Tasks]].
+- **Settings Audio tab:** it uses `IconNews`, which is drawn as a bell. That matches the first pass and Figma 09, but a speaker icon might read better.
+
 ## 2026-12-02: PR 1 and PR 2 review fixes (cafinnell)
 - **PR 1 (movement): done and pushed** (`friend/movement`, 50e1651 and 55f610b). Replies to the points not taken as written: https://github.com/Jaketa12/duel-game/pull/1#issuecomment-7335102866. What changed and how it was tested: https://github.com/Jaketa12/duel-game/pull/1#issuecomment-7335103309.
   - Every review item, in Jaketa12's order: the face-first crawl, the C+Space hop, slide-jump climbing, the death camera, the exploit holes (teleports, speed, rise after a grace, sunk hitbox, walls, head and limbs), the movement bugs, the spawner (no R6 or own-avatar fallback; retries), and the messy code (config, `MovementInput.luau`, `Room.luau`, no `:: any`).

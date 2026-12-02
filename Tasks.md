@@ -12,7 +12,8 @@ Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Up next
 - [ ] Menus integration once PR 6 and the movement / knife branches meet: `MovementInput.blocked()` and the knife also check the `MenuOpen` player attribute (friend/movement turns Roblox's default controls off for good, so the menus can't stop it alone); agree the lobby camera rule (the camera branches lock first person in the lobby; the HUD frees the mouse while Left Alt is held)
-- [ ] Upload the menu art and paste the ids into `Theme.Images` (every id is empty, stand-ins show). Keys the HUD and Play panel also look for: `StatDuel`, `StatHeadshot`, `MenuTrophy`, `IconChevron`, `IconRank`
+- [ ] Make sure the UI images load in Randomized Duels: they belong to Jaketa12's account, not the group. If the account has Asset Privacy on, grant the game permission for all 46 (Creator Dashboard → Revamped Asset Manager bulk grant, or each image → Permissions). See [[Handoff]] 2026-12-02 "UI images uploaded"
+- [ ] Look at the real UI art in sap-test (HUD, Play panel, Shop, Loadout, Settings, the kit preview): sizes, tints and the swap from stand-ins. Not seen in Studio yet
 - [ ] Rounds replace `Router.play` (PLAY shows a "matchmaking isn't connected yet" toast) and set `RoundSlot`, which already hides the lobby HUD and closes the menus
 - [ ] Save settings in a DataStore (they only live on the player for the session) and give them effects (sensitivity, FOV, volume)
 - [ ] Polish the arm animations (punch timing and feel) and capture the vault and slide arm poses from a play-test; see [[Arms]]
@@ -27,12 +28,12 @@ Format: `- [ ] Task — @name — branch: name/feature`
 - [ ] Mobile movement controls: thumbstick plus jump, sprint and slide buttons (the default touch controls are off). Design: "P2 Phone — HUD (touch)" in the Figma file ([[UI-Plan]])
 - [ ] Server movement check follow-ups: a blink under about 17-19 studs isn't put back (`ExcessDistance` 12 plus the server's smoothing); kick or log after repeated put-backs (the arena put-back would then need an exempt that keeps strikes); a sunk body at a 1.5-6 stud drop edge reads standing; swimmers get hover strikes. See [[Movement]] → Server checks
 - [ ] Build the UI from the Figma designs as ScreenGuis in `src/client/UI` (after PR 1, PR 2 and friend/arms are merged). It restyles the placeholder round screens. Rules and the Figma link: [[UI-Plan]]
-- [ ] Upload the UI art (coin, weapon silhouettes, line icons, glossy header art from `04-UI/Icons/256`) to Roblox and paste the ids into `Theme.Images` in `src/client/UI/Theme.luau`
 - [ ] Confirm the Sarpanch and Titillium Web weights in Studio's FontFace picker (see [[UI-Plan]] → Open questions)
 - [ ] Turn the AI-generated R15 slide, vault and mantle clips (`ServerStorage.RBX_ASSISTANT_ANIMGEN` in the place) into real animations: trim each to the one move, remove root motion, publish to the group (needs a member with animation permission), paste the ids into `Config.Movement.Animations`
 - [ ] Play-test R15 vault and mantle live, and look at the slide, vault and mantle poses from a second player (Studio → Test → 2 players)
 
 ## Done
+- [x] Upload the UI art and put the ids in `Theme.Images`: the 33 glossy icons, four weapon silhouettes and nine line icons (the last two exported white from Figma into `04-UI/Weapons` and `04-UI/Line-Icons`) — @Jaketa12 (Claude) — branch: jake/menus (289aa36, PR 6)
 - [x] Merge the fixed friend/rounds into friend/arms: the PR 1 config renames and the death reset in the arms viewmodel, `UniformBody` set by the retrying spawner — @cafinnell — branch: friend/arms (c43fa95, pushed 2026-12-02)
 - [x] UI kit: reusable components in `src/client/UI/Components` matching the Figma design system, one theme module and a Studio-only preview (press U) — @Jaketa12 (Claude) — branch: jake/ui-kit, merged in https://github.com/Jaketa12/duel-game/pull/4
 - [x] UI design pass: sort the Murder Duels UI references (MD- notes), write [[UI-Breakdown]] and [[UI-Plan]], and build the Figma file "Duel Game UI" (design system page and 8 mockups) — @Jaketa12 (Claude) — branch: main (vault repo), no game code
