@@ -21,6 +21,8 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 
 ## 2026-12-01 — Movement rules settled by the PR #1 fixes
 - 7.5 studs is the highest ledge anyone can climb, from the ground or the air. An air mantle never climbs higher than 7.5 above the ground you last stood on, so a slide-jump with Space held no longer reaches the 8 and 9 ledges. This follows the approved 7.5 maximum; Movement.md used to say a jump reached about 8.
+- A plain jump still lands on any ledge its body clears: R15 legs don't collide, so the Humanoid stands wherever the root's bottom gets over the edge. A normal jump reaches 7.5, but a slide-jump reaches about 8.7, so it can land on an 8-stud ledge without climbing. A jump pressed against a wall used to launch harder and reach 9. Its upward speed is now capped at the jump's own top (`Jump.RiseSlack`).
+  - Needs a decision (asked on PR #1): may a slide-jump land on an 8-stud ledge? If not, `SlideJump.HeightMultiplier` drops from 1.18 to about 1.08 (estimate).
 - A jump pressed in a slide's first 0.1 s (`SlideJump.MinSlideTime`) waits until the slide has lasted 0.1 s, then fires as a slide-jump. Pressing slide and jump together no longer gives a slide-jump without a slide.
 - reading: the slide → jump → land → slide chain stays the fastest way to move, at about 34 studs/s on flat ground (sprint is 26), and doesn't count as the bunny hopping that "no bunny hops" rules out. Needs confirming (asked on PR #1). If it should be slower: `Slide.Cooldown` 0.8 gives about 32.3, `SlideJump.MinSlideTime` 0.2 about 32.4.
 - Why: Jake's PR #1 review found these as bugs against the approved movement.
