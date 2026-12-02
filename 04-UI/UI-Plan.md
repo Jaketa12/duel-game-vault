@@ -1,0 +1,183 @@
+# UI Plan
+#ui
+Figma file: **[Duel Game UI](https://www.figma.com/design/LinlKiHhXgxoOu8kkVhTNV)**
+- Page "Design System": tokens, type, components, icons, spacing, motion.
+- Page "Mockups": 8 screens at 1920 × 1080, with notes under each.
+
+Why the screens look the way they do: [[UI-Breakdown]].
+
+## Status
+- **Designs only.** Nothing is built in Roblox yet, and no game code was touched.
+- **Build later:** these screens will be built as Roblox ScreenGuis in `src/client/UI` (synced by Rojo into StarterPlayerScripts), working from the Figma designs.
+  - one ScreenGui per screen
+  - one reusable module per component
+  - `friend/rounds` already has placeholder round screens (score HUD, round banner, end screen, queue banner; [[Rounds]]). Building these designs restyles them; it doesn't change how rounds work.
+- **Where the file lives:** Jaketa12's Figma drafts, on the free Starter plan. Starter allows one mode per variable collection, so the file has one mode per collection.
+- **Figma call cap:** the Figma connector's monthly tool-call cap was reached on 2026-12-01. Until it resets, Claude can't edit the file; edit it by hand in Figma.
+
+## What's in the file
+**Design System page**
+| Board | Contents |
+|---|---|
+| 00 Cover | Principles |
+| 01 Colour | Every colour variable, with its job |
+| 02 Type | The two fonts, their Roblox enums and the type scale |
+| 03 Buttons | Primary, Secondary, Ghost and Buy, each Normal, Hover and Pressed; icon buttons |
+| 04 Components | Tab, Toggle, KeyCap, CurrencyPill, HotbarSlot, KillFeedRow, Panel, ItemCard |
+| 05 Icons | 26 UI icons and 4 weapon silhouettes |
+| 06 Spacing & Layout | Spacing scale, radii, the safe box and the scaling rule |
+| 07 Motion | One row per animation, with its TweenService settings |
+
+**Mockups page**
+| Frame | Shows |
+|---|---|
+| 01 Main Menu | Top nav, Casual/Ranked switch, mode list with live counts, PLAY + party slots, What's New, daily tasks, rank card, your avatar with its knife skin |
+| 02 HUD | Score bar (portraits, HP bars, score, timer), dot crosshair, HP bottom centre, hotbar bottom right (1, 2, gap, Q knife), ping |
+| 03 Kill Feed | 2v2 team score bar with team HP, 4 feed rows, red headshot hit marker, stacked XP lines |
+| 04 Round Start | 3-2-1 in a diamond, round number, win rule, your locked loadout |
+| 05 Round End | ROUND WON band, one-line recap, first-to-5 pips, both players' rolls, next round timer |
+| 06 Match End | VICTORY, final score, a stat card per player, round history, rewards (XP, coins, ELO), PLAY AGAIN / LOBBY |
+| 07 Loadout | The 15 s roll window: three rolled cards with role tags and stats, the fixed knife card, VIP / Robux / coin rerolls, odds link, READY, opponent status |
+| 08 Shop | Tab rail, coin pill, featured bundle shown as parts, a crate with odds on the card, daily row of item cards |
+
+Every mockup has a hidden layer, "Mobile safe box (1560×720)", to check the mobile rule below.
+
+## Design rules
+
+### 1. Colour jobs
+Each colour has one job. Don't borrow a colour for another job.
+
+| Token | Hex | Job |
+|---|---|---|
+| ink/950 … ink/50 | #07090C … #F2F5F8 | Surfaces and text. Surfaces: 950 scrim, 900 screen background, 850 panels, 800 raised or selected, 700 bar tracks, 600 borders. Text: 50 main, 200 secondary, 300 labels, 400 muted. |
+| signal/500 (400, 600, 900) | #FF6A1F | **The action colour:** primary buttons, the selected tab or mode, the countdown, the winner highlight. One signal focus per area of a screen. |
+| volt/500 (400, 600, 900) | #2DE2E6 | **Information and progress:** XP, rank and ELO, rolls and rerolls, odds links, role tags. Never a buy button. |
+| team/blue · team/red | #3D8BFF · #FF3D57 | Sides only: you and your team are blue, the enemy is red. |
+| state/health · warn · danger | #3EE07F · #FFC23D · #FF3D57 | HP, the low-time timer, warnings |
+| buy/500 (600) | #2FD27A | Every purchase button. The currency shows by icon: Robux icon or coin icon. |
+| currency/coin | #FFC83D | Coin amounts only |
+| tier/street · tuned · charged · overclocked · flagship | #9AA5B4 · #3EE07F · #3D8BFF · #B45CFF · #FFC23D | Rarity only: the card bar, frame and label. Names and colours wait on the designer ([[Skin-Design-Guide]]). |
+
+- **Panels over the game:** ink/850 at 85–95 % opacity, with a 2 px ink/600 stroke. No blur; Roblox has no UI backdrop blur.
+- **Gradients only for backdrops and banners**, as a UIGradient. Never on text.
+
+### 2. Fonts
+Both are in Roblox's built-in font list.
+
+| Use | Font | Roblox | Weights used |
+|---|---|---|---|
+| Display, banners, numbers | Sarpanch | `Enum.Font.Sarpanch` | Black, ExtraBold, Bold |
+| Labels and body | Titillium Web | `Enum.Font.TitilliumWeb` | Bold, SemiBold, Regular |
+
+- **Setting a font in code:** `Font.fromEnum(Enum.Font.Sarpanch)`, then set `.Weight` (for example `Enum.FontWeight.Black`).
+- **Check the weights in Studio:** they were checked online only. Confirm each one in Studio's FontFace picker before building. If one is missing, use Bold.
+
+Type scale (px at 1080p, the same names as the Figma text styles):
+
+| Style | Font, weight | Size |
+|---|---|---|
+| Numeric/Hero | Sarpanch Black | 220 (countdown only) |
+| Display/XL · L · M · S | Sarpanch Black · Black · ExtraBold · ExtraBold | 128 · 80 · 48 · 32 |
+| Numeric/XL · L · M · S | Sarpanch Black · ExtraBold · Bold · Bold | 96 · 56 · 36 · 24 |
+| Title/L · M | Titillium Bold | 32 · 24 |
+| Label/L · M | Titillium Bold, caps, +8 % / +10 % tracking | 24 · 20 |
+| Body/L · M | Titillium Regular · SemiBold | 24 · 20 |
+
+- **Smallest text is 20 px** at 1080p.
+- **TextScaled stays off.** Size comes from the UIScale (rule 3).
+
+### 3. Size, spacing and mobile
+- **Design size:** design at 1920 × 1080, and build at those numbers in offset pixels.
+- **One UIScale per ScreenGui:**
+  - Desktop and console: Scale = viewport height ÷ 1080.
+  - Touch devices: Scale = viewport height ÷ 720. The centred 1560 × 720 safe box then fills a phone screen in landscape.
+- **What goes inside the safe box:** every screen's essentials (what you must read or press). Anything outside it is one of two things:
+  - anchored to a screen edge: top bar, hotbar, close button
+  - extra that may be cut off on a phone
+- **Top bar:**
+  - Keep the top 58 px clear on the left, where Roblox's own buttons are.
+  - Leave `ScreenGui.ScreenInsets` on CoreUISafeInsets.
+- **Touch targets:** anything you can tap is at least 80 px on its short side. That's about 43 pt on a phone.
+- **Spacing:** 4, 8, 12, 16, 24, 32, 48, 64, 96.
+- **Corner radius:** 0, 4 (most panels and buttons), 8 (big cards), pill.
+- **Strokes:** 2 px.
+
+### 4. Building blocks: Figma → Roblox
+- **Panel:** Frame + UICorner (4 or 8) + UIStroke (2 px), 5–15 % background transparency.
+- **Button** (Primary, Secondary, Ghost, Buy × Normal, Hover, Pressed): TextButton + UICorner + UIStroke, with states tweened (rule 5). The glow is one shared soft 9-slice image behind the button.
+- **Images only for:** icons, weapon silhouettes, the glow and scene art. Everything else is frames, strokes and gradients, so it stays sharp at any scale.
+- **Icons:**
+  - masters drawn at 64 px with a 6 px stroke
+  - export them white at 128 px and tint them with ImageColor3
+  - draw our own icons only, never copied from other games
+- **Components:** each becomes one module later.
+  - IconButton (Default, Close)
+  - Tab, Toggle, KeyCap, CurrencyPill
+  - HotbarSlot (Empty, Default, Selected)
+  - KillFeedRow (Highlight off/on)
+  - Panel
+  - ItemCard (5 tiers)
+
+### 5. Motion
+"Smooth and fast": short ease-out tweens, with one bigger slam for the moments that matter. Every row is one TweenService call.
+
+| What | How | Tween |
+|---|---|---|
+| Button hover | Fill to the hover colour, glow on, scale 1.00 → 1.03 | Quad Out · 0.12 s |
+| Button press | Fill to the pressed colour, scale → 0.96, glow off | Quad Out · 0.08 s |
+| Panel open / close | Scrim fades in; the panel fades and rises 24 px | Quad Out · 0.20 s / In 0.15 s |
+| Tab change | Underline slides to the new tab; content cross-fades | Quad Out · 0.18 s |
+| Round banner | Scales 1.4 → 1.0 and fades in, holds 2.5 s, fades out | Back Out · 0.30 s |
+| Countdown 3-2-1 | Each number scales 1.6 → 1.0 and fades in; GO flashes signal | Back Out · 0.25 s per tick |
+| Loadout roll | Slot icons cycle every 0.06 s, slow to a stop over 1.2 s, then flash volt | Linear, then Quint Out |
+| Kill feed row | Slides in 40 px from the right, holds 5 s, fades | Quad Out · 0.16 s / 0.3 s fade |
+| Hit marker | Four bars pop in, then fade | Quad Out · 0.35 s |
+| HP loss | The bar drops at once; a white ghost bar trails behind | Quad Out · 0.40 s |
+| Low time | Timer turns warn at 0:10, danger at 0:05, and pulses once a second | Sine InOut · 0.5 s |
+| Score change | The new number drops in from above while the old one drops out | Back Out · 0.25 s |
+
+- **Timing conflicts:** where a mockup's notes give a different timing, this table (the Motion board) wins.
+- **Reduced motion:** honour `GuiService.ReducedMotionEnabled`. Skip scales and slides and only fade.
+
+### 6. HUD rules
+- **Clear centre:** only the dot crosshair and the hit marker go there.
+- **Hit marker:** four bars, white on a hit, red on a kill, bigger on a headshot. No "Eliminated" text ([[Knife-Plan]]).
+- **Positions:**
+  - Top centre: score bar.
+  - Bottom centre: HP.
+  - Top right: kill feed, at most 4 rows.
+  - Bottom right: hotbar, with guns on 1 and 2, a gap, then the knife on its own key (Q, D-pad up; [[Decisions]]). The gadget slot joins later.
+- **Time-out tiebreak:** HP stays visible for both sides in the score bar, because more health wins at time-out. Team modes show team total health.
+
+### 7. Shop and money rules
+- **One currency:** coins, shown with the coin icon. Robux prices use the Robux icon. Never "$".
+- **Paid random items:** crates and rerolls show their odds before purchase, on the card or one tap away. Players in restricted countries don't see them (PolicyService `ArePaidRandomItemsRestricted`; [[Core]]).
+- **Crates hold wraps only.**
+- **Bundles list their parts** joined by "+", with the price of each part bought alone.
+
+## Open questions
+- **Rarity tiers:** names and colours are pending the designer.
+- **Font weights:** each one still needs confirming in Studio.
+- **Prices are placeholders:**
+  - rerolls in Robux and in coins ([[Core]] Q10)
+  - how many free rerolls VIP gets (Q9)
+  - crate odds
+- **Gadget key:** the mockups use G as a placeholder. It isn't decided.
+- **Opponent during the roll window:** the mockup shows only CHOOSING… or READY, and their roll stays hidden until round end. Should we show their reroll count?
+- **Draw versions:** a drawn round and the NO WINNER match end ([[Rounds]]) aren't mocked up yet.
+- **Not designed yet:**
+  - settings
+  - map vote
+  - pass
+  - offer pop-up
+  - ranks screen
+  - mobile touch controls (fire, jump, slide, sprint, knife)
+- **Game name and logo:** "DUEL//GAME" is a working title.
+- **Figma follow-ups once the call cap resets:**
+  - Check the 03 Kill Feed score-bar fix by eye.
+  - Check the stripes on the Design System cover, which may render at full opacity.
+
+## Related
+- [[UI-Breakdown]]: patterns across the references and what we take
+- [[Core]], [[Rounds]], [[Knife-Plan]], [[Decisions]]: the rules these screens show
+- [[Skin-Design-Guide]]: tiers and skin effects

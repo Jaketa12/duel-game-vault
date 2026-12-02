@@ -2,6 +2,33 @@
 
 Update at the end of every session. Newest entry on top.
 
+## 2026-12-01: UI design pass (Jaketa12, with Claude)
+- **Done** (vault only, no game code, no Roblox UI built):
+  - **References:** the 7 Murder Duels UI screenshots are sorted into `04-UI/References` with an MD- note each (screen, what's good, what we take). The Obsidian auto-backup already pushed these in commit 4f4bd92.
+  - **[[UI-Breakdown]]:** patterns, layouts, colours, fonts and animations across all 31 UI references (KT, RV, MD), and which fit the vision.
+  - **[[UI-Plan]]:** the Figma link, the design rules (colour jobs, fonts with Roblox enums, type scale, mobile scaling and safe box, 80 px touch targets, Figma → Roblox building blocks, motion table, HUD and shop rules) and the open questions.
+  - **Figma file "Duel Game UI":** https://www.figma.com/design/LinlKiHhXgxoOu8kkVhTNV
+    - **Design System page:** colour and spacing variables, text styles (Sarpanch + Titillium Web, both Roblox fonts), button and component sets, icons, spacing and motion boards.
+    - **Mockups page:** 8 screens at 1920 × 1080, each with notes and a hidden mobile safe box:
+      - main menu
+      - HUD
+      - kill feed
+      - round start
+      - round end
+      - match end
+      - loadout (roll window)
+      - shop
+- **Next:**
+  - Build these as ScreenGuis in `src/client/UI` once PR 1, PR 2 and friend/arms are merged; it restyles the placeholder round screens.
+  - Confirm the font weights in Studio.
+  - The designer picks the tier names and colours.
+- **Figma limits:**
+  - The Figma connector's Starter-plan tool-call cap was hit at the end of this session. Two checks are left until it resets, or can be done by hand:
+    - the 03 Kill Feed score-bar fix
+    - the cover board's stripes, which may render at full opacity
+  - The file is in Jaketa12's drafts. Share it with cafinnell from Figma.
+- **Note:** this file was renamed from `Handoff.md` by an Obsidian auto-backup (commit 7371900): its first heading got used as the name. CLAUDE.md still says `vault/Handoff.md`. Rename it back in Obsidian when convenient.
+
 ## 2026-12-01: 1v1 round system (cafinnell)
 - **Done** (branch `friend/rounds`, PR https://github.com/Jaketa12/duel-game/pull/2, commit 9de6a43). This is stacked on the movement PR: retarget it to `main` once PR 1 is merged. How it works, every value, and how to hook up the knife: [[Rounds]].
   - **Match:** two players are taken from the queue, intro, then rounds of respawn on the pads (frozen and shielded), 3-2-1 and a 2-minute fight. A time-out goes to more health, then more damage, else a draw. First to 5 wins. A leave is a forfeit, or a cancel if nothing was scored yet.
