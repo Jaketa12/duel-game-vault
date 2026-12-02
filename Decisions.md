@@ -4,14 +4,49 @@ Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 "(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation. "→ decided 2026-11-30 (skins clarification)" means the designer's 2026-11-30 clarification of what a skin is settled the item.
 
-## 2026-12-02 — Sniper plan: recommendations only, nothing decided
-- [[Sniper-Plan]] is a draft. Every pick in it marked **Recommended** waits for Jaketa12's OK, and each pick that changes play or touches approved code is one of its 31 open questions. Nothing from it is recorded here as decided.
-- The picks that would reverse something already written down:
+## 2026-12-02 — Sniper plan: questions 10 to 31 decided, 1 to 9 still open
+Jaketa12 asked Claude to decide [[Sniper-Plan]] questions 10 to 31 using the plan's recommendations. Each is decided as recommended; the plan has the reasons.
+- **Timing**
+  - Q10 Bolt: 1.25 s shot to shot. It keeps counting while the sniper is away, so a switch can't skip it.
+  - Q11 Scope-in: 0.3 s until fully scoped and accurate.
+  - Q12 Equip time: 0.75 s (the knife's is 0.4 s).
+  - Q13 Recoil: a 3° camera kick that recovers in 0.25 s, visual only; the aim stays on `getBaseCFrame()`. [[_Feel]] still has recoil open.
+- **Slots and buttons**
+  - Q14 Slot out on spawn: the first filled gun slot.
+  - Q15 Slot ids: `Gun1` is the primary and `Gun2` the secondary. The Loadout screen maps its `Primary` / `Secondary` to them.
+  - Q16 Controller gun slots: D-pad left for slot 1, D-pad right for slot 2. D-pad down stays free for the gadget slot.
+  - Q17 Reload: R on a keyboard, X on a controller.
+- **Movement while scoped**
+  - Q18 Moving or jumping doesn't lower scoped accuracy. An air spread is added only if play-tests show air snipes taking over.
+  - Q19 You can scope during a slide, and a slide already going keeps its speed.
+  - Q20 Scoping stops a sprint, caps walking at 12 and blocks a slide start; a vault or mantle unscopes you. This knowingly trades against [[_Feel]]'s "must handle well while sliding, sprinting and vaulting", only while scoped.
+- **Scope**
+  - Q21 One zoom level, about 4× (FOV 24). Revisit for bigger 4v4 and free-for-all maps.
+  - Q22 Hold to scope; a toggle in Settings later.
+  - Q23 Scoped mouse sensitivity is `tan(ZoomFov / 2) / tan(FOV / 2)` times PR #6's `AdsSensitivity`, and that setting's default changes from 0.8 to 1.0. The default changes in the sniper PR.
+- **Counterplay**
+  - Q24 Glint: yes, for viewers past 40 studs and within 20° of the shooter's flat facing, driven by the server's scope state.
+  - Q25 Everyone sees the tracer, for 0.15 s.
+  - Q26 The shot is heard across the map: a positional sound out to 1000 studs.
+  - Q27 Scoping in makes no sound for the opponent; the glint is the warning.
+  - Q28 Every other character's hitbox stops a shot, even one `canDamage` refuses. Teammates are decided when `canDamage` covers team modes.
+- **Hit model**
+  - Q29 Hitscan. Revisit with bigger 4v4 and free-for-all maps.
+  - Q30 No leg zone, no damage falloff, no wallbangs, and no near-miss allowance (the body is the tight `TorsoRadius` 1.0).
+- **Who builds what**
+  - Q31 cafinnell is asked to add the camera, movement and arms hooks (`setZoom`, `kick`, `setScoped`, `setHidden`, the rifle hold and five clips) before the sniper PR starts.
+- **Depends on questions 1 to 9:**
+  - Q14 assumes the sniper is a primary in slot 1 (Q1).
+  - Q10's and Q30's reasons assume two body hits kill (Q2's 80 damage).
+  - Q11's reasons assume every shot unscopes (Q3) and unscoped shots spread (Q4). Q24's anti-cheat reason assumes unscoped shots spread (Q4).
+  - Q17 and Q31's reload clip assume a reload exists (Q5).
+  - If those answers change, these get revisited.
+- **Still open:** questions 1 to 9, which need Jaketa12's answers before any code. Until then the plan's other **Recommended** picks tied to them stay pending. Four of them would reverse something already written down:
   - guns send a checked camera origin and shot time, not only a direction (the [[Rounds]] rule; Q7)
   - the knife's hitbox config, hit test and hit feedback become shared modules (Q9)
   - the scope overlay is an exception to [[UI-Plan]]'s clear-centre rule (Q8)
   - lag rewind is built with the sniper, not left for "Later" (Q6)
-- Written by: Claude while Jaketa12 was out (asked for decisions without waiting).
+- Decided by: Claude on Jaketa12's instruction (2026-12-02), using the plan's recommendations.
 
 ## 2026-12-02 — In-match HUD (`jake/match-hud`, https://github.com/Jaketa12/duel-game/pull/8)
 Built from the Figma frames "02 HUD", "03 Kill Feed" and "P2 Phone — HUD (touch)", with fake data only. Code: `src/client/UI/Screens/MatchHud.luau` (draws) and `src/client/UI/MatchHud.client.luau` (shows and hides it, Studio demo).
@@ -29,8 +64,8 @@ Built from the Figma frames "02 HUD", "03 Kill Feed" and "P2 Phone — HUD (touc
 - **Narrow screens:** the Figma frames are 1920 (desktop) and 1560 (phone) design px wide.
   - On a 16:10 or 4:3 monitor your HP moves left until it's 16 px clear of the hotbar.
   - On a phone narrower than 1560 (a 16:9 phone, an iPad) the score bar would reach into Roblox's 300 × 96 buttons. So the score bar and win rule move below the buttons, and HP and the feed go under the win rule.
-- **The desktop kill feed sits under the win rule (y 200), not at Figma 03's y 64.** Figma 03 drew it next to the narrower 2v2 bar. Next to the 1v1 bar there are only about 396 px free at 1920 wide, and a row with two long names runs over the enemy's plate.
-- **Red HP at 30 or less, not Figma's "under 30".** Knife body hits do 35 ([[Knife-Plan]]), so a living fighter is at 100, 65 or 30, and "under 30" would never show while you're alive. 30 is one hit from death.
+- **The desktop kill feed sits under the win rule (y 200), not at Figma 03's y 64.** Figma 03 drew it next to the narrower 2v2 bar. Next to the 1v1 bar there are only about 396 px free at 1920 wide, and a row with two long names runs over the enemy's plate. → approved 2026-12-02 by Jaketa12
+- **Red HP at 30 or less, not Figma's "under 30".** Knife body hits do 35 ([[Knife-Plan]]), so a living fighter is at 100, 65 or 30, and "under 30" would never show while you're alive. 30 is one hit from death. → approved 2026-12-02 by Jaketa12
 - **Hit marker:** a 96 px box with four 6 × 34 bars 28 px out, rotated 45°. Hit is white, Kill and HeadshotKill are `Danger` red. Hit and Kill draw at 75 % size, HeadshotKill at full size. Each pops from 125 % and fades out (Quad In, 0.35 s).
 - **Colours follow the viewer, not the slot:** you are always `TeamBlue` and the enemy always `TeamRed`. The timer turns `Warn` at 0:10 and `Danger` at 0:05.
 - **Reduced motion** is read each time something animates, so turning it on mid-session counts.
@@ -39,7 +74,7 @@ Built from the Figma frames "02 HUD", "03 Kill Feed" and "P2 Phone — HUD (touc
 - **Left out:** the ping/fps readout and pause button from P2, the touch buttons (they belong to movement and weapons), the mouse icon, and any real kill event (none exists yet).
 - **Only half the score animation is built:** the new number drops in, but the old one swaps out at once instead of dropping out.
 - **Not checked:** reduced motion, and a real phone or emulator. The phone layouts were checked in sap-test by forcing touch mode in a test copy and narrowing the canvas.
-- Decided by: Claude while Jaketa12 was out (asked for decisions without waiting); needs Jaketa12's OK.
+- Decided by: Claude while Jaketa12 was out (asked for decisions without waiting). Jaketa12 approved red HP at 30 and the kill feed position on 2026-12-02; the rest still needs Jaketa12's OK.
 
 ## 2026-12-02 — Round rules: answers to the PR #2 questions
 Answers to cafinnell's [[Rounds]] → Needs a decision list (https://github.com/Jaketa12/duel-game/pull/2#issuecomment-7346252202):

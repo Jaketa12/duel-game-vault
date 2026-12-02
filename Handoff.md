@@ -2,6 +2,21 @@
 
 Update at the end of every session. Newest entry on top.
 
+## 2026-12-02 (later): HUD approvals, sniper decisions (Jaketa12, with Claude)
+- **HUD (PR 8):** Jaketa12 approved red HP at 30 and the kill feed under the win rule ([[Decisions]] "In-match HUD").
+  - **Match length:** Jaketa12's message left "[first to 5 / first to 3, pick one]" unpicked. First to 5 stays (the 2026-11-30 decision, and what PR 8 shows) until Jaketa12 picks.
+- **Sniper:** questions 10 to 31 decided as recommended, on Jaketa12's instruction ([[Decisions]] "Sniper plan: questions 10 to 31 decided"; [[Sniper-Plan]] marks them Decided). Questions 1 to 9 still need Jaketa12. In plain English:
+  1. Should the sniper be one of the main guns at launch, in gun slot 1? Recommend: yes.
+  2. How much damage should a body shot do? Recommend: 80, so one body shot never kills but two do (or one plus a knife hit). Also confirm everyone has 100 health.
+  3. Should every shot kick you out of the scope? Recommend: yes; keep holding right-click and it scopes back in when the bolt finishes.
+  4. Should shots be inaccurate when you're not fully scoped in? Recommend: yes, up to 4° off at random, picked by the server; fully scoped shots go exactly where you aim.
+  5. How should ammo work? Recommend: 5 shots per magazine, unlimited spare ammo, a 2.5 s reload that starts by itself when empty (switching cancels it), and a full magazine every spawn and every free-for-all roll.
+  6. Should the server make up for lag when it checks a hit? Recommend: yes, by up to 0.3 s, built with the sniper; without it a moving head is almost impossible to hit at range.
+  7. Should guns tell the server where you fired from and when, not just which way you aimed? Recommend: yes, and the server checks both; the knife still sends only a direction.
+  8. Can the scope cover the middle of the screen, when the HUD rule says to keep the centre clear? Recommend: yes, as a scope-only exception; HP, timer, score, kill feed and hit marker stay visible.
+  9. Is it OK to change the approved knife code so the knife and sniper share hit code? Recommend: yes: shared hitbox sizes, hit test and hit effects; the knife plays the same, and if it ever needs lag rewind it uses the sniper's.
+- A check of these records against the plan found 11 slips, all fixed. The two worth knowing: the Q23 settings change goes in the sniper PR, and Q11 and Q24 also depend on Q3 and Q4.
+
 ## 2026-12-02: in-match HUD and the sniper plan (Jaketa12, with Claude, while Jaketa12 was out)
 - **In-match HUD: https://github.com/Jaketa12/duel-game/pull/8** (`jake/match-hud`, from main after PR 1 and PR 7 merged).
   - What's in it: the score bar (both players' HP, score, round, timer), the "FIRST TO 5" rule, your HP with a damage ghost, the kill feed, the hotbar (guns 1–2, knife on Q), and the crosshair dot and hit marker. It follows the Figma 02 HUD, 03 Kill Feed and P2 Phone frames.

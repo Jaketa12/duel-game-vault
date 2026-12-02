@@ -1,8 +1,8 @@
 # Sniper plan
 
-**Status:** draft by Claude on 2026-12-02, not approved. No code. Building starts only after the knife PR (the loadout layer, the `Weapon` remote and the hit test), PR #2 (rounds), PR #3 (arms), PR #6 (menus: settings and `MenuOpen`) and `jake/match-hud` (https://github.com/Jaketa12/duel-game/pull/8: crosshair, hotbar and hit marker) are all merged into `main`. Task: [[Tasks]] → Sniper plan (@Jaketa12, Claude). The build gets its own task, Sniper (@Jaketa12, `jake/sniper`), added when building starts. Pattern: [[Knife-Plan]].
+**Status:** draft by Claude on 2026-12-02. Questions 10 to 31 were decided on 2026-12-02 as recommended; questions 1 to 9 are still open. No code. Building starts only after the knife PR (the loadout layer, the `Weapon` remote and the hit test), PR #2 (rounds), PR #3 (arms), PR #6 (menus: settings and `MenuOpen`) and `jake/match-hud` (https://github.com/Jaketa12/duel-game/pull/8: crosshair, hotbar and hit marker) are all merged into `main`. Task: [[Tasks]] → Sniper plan (@Jaketa12, Claude). The build gets its own task, Sniper (@Jaketa12, `jake/sniper`), added when building starts. Pattern: [[Knife-Plan]].
 
-**Marks:** **Decided** means it's recorded in [[Decisions]] or [[Core]]. **Recommended** means Claude's pick, pending Jaketa12's OK. Every pick that changes how the sniper plays, or touches approved code, is also listed under "Open questions"; config starting values are tuned in the play-test instead. **Qn** is open question n below; **Core Qn** is one of [[Core]]'s. **reading:** means a reading to confirm. Numbers from other games are from memory, not checked against patch notes. Line numbers and names from other branches are from the heads on 2026-12-02 (`friend/rounds` c78b994, `friend/arms` 3ad9a74, `jake/menus` 289aa36) and will move.
+**Marks:** **Decided** means it's recorded in [[Decisions]] or [[Core]]. **Recommended** means Claude's pick, pending Jaketa12's OK. A Recommended pick tied to Q10 to Q31 is now Decided ([[Decisions]] 2026-12-02 "Sniper plan: questions 10 to 31 decided"); one tied to Q1 to Q9 is still pending. Every pick that changes how the sniper plays, or touches approved code, is also listed under "Open questions" (Q1 to Q9) or "Decided questions" (Q10 to Q31); config starting values are tuned in the play-test instead. **Qn** is question n below; **Core Qn** is one of [[Core]]'s. **reading:** means a reading to confirm. Numbers from other games are from memory, not checked against patch notes. Line numbers and names from other branches are from the heads on 2026-12-02 (`friend/rounds` c78b994, `friend/arms` 3ad9a74, `jake/menus` 289aa36) and will move.
 
 The sniper is a scoped, bolt-action, hitscan gun. Recommended: a primary, in gun slot 1 (Q1; no weapon list exists yet; the only trace is the skin guide's "Meridian Tube" concept, tagged "weapon list pending"). Its job is long sightlines: the zoom makes a small head hittable far away. It isn't the only one-shot weapon, because every weapon kills with one headshot (Decided).
 
@@ -16,7 +16,7 @@ What keeps it fair:
 ## Before any code (after the merges)
 1. Run `git pull` in `vault/` and re-read Handoff, Tasks and Decisions. Pull `main` and cut `jake/sniper` from it. Add and claim "Sniper" in Tasks.md → Doing (@Jaketa12, branch `jake/sniper`).
 2. Read the merged knife code. Every name here that comes from [[Knife-Plan]] (`Loadout.isOut`, `Loadout.setGun`, `KnifeService`, `LoadoutController`, the `Weapon` remote, the hit test) may have changed.
-3. Get answers to open questions 1 to 9 at least. Record them in [[Decisions]].
+3. Get answers to open questions 1 to 9 (10 to 31 are decided). Record them in [[Decisions]].
 4. Ask cafinnell for the hooks below: `CameraController.setZoom` and `CameraController.kick`, `MovementController.setScoped`, and `Viewmodel.setHidden` plus the rifle hold and clips. They're his files. If he'd rather add them himself, wait for that.
 5. Check whether Roblox's Server Authority mode (an early-access beta in 2025) is out and offers hit rewind. If it does, read it before building "Lag rewind". reading: it may still be in beta; nothing here depends on it.
 
@@ -274,7 +274,7 @@ The scoped mouse scale isn't a key: it's worked out from `ZoomFov` and the curre
   - CharacterPoser (rifle hold layer)
   - the match HUD (crosshair hides on `Scoped`; slot 1 ammo from `Gun1Ammo`)
   - Theme (`WeaponSniper`, scope overlay image), `Weapon.Kind` and the Loadout screen's `WEAPON_SIZE`
-  - PR #6's SettingsStore (`AdsSensitivity` default 0.8 → 1.0, if Q23 is yes)
+  - PR #6's SettingsStore (`AdsSensitivity` default 0.8 → 1.0, Q23)
   - Main.server (+1 line)
 - Every new Luau file starts with `--!strict`.
 
@@ -347,42 +347,45 @@ The scoped mouse scale isn't a key: it's worked out from `ZoomFov` and the curre
 8. **Can the scope overlay break the "clear centre" HUD rule?** Recommended: yes, a written exception in UI-Plan for the scope only, because a scope that doesn't fill the view isn't a scope. The HP bar, timer, score, kill feed and hit marker stay visible.
 9. **What changes in the knife?** The knife plan says guns plug in with nothing else changing. Recommended: the five changes under "Changes to the knife" (shared hitbox config; shared `HitTest` and `HitFeedback`; Fire's one-table `arg`; a scope-only rate cap; no rewind for the knife yet), because two weapons then read one hitbox and one hit test, while the approved contract and equip cap stay as they are. The knife still gets rewind only after a two-device test shows misses, but through the sniper's rewind (`positionAt`) instead of the knife plan's `samplesOf` window.
 
+## Decided questions (10 to 31)
+Decided on 2026-12-02 as recommended, by Claude on Jaketa12's instruction ([[Decisions]]). They keep their numbers, so the Qn marks above still point here.
+
 ### Timing
-10. **Bolt?** Recommended: 1.25 s shot to shot, still counting while the sniper is away, because it's a scout pace that keeps a two-body-hit kill (1.25 s) close to the knife's three hits (1.0 s), and a switch can't skip it.
-11. **Scope-in time?** Recommended: 0.3 s, because it sits in the 0.2 to 0.4 s range of competitive shooters, makes a quickscope a skill, and with the bolt gives the target a 1.55 s window.
-12. **Equip time?** Recommended: 0.75 s (the knife's is 0.4 s), because a long gun should come out slower than the knife, so pulling it for a close-range shot costs a moment.
-13. **Recoil?** Recommended: a 3° camera kick that recovers in 0.25 s, visual only (the aim stays on `getBaseCFrame()`), because it sells the shot without moving the next one, and the bolt already sets the pace. [[_Feel]] still has recoil open.
+10. **Bolt?** Decided: 1.25 s shot to shot, still counting while the sniper is away, because it's a scout pace that keeps a two-body-hit kill (1.25 s) close to the knife's three hits (1.0 s), and a switch can't skip it.
+11. **Scope-in time?** Decided: 0.3 s, because it sits in the 0.2 to 0.4 s range of competitive shooters, makes a quickscope a skill, and with the bolt gives the target a 1.55 s window.
+12. **Equip time?** Decided: 0.75 s (the knife's is 0.4 s), because a long gun should come out slower than the knife, so pulling it for a close-range shot costs a moment.
+13. **Recoil?** Decided: a 3° camera kick that recovers in 0.25 s, visual only (the aim stays on `getBaseCFrame()`), because it sells the shot without moving the next one, and the bolt already sets the pace. [[_Feel]] still has recoil open.
 
 ### Slots and buttons
-14. **Which slot is out on spawn?** The knife plan left this for when slots can be filled. Recommended: the first filled gun slot, so the sniper when it's rolled, because the roll is what the spawn should show, and [[_Feel]] says "a weapon swap has to read instantly".
-15. **Slot ids?** Recommended: `Gun1` is the primary and `Gun2` the secondary, and the Loadout screen maps its `Primary` / `Secondary`, because the knife plan's names come first and only one screen needs the map.
-16. **Controller buttons for gun slots?** Recommended: D-pad left for slot 1 and D-pad right for slot 2, because the knife is on D-pad up and D-pad down stays free for the gadget slot. A, B and L3 are movement ([[Movement]]); X is this plan's reload pick (Q17), so the two stand or fall together.
-17. **Reload key?** Recommended: R on a keyboard and X on a controller, because both are the usual defaults and neither is taken: movement has A, B and L3, and Y queues in the lobby (Decisions 2026-12-02).
+14. **Which slot is out on spawn?** The knife plan left this for when slots can be filled. Decided: the first filled gun slot, so the sniper when it's rolled, because the roll is what the spawn should show, and [[_Feel]] says "a weapon swap has to read instantly".
+15. **Slot ids?** Decided: `Gun1` is the primary and `Gun2` the secondary, and the Loadout screen maps its `Primary` / `Secondary`, because the knife plan's names come first and only one screen needs the map.
+16. **Controller buttons for gun slots?** Decided: D-pad left for slot 1 and D-pad right for slot 2, because the knife is on D-pad up and D-pad down stays free for the gadget slot. A, B and L3 are movement ([[Movement]]); X is this plan's reload pick (Q17), so the two stand or fall together.
+17. **Reload key?** Decided: R on a keyboard and X on a controller, because both are the usual defaults and neither is taken: movement has A, B and L3, and Y queues in the lobby (Decisions 2026-12-02).
 
 ### Movement while scoped
-18. **Does moving or jumping make scoped shots less accurate?** Recommended: no, because guns "must handle well while sliding, sprinting and vaulting" ([[_Feel]]). Add an air spread only if play-tests show air snipes taking over.
-19. **Can you scope during a slide?** Recommended: yes, a slide already going keeps its speed, because slide-scoping is the flashy, techie play the vision asks for.
-20. **Does scoping stop sprint, cap walking at 12 and block a slide start, and does a vault unscope?** This works against [[_Feel]]'s "must handle well while sliding, sprinting and vaulting", and the knife never slows you. Recommended: yes to all four, because a scoped one-shot head at full speed would out-peek every other weapon. The sniper pays with movement only while scoped, and is free the moment you unscope.
+18. **Does moving or jumping make scoped shots less accurate?** Decided: no, because guns "must handle well while sliding, sprinting and vaulting" ([[_Feel]]). Add an air spread only if play-tests show air snipes taking over.
+19. **Can you scope during a slide?** Decided: yes, a slide already going keeps its speed, because slide-scoping is the flashy, techie play the vision asks for.
+20. **Does scoping stop sprint, cap walking at 12 and block a slide start, and does a vault unscope?** This works against [[_Feel]]'s "must handle well while sliding, sprinting and vaulting", and the knife never slows you. Decided: yes to all four, because a scoped one-shot head at full speed would out-peek every other weapon. The sniper pays with movement only while scoped, and is free the moment you unscope.
 
 ### Scope
-21. **How many zoom levels?** Recommended: one, about 4× (FOV 24), because Arena1v1, the only arena so far, is about 117 studs at most, and one level is less to learn and tune. Revisit the zoom for bigger 4v4 and free-for-all maps.
-22. **Hold or toggle scope?** Recommended: hold by default, a toggle in Settings later, because hold is the common default and needs no extra state.
-23. **Scoped sensitivity?** Recommended: the zoom ratio `tan(ZoomFov / 2) / tan(FOV / 2)` (0.25 at FOV 80, about 0.21 at PR #6's default 90) times PR #6's `AdsSensitivity`, and change that setting's default from 0.8 to 1.0, because the ratio matches the view at any FOV setting, and at 0.8 the default scoped turn would feel slower than the unscoped one.
+21. **How many zoom levels?** Decided: one, about 4× (FOV 24), because Arena1v1, the only arena so far, is about 117 studs at most, and one level is less to learn and tune. Revisit the zoom for bigger 4v4 and free-for-all maps.
+22. **Hold or toggle scope?** Decided: hold by default, a toggle in Settings later, because hold is the common default and needs no extra state.
+23. **Scoped sensitivity?** Decided: the zoom ratio `tan(ZoomFov / 2) / tan(FOV / 2)` (0.25 at FOV 80, about 0.21 at PR #6's default 90) times PR #6's `AdsSensitivity`, and change that setting's default from 0.8 to 1.0, because the ratio matches the view at any FOV setting, and at 0.8 the default scoped turn would feel slower than the unscoped one.
 
 ### Counterplay
-24. **Glint?** Recommended: yes, past 40 studs and within 20° of the shooter's flat facing, from the server's scope state, because it warns the target and a cheat can't hide it without losing accuracy. It's yaw only, since other clients don't get the shooter's pitch.
-25. **Should everyone see the tracer?** Recommended: yes, for 0.15 s, because it shows where the shot came from, which is the counter to a hidden sniper.
-26. **Is the shot heard across the map?** Recommended: yes, a positional sound out to 1000 studs, because hearing where a sniper is lets the target take cover or flank, which a one-shot-head weapon needs.
-27. **Can the opponent hear you scope in?** Recommended: no, because the glint is already the warning.
-28. **Does a character `canDamage` refuses still block the shot?** Recommended: yes, every other character's hitbox stops the shot like a wall, because a sniper shouldn't shoot through a body. In 1v1 it rarely matters (bystanders are sent to the lobby); in the lobby another player in front of the target dummy blocks it. Teammates are decided when `canDamage` covers team modes.
+24. **Glint?** Decided: yes, past 40 studs and within 20° of the shooter's flat facing, from the server's scope state, because it warns the target and a cheat can't hide it without losing accuracy. It's yaw only, since other clients don't get the shooter's pitch.
+25. **Should everyone see the tracer?** Decided: yes, for 0.15 s, because it shows where the shot came from, which is the counter to a hidden sniper.
+26. **Is the shot heard across the map?** Decided: yes, a positional sound out to 1000 studs, because hearing where a sniper is lets the target take cover or flank, which a one-shot-head weapon needs.
+27. **Can the opponent hear you scope in?** Decided: no, because the glint is already the warning.
+28. **Does a character `canDamage` refuses still block the shot?** Decided: yes, every other character's hitbox stops the shot like a wall, because a sniper shouldn't shoot through a body. In 1v1 it rarely matters (bystanders are sent to the lobby); in the lobby another player in front of the target dummy blocks it. Teammates are decided when `canDamage` covers team modes.
 
 ### Hit model
-29. **Hitscan or a travelling bullet?** Recommended: hitscan, because Arena1v1, the only arena so far, is about 117 studs, there's no bullet drop to learn, and a travelling bullet would need its own lag handling. Revisit with bigger 4v4 and free-for-all maps.
-30. **A leg zone with less damage, damage falloff, wallbangs, or the knife's near-miss allowance?** Recommended: none of them.
+29. **Hitscan or a travelling bullet?** Decided: hitscan, because Arena1v1, the only arena so far, is about 117 studs, there's no bullet drop to learn, and a travelling bullet would need its own lag handling. Revisit with bigger 4v4 and free-for-all maps.
+30. **A leg zone with less damage, damage falloff, wallbangs, or the knife's near-miss allowance?** Decided: none of them.
     - No leg zone: the body is one capsule from `root − BodyDown` to the neck, a leg zone adds a third damage number per weapon, and leg damage under 50 would push the kill past two body hits.
     - No falloff: the sniper exists for long sightlines, and falloff would make a long body hit too weak to set up a kill.
     - No wallbangs: every CanCollide part stops a shot, so cover means cover and there's no material table to tune.
     - No near-miss allowance (the tight `TorsoRadius` 1.0, not `BodyRadius` 1.5): at range it acts like aim assist.
 
 ### Who builds what
-31. **Who makes the camera, movement and arms hooks?** They're cafinnell's files (`setZoom`, `kick`, `setScoped`, `setHidden`, the rifle hold and five clips in `build_arms.py`). Recommended: ask him to add them before the sniper PR starts, because they touch code he owns and reviews.
+31. **Who makes the camera, movement and arms hooks?** They're cafinnell's files (`setZoom`, `kick`, `setScoped`, `setHidden`, the rifle hold and five clips in `build_arms.py`). Decided: ask him to add them before the sniper PR starts, because they touch code he owns and reviews.
