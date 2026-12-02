@@ -29,12 +29,12 @@ Mobile has no controls yet. The game switches off Roblox's default controls and 
 **Studio play-tests:** don't hold Left Ctrl through a slide. Ctrl+D is Studio's Duplicate shortcut, and Studio keeps keys bound to its shortcuts for itself during a play-test, so D never reaches the game and you can't steer right. Tap Ctrl, or use C. This doesn't happen in the Roblox Player.
 
 ## Character body
-Everyone spawns as R15 with Roblox's built-in blocky torso, arms and legs and classic proportions, so body hitboxes match: about 5.2 studs tall, HipHeight 2. Players keep their own head, face, skin colour, clothes and accessories. Because heads stay the player's own, head size can differ between players. Collision uses the inner box (the avatar rules' `CollisionMode = Legacy` is the inner-box setting; there's no separate inner-box option to set), and everyone gets Roblox's standard R15 animations (no animation packs). This is what RIVALS does.
+Everyone spawns as R15 with Roblox's built-in blocky torso, arms and legs and classic proportions, so body hitboxes match: about 5.2 studs tall, HipHeight 2. Players keep their own head, face, skin colour, clothes and accessories (except on the default body, step 3). Because heads stay the player's own, head size can differ between players. Collision uses the inner box (the avatar rules' `CollisionMode = Legacy` is the inner-box setting; there's no separate inner-box option to set), and everyone gets Roblox's standard R15 animations (no animation packs). This is what RIVALS does.
 
 How it works (`src/server/Characters/CharacterSpawner.luau`):
 1. `Player:LoadCharacterWithAvatarRulesAsync` spawns the player's own avatar as R15 with the scales fixed, the inner-box collision and the standard animations. It gives R15 even though the place's Avatar Settings say R6.
 2. `Humanoid:ApplyDescriptionResetAsync` then swaps the torso, arms and legs for the parts in `Config/Avatar.luau`. Avatar rules can't do this step: a body-part override of 0 means "no override", not "the built-in part".
-3. If the load fails, the rig isn't R15, or the swap fails, the character is removed and the spawner tries again: 4 tries, waiting 0.5 s and doubling up to 2 s between them. Nobody ever plays with the wrong body or an R6 rig. If every try fails, the player gets a `SpawnFailed` attribute, and a lobby spawn starts over 10 s later.
+3. If the load fails, the rig isn't R15, or the swap fails, the character is removed and the spawner tries again: 4 tries, waiting 0.5 s and doubling up to 2 s between them. Nobody ever plays with the wrong body or an R6 rig. If all 4 tries fail (almost always Roblox's avatar service being down), the spawner makes one more try with the **default body** (PR #9): it loads with `CanLoadCharacterAppearance` off, so the avatar service isn't needed, then gets the same parts, scales and avatar rules as everyone (same hitbox), Roblox's classic colours and the built-in smile face (`DefaultBody`), and no clothes or accessories. Nothing shows on the HUD and the round queue doesn't skip them; the next spawn tries their own avatar again. Only if the default body fails too does the player get a `SpawnFailed` attribute, and a lobby spawn starts over 10 s later.
 
 Roblox's automatic spawning is off. The spawner spawns players when they join and 3 s (`Players.RespawnTime`) after they die. **Anything that respawns a player later (the round system) must call `CharacterSpawner.spawn(player)`, not `player:LoadCharacter()`,** or the player comes back with their own avatar's body. `CharacterSpawner.spawn(player, at)` spawns them straight onto a CFrame, and `setRespawnFilter` lets the round system stop the automatic respawn for fighters (see [[Rounds]]). While the server sets a character's `Frozen` attribute (the round countdown), its client ignores movement input.
 
@@ -43,9 +43,10 @@ Roblox's automatic spawning is off. The spawner spawns players when they join an
 | BodyParts.Torso / LeftArm / RightArm / LeftLeg / RightLeg | 0 | body part ids everyone gets; 0 is Roblox's built-in blocky part. Add `Head = 0` to give everyone the same blocky head too (players then lose their own head) |
 | Scales.Height / Width / Depth / Head | 1 | body scales, the same for everyone |
 | Scales.BodyType / Proportion | 0 | 0 is the classic blocky shape |
-| Spawn.Attempts | 4 | tries (load plus body swap) before giving up for now |
+| DefaultBody | Bright yellow head and arms, Bright blue torso, Br. yellowish green legs, `rbxasset://textures/face.png` | the default body's look (PR #9). A body loaded with no appearance would otherwise be all black with no face |
+| Spawn.Attempts | 4 | tries (load plus body swap) with the player's own avatar before one try with the default body |
 | Spawn.RetryDelay / MaxRetryDelay | 0.5 / 2 | seconds before the second try, doubling after each failed try, up to this |
-| Spawn.RetryInterval | 10 | after every try failed, seconds before a lobby spawn starts over |
+| Spawn.RetryInterval | 10 | after the default body failed too, seconds before a lobby spawn starts over |
 
 Good to know:
 - **Avatar Settings** (File → Avatar Settings) are stored per game, not in git, and can't be changed by scripts. Ours still say R6 with outer-box collision. That doesn't matter, because the spawner overrides them. Setting them to R15 Only would only make Studio's previews match.
@@ -145,7 +146,7 @@ Light. In the air you can steer your momentum, but slowly. Holding against it br
 | Air.FreeTurnBelow | 2 | slower than this, your air direction follows the keys at once (standing jumps) |
 
 ### Slide
-Press C while sprinting (you must be going at least 21). You burst to 38, then slow down on flat ground: a flat slide lasts about 1 s and covers about 27 studs. Going downhill speeds you up, to a cap of 50. Going uphill slows you faster. Steer by looking while you hold W, or with the keys you hold (W+D bends the slide 45° right, D alone 90°). The slide turns towards where you steer at up to 100° a second, the same both ways, and the view and arms lean into the turn. Let go of the keys to slide straight while you look around. The slide ends when you drop below 14, or when you press C again. Your body (hitbox and camera) drops by 1.4 studs, so you can slide under low gaps. A bigger drop would sink the slide pose's legs into the floor. If something is above you when the slide ends, you keep crawling until there is room to stand; C pressed while crawling ends the slide as soon as there's room, and you can't jump out of a crawl. Other players never count as something above you. A slide that a wall or a player stops (slower than 14 for 0.15 s) ends, or turns into a crawl if there's no room. A slide keeps going for 0.2 s off the ground (a ramp crest or a step down), then turns into a fall that keeps its speed. Pressing C up to 0.2 s before you land starts a slide on landing; if the cooldown is still running, the press waits up to 0.2 s more.
+Press C while sprinting (you must be going at least 21). You burst to 38, then slow down on flat ground: a flat slide lasts about 1 s and covers about 27 studs. Going downhill speeds you up, to a cap of 50. Going uphill slows you faster. Steer by looking while you hold W, or with the keys you hold (W+D bends the slide 45° right, D alone 90°). The slide turns towards where you steer at up to 100° a second, the same both ways, and the view and arms lean into the turn. Let go of the keys to slide straight while you look around. The slide ends when you drop below 14, or when you press C again. Your body (hitbox and camera) drops by 1.4 studs, so you can slide under low gaps. A bigger drop would sink the slide pose's legs into the floor. If something is above you when the slide ends, you keep crawling until there is room to stand; C pressed while crawling ends the slide as soon as there's room, and you can't jump out of a crawl. Other players never count as something above you. A slide that a wall or a player stops (slower than 14 for 0.15 s) ends, or turns into a crawl if there's no room. A crawl that a wall or a player stops (moving slower than 5 for 0.15 s) stands still instead of creeping along the wall or slowly turning (PR #9). It sets off straight where you steer once the way is clear (a player moved on), once you steer more than 40° off the wall (then it slides along it), or when you let go of the keys and press again. If it can't see what stopped it, steer 60° from where it stopped. A slide keeps going for 0.2 s off the ground (a ramp crest or a step down), then turns into a fall that keeps its speed. Pressing C up to 0.2 s before you land starts a slide on landing; if the cooldown is still running, the press waits up to 0.2 s more.
 
 | Value | Default | What it does |
 |---|---|---|
@@ -156,9 +157,12 @@ Press C while sprinting (you must be going at least 21). You burst to 38, then s
 | Slide.SlopeAcceleration | 70 | speed gained per second straight down a slope, times sin(slope angle) |
 | Slide.ExitSpeed | 14 | the slide ends below this |
 | Slide.CrawlSpeed | 10 | speed while stuck low under something |
+| Slide.CrawlStopSpeed | 5 | a crawl moving slower than this for BlockedEndTime is pinned and stops. It goes by the root's real movement, not its velocity (the push into a wall shows in the velocity) |
+| Slide.CrawlAlongMargin | 10 | degrees past asin(CrawlStopSpeed / CrawlSpeed) = 30° you steer off a wall before a stopped crawl slides along it (40° in all) |
+| Slide.CrawlProbeDistance | 0.5 | how far in front of a stopped crawl it casts for the wall or player that stopped it |
 | Slide.SteerRate | 100 | degrees per second the slide turns towards where you steer (was 70; raised so the shorter slide can still turn about as far, ~105°) |
 | Slide.SteerFullAt | 30 | steering this many degrees away from the slide counts as full steering, for the camera and arm lean |
-| Slide.Cooldown | 0.6 | seconds before the next slide |
+| Slide.Cooldown | 2.1 | seconds before the next slide (was 0.6). Caps a slide-jump chain on flat ground at about 28.6, sprint + 10%: the chain averages 26 + 5.66 / (Cooldown + 0.1) (PR #9) |
 | Slide.InputBuffer | 0.2 | a slide pressed this long before landing starts on landing; during the cooldown it waits this long more |
 | Slide.AirGrace | 0.2 | seconds a slide keeps going off the ground before it becomes a fall |
 | Slide.BlockedEndTime | 0.15 | seconds a slide may move slower than ExitSpeed (blocked) before it ends |
@@ -169,7 +173,7 @@ Press C while sprinting (you must be going at least 21). You burst to 38, then s
 | Body.GroundProbeDepth | 1.5 | how far below the feet the ground (and its slope) is looked for |
 
 ### Slide-jump
-Jump during a slide and you keep the slide's speed (up to 42) in the air, and go higher than a normal jump: the top of a slide-jump is 18% above a normal jump's. Every jump also makes up the height your body is still lowered by: the 1.4 studs in a slide, and whatever is left while you rise back after one. Before this, a slide-jump peaked lower than a normal jump. Light air control and drag then slowly bring you back to run speed. Landing slows you down smoothly. Slide → jump → land → slide again is the fastest way to move (about 34 studs/s on flat ground), and the 0.6 s slide cooldown keeps it in check. A jump in the first 0.1 s of a slide waits until the slide has lasted 0.1 s, so pressing C and Space together can't give a slide-jump without a slide.
+Jump during a slide and you keep the slide's speed (up to 42) in the air, and go higher than a normal jump: the top of a slide-jump is 18% above a normal jump's. Every jump also makes up the height your body is still lowered by: the 1.4 studs in a slide, and whatever is left while you rise back after one. Before this, a slide-jump peaked lower than a normal jump. Light air control and drag then slowly bring you back to run speed. Landing slows you down smoothly. Slide → jump → land → slide again is the fastest way to move, and the 2.1 s slide cooldown caps it at about 28.6 studs/s on flat ground, 10% over sprinting (it was 0.6 s and about 34 before PR #9; measured 28.1 in CAF-TEST at 15 FPS). A jump in the first 0.1 s of a slide waits until the slide has lasted 0.1 s, so pressing C and Space together can't give a slide-jump without a slide.
 
 | Value | Default | What it does |
 |---|---|---|
@@ -273,7 +277,7 @@ Three strikes within 4 s puts you back where you last were fine, and your F3 HUD
 | Guard.CheckInterval | 0.25 | seconds between strike checks |
 | Guard.Leeway | 1.15 | multiplier on every speed limit, for lag |
 | Guard.ExcessDistance | 12 | studs of movement beyond the top speed before an instant put-back |
-| Guard.SustainedWindow / SustainedMaxSpeed | 3 / 34 | seconds and average speed for the sustained check |
+| Guard.SustainedWindow / SustainedMaxSpeed | 3 / 34 | seconds and average speed for the sustained check. 34 was the chain's best at the old 0.6 cooldown; with 2.1 the best 3 s window is about 29.8, so it could drop to about 28.6 (open question for Jaketa12) |
 | Guard.DescentAllowance / MaxDescentBonus | 1.5 / 16 | extra sustained speed per stud/s of descent, and its cap |
 | Guard.SampleInterval / MinWindowCoverage | 0.1 / 0.5 | position samples while standing still; the sustained check waits for this share of its window |
 | Guard.GroundCheckDistance | 4 | ground this close below the feet counts as standing |
