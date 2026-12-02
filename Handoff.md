@@ -2,6 +2,25 @@
 
 Update at the end of every session. Newest entry on top.
 
+## 2026-12-02: PR 1 and PR 2 review fixes (cafinnell)
+- **PR 1 (movement): done and pushed** (`friend/movement`, 50e1651 and 55f610b). Replies to the points not taken as written: https://github.com/Jaketa12/duel-game/pull/1#issuecomment-7335102866. What changed and how it was tested: https://github.com/Jaketa12/duel-game/pull/1#issuecomment-7335103309.
+  - Every review item, in Jaketa12's order: the face-first crawl, the C+Space hop, slide-jump climbing, the death camera, the exploit holes (teleports, speed, rise after a grace, sunk hitbox, walls, head and limbs), the movement bugs, the spawner (no R6 or own-avatar fallback; retries), and the messy code (config, `MovementInput.luau`, `Room.luau`, no `:: any`).
+  - Found in play-tests and fixed: a jump pressed against a wall launched hard enough to land on the 9-stud ledge (now capped, `Jump.RiseSlack`); a jump dropped on the Landed frame at low fps; standing on a ledge edge read as flying; put-backs banking a speed hacker's distance; graces hiding a speed hack; the spawn grace anchored after the body swap.
+  - **New for anyone moving a character on the server:** `MovementGuard.exempt(player, seconds, at)` right after moving it. A launch also passes `true` as the 4th argument, or its flight counts towards the 3 s average. See [[Movement]] → Server checks.
+- **PR 2 (rounds): fixes committed, not pushed yet** (`friend/rounds`, 0e5f88e, 9f92c7e, c78b994, with PR 1 merged in). All of the review and Jaketa12's six decisions: the end-screen gamepad bug, the full placeholder delete list, fighters kept in the arena (`EntranceBarrier` part), `canDamage` as the one damage gate, leaves always forfeit, time-out draws only, whole-HP time-outs. [[Rounds]] is rewritten to match.
+  - Merging PR 1 dropped rounds' `GuiService.SelectedObject` check from `MovementInput.blocked()` (A on Play again also jumped). Restored in 9f92c7e.
+  - A round spawn's movement grace is anchored on the pad (c78b994), not where the body was when the load returned.
+  - **Still to do:** the Studio play-test (Rojo's plugin needs reconnecting to port 34872, which now serves `friend/rounds`), then push and comment on PR 2.
+- **Arms:** the fixed `friend/rounds` is merged into `friend/arms` locally (c43fa95). The arms session checks it and pushes. Conflicts resolved in Viewmodel (the death reset and config springs kept with the avatar arms), Config/Movement, Config/Avatar and CharacterSpawner (`UniformBody` set after a successful swap).
+- **Tested (MCP play-tests in CAF-TEST, one player):** everything listed in the PR 1 change comment. No strikes in honest play: slide chains, slide-jumps, ramps, stairs, vaults and mantles, ledge edges, ramp side edges, and 30 s at 220 ms ping (network simulator). Hacks are put back: teleports, a 42 studs/s WalkSpeed hack, flying, sunk and crouched hitboxes, noclip, a speed hack through the spawn grace.
+- **Open:**
+  - Designer questions: six on PR 1 and the round rules in [[Rounds]] → Needs a decision (both in [[Tasks]]).
+  - Known guard limits, in [[Tasks]]: blinks under about 17-19 studs, sunk at 1.5-6 stud drop edges, swimmers.
+  - Not tested: a second player, gamepad, real network lag between two clients.
+- **Watch out for:**
+  - Rojo: port 34872 serves `friend/rounds` (from the `duel-game-rounds` worktree), and the arms session uses 34873.
+  - The worktrees: `duel-game` (friend/movement), `duel-game-rounds` (friend/rounds), `duel-game-arms` (friend/arms).
+
 ## 2026-12-02: Lobby HUD and menu overlays (Jaketa12's task, built overnight by Claude)
 - **Done** (branch `jake/menus`, PR https://github.com/Jaketa12/duel-game/pull/6, cut from main). No full-screen main menu: you spawn into the 3D lobby with a HUD around the edges, and Shop, Settings, Loadout and a Play panel open as overlays.
   - **Figma:** new frames 15 Lobby HUD, P4 Phone — Lobby HUD, 15b Lobby — Play, 15c Lobby — Loadout, each with a notes frame.
