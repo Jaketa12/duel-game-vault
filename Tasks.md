@@ -4,9 +4,6 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
-- [ ] Sound plan (no code): `05-References/Sound-Plan.md`, every sound the game needs with 2–3 free Creator Store options each and a top pick — @Jaketa12 (Claude) — branch: main (vault repo)
-- [ ] Economy and progression plan (no code): `01-Game-Design/Economy.md`, coins, prices, levels and XP, ranks, daily tasks, rarity tiers, open questions with recommendations — @Jaketa12 (Claude) — branch: main (vault repo)
-- [ ] Figma: phone frames for Settings, Loadout, the Play panel, Round Start, Round End and Match End, in the existing style — @Jaketa12 (Claude) — Figma only
 - [ ] In-match HUD: health bar, crosshair, round timer, score, kill feed, hit marker spot and the hotbar (gun slots 1–2, knife on Q), from the UI kit and Figma, with fake data and a dev key; shown only in matches, hidden while the lobby HUD shows; not hooked into rounds or weapons yet — @Jaketa12 (Claude) — branch: jake/match-hud — in review: https://github.com/Jaketa12/duel-game/pull/8 (built and tested in sap-test 2026-12-02; F4 in Studio shows a fake match). Decisions: [[Decisions]] "In-match HUD"
 - [ ] 1v1 round system: two players in the arena, spawns, countdown, rounds to the match win, score UI, round reset, match end screen, leavers (placeholder kills until the knife) — @cafinnell — branch: friend/rounds — in review: https://github.com/Jaketa12/duel-game/pull/2 (PR 1 is merged, and this PR now targets main). Review fixes and Jaketa12's six decisions are committed (0e5f88e, 9f92c7e, c78b994), with PR 1's fixes merged in. Pushed 2026-12-02 without a play-test; the play-test and the PR comment are still to do. How it works: [[Rounds]]
 - [ ] Knife combat: equip, swing, first- and third-person animation, server-checked hits, damage, sounds, hit marker, hit and kill effects, works while sliding and jumping, test dummy, own knife slot and hotbar — @Jaketa12 — branch: jake/knife — plan approved: [[Knife-Plan]]. No code until PR 1, PR 2 and friend/arms are merged into main
@@ -14,6 +11,10 @@ Format: `- [ ] Task — @name — branch: name/feature`
 - [ ] Lobby HUD and menu overlays: no full-screen main menu; a lobby HUD over the 3D lobby (side buttons Play, Party, Shop, Loadout, Settings; coins, profile and rank; daily tasks and What's New), with Shop, Settings and Loadout as overlays that block moving and swinging, and the HUD hidden during matches. Placeholder data, settings saved on the player for the session, PC + phone + controller. Figma "Lobby HUD" frames first — @Jaketa12 (Claude) — branch: jake/menus — in review: https://github.com/Jaketa12/duel-game/pull/6 (built overnight; Jaketa12 to check, see [[Handoff]] 2026-12-02). Rules: [[UI-Plan]]
 
 ## Up next
+- [ ] Answer the [[Economy]] open questions (Jaketa12), Q1 (pay-to-win in ranked) and Q32 (rarity) first, then record them in [[Decisions]]
+- [ ] Listen to the [[Sound-Plan]] top picks (Creator Store page or a Sound in Studio) and answer its 8 questions; swap any pick that sounds wrong
+- [ ] Look at the Figma phone frames P5–P10 (Jaketa12). Then, once the economy answers are in, update the mockups listed in [[Economy]] → Follow-ups (shop, crate, match end, loadout reroll, pass, timed offer, daily tasks)
+- [ ] Figma fixes in existing frames: P2's score bar and hotbar text is under 20 px (P8 and P9 inherit it); P3's coin pill (70 px) and crate Buy (74 px) are under the 80 px tap minimum; 15b's CASUAL label is dark text on orange (UI-Plan rule 2); a phone Slider variant (520 px track, 52 px knob) on the Design System page for P5
 - [ ] Answer [[Sniper-Plan]] open questions 1 to 9 (Jaketa12), then record them in [[Decisions]]. Building waits for the knife, PR 2, PR 3, PR 6 and PR 8 to merge.
 - [ ] Hook the in-match HUD (PR 8) into rounds, together with PR 2 meeting it on main (until then a real match shows both HUDs):
   - feed it from `RoundState`: names, UserIds, HP, score, round and timer
@@ -45,6 +46,9 @@ Format: `- [ ] Task — @name — branch: name/feature`
 - [ ] Play-test R15 vault and mantle live, and look at the slide, vault and mantle poses from a second player (Studio → Test → 2 players)
 
 ## Done
+- [x] Sound plan (no code): [[Sound-Plan]], 42 sounds with 3 free licensed Creator Store options each and a top pick; all 152 ids checked, none auditioned (2026-12-02) — @Jaketa12 (Claude) — branch: main (vault repo)
+- [x] Economy and progression plan (no code): [[Economy]], earning, prices, crates, rerolls and VIP, pass, levels, daily tasks, ranked, rarity; 39 open questions (2026-12-02) — @Jaketa12 (Claude) — branch: main (vault repo)
+- [x] Figma phone frames P5 Settings, P6 Loadout, P7 Play, P8 Round Start, P9 Round End, P10 Match End, with notes and prototype links (2026-12-02) — @Jaketa12 (Claude) — Figma only
 - [x] Sniper plan (no code): [[Sniper-Plan]] in the same shape as [[Knife-Plan]], with 31 open questions and recommendations; questions 1 to 9 need Jaketa12's answers before code (2026-12-02) — @Jaketa12 (Claude) — branch: main (vault repo)
 - [x] Movement + prototype map, now on R15 with one blocky body — @cafinnell — branch: friend/movement — in review: https://github.com/Jaketa12/duel-game/pull/1. Review fixes pushed (50e1651, 55f610b), with replies and a change list on the PR. Approved and merged into main on 2026-12-02 (merge commit 63a6565); follow-ups are in Up next (map file still to save)
 - [x] Upload the UI art and put the ids in `Theme.Images`: the 33 glossy icons, four weapon silhouettes and nine line icons (the last two exported white from Figma into `04-UI/Weapons` and `04-UI/Line-Icons`) — @Jaketa12 (Claude) — branch: jake/menus (289aa36, PR 6)

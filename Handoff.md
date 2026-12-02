@@ -2,6 +2,27 @@
 
 Update at the end of every session. Newest entry on top.
 
+## 2026-12-02 (later still): sound plan, economy plan, phone frames (Claude, while Jaketa12 was out)
+Vault and Figma only: no code, no Studio, no teammate branches. Every decision is in [[Decisions]] (three new entries on top).
+- **Sound plan: [[Sound-Plan]].** Covers every sound you listed, plus the extras the plans and screens need. That's 42 sounds, each with 3 free Creator Store options and a top pick.
+  - Every top pick is from a licensed library (Pro Sound Effects, APM, Roblox or Roblox Resources). Ripped uploads were skipped.
+  - All 152 ids were checked twice against the store: each exists and is free audio.
+  - **Nothing was auditioned.** The notes guess from titles and descriptions, so listen before anything goes into config.
+  - Gaps: the licensed library has no real bolt-action shot, rifle bolt, scope sound, concrete footsteps or concrete slide, so those picks are stand-ins.
+  - 8 open questions, each with a recommendation (gore, music while queuing, hearing footsteps…).
+- **Economy plan: [[Economy]].** Covers earning, coin and Robux prices, crates, rerolls and VIP, the pass, levels, daily tasks, ranked and rarity. It was researched, drafted, critiqued for fairness and for consistency with Decisions, and revised.
+  - Claude re-checked the sums.
+  - All numbers are starting values, with 39 open questions.
+  - **Read "Read first: two conflicts with this request" at the top.** The rarity tiers are already decided, so the plan keeps them. And "not pay-to-win" clashes with round 3's "some pay-to-win": Q1 recommends one free reroll each in ranked and at most one paid.
+  - The Figma mockups it disagrees with (coin-priced knife skins, the crate's five odds, the match-end coin line…) are listed under its "Follow-ups" and not edited, since the prices wait on your answers.
+- **Figma: 6 new phone frames** on the Mockups page, each with notes: P5 Settings, P6 Loadout and P7 Play at y 9200, and P8 Round Start, P9 Round End and P10 Match End at y 10600.
+  - Built from clones of the desktop frames and P1–P4, then reviewed one by one, checked as a set and screenshotted.
+  - Prototype: P4's buttons open P5–P7, and the round screens chain to Match End. Select P4 before pressing Play, since no flow starts there yet.
+  - Claude also hid the lobby HUD under P7's sheet and fixed one line in P4's notes, so both match PR 6's code, which hides the HUD under every overlay.
+  - [[UI-Plan]] lists P4–P10 now.
+  - Problems found in existing frames, left alone: P2's score bar and hotbar text is under 20 px. P3's coin pill (70 px) and crate Buy button (74 px) are under the 80 px tap minimum. 15b's CASUAL label is dark text on orange.
+- **Still waiting on you:** first to 5 or first to 3 (first to 5 stays until you pick), sniper questions 1–9 (entry below), the sound plan's 8 questions, the economy plan's 39 (start with Q1 and Q32), and a look at P5–P10.
+
 ## 2026-12-02 (later): HUD approvals, sniper decisions (Jaketa12, with Claude)
 - **HUD (PR 8):** Jaketa12 approved red HP at 30 and the kill feed under the win rule ([[Decisions]] "In-match HUD").
   - **Match length:** Jaketa12's message left "[first to 5 / first to 3, pick one]" unpicked. First to 5 stays (the 2026-11-30 decision, and what PR 8 shows) until Jaketa12 picks.
