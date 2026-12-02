@@ -4,7 +4,7 @@ Update at the end of every session. Newest entry on top.
 
 ## 2026-12-02 (evening): sniper questions 1 to 9 answered (Jaketa12, with Claude)
 - Jaketa12 answered [[Sniper-Plan]] questions 1 to 9. All 31 sniper questions are now answered ([[Decisions]] "Sniper plan: questions 1 to 9 answered").
-  - **Q1:** the sniper is rolled like every other weapon and is never guaranteed. Still to confirm: that it's a primary, so a rolled sniper sits in gun slot 1.
+  - **Q1:** the sniper is rolled like every other weapon and is never guaranteed. It's a primary, so a rolled sniper sits in gun slot 1 (Jaketa12 confirmed).
   - **Q2:** a body hit does 50 (not the recommended 80), and max health is 100. Two body hits kill. A body hit plus a knife hit leaves 15 HP, so it takes a second knife hit.
   - **Q3 to Q9:** as recommended (unscope on every shot, 4° noscope spread, 5-round magazine with unlimited reserve, 0.3 s lag rewind, origin and shot time from guns, scope exception to the clear centre, shared knife and sniper hit code).
 - Notes updated to match: [[Core]] Q12 (ammo, for the sniper), [[Rounds]] (what guns send), [[Knife-Plan]] ("Adding a gun") and [[UI-Plan]] ("Clear centre").

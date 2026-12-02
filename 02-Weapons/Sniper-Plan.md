@@ -2,9 +2,9 @@
 
 **Status:** draft by Claude on 2026-12-02. Questions 10 to 31 were decided on 2026-12-02 as recommended. Jaketa12 answered questions 1 to 9 the same day: the sniper is rolled like every other weapon and never guaranteed (Q1), a body hit does 50 with 100 HP (Q2), and 3 to 9 as recommended. No code. Building starts only after the knife PR (the loadout layer, the `Weapon` remote and the hit test), PR #2 (rounds), PR #3 (arms), PR #6 (menus: settings and `MenuOpen`) and `jake/match-hud` (https://github.com/Jaketa12/duel-game/pull/8: crosshair, hotbar and hit marker) are all merged into `main`. Task: [[Tasks]] → Sniper plan (@Jaketa12, Claude). The build gets its own task, Sniper (@Jaketa12, `jake/sniper`), added when building starts. Pattern: [[Knife-Plan]].
 
-**Marks:** **Decided** means it's recorded in [[Decisions]] or [[Core]]. **Recommended** means Claude's pick, pending Jaketa12's OK. A Recommended pick tied to Q3 to Q31 is now Decided ([[Decisions]] 2026-12-02 "Sniper plan: questions 1 to 9 answered" and "Sniper plan: questions 10 to 31 decided"). Q1 and Q2 were answered differently: the sniper is rolled and never guaranteed, "a primary, in gun slot 1" is a reading to confirm (Q1), and body damage is 50, not 80 (Q2). Every pick that changes how the sniper plays, or touches approved code, is also listed under "Questions 1 to 9" or "Decided questions (10 to 31)"; config starting values are tuned in the play-test instead. **Qn** is question n below; **Core Qn** is one of [[Core]]'s. **reading:** means a reading to confirm. Numbers from other games are from memory, not checked against patch notes. Line numbers and names from other branches are from the heads on 2026-12-02 (`friend/rounds` c78b994, `friend/arms` 3ad9a74, `jake/menus` 289aa36) and will move.
+**Marks:** **Decided** means it's recorded in [[Decisions]] or [[Core]]. **Recommended** means Claude's pick, pending Jaketa12's OK. A Recommended pick tied to Q3 to Q31 is now Decided ([[Decisions]] 2026-12-02 "Sniper plan: questions 1 to 9 answered" and "Sniper plan: questions 10 to 31 decided"). Q1 and Q2 were answered differently: the sniper is rolled and never guaranteed, though still a primary in gun slot 1 (Q1), and body damage is 50, not 80 (Q2). Every pick that changes how the sniper plays, or touches approved code, is also listed under "Questions 1 to 9" or "Decided questions (10 to 31)"; config starting values are tuned in the play-test instead. **Qn** is question n below; **Core Qn** is one of [[Core]]'s. **reading:** means a reading to confirm. Numbers from other games are from memory, not checked against patch notes. Line numbers and names from other branches are from the heads on 2026-12-02 (`friend/rounds` c78b994, `friend/arms` 3ad9a74, `jake/menus` 289aa36) and will move.
 
-The sniper is a scoped, bolt-action, hitscan gun. Decided: it's in the roll pool like every other weapon and never guaranteed, so you only have it when the roll gives it to you (Q1). reading: it's a primary, so a rolled sniper sits in gun slot 1 (no weapon list exists yet; the only trace is the skin guide's "Meridian Tube" concept, tagged "weapon list pending"). Its job is long sightlines: the zoom makes a small head hittable far away. It isn't the only one-shot weapon, because every weapon kills with one headshot (Decided).
+The sniper is a scoped, bolt-action, hitscan gun. Decided: it's in the roll pool like every other weapon and never guaranteed, so you only have it when the roll gives it to you (Q1). It's a primary, so a rolled sniper sits in gun slot 1 (Decided, Q1; no weapon list exists yet; the only trace is the skin guide's "Meridian Tube" concept, tagged "weapon list pending"). Its job is long sightlines: the zoom makes a small head hittable far away. It isn't the only one-shot weapon, because every weapon kills with one headshot (Decided).
 
 What keeps it fair:
 - A body hit never kills, because only headshots kill in one shot (Decided). Body damage: 50 (Decided, Q2).
@@ -16,13 +16,13 @@ What keeps it fair:
 ## Before any code (after the merges)
 1. Run `git pull` in `vault/` and re-read Handoff, Tasks and Decisions. Pull `main` and cut `jake/sniper` from it. Add and claim "Sniper" in Tasks.md → Doing (@Jaketa12, branch `jake/sniper`).
 2. Read the merged knife code. Every name here that comes from [[Knife-Plan]] (`Loadout.isOut`, `Loadout.setGun`, `KnifeService`, `LoadoutController`, the `Weapon` remote, the hit test) may have changed.
-3. Questions 1 to 31 are answered ([[Decisions]] 2026-12-02). Confirm the Q1 reading (a primary, in gun slot 1) if it isn't settled by then.
+3. Questions 1 to 31 are answered ([[Decisions]] 2026-12-02).
 4. Ask cafinnell for the hooks below: `CameraController.setZoom` and `CameraController.kick`, `MovementController.setScoped`, and `Viewmodel.setHidden` plus the rifle hold and clips. They're his files. If he'd rather add them himself, wait for that.
 5. Check whether Roblox's Server Authority mode (an early-access beta in 2025) is out and offers hit rewind. If it does, read it before building "Lag rewind". reading: it may still be in beta; nothing here depends on it.
 
 ## What the player gets
 All Recommended except where marked Decided.
-- **Slot:** only when the roll gives it to you (Decided, Q1); it then sits in gun slot 1, key **1** (slot 1: reading, Q1; keys 1 and 2 = primary and secondary: Decided 2026-12-01). The knife stays on **Q** / **D-pad up** (Decided).
+- **Slot:** only when the roll gives it to you (Decided, Q1); it then sits in gun slot 1, key **1** (slot 1: Decided, Q1; keys 1 and 2 = primary and secondary: Decided 2026-12-01). The knife stays on **Q** / **D-pad up** (Decided).
 - **Fire:** left click or R2, the same buttons as the knife swing. One press, one shot.
 - **Scope:** hold right click or L2 (Q22). Right click was kept free for guns (Decided 2026-12-01). Release to unscope.
 - **Reload:** R, or X on a controller (Q17). It also reloads by itself when the magazine runs out.
@@ -218,13 +218,13 @@ Hit feedback moves into `src/client/Weapons/HitFeedback.luau` now, as the knife 
 - A real mesh later replaces it with a `.rbxm` of the same name, with no code change (the knife's rule). Primary triangle cap: 8,000 (skin guide).
 
 ## Config
-All values are starting values to tune against the dummy. All Recommended except head damage and `BodyDamage` (Decided, Q2); `Slot` is the Q1 reading.
+All values are starting values to tune against the dummy. All Recommended except head damage, `BodyDamage` (Decided, Q2) and `Slot` (Decided, Q1).
 
 **`src/shared/Weapons/Sniper.luau`**, read by the client and the server:
 
 | Key | Start | What it does |
 |---|---|---|
-| Slot | Gun1 | primary (reading, Q1) |
+| Slot | Gun1 | primary (Decided, Q1) |
 | FireButtons / FireKeys | MouseButton1 / ButtonR2 | fire |
 | ScopeButtons / ScopeKeys | MouseButton2 / ButtonL2 | hold to scope |
 | ReloadKeys | R, ButtonX | reload |
@@ -337,7 +337,7 @@ The scoped mouse scale isn't a key: it's worked out from `ZoomFov` and the curre
 ## Questions 1 to 9 (Jaketa12's answers, 2026-12-02)
 Jaketa12 answered these on 2026-12-02 ([[Decisions]] "Sniper plan: questions 1 to 9 answered"). Claude's recommendation stays beside each answer for the record.
 
-1. **Is the sniper in the launch pool, and as a primary?** Core says about 5 primaries but names none. Decided: it's in the pool and rolled like everything else, never guaranteed (Jaketa12: "no sniper is guaranteed you have to roll it like everything else"). reading: it's a primary, so a rolled sniper sits in gun slot 1. Claude had recommended a primary in gun slot 1, because the skin guide already assumes it and long sightlines need a long gun.
+1. **Is the sniper in the launch pool, and as a primary?** Core says about 5 primaries but names none. Decided: it's in the pool and rolled like everything else, never guaranteed (Jaketa12: "no sniper is guaranteed you have to roll it like everything else"). It's still a primary, so a rolled sniper sits in gun slot 1 (Jaketa12 confirmed, 2026-12-02); that was Claude's recommendation, because the skin guide already assumes it and long sightlines need a long gun.
 2. **Body damage?** The Decided rule ("only headshots kill in one shot") caps it under 100 with 100 HP. Claude's floors were 50 (two body hits kill) and 65 (a body hit plus a knife hit kills), and Claude had recommended 80, because both floors hold and it stays short of one shot. Decided: 50, with 100 HP as the max (Jaketa12). That's the two-body-hit floor: two body hits kill, a body hit plus a knife hit (85) doesn't, and a one-hit time-out lead is 50, not 80.
 3. **Does every shot unscope you?** Decided (as recommended): yes, because it slows a scoped follow-up to 1.55 s and gives the target a moment. Holding scope re-scopes by itself.
 4. **Noscopes: spread or not?** Decided (as recommended): a 4° cone when not fully scoped, exact when fully scoped, picked by the server for each shot. No spread would make the scope optional up close, and spread the client can know in advance (its own, or from a shared seed) is easy to cancel out.
