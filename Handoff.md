@@ -2,6 +2,26 @@
 
 Update at the end of every session. Newest entry on top.
 
+## 2026-12-02: in-match HUD and the sniper plan (Jaketa12, with Claude, while Jaketa12 was out)
+- **In-match HUD: https://github.com/Jaketa12/duel-game/pull/8** (`jake/match-hud`, from main after PR 1 and PR 7 merged).
+  - What's in it: the score bar (both players' HP, score, round, timer), the "FIRST TO 5" rule, your HP with a damage ghost, the kill feed, the hotbar (guns 1–2, knife on Q), and the crosshair dot and hit marker. It follows the Figma 02 HUD, 03 Kill Feed and P2 Phone frames.
+  - It shows only while you have `RoundSlot`, so never together with PR 6's lobby HUD. Real matches get placeholder data until the hookup.
+  - **To see it:** play in Studio and press **F4** in the lobby for a fake match with a looping demo. 1, 2 and Q pick slots during the demo. F4 again goes back.
+  - **Tested in sap-test only.** Rojo needs your click to connect, so Claude loaded the scripts (merged with `jake/menus`) from a localhost server into a temporary `ReplicatedFirst` folder. The folder is deleted and the place wasn't saved.
+    - Checked: the show/hide swap with the lobby HUD, the full demo, a real server slot during the preview, 4:3 desktop, and three phone widths (touch forced in the test copy).
+    - Not checked: reduced motion, or a real phone.
+  - A review pass found 9 real issues, all fixed before the PR (list in the PR). Its "crosshair off centre" claim was disproved in Studio.
+  - **Decisions for your OK** (all in [[Decisions]] "In-match HUD"):
+    - "best of 5" is drawn as "FIRST TO 5" (the decided rule)
+    - red HP at **30 or less** (knife hits do 35, so "under 30" would never show while you're alive)
+    - the kill feed sits under the win rule (Figma's spot runs into the 1v1 enemy plate)
+    - F4 fakes `RoundSlot` "Preview"
+    - the crosshair stays off in real matches until the hookup
+    - DisplayOrders 15 and 21
+    - Theme and Util are untouched, to avoid PR 6 conflicts
+  - **Merge order:** once PR 2 and PR 8 are both on main, a real match shows both HUDs until the hookup lands (task in [[Tasks]] → Up next). [[Knife-Plan]] → Feedback now says the weapon controllers call the HUD's hotbar and hit marker instead of drawing their own.
+- **Sniper plan:** [[Sniper-Plan]] (vault only, no code), in the same shape as [[Knife-Plan]], with open questions and Claude's recommendations. SNIPER_SUMMARY
+
 ## 2026-12-02: round answers, branch prefixes and the PR 3 review (Jaketa12, with Claude)
 - **Round rules answered on PR 2:** https://github.com/Jaketa12/duel-game/pull/2#issuecomment-7346252202. Recorded in [[Decisions]] (2026-12-02) and [[Rounds]] → Needs a decision. Two changes to build on `friend/rounds` (task in [[Tasks]]):
   - a leave before round 1 starts cancels the match; after that, a leave is a forfeit

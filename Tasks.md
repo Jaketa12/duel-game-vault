@@ -4,7 +4,7 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
-- [ ] In-match HUD: health bar, crosshair, round timer, score, kill feed, hit marker spot and the hotbar (gun slots 1–2, knife on Q), from the UI kit and Figma, with fake data and a dev key; shown only in matches, hidden while the lobby HUD shows; not hooked into rounds or weapons yet — @Jaketa12 (Claude) — branch: jake/match-hud
+- [ ] In-match HUD: health bar, crosshair, round timer, score, kill feed, hit marker spot and the hotbar (gun slots 1–2, knife on Q), from the UI kit and Figma, with fake data and a dev key; shown only in matches, hidden while the lobby HUD shows; not hooked into rounds or weapons yet — @Jaketa12 (Claude) — branch: jake/match-hud — in review: https://github.com/Jaketa12/duel-game/pull/8 (built and tested in sap-test 2026-12-02; F4 in Studio shows a fake match). Decisions: [[Decisions]] "In-match HUD"
 - [ ] Sniper plan (no code): `02-Weapons/Sniper-Plan.md` in the same shape as [[Knife-Plan]], with open questions and recommendations — @Jaketa12 (Claude) — branch: main (vault repo)
 - [ ] 1v1 round system: two players in the arena, spawns, countdown, rounds to the match win, score UI, round reset, match end screen, leavers (placeholder kills until the knife) — @cafinnell — branch: friend/rounds — in review: https://github.com/Jaketa12/duel-game/pull/2 (PR 1 is merged, and this PR now targets main). Review fixes and Jaketa12's six decisions are committed (0e5f88e, 9f92c7e, c78b994), with PR 1's fixes merged in. Pushed 2026-12-02 without a play-test; the play-test and the PR comment are still to do. How it works: [[Rounds]]
 - [ ] Knife combat: equip, swing, first- and third-person animation, server-checked hits, damage, sounds, hit marker, hit and kill effects, works while sliding and jumping, test dummy, own knife slot and hotbar — @Jaketa12 — branch: jake/knife — plan approved: [[Knife-Plan]]. No code until PR 1, PR 2 and friend/arms are merged into main
@@ -12,6 +12,14 @@ Format: `- [ ] Task — @name — branch: name/feature`
 - [ ] Lobby HUD and menu overlays: no full-screen main menu; a lobby HUD over the 3D lobby (side buttons Play, Party, Shop, Loadout, Settings; coins, profile and rank; daily tasks and What's New), with Shop, Settings and Loadout as overlays that block moving and swinging, and the HUD hidden during matches. Placeholder data, settings saved on the player for the session, PC + phone + controller. Figma "Lobby HUD" frames first — @Jaketa12 (Claude) — branch: jake/menus — in review: https://github.com/Jaketa12/duel-game/pull/6 (built overnight; Jaketa12 to check, see [[Handoff]] 2026-12-02). Rules: [[UI-Plan]]
 
 ## Up next
+- [ ] Hook the in-match HUD (PR 8) into rounds, together with PR 2 meeting it on main (until then a real match shows both HUDs):
+  - feed it from `RoundState`: names, UserIds, HP, score, round and timer
+  - hide RoundHud's top bar, `MyHealth` and dot
+  - show the crosshair only during the fight
+  - add a kill event for the kill feed
+  - give the weapon controllers one shared HUD to call (hotbar and hit marker; see [[Knife-Plan]] → Feedback)
+  - check the phone layouts on a real phone or emulator, and check reduced motion
+  - add the old score number dropping out (only the new one drops in)
 - [ ] Menus integration once PR 6 and the movement / knife branches meet: `MovementInput.blocked()` and the knife also check the `MenuOpen` player attribute (friend/movement turns Roblox's default controls off for good, so the menus can't stop it alone); agree the lobby camera rule (the camera branches lock first person in the lobby; the HUD frees the mouse while Left Alt is held)
 - [ ] Make sure the UI images load in Randomized Duels: they belong to Jaketa12's account, not the group. If the account has Asset Privacy on, grant the game permission for all 46 (Creator Dashboard → Revamped Asset Manager bulk grant, or each image → Permissions). See [[Handoff]] 2026-12-02 "UI images uploaded"
 - [ ] Look at the real UI art in sap-test (HUD, Play panel, Shop, Loadout, Settings, the kit preview): sizes, tints and the swap from stand-ins. Not seen in Studio yet

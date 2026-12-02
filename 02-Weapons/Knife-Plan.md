@@ -175,6 +175,10 @@ The line numbers below are stale.
 
 ## Feedback
 Hit feedback lives in `KnifeController`, and the hotbar in `LoadoutController`. Both draw at DisplayOrder 21 (above RoundHud) and stay out of the 36% band where the countdown and round banner sit. Hit feedback moves into a shared module when the first gun needs it.
+→ 2026-12-02: the in-match HUD (https://github.com/Jaketa12/duel-game/pull/8, [[Decisions]] "In-match HUD") now draws the hotbar (DisplayOrder 15, bottom right) and the hit marker (DisplayOrder 21, centre) as described below.
+- So the controllers call it instead of drawing their own: `LoadoutController` uses `hud.hotbar.setSlot` and `hud.hotbar.select`, and `KnifeController` uses `hud.hitMarker("Hit" | "Kill" | "HeadshotKill")`.
+- Today the HUD is local to `MatchHud.client.luau`. The hookup gives the controllers one shared instance, for example a `MatchHud.get()` that builds it once.
+- The red edge flash, hurt sound and hit effects below are still the knife's.
 - **Hotbar:**
   - bottom right, clear of the HP bar at bottom centre
   - two empty gun boxes labelled 1 and 2, a gap, then the knife box labelled with its key (Q, or the controller button when a gamepad was used last)
