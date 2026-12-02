@@ -108,6 +108,8 @@ Type scale (px at 1080p, the same names as the Figma text styles):
 - **Images only for:** icons, weapon silhouettes, the glow and scene art. Everything else is frames, strokes and gradients, so it stays sharp at any scale.
 - **Icons:** two kinds.
   - **Menus, shop, rewards and buttons:** glossy 3D cartoon icons in our colours, made in ChatGPT from [[Icon-Art-Brief]]. They're full-colour PNGs (512 px masters, 256 px for Roblox), never tinted.
+    - **Backgrounds:** put them on dark panels, raised tiles or dark tinted cards. They melt into solid signal-orange or cyan fills, so on an orange or cyan button they sit in a round ink/900 well. The coin on buy green is fine.
+    - **Smallest size:** 40 px. At 28 px the crate and calendar get busy.
   - **Fight HUD:** the flat line icons from the Figma file, which stay readable mid-fight. Masters are drawn at 64 px with a 6 px stroke; export them white at 128 px and tint them with ImageColor3.
   - Both kinds are our own designs, never copied from other games.
 - **Components:** each becomes one module later.
