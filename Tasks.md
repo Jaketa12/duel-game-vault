@@ -15,7 +15,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 - [ ] Listen to the [[Sound-Plan]] top picks (Creator Store page or a Sound in Studio) and answer its 8 questions; swap any pick that sounds wrong
 - [ ] Look at the Figma phone frames P5–P10 (Jaketa12). Then, once the economy answers are in, update the mockups listed in [[Economy]] → Follow-ups (shop, crate, match end, loadout reroll, pass, timed offer, daily tasks)
 - [ ] Figma fixes in existing frames: P2's score bar and hotbar text is under 20 px (P8 and P9 inherit it); P3's coin pill (70 px) and crate Buy (74 px) are under the 80 px tap minimum; 15b's CASUAL label is dark text on orange (UI-Plan rule 2); a phone Slider variant (520 px track, 52 px knob) on the Design System page for P5
-- [ ] Answer [[Sniper-Plan]] open questions 1 to 9 (Jaketa12), then record them in [[Decisions]]. Building waits for the knife, PR 2, PR 3, PR 6 and PR 8 to merge.
+- [ ] Confirm the [[Sniper-Plan]] Q1 reading (Jaketa12): the sniper is a primary, so a rolled sniper sits in gun slot 1. Building the sniper waits for the knife, PR 2, PR 3, PR 6 and PR 8 to merge.
 - [ ] Hook the in-match HUD (PR 8) into rounds, together with PR 2 meeting it on main (until then a real match shows both HUDs):
   - feed it from `RoundState`: names, UserIds, HP, score, round and timer
   - hide RoundHud's top bar, `MyHealth` and dot
@@ -46,6 +46,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 - [ ] Play-test R15 vault and mantle live, and look at the slide, vault and mantle poses from a second player (Studio → Test → 2 players)
 
 ## Done
+- [x] Answer [[Sniper-Plan]] questions 1 to 9: rolled like every other weapon (Q1), body hit 50 with 100 HP (Q2), 3 to 9 as recommended; recorded in [[Decisions]] (2026-12-02) — @Jaketa12
 - [x] Sound plan (no code): [[Sound-Plan]], 42 sounds with 3 free licensed Creator Store options each and a top pick; all 152 ids checked, none auditioned (2026-12-02) — @Jaketa12 (Claude) — branch: main (vault repo)
 - [x] Economy and progression plan (no code): [[Economy]], earning, prices, crates, rerolls and VIP, pass, levels, daily tasks, ranked, rarity; 39 open questions (2026-12-02) — @Jaketa12 (Claude) — branch: main (vault repo)
 - [x] Figma phone frames P5 Settings, P6 Loadout, P7 Play, P8 Round Start, P9 Round End, P10 Match End, with notes and prototype links (2026-12-02) — @Jaketa12 (Claude) — Figma only
