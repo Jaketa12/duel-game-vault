@@ -2,6 +2,24 @@
 
 Update at the end of every session. Newest entry on top.
 
+## 2026-12-01: UI kit (Jaketa12, with Claude)
+- **Done** (branch `jake/ui-kit`, PR https://github.com/Jaketa12/duel-game/pull/4, cut from main, not stacked). Reusable components that match the Figma Design System page and [[UI-Plan]]; no full screens, nothing hooked to game code.
+  - `src/client/UI/Theme.luau`: every colour, tier colour, font, text style, size, effect and motion value.
+  - `src/client/UI/Util.luau`: shared helpers (sheen and depth, border, glow, text, Normal/Hover/Pressed state) and `Util.screen`, which scales a 1920 × 1080 design canvas (viewport height ÷ 1080 on PC and console, ÷ 720 on touch, inside the safe area).
+  - `src/client/UI/Components`: Button (Primary, Secondary, Ghost, Buy), CloseButton, Panel, Header, ItemCard (5 tiers, glow and rays), Toggle, Slider, Hotbar (guns on 1 and 2, knife on Q / D-pad up).
+  - `src/client/UI/Preview.client.luau`: Studio only. In a play-test, press **U** to show every component and state, laid out like the Figma board.
+  - **Review:** a multi-lens review with adversarial verification found 12 real problems, all fixed: card corners and border, Toggle ignoring Reduced motion, buttons stuck in Hover after being hidden, slider drags scrolling the page on touch, borders tinted by the sheen, the panel shadow, the ray hub, glows too strong, header width, hotbar slots taking gamepad selection, long card names overflowing.
+- **Tested:** `rojo build` passes. Review agents checked the Roblox behaviour the fixes rely on in Studio (inner strokes, the TextSize cap of 100, ClipsDescendants ignoring UICorner). The fixed version hasn't been looked at in Studio yet: Jaketa12 compares it with Figma in jake-test.
+- **Open:**
+  - **No images uploaded yet.** `Theme.Images` is empty, so the coin, weapon silhouettes, line icons and glossy header art show stand-ins. Upload them and paste the ids in.
+  - **Roblox can't match Figma on:** dashed borders (the empty hotbar slot uses a faint solid one), letter spacing, blurred glows and shadows (stacked rings instead).
+  - [[UI-Plan]] calls Display/L's weight "Black"; Roblox's name for 900 is `Heavy`.
+  - `NumericHero` (220) and `DisplayXL` (128) are over Roblox's TextSize cap of 100. The countdown screen needs a UIScale on those labels.
+  - Designer: Figma's selected hotbar key box has dark text on orange, but UI-Plan rule 2 says white outlined text on bright fills. The code follows Figma.
+- **Watch out for:**
+  - Rojo on `jake/ui-kit` serves on port 34872, the same as friend/movement. Main has no movement code yet, so syncing a place that has it makes Rojo delete those folders (Movement, Config, Util, Characters). Nothing is lost; it's all on friend/movement.
+  - The components assume `ZIndexBehavior.Sibling`, which `Util.screen` sets.
+
 ## 2026-12-01: First-person arms (cafinnell)
 - **Done** (branch `friend/arms`, PR https://github.com/Jaketa12/duel-game/pull/3, stacked on PR 2: retarget it once PR 2 is merged). How it works, the knife API and tuning: [[Arms]].
   - **Look:** in first person you see your own blocky avatar arms, wearing your shirt and skin colour, as RIVALS does. The arms are copies of your character's arm parts, resized and given your shirt through a display-only Humanoid.
