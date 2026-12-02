@@ -8,7 +8,7 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 - `Util.screen` now uses `ScreenInsets.DeviceSafeInsets` and takes its scale from the gui's own height, so every canvas is exactly 1080 design px tall (720 on touch). Only device insets (notch, home bar) come off; the strip under Roblox's top bar is part of the canvas, like the Figma frames, which keep the top-left corner clear themselves (desktop: 58 px on the left; phones: 300 × 96).
 - Replaces [[UI-Plan]] rule 3's "Leave `ScreenInsets` on CoreUISafeInsets" (rule 3 updated).
 - Why: with CoreUISafeInsets and the viewport scale, the canvas came out about 1022 tall at 1080p. Layouts drawn for 1080 broke (the open Daily tasks list ran under the mode chip, the Shop slid under its header, overlays left an undimmed top strip). Scaling from the CoreUISafeInsets height instead would shrink phone UI by about 15 % (80 px tap targets down to about 37 pt).
-- Decided by: Claude, overnight on PR 6 (Jaketa12 asked for decisions without waiting). **Jaketa12 to confirm.**
+- Decided by: Claude, overnight on PR 6 (Jaketa12 asked for decisions without waiting); confirmed by Jaketa12 on 2026-12-02 ("keep").
 
 ## 2026-12-02 — Movement answers to the PR #1 questions
 Answers to cafinnell's questions on PR #1 (https://github.com/Jaketa12/duel-game/pull/1#issuecomment-7335556135):

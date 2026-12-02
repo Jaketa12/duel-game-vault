@@ -40,7 +40,7 @@ Update at the end of every session. Newest entry on top.
   - Phone HUD on narrow screens (16:9 phones, tablets): the rank chip hides, then the profile chip, so tap targets stay 80; only tablets scale the layout down.
   - PC: holding **Left Alt** frees the mouse in the lobby, for when the first-person camera (on the teammate branches) locks it. No hint is shown yet.
   - Gamepad B does **not** fold the open Daily tasks list (lobby-hud spec decision 17), because B may belong to controller movement in the lobby.
-  - **Canvas change in the kit** (`Util.screen`): device safe insets, always exactly 1080 / 720 tall. See [[Decisions]] 2026-12-02; [[UI-Plan]] rule 3 updated. **Confirm this one.**
+  - **Canvas change in the kit** (`Util.screen`): device safe insets, always exactly 1080 / 720 tall. See [[Decisions]] 2026-12-02; [[UI-Plan]] rule 3 updated. Jaketa12 confirmed it: keep.
 - **Tested** (Studio MCP in sap-test; the menu code was loaded from a temporary `ReplicatedFirst.MenusTest` folder through a local file server, deleted afterwards, and the place was never saved):
   - Desktop: every HUD button, the Play panel (switch, rows, PLAY, RB, clicks on the panel don't close it), Loadout equip and slot switch, Shop tabs, Settings (toggles, swatches, slider, APPLY writes the attributes), close buttons, Backspace, B.
   - Movement and jumping blocked while a menu is open, also after a respawn.
