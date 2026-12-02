@@ -105,7 +105,7 @@ Contents: [[#1. Rules for our skins and wraps|1. Rules]] · [[#2. Skins vs wraps
     The object should share the item's action or shape: a pump for a pump-action, a dial for a revolver cylinder, a light-maker for the flashbang. Our RIVALS research inferred this pattern from its skin names (a loud gadget becomes other loud things). It is an inference, not a rule any source states.
 15. **Same rig.** A skin keeps the weapon's hand positions (GripR, GripL), its named moving parts (Magazine, Slide, Bolt, Cylinder, Pump, Pin and so on) on the same Motor6D names, and its named attachment points (Muzzle, BladeTip, ThrowPoint and so on). One set of animations and one set of effect code then works for every skin of that weapon. Roblox animations move parts by name: "The part which is controlled depends on the name of the Pose" (https://raw.githubusercontent.com/Roblox/creator-docs/main/content/en-us/reference/engine/classes/Pose.yaml). The template is in the [[#Skin pipeline]].
 16. **Sound.** Recommendation (pending designer OK): a skin may layer or swap sounds only if the weapon still sounds like its type. That means the same timing and loudness, every key cue kept (equip, fire, reload, pin pull, bounce, detonation) and nothing silent. The RIVALS knife skin with a silent equip (rule 8) is the lesson.
-17. **The core effect stays the base weapon's.** Recommendation (pending designer OK, Q21). The frag's explosion, the smoke cloud, the flash, the impulse burst, the muzzle flash and the tracers keep their size, colour language and timing on every skin. An Overclocked or Flagship skin may add a small garnish inside them (about 12 particles or fewer, half a second or less), but never one that resizes or recolours them. The muzzle PointLight belongs to the base weapon only, with its colour and range from config, the same on every skin: a skin never adds or tints a muzzle light. RIVALS goes further: richer skins there add their own effects, such as "custom fire and explosions" (https://techwiser.com/roblox-rivals-all-utility-skins/). We don't, because with random loadouts every effect has to read the same.
+17. **The core effect stays the base weapon's.** Recommendation (pending designer OK, Q21). The frag's explosion, the smoke cloud, the flash, the impulse burst, the muzzle flash and the tracers keep their size, colour language and timing on every skin. An Legendary or Mythic skin may add a small garnish inside them (about 12 particles or fewer, half a second or less), but never one that resizes or recolours them. The muzzle PointLight belongs to the base weapon only, with its colour and range from config, the same on every skin: a skin never adds or tints a muzzle light. RIVALS goes further: richer skins there add their own effects, such as "custom fire and explosions" (https://techwiser.com/roblox-rivals-all-utility-skins/). We don't, because with random loadouts every effect has to read the same.
 
 ## 2. Skins vs wraps
 
@@ -123,16 +123,16 @@ Contents: [[#1. Rules for our skins and wraps|1. Rules]] · [[#2. Skins vs wraps
 |---|---|---|
 | Model and shape | The base model, unchanged | A new model inside the weapon's envelope (rule 14) |
 | Texture maps (Color, Normal, Roughness, Metalness) | Yes | Yes |
-| Static glow (emissive mask) | Yes, top wrap tier (Charged) | Yes |
+| Static glow (emissive mask) | Yes, top wrap tier (Epic) | Yes |
 | Colour variants (SurfaceAppearance.Color tint) | Yes | Yes |
-| Particles, beams, trails, lights, equip effect | No | Overclocked and up |
-| Equip or inspect flourish, kill effect | No | Flagship |
+| Particles, beams, trails, lights, equip effect | No | Legendary and up |
+| Equip or inspect flourish, kill effect | No | Mythic |
 | Sound swaps | No | Only if the designer approves rule 16 |
 | Animations | The base set | The base set (shared rig, rule 15). Custom inspect animations are open (Q17) |
 
 Terms:
-- **Equip effect** (Overclocked and up): one burst of 12 particles or fewer, or one light or Beam on for 0.6 s or less, at the skin's template attachments.
-- **Equip or inspect flourish** (Flagship): a longer or layered sequence than an equip effect, still within rule 9's budget and over in about 1 s (rule 1).
+- **Equip effect** (Legendary and up): one burst of 12 particles or fewer, or one light or Beam on for 0.6 s or less, at the skin's template attachments.
+- **Equip or inspect flourish** (Mythic): a longer or layered sequence than an equip effect, still within rule 9's budget and over in about 1 s (rule 1).
 
 Why: a crate then never sells shape or effects, and every skin offers something no wrap can. Glow stays allowed on wraps because it is one more baked map and needs no Roblox-side effect instances at runtime ([[#Wrap pipeline]]).
 
@@ -147,21 +147,23 @@ RIVALS gives each weapon four slots: Skin, Wrap, Charm and Finisher ([[RV-Weapon
 
 ## 3. Rarity tiers
 
-We have no decided rarity tiers. **Recommendation (pending designer OK):** one five-tier ladder for both skins and wraps, lowest first. Each tier adds one visible thing, as the breakdown recommends ([[Skins-Breakdown]]). Wraps fill the bottom three tiers and skins the top three, so the two meet at Charged. The names are our own and don't clash with the rank tiers (Bronze to Apex). In the UI, the tier always shows with the type ("Charged Skin", "Charged Wrap").
+**Decided (2026-12-01):** the tier names and UI colours: Common (grey), Rare (blue), Epic (purple), Legendary (gold), Mythic (red) ([[Decisions]]). They replace the earlier proposed names tier for tier.
+
+**Recommendation (pending designer OK):** one five-tier ladder for both skins and wraps, lowest first. Each tier adds one visible thing, as the breakdown recommends ([[Skins-Breakdown]]). Wraps fill the bottom three tiers and skins the top three, so the two meet at Epic. The names don't clash with the rank tiers (Bronze to Apex). In the UI, the tier always shows with the type ("Epic Skin", "Epic Wrap").
 
 | Tier | UI colour | What a wrap gets | What a skin gets | Wraps come from | Skins come from |
 |---|---|---|---|---|---|
-| **Street** | grey `#8A9099` | One paint, camo or material | (no skins) | Coins (cheap), crates (most common), account levels | — |
-| **Tuned** | teal `#2BB3C0` | Full pattern and material work; optional colour variants through SurfaceAppearance.Color tint | (no skins) | Coins, crates, account levels | — |
-| **Charged** | violet `#8B5CF6` | Adds static glow (emissive mask). The top wrap tier | Entry skin: a new model with the base weapon's sounds and animations, texture and optional static glow, no Roblox-side effects | Crates (rarest wraps), coins (expensive), account level milestones | Account levels, the free track's one skin per season, Robux |
-| **Overclocked** | amber `#F59E0B` | — | Adds Roblox-side effects: particles, a beam or trail, a light, an equip effect, and sound swaps if rule 16 is approved | — | The paid pass track, big account level milestones, Robux |
-| **Flagship** | crimson `#E5484D` | — | Adds a kill effect and an equip or inspect flourish; leads a themed set (one per set) | — | Robux (direct purchase or bundle, never random); possibly the paid track's last reward |
+| **Common** | grey `#9AA5B4` | One paint, camo or material | (no skins) | Coins (cheap), crates (most common), account levels | — |
+| **Rare** | blue `#3D8BFF` | Full pattern and material work; optional colour variants through SurfaceAppearance.Color tint | (no skins) | Coins, crates, account levels | — |
+| **Epic** | purple `#B45CFF` | Adds static glow (emissive mask). The top wrap tier | Entry skin: a new model with the base weapon's sounds and animations, texture and optional static glow, no Roblox-side effects | Crates (rarest wraps), coins (expensive), account level milestones | Account levels, the free track's one skin per season, Robux |
+| **Legendary** | gold `#FFC23D` | — | Adds Roblox-side effects: particles, a beam or trail, a light, an equip effect, and sound swaps if rule 16 is approved | — | The paid pass track, big account level milestones, Robux |
+| **Mythic** | red `#F0283C` | — | Adds a kill effect and an equip or inspect flourish; leads a themed set (one per set) | — | Robux (direct purchase or bundle, never random); possibly the paid track's last reward |
 
 Notes:
-- Crates hold Street, Tuned and Charged wraps only, with odds shown (rule 12). No skin is ever in a crate (Decided).
+- Crates hold Common, Rare and Epic wraps only, with odds shown (rule 12). No skin is ever in a crate (Decided).
 - Every source above is a Decided source: skins from Robux, the pass and account levels; wraps from coins, crates and account levels. What the ladder adds is which tier comes from where.
 - Depth of change sets the tier, as in RIVALS, where commons often list no extras and higher tiers add sounds, animations and effects (Miraheze skins page; https://timesaver.gg/blog/roblox-rivals-best-skins-tier-list). Their tiers aren't ours, and RIVALS sells skins in random cases, which we never do.
-- Themed sets sold as bundles fit the Flagship tier: a set covers the knife and several weapons, so it shows more often ([[RV-Shop-Skin-Bundles]], [[Core]]).
+- Themed sets sold as bundles fit the Mythic tier: a set covers the knife and several weapons, so it shows more often ([[RV-Shop-Skin-Bundles]], [[Core]]).
 - Prices are open ([[Core]] Q10).
 
 ## 4. 15 original skin concepts
@@ -177,23 +179,23 @@ Triangle counts are targets at or under about 80% of the per-weapon caps in the 
 
 | # | Name | Weapon | Becomes | Tier |
 |---|---|---|---|---|
-| 1 | Hot Section | Standard knife | A snapped-off jet-engine turbine blade | Flagship |
-| 2 | Left Click | Standard knife | A 3D desktop pointer arrow | Overclocked |
-| 3 | Pomade Flick | Standard knife | A greaser's flick comb, locked open | Charged |
-| 4 | Pip Pin | Frag grenade | A cracked-open pomegranate | Overclocked |
-| 5 | Hive Hush | Smoke grenade | A beekeeper's smoker | Charged |
-| 6 | Lantern Room | Flashbang | A hand-sized lighthouse lantern | Overclocked |
-| 7 | Pop Kicker | Impulse grenade | A pinball pop bumper | Overclocked |
-| 8 | Quadfold | Assault-rifle-type primary (weapon list pending) | A folded racing drone | Overclocked |
-| 9 | Soft Peaks | SMG-type primary (weapon list pending) | A retro hand mixer | Charged |
-| 10 | Presta Pump | Shotgun-type primary (weapon list pending) | A workshop bike pump | Charged |
-| 11 | Meridian Tube | Sniper-type primary (weapon list pending) | A brass refracting telescope | Overclocked |
-| 12 | Needle Drop | LMG-type primary (weapon list pending) | A chrome-and-walnut jukebox | Flagship |
-| 13 | Bad Hair Day | Pistol-type secondary (weapon list pending) | A salon hair dryer | Charged |
-| 14 | Collect Call | Revolver- or hand-cannon-type secondary (weapon list pending) | A rotary telephone | Flagship |
-| 15 | Price Check | Machine-pistol-type secondary (weapon list pending) | A checkout barcode scanner | Overclocked |
+| 1 | Hot Section | Standard knife | A snapped-off jet-engine turbine blade | Mythic |
+| 2 | Left Click | Standard knife | A 3D desktop pointer arrow | Legendary |
+| 3 | Pomade Flick | Standard knife | A greaser's flick comb, locked open | Epic |
+| 4 | Pip Pin | Frag grenade | A cracked-open pomegranate | Legendary |
+| 5 | Hive Hush | Smoke grenade | A beekeeper's smoker | Epic |
+| 6 | Lantern Room | Flashbang | A hand-sized lighthouse lantern | Legendary |
+| 7 | Pop Kicker | Impulse grenade | A pinball pop bumper | Legendary |
+| 8 | Quadfold | Assault-rifle-type primary (weapon list pending) | A folded racing drone | Legendary |
+| 9 | Soft Peaks | SMG-type primary (weapon list pending) | A retro hand mixer | Epic |
+| 10 | Presta Pump | Shotgun-type primary (weapon list pending) | A workshop bike pump | Epic |
+| 11 | Meridian Tube | Sniper-type primary (weapon list pending) | A brass refracting telescope | Legendary |
+| 12 | Needle Drop | LMG-type primary (weapon list pending) | A chrome-and-walnut jukebox | Mythic |
+| 13 | Bad Hair Day | Pistol-type secondary (weapon list pending) | A salon hair dryer | Epic |
+| 14 | Collect Call | Revolver- or hand-cannon-type secondary (weapon list pending) | A rotary telephone | Mythic |
+| 15 | Price Check | Machine-pistol-type secondary (weapon list pending) | A checkout barcode scanner | Legendary |
 
-Suggestion: three themed sets, each with a knife and one Flagship lead ([[RV-Shop-Skin-Bundles]]). **Home** (lead: Collect Call): Pomade Flick, Pip Pin, Hive Hush, Soft Peaks, Presta Pump, Bad Hair Day, Collect Call. **Machine** (lead: Hot Section): Hot Section, Lantern Room, Quadfold, Meridian Tube. **Funhouse** (lead: Needle Drop): Left Click, Pop Kicker, Needle Drop, Price Check. The set names share no word with the 100 reference names; they weren't checked against RIVALS bundle names (Unconfirmed).
+Suggestion: three themed sets, each with a knife and one Mythic lead ([[RV-Shop-Skin-Bundles]]). **Home** (lead: Collect Call): Pomade Flick, Pip Pin, Hive Hush, Soft Peaks, Presta Pump, Bad Hair Day, Collect Call. **Machine** (lead: Hot Section): Hot Section, Lantern Room, Quadfold, Meridian Tube. **Funhouse** (lead: Needle Drop): Left Click, Pop Kicker, Needle Drop, Price Check. The set names share no word with the 100 reference names; they weren't checked against RIVALS bundle names (Unconfirmed).
 
 ### 1. Hot Section
 - **Weapon:** the standard knife.
@@ -208,7 +210,7 @@ Suggestion: three themed sets, each with a knife and one Flagship lead ([[RV-Sho
   - A pale orange slash Trail (rule 7's exception: Lifetime about 0.15 s or less, own viewmodel only). It is the skin's one Beam or Trail (rule 9).
   - Kill effect: a flat ring of orange sparks at the victim's feet (24 particles or fewer, 0.5 s or less, rule 7).
 - **Sound:** keep the base knife's. Swap idea (pending, rule 16): a faint turbine spool layered under the equip sound, same length and loudness.
-- **Tier:** Flagship. Leads the Machine set.
+- **Tier:** Mythic. Leads the Machine set.
 - **Build:**
   - Blender: the airfoil from a lofted cross-section (a curve with a bevel profile, or a bevelled plane given a shallow Simple Deform twist), the root as an extruded stepped profile, and the tape as a Screw-modifier spiral of a closed flat-rectangle profile, so it stays watertight. One mesh plus the invisible Root. About 2,400 triangles (knife cap 3,000).
   - Texture: procedural bake. A Noise and tip-distance mask for the chips, a ColorRamp for the heat tint, a row of dots (Brick Texture squashed to dots) masked to the leading edge for the cooling holes, and Wave for the tape. No decal: nothing needs text or exact placement.
@@ -226,7 +228,7 @@ Suggestion: three themed sets, each with a knife and one Flagship lead ([[RV-Sho
   - A selection-blue slash Trail (rule 7's exception).
   - Equip: a small blue ring burst at Guard (12 particles or fewer).
 - **Sound:** keep the base knife's. Swap idea (pending): a soft click layered under the equip sound, same timing.
-- **Tier:** Overclocked.
+- **Tier:** Legendary.
 - **Build:**
   - Blender: a 2D pointer outline drawn as a curve, extruded and bevelled so the black rim is the bevel band; the grip wrap as a Screw spiral of a closed profile, so it stays watertight. About 1,500 triangles.
   - Texture: procedural bake: flat colours from the part mask, a little gloss on the edges. No decal.
@@ -241,7 +243,7 @@ Suggestion: three themed sets, each with a knife and one Flagship lead ([[RV-Sho
 - **Materials:** glossy celluloid (roughness about 0.2), polished chrome on the spine (metal, about 0.1), black chrome on the handle (metal, about 0.2).
 - **Roblox-side effects:** none. An entry skin: the new model is the whole reward.
 - **Sound:** keep the base knife's.
-- **Tier:** Charged. Suggestion: an account-level reward, or the free track's one skin of a season.
+- **Tier:** Epic. Suggestion: an account-level reward, or the free track's one skin of a season.
 - **Build:**
   - Blender: the comb from a thin bevelled strip with an Array modifier for the teeth (applied), the handle as a bevelled box. About 2,000 triangles.
   - Texture: procedural bake: Noise through a ColorRamp for the tortoiseshell, flat chrome. No decal. Chrome needs Lighting.EnvironmentSpecularScale near 1.
@@ -256,7 +258,7 @@ Suggestion: three themed sets, each with a knife and one Flagship lead ([[RV-Sho
 - **Materials:** waxy rind (roughness about 0.45), glassy seeds (about 0.08), matte leaf, rough twine (about 0.9).
 - **Roblox-side effects:** on detonation, a garnish of about 12 leaf-green (`#4E7A2E`) particles inside the base explosion, half a second or less, never resizing or recolouring it (rule 17). Green, not red, because frags land where players aim, and red specks on a target would look like hit feedback (rule 7). Other players see the garnish too (rule 9). Nothing in the hand.
 - **Sound:** keep the base pin pull, bounce and explosion. Swap idea (pending): a juicy pop layered on the pin pull, same timing.
-- **Tier:** Overclocked.
+- **Tier:** Legendary.
 - **Build:**
   - Blender: a UV sphere with a six-point crown extruded, the crack cut and sculpted, and seeds as instanced low-poly spheres merged into the crack. The crack is closed: the seed bed is the surface that caps it, bridged to the rind's edge, so the mesh stays watertight. The twine band is a low torus, and the loop a small low-segment torus joined to the crown. The crown and loop are a separate Pin object. About 2,000 triangles (gadget cap 2,500).
   - Texture: procedural bake: Noise for the rind's blotches, Voronoi cells for the seeds, baked into the normal map, Wave for the twine's twist. No decal.
@@ -271,7 +273,7 @@ Suggestion: three themed sets, each with a knife and one Flagship lead ([[RV-Sho
 - **Materials:** galvanised metal with a spangle pattern (metal, roughness about 0.5), leather (about 0.7), enamel band (about 0.3), steel wire bail (metal).
 - **Roblox-side effects:** none.
 - **Sound:** keep the base smoke grenade's.
-- **Tier:** Charged.
+- **Tier:** Epic.
 - **Build:**
   - Blender: a cylinder and cone lid, the bellows as two boards joined by a zig-zag accordion (Array modifier), the wire bail as a thin bent tube on the lid, and light dent sculpting. About 2,000 triangles (gadget cap 2,500).
   - Texture: procedural bake: Voronoi cells in the roughness for the galvanised spangle, and a hex-grid node group (offset rows of cells) for the honeycomb. No built-in node makes hexagons, so the group joins the shared library. No decal.
@@ -288,7 +290,7 @@ Suggestion: three themed sets, each with a knife and one Flagship lead ([[RV-Sho
   - Emissive mask on the lens core.
   - Equip: the lens flickers on for about 0.4 s (a PointLight on Core, warm amber and never white, per rule 7; Range 4 or less, Shadows off, toggled with Enabled).
 - **Sound:** keep the base flashbang's. Swap idea (pending): a clockwork whir layered on the pin pull, same timing.
-- **Tier:** Overclocked.
+- **Tier:** Legendary.
 - **Build:**
   - Blender: the lens as a smooth, low-segment Screw-modifier lathe; its ribs are modelled only on a separate high-poly copy (a sawtooth-profile lathe) and baked down to the normal map with Selected to Active (Bake settings step 6). The cage is simple 6-sided bars, the gallery rail a low ring, the cap a cone, and the ring a torus of about 16×6 segments (the separate Pin object). About 2,000 triangles (gadget cap 2,500).
   - Texture: procedural bake: bronze and brass with cavity grime and verdigris from a cavity mask, and the lens ribs from the high-poly bake. No decal.
@@ -306,7 +308,7 @@ Suggestion: three themed sets, each with a knife and one Flagship lead ([[RV-Sho
   - Equip: one cyan blink (PointLight on Core, Range 4 or less, Shadows off, toggled with Enabled).
   - Detonation garnish: about 10 magenta sparks inside the base impulse effect, 0.4 s or less.
 - **Sound:** keep the base impulse grenade's. Swap idea (pending): a bumper thock layered on the burst, same timing and loudness.
-- **Tier:** Overclocked.
+- **Tier:** Legendary.
 - **Build:**
   - Blender: lathe profiles (Screw modifier) for the dome, skirt and base, with the top ring as the separate Pin object. About 1,800 triangles.
   - Texture: procedural bake for the materials and the emissive ring (a radial gradient). The printed art on top of the dome's cap, inside the top ring, is an image-generated decal in the skin's own black, cyan and magenta, our own made-up graphic with no text or logos, because a crisp illustration doesn't come out of noise.
@@ -325,7 +327,7 @@ Suggestion: three themed sets, each with a knife and one Flagship lead ([[RV-Sho
   - Equip: a cyan chase along the top (a Beam between RailBack and RailFront, TextureSpeed about 2, enabled for 0.6 s). It is the skin's one Beam or Trail (rule 9).
   - While sprinting or sliding: a few cyan motes at Core, on the receiver side (a continuous ParticleEmitter with LockedToPart on, about 10 particles per second or fewer, own viewmodel and inspect only, rule 9). Locked to the viewmodel, so a flick turn can't sweep it across the screen (rule 7).
 - **Sound:** keep the base fire and reload. Swap idea (pending): a motor spin-up layered under the equip sound, never on fire.
-- **Tier:** Overclocked (was Flagship; Hot Section leads the Machine set).
+- **Tier:** Legendary (was Mythic; Hot Section leads the Machine set).
 - **Build:**
   - Blender: hard-surface: bevelled plates and arm strips, props as twisted planes with Solidify, and a rounded camera pod. Separate objects: Root (the body), Magazine (the battery) and any part the base rifle animates, such as a charging handle. About 6,500 triangles (primary cap 8,000).
   - Texture: procedural bake: Wave or Checker into bump for the carbon weave, and the LED mask from the part mask. No decal: no logos or text.
@@ -341,7 +343,7 @@ Suggestion: three themed sets, each with a knife and one Flagship lead ([[RV-Sho
 - **Materials:** glossy enamel (roughness about 0.3), phenolic resin (about 0.4), chrome wire (metal).
 - **Roblox-side effects:** none.
 - **Sound:** keep the base SMG's.
-- **Tier:** Charged.
+- **Tier:** Epic.
 - **Build:**
   - Blender: a subdivided rounded body, decimated, and beaters from bevelled curves (an Array of wire loops). Magazine as a separate object. About 5,500 triangles.
   - Texture: procedural bake. The speed dial uses dots, not numbers, so no decal.
@@ -356,8 +358,8 @@ Suggestion: three themed sets, each with a knife and one Flagship lead ([[RV-Sho
 - **Colours:** workshop red `#C1272D` (main: the tube), rubber black `#161616` (main: sleeve, hose and stock), gauge yellow `#FFC300` (accent: the needle and rim), gauge white `#F2F2EE` (detail: the face).
 - **Materials:** powder-coated steel (roughness about 0.45), rubber (about 0.85), chrome valve head (metal).
 - **Roblox-side effects:** none.
-- **Sound:** keep the base shotgun's (a Charged skin keeps the base sounds, section 3).
-- **Tier:** Charged.
+- **Sound:** keep the base shotgun's (an Epic skin keeps the base sounds, section 3).
+- **Tier:** Epic.
 - **Build:**
   - Blender: cylinders, a Screw-modifier coil for the hose and a disc for the gauge, with Pump as a separate object. About 4,500 triangles.
   - Texture: procedural bake. The gauge has tick marks only (a radial pattern) and no numbers, so no decal.
@@ -375,7 +377,7 @@ Suggestion: three themed sets, each with a knife and one Flagship lead ([[RV-Sho
   - Emissive mask on the ticks.
   - Equip: an amber glint runs down the tube (a Beam between RailBack and RailFront with a soft gradient texture, 0.6 s).
 - **Sound:** keep the base sniper's. Swap idea (pending): a brass click of the focus ring on the bolt cycle, same timing.
-- **Tier:** Overclocked.
+- **Tier:** Legendary.
 - **Build:**
   - Blender: lathe profiles (Screw modifier) for the tube sections, rings and lens cell, and bevelled boxes for the tripod legs. Bolt and Magazine are separate objects. About 6,500 triangles (primary cap 8,000).
   - Texture: procedural bake: the ticks from a radial pattern in object coordinates, cavity grime on the brass. No decal.
@@ -395,7 +397,7 @@ Suggestion: three themed sets, each with a knife and one Flagship lead ([[RV-Sho
   - Kill effect: a flat ring of orange-magenta glints at the victim's feet (24 particles or fewer, 0.5 s or less, rule 7).
   - A Highlight in the inspect screen only.
 - **Sound:** keep the base fire and reload. Swap idea (pending): a vinyl crackle on equip and a short needle scratch at the start of the reload, same timing and loudness.
-- **Tier:** Flagship. Leads the Funhouse set.
+- **Tier:** Mythic. Leads the Funhouse set.
 - **Build:**
   - Blender: a bevelled walnut box, the arch from a bevelled curve, and the records as cylinders on a curve (Array plus Curve modifier) for the Belt. Separate objects: Root, FeedCover, Belt and Magazine (names follow the base rig). About 6,500 triangles (primary cap 8,000).
   - Texture: procedural bake: Wave and Noise for the walnut grain, with the arch gradient into the emissive mask. The record labels are plain colours, so no decal.
@@ -410,8 +412,8 @@ Suggestion: three themed sets, each with a knife and one Flagship lead ([[RV-Sho
 - **Colours:** salon pink `#FF6FAE` (main), matte black `#1A1A1D` (main: handle and nozzle), mint `#6FE3C1` (accent: the heat switch), chrome `#C9CED6` (detail: the grille).
 - **Materials:** glossy plastic (roughness about 0.2), soft-touch handle (about 0.7), chrome grille (metal).
 - **Roblox-side effects:** none.
-- **Sound:** keep the base pistol's (a Charged skin keeps the base sounds, section 3).
-- **Tier:** Charged.
+- **Sound:** keep the base pistol's (an Epic skin keeps the base sounds, section 3).
+- **Tier:** Epic.
 - **Build:**
   - Blender: a subdivided cylinder body scaled to an oval section, the grille as an Array of rings and a bent-cylinder handle. Slide and Magazine are separate objects. About 3,500 triangles (secondary cap 5,000).
   - Texture: procedural bake. No decal.
@@ -429,7 +431,7 @@ Suggestion: three themed sets, each with a knife and one Flagship lead ([[RV-Sho
   - Equip flourish: two brass glint bursts at the dial a beat apart, like a phone's double ring (Emit() twice at Core, 6 particles or fewer each, about 0.8 s in all).
   - Kill effect: a flat ring of brass glints at the victim's feet (24 particles or fewer, 0.5 s or less, rule 7).
 - **Sound:** keep the base revolver's. Swap idea (pending): the dial's ratchet tick layered on the cylinder turn, same timing.
-- **Tier:** Flagship (was Overclocked). Leads the Home set.
+- **Tier:** Mythic (was Legendary). Leads the Home set.
 - **Build:**
   - Blender: the dial as a thick disc with ten finger holes (Array and Boolean, then cleaned up), the handset as a bent tube with a short brass muzzle tube, and the cord as a Screw-modifier coil along a curve. Cylinder is a separate object. About 4,000 triangles (secondary cap 5,000).
   - Texture: procedural bake. The dial shows dots, not numbers, so no decal.
@@ -447,7 +449,7 @@ Suggestion: three themed sets, each with a knife and one Flagship lead ([[RV-Sho
   - Emissive mask on the window ring.
   - Equip: a small green burst at Core (8 particles or fewer).
 - **Sound:** keep the base fire. Swap idea (pending): one checkout beep on equip only, never on fire.
-- **Tier:** Overclocked.
+- **Tier:** Legendary.
 - **Build:**
   - Blender: a bevelled hard-surface body and the cable as a Screw-modifier coil. Magazine is a separate object. About 3,500 triangles.
   - Texture: procedural bake. The barcode label is White Noise on snapped coordinates through a threshold (stripes only, no digits), so no decal.
@@ -457,34 +459,34 @@ Suggestion: three themed sets, each with a knife and one Flagship lead ([[RV-Sho
 
 These are the 15 concepts this guide had before the clarification. Some were labelled skins; all of them only change the texture on the base model, so they are all wraps now (Decided). Their details are kept. Changes:
 - **Effects moved out.** Under section 2, wraps keep the texture set and static glow only, so every particle, beam, trail, light, kill effect and attached part was taken out of W8 and W10 to W15. Each entry lists what was moved. Suggestion: a moved effect can come back on a skin with the same theme, within rules 7, 9 and 17 (muzzle lights and movement Trails can't).
-- **Re-tiered.** The top wrap tier is now Charged, so the former Overclocked and Flagship concepts (W10 to W15) are Charged wraps.
+- **Re-tiered.** The top wrap tier is now Epic, so the former Legendary and Mythic concepts (W10 to W15) are Epic wraps.
 - **Wrap kinds.** The concepts that were skins (W8, W10 to W15) needed a kind, per-weapon or universal. The kinds given are Recommendations (pending designer OK).
 - **Names.** Each name was checked against the 100 reference names and the skins we know from Call of Duty and the other referenced games, and none uses a trademarked word. Smear Frame and Sky Lobby were re-checked against their closest references ([[089-printstream]], [[013-glitchpop-vandal]], [[079-bellum-blackcell]]) and changed to move away from them. Two names share a word with RIVALS skins from our research: Stuck Pixel (RIVALS has a pixel skin set) and Lampmoth (RIVALS has a lava-lamp skin). See Q19.
 
 | # | Name | Tier | Was | Kind | Build |
 |---|---|---|---|---|---|
-| W1 | Formwork | Street | Street wrap | Universal | Procedural in Blender |
-| W2 | Cone Season | Street | Street wrap | Universal | Procedural in Blender |
-| W3 | Stuck Pixel | Street | Street wrap | Universal | Procedural in Blender |
-| W4 | Draft Sheet | Tuned | Tuned wrap | Per weapon | Procedural, plus an image-generated decal |
-| W5 | Spray Cap | Tuned | Tuned wrap | Universal | Procedural, plus an image-generated decal |
-| W6 | Thermal Readout | Tuned | Tuned wrap | Universal | Procedural in Blender |
-| W7 | Traceroute | Charged | Charged wrap | Per weapon | Procedural in Blender |
-| W8 | Viewport | Charged | Charged skin | Universal (recommended) | Procedural in Blender |
-| W9 | Kiln Crackle | Charged | Charged wrap | Universal | Procedural in Blender |
-| W10 | Seam Welder | Charged | Overclocked skin | Per weapon (recommended) | Procedural in Blender |
-| W11 | Copper Spire | Charged | Overclocked skin | Universal (recommended) | Procedural in Blender |
-| W12 | Carrier Signal | Charged | Overclocked skin | Per weapon (recommended) | Procedural in Blender |
-| W13 | Smear Frame | Charged | Flagship skin | Per weapon (recommended) | Procedural in Blender |
-| W14 | Sky Lobby | Charged | Flagship skin | Universal (recommended) | Procedural in Blender |
-| W15 | Lampmoth | Charged | Flagship skin | Per weapon (recommended) | Procedural, plus an image-generated decal |
+| W1 | Formwork | Common | Common wrap | Universal | Procedural in Blender |
+| W2 | Cone Season | Common | Common wrap | Universal | Procedural in Blender |
+| W3 | Stuck Pixel | Common | Common wrap | Universal | Procedural in Blender |
+| W4 | Draft Sheet | Rare | Rare wrap | Per weapon | Procedural, plus an image-generated decal |
+| W5 | Spray Cap | Rare | Rare wrap | Universal | Procedural, plus an image-generated decal |
+| W6 | Thermal Readout | Rare | Rare wrap | Universal | Procedural in Blender |
+| W7 | Traceroute | Epic | Epic wrap | Per weapon | Procedural in Blender |
+| W8 | Viewport | Epic | Epic skin | Universal (recommended) | Procedural in Blender |
+| W9 | Kiln Crackle | Epic | Epic wrap | Universal | Procedural in Blender |
+| W10 | Seam Welder | Epic | Legendary skin | Per weapon (recommended) | Procedural in Blender |
+| W11 | Copper Spire | Epic | Legendary skin | Universal (recommended) | Procedural in Blender |
+| W12 | Carrier Signal | Epic | Legendary skin | Per weapon (recommended) | Procedural in Blender |
+| W13 | Smear Frame | Epic | Mythic skin | Per weapon (recommended) | Procedural in Blender |
+| W14 | Sky Lobby | Epic | Mythic skin | Universal (recommended) | Procedural in Blender |
+| W15 | Lampmoth | Epic | Mythic skin | Per weapon (recommended) | Procedural, plus an image-generated decal |
 
 ### W1. Formwork (wrap)
 - **Theme:** Rooftop build site: concrete fresh off the formwork boards, still dark and wet, with a safety-orange marking band. It is deliberately much darker than the dry concrete on our maps, so it never blends in (rule 8).
 - **Colours:** wet concrete `#4A4743` (main; the board seams are a darker tone of it), grip `#2A2724` (main), safety orange `#FF6B1A` (accent), rust bleed `#A4532B` (detail).
 - **Pattern:** Horizontal board grain, a grid of tie-hole dots with faint rust bleed below them, and one wide safety-orange band along the top rail where the first-person view sees it. A near-black grip.
 - **Glow:** None. Non-metal, with a slightly lower roughness than dry concrete for a damp sheen; bare metal only on worn edges.
-- **Tier:** Street. **Kind:** Universal.
+- **Tier:** Common. **Kind:** Universal.
 - **Build:** Procedural in Blender: Wave and Noise for the grain, Brick Texture for boards and tie holes, an edge-wear mask for bare edges.
 - **Knife:** Yes. The orange band runs down the spine.
 
@@ -493,7 +495,7 @@ These are the 15 concepts this guide had before the clarification. Some were lab
 - **Colours:** cone orange `#FF5A1F` (main), rubber black `#1B1B1B` (main), reflective white `#F2F2EC` (accent), scuff grey `#5A5A5A` (detail).
 - **Pattern:** Solid orange body with two reflective white bands around the barrel and stock. The bands are lower roughness, so they catch the sun. Black rubber grip with scuffs.
 - **Glow:** None.
-- **Tier:** Street. **Kind:** Universal.
+- **Tier:** Common. **Kind:** Universal.
 - **Build:** Procedural in Blender: bands from a part mask, Noise for scuffs.
 - **Knife:** Yes. Orange handle with white bands, plain steel blade.
 
@@ -502,7 +504,7 @@ These are the 15 concepts this guide had before the clarification. Some were lab
 - **Colours:** graphite `#2E3136`, slate `#4F5661` and fog `#8C95A1` (main: three tones of one grey), stuck-pixel teal `#19E3C3` (accent, about 2% of blocks).
 - **Pattern:** Square blocks in three greys, each at least 16 px on the 1024 map so they read at arm's length, plus a few single teal blocks.
 - **Glow:** None. The teal is paint, not glow.
-- **Tier:** Street. **Kind:** Universal.
+- **Tier:** Common. **Kind:** Universal.
 - **Build:** Procedural in Blender: snapped object-space coordinates into White Noise into a constant ColorRamp. Object space keeps the block size the same on every gun.
 - **Knife:** Yes.
 
@@ -511,7 +513,7 @@ These are the 15 concepts this guide had before the clarification. Some were lab
 - **Colours:** drafting blue `#1D4F9B` (main), line white `#EAF2FF` (main; the grid is the same white, faded), red-pencil mark `#D94141` (accent).
 - **Pattern:** A fine square grid, white outlines along hard edges, a few dimension arrows and numbers on the stock, and one red-pencil circle.
 - **Glow:** None. Colour variants (blue, black, green paper) can come from SurfaceAppearance.Color with the TintMask alpha mode, which needs a light-grey paper area in the colour map and a baked tint mask ([[#Wrap pipeline]], Bake settings step 8).
-- **Tier:** Tuned. **Kind:** Per weapon, since the linework follows one gun's shape.
+- **Tier:** Rare. **Kind:** Per weapon, since the linework follows one gun's shape.
 - **Build:** The grid and edge lines are procedural. The dimension arrows, numbers and handwriting need an image-generated decal on the stock: text and arrows must sit at exact spots, which noise can't do.
 - **Knife:** Yes. Drafting lines on the blade, dimensions on the handle.
 
@@ -520,7 +522,7 @@ These are the 15 concepts this guide had before the clarification. Some were lab
 - **Colours:** primer white `#EDEBE6` (main), marker black `#151515` (main), spray magenta `#FF2E88` (accent).
 - **Pattern:** Soft magenta spray fades and drips over primer, with bold black hand-drawn tags and doodles on the sides.
 - **Glow:** None.
-- **Tier:** Tuned. **Kind:** Universal.
+- **Tier:** Rare. **Kind:** Universal.
 - **Build:** The fades and drips are procedural (Noise, plus stretched Voronoi for drips). The tags and doodles need an image-generated decal: lettering and drawn shapes don't come out of noise. It uses our own made-up lettering, never a real brand or crew. As a universal wrap, the decal is placed once per gun.
 - **Knife:** Yes.
 
@@ -529,7 +531,7 @@ These are the 15 concepts this guide had before the clarification. Some were lab
 - **Colours:** one thermal gradient, which counts as one colour: cold indigo `#1B1464`, cyan `#00B3FF`, green `#38D96B`, yellow `#FFE14D`, hot orange `#FF4D1A`, white-hot `#FFF6E0`.
 - **Pattern:** A smooth gradient driven by distance from the chamber, posterised into sensor-like steps, with a faint horizontal scan texture.
 - **Glow:** None. It is paint only, and it implies no thermal vision in play.
-- **Tier:** Tuned. **Kind:** Universal.
+- **Tier:** Rare. **Kind:** Universal.
 - **Build:** Procedural in Blender: distance from a hot-spot Empty placed at each gun's chamber, through Noise into a stepped ColorRamp.
 - **Knife:** Yes. Hot at the edge, cold at the pommel.
 
@@ -538,7 +540,7 @@ These are the 15 concepts this guide had before the clarification. Some were lab
 - **Colours:** solder mask `#0F2A1E` (main), copper `#C8793A` (main: traces and pads), glow cyan `#22E4FF` (accent).
 - **Pattern:** Grid-snapped copper traces running the length of the gun, via dots and rows of polished copper pads, with no text.
 - **Glow:** A few main traces glow cyan (static emissive mask). Everything else is matte, apart from the lower-roughness pads. Start with a low EmissiveStrength and tune it in daylight.
-- **Tier:** Charged. **Kind:** Per weapon.
+- **Tier:** Epic. **Kind:** Per weapon.
 - **Build:** Procedural in Blender: Voronoi with Manhattan distance on snapped coordinates for the traces, Brick Texture for pads. The traces are thin, so bake with enough samples (Bake settings step 4). Readable text would need a decal, so leave it out.
 - **Knife:** Yes. The traces run out to the blade tip.
 
@@ -547,7 +549,7 @@ These are the 15 concepts this guide had before the clarification. Some were lab
 - **Colours:** viewport charcoal `#23262B` (main; the faint background grid is a lighter tone, `#3A3F47`), wire teal `#2FF3E0` (main: the wire grid covers the whole body), selection orange `#FF9F1C` (accent: one ring).
 - **Pattern:** An evenly spaced glowing wire grid over the body, a faint background grid, and one orange "selected" ring around the barrel.
 - **Glow:** The wires and the orange ring glow (static emissive mask). Two glow colours come from the colour map under a near-white EmissiveTint; this follows from Roblox's emissive formula and is untested ([[#Wrap pipeline]]).
-- **Tier:** Charged. **Kind:** Universal (recommended: the object-space lattice fits any gun).
+- **Tier:** Epic. **Kind:** Universal (recommended: the object-space lattice fits any gun).
 - **Build:** Procedural in Blender, in object space, not UV space: UV-space lines break and turn at every UV seam and island rotation. Draw the grid as a lattice: lines wherever the surface crosses evenly spaced planes along X, Y and Z (Object coordinates, scaled, into Fract and a Math compare). The lines stay continuous across seams but thicken where a surface runs nearly parallel to a plane, so check the flat sides. For a literal own-wireframe look, Cycles' Wireframe node on the triangulated base mesh is an alternative; it follows the mesh's real, uneven edges. Both are untested. Bake with enough samples for thin lines (Bake settings step 4).
 - **Moved out (section 2):** the teal muzzle-flash PointLight.
 - **Knife:** Yes.
@@ -557,7 +559,7 @@ These are the 15 concepts this guide had before the clarification. Some were lab
 - **Colours:** celadon glaze `#A8C3B0` (main; the glaze shadow `#6F8F7C` is a darker tone), soot `#2A2522` (main, near the muzzle), ember orange `#FF7A1A` (accent, under the cracks).
 - **Pattern:** A glossy, low-roughness glaze with a two-scale crackle network and soot near the muzzle.
 - **Glow:** The cracks glow ember orange (static emissive mask).
-- **Tier:** Charged. **Kind:** Universal.
+- **Tier:** Epic. **Kind:** Universal.
 - **Build:** Procedural in Blender: Voronoi distance-to-edge at two scales.
 - **Knife:** Yes.
 
@@ -566,7 +568,7 @@ These are the 15 concepts this guide had before the clarification. Some were lab
 - **Colours:** blued steel `#2B3A4A` (main), one heat-tint gradient near the muzzle, straw `#D9A441` to purple `#6B4FA0` to blue `#3D6FD1` (main, counts as one), weld glow `#CFE8FF` (accent, on the weld beads). The beads are bare steel `#B7BEC6` (detail).
 - **Pattern:** Panel seams with rippled weld beads (normal detail), and heat-tint bands near the muzzle.
 - **Glow:** The weld beads glow faintly (static emissive mask).
-- **Tier:** Charged (was Overclocked). **Kind:** Per weapon (recommended: the seams follow one gun's panels).
+- **Tier:** Epic (was Legendary). **Kind:** Per weapon (recommended: the seams follow one gun's panels).
 - **Build:** Procedural in Blender: Wave and Voronoi ripples into Bump for the beads, a gradient for the heat bands.
 - **Moved out (section 2):** the per-shot sparks (a burst ParticleEmitter), the blue-white muzzle PointLight, and the knife's blue-white slash Trail.
 - **Knife:** Yes. A weld seam down the spine.
@@ -576,7 +578,7 @@ These are the 15 concepts this guide had before the clarification. Some were lab
 - **Colours:** copper `#B8683A` (main; the grip is a dark oxidised tone of it, `#3B2A22`), verdigris `#3FA58C` (main), arc white-violet `#D8C8FF` (accent).
 - **Pattern:** Hammered copper (normal detail) with verdigris creeping out of seams and edges, a dark oxidised grip, and thin veins near the chamber.
 - **Glow:** The veins glow (static emissive mask).
-- **Tier:** Charged (was Overclocked). **Kind:** Universal (recommended: the cavity mask and a per-gun chamber hot-spot, as in W6, fit any gun).
+- **Tier:** Epic (was Legendary). **Kind:** Universal (recommended: the cavity mask and a per-gun chamber hot-spot, as in W6, fit any gun).
 - **Build:** Procedural in Blender: Noise bump for the hammering, a cavity or edge mask plus Noise for the verdigris, and Noise ridges for the veins.
 - **Moved out (section 2):** the arc that jumped across the receiver (a Beam between two Attachments, with its jagged texture), the PointLight flicker with it, and the knife's guard-to-tip arc.
 - **Knife:** Yes. Verdigris along the spine, veins near the guard.
@@ -586,7 +588,7 @@ These are the 15 concepts this guide had before the clarification. Some were lab
 - **Colours:** graphite `#1E2024` (main; the panels are a lighter tone, `#34383F`), signal lime `#9DFF3C` (accent), peak white `#F4FFE6` (detail, at the wave peaks).
 - **Pattern:** Matte graphite panels, oscilloscope tick marks, and a sine waveform along the side.
 - **Glow:** The waveform glows (static emissive mask). It no longer scrolls.
-- **Tier:** Charged (was Overclocked). **Kind:** Per weapon (recommended: the waveform follows one gun's length).
+- **Tier:** Epic (was Legendary). **Kind:** Per weapon (recommended: the waveform follows one gun's length).
 - **Build:** Procedural in Blender: a sine band made with Math nodes along the gun's length.
 - **Moved out (section 2):** the scrolling waveform Beam along the top rail (TextureSpeed about 1 to 2) and its fx-wave.png texture, and the Beam along the knife's spine.
 - **Knife:** Yes. The waveform runs down the blade.
@@ -596,7 +598,7 @@ These are the 15 concepts this guide had before the clarification. Some were lab
 - **Colours:** matte graphite `#2A2C31` (main), bone `#E3DCCB` (main: flat fills and hatching), smear violet `#A35BFF` (accent: the ghost lines).
 - **Pattern:** A flat matte graphite body with no outlines. Bone-coloured flat fills on the trailing panels, stretched backwards like a smear frame, speed-line hatching on the stock, and thin violet ghost lines just behind each fill.
 - **Glow:** The violet ghost lines glow softly (static emissive mask).
-- **Tier:** Charged (was Flagship). **Kind:** Per weapon (recommended: the fills are masked to one gun's trailing panels).
+- **Tier:** Epic (was Mythic). **Kind:** Per weapon (recommended: the fills are masked to one gun's trailing panels).
 - **Build:** Procedural in Blender, all in object space: stretched Wave along the gun's length for the hatching; the bone fills and ghost lines are bands from an object-space gradient along the length, masked to the trailing panels by the part mask, with each ghost band a fixed distance behind its fill. This avoids offsetting an edge mask: a Bevel, AO or pointiness mask is computed at each shading point, and shader nodes can't re-sample it at a shifted position.
 - **Moved out (section 2):** the violet streak while sliding or sprinting (a Trail between TrailA and TrailB), the violet ring echo kill effect, the equip glint (a burst ParticleEmitter), the inspect-screen Highlight, and the knife's violet slash Trail.
 - **Knife:** Yes. Bone fills and ghost lines on the blade.
@@ -606,7 +608,7 @@ These are the 15 concepts this guide had before the clarification. Some were lab
 - **Colours:** terrazzo charcoal `#1E2023` (main), stone-chip grey `#9AA0A6` (main: cool grey chips in two tones), warm amber light `#FFC56B` (accent), brushed brass `#C9A045` (detail: small trim only).
 - **Pattern:** Polished dark terrazzo on the main panels: cool grey stone chips set in charcoal, with no veins and no gold in the stone. Brass appears only as thin trim at the rail ends and on the trigger guard. One thin warm light strip along the top rail.
 - **Glow:** The light strip glows amber (static emissive mask).
-- **Tier:** Charged (was Flagship). **Kind:** Universal (recommended: terrazzo fits any gun, with the trim placed by the part mask).
+- **Tier:** Epic (was Mythic). **Kind:** Universal (recommended: terrazzo fits any gun, with the trim placed by the part mask).
 - **Build:** Procedural in Blender: Voronoi cells, thresholded and varied in size, for the chips over a low-roughness charcoal matrix; stretched Noise into Bump for the brushed brass trim.
 - **Moved out (section 2):** the equip light sweep (a Beam on RailBack and RailFront), the warm amber kill glints (a burst ParticleEmitter), the warm muzzle PointLight, and the optional terrazzo rail cover (an added mesh part; wraps never change the model).
 - **Knife:** Yes. Terrazzo handle, a thin brass pommel ring, polished blade.
@@ -616,7 +618,7 @@ These are the 15 concepts this guide had before the clarification. Some were lab
 - **Colours:** charcoal wing `#2B2521` (main), wing ash `#9C8F7A` (main; the eye-spot centres are a lighter tone, `#EADFC8`), lamp glow `#FFE9B0` (accent: the lamp core and eye-spot rings). The dark base keeps it readable on beige concrete.
 - **Pattern:** Soft wing-scale texture, two large eye-spots on the sides of the stock, veins radiating from the receiver, and one lamp-core window above the trigger.
 - **Glow:** The lamp core and eye-spot rings glow faintly (static emissive mask).
-- **Tier:** Charged (was Flagship). **Kind:** Per weapon (recommended: the eye-spot decal sits on one gun's stock).
+- **Tier:** Epic (was Mythic). **Kind:** Per weapon (recommended: the eye-spot decal sits on one gun's stock).
 - **Build:** The wing scales and wear are procedural. The eye-spots and wing veins need an image-generated decal on the stock: noise gives generic camo, not a recognisable moth wing.
 - **Moved out (section 2):** the fluttering moths (a flipbook ParticleEmitter with its fx-moth.png sprite sheet) and their equip scatter, the wing-dust kill burst, the core PointLight and its equip flicker, the optional wing fins (added mesh parts), and the knife's dust slash Trail.
 - **Knife:** Yes. An eye-spot on the handle.
@@ -631,7 +633,7 @@ Both pipelines share one Blender texture workflow: procedural shader nodes baked
 
 Image-generated decals (W4, W5 and W15, and skins that need one, such as Pop Kicker) go into the same node graph as an Image Texture before the bake. Their output is still the same maps.
 
-Recommendation (pending designer OK): an optional **fifth map, an emissive mask**, for Charged wraps and skins. The breakdown says the four maps have no glow channel ([[Skins-Breakdown]]). That's true of those four, but Roblox's SurfaceAppearance has had EmissiveMaskContent since it went live on 2026-02-12, so static glow lines no longer need extra parts. Roblox renders the glow; nothing animated is baked. Sources: https://devforum.roblox.com/t/emissive-masks-are-now-live-for-published-experiences/4357705 ; https://devforum.roblox.com/t/studio-beta-emissive-masks/4034414
+Recommendation (pending designer OK): an optional **fifth map, an emissive mask**, for Epic wraps and skins. The breakdown says the four maps have no glow channel ([[Skins-Breakdown]]). That's true of those four, but Roblox's SurfaceAppearance has had EmissiveMaskContent since it went live on 2026-02-12, so static glow lines no longer need extra parts. Roblox renders the glow; nothing animated is baked. Sources: https://devforum.roblox.com/t/emissive-masks-are-now-live-for-published-experiences/4357705 ; https://devforum.roblox.com/t/studio-beta-emissive-masks/4034414
 
 #### Base model and UV rules
 - One base mesh per weapon: each gun, the standard knife and each gadget (its default look and the source of its skin template, [[#Skin pipeline]]). Our own models. Every wrap of that weapon uses it, unchanged. Whether wraps are baked on a gadget's base mesh depends on Q11.
@@ -688,7 +690,7 @@ Recommendation (pending designer OK): `assets/wraps/<weapon>/<wrap-name>/` for p
 2. The base weapon's Model follows the same skin template as every skin ([[#Skin pipeline]]), so code treats the default look and skins alike.
 3. Upload the PNGs, through the 3D Importer or as separate images (.png, .jpg, .tga, .bmp).
 4. At edit time in Studio, add a SurfaceAppearance under a copy of the weapon's MeshPart and set the maps:
-   - ColorMap, NormalMap, RoughnessMap and MetalnessMap. Charged wraps also get EmissiveMaskContent, EmissiveStrength and EmissiveTint.
+   - ColorMap, NormalMap, RoughnessMap and MetalnessMap. Epic wraps also get EmissiveMaskContent, EmissiveStrength and EmissiveTint.
    - Leave AlphaMode on Overlay. Opaque is beta.
    - For tint variants, use TintMask with a non-premultiplied alpha in color.png (Bake settings step 8). Tinting only affects the ColorMap and works best on near-white areas, so one map can serve several variants. Test this, since the spec lists ColorMap as RGB 24-bit.
    https://create.roblox.com/docs/art/modeling/surface-appearance ; https://create.roblox.com/docs/reference/engine/enums/AlphaMode
@@ -847,9 +849,9 @@ Recommendation (pending designer OK), from the research:
 ## 7. Open questions
 1. **Weapon list.** Name the about 5 primaries and 4 secondaries. Skins need base models and templates, so concepts 8 to 15 stay placeholders until then.
 2. **Sound swaps** (rule 16). May skins layer or swap sounds if the weapon still sounds like its type?
-3. **Rarity tiers** (section 3). One ladder of Street, Tuned, Charged, Overclocked and Flagship, with wraps in the bottom three and skins in the top three? Are the names, UI colours, what each tier gets and where each comes from OK? Is the free track's seasonal skin Charged?
+3. **Rarity tiers** (section 3). The names and colours are decided (Common, Rare, Epic, Legendary, Mythic). Still open: one ladder with wraps in the bottom three and skins in the top three? Are what each tier gets and where each comes from OK? Is the free track's seasonal skin Epic?
 4. **Effect split** (section 2). Wraps get texture and static glow only; particles, beams, lights, kill and equip effects and sound swaps belong to skins? And is the emissive mask OK as a fifth map? Your pipeline names four.
-5. **Which skin to build first?** Suggestion: a knife skin, since everyone carries the knife every round. Pomade Flick (Charged) tests the whole skin pipeline (template, model, bake, import, swap) with no effects; Hot Section then adds effects. For wraps, Traceroute tests all four maps plus the emissive mask.
+5. **Which skin to build first?** Suggestion: a knife skin, since everyone carries the knife every round. Pomade Flick (Epic) tests the whole skin pipeline (template, model, bake, import, swap) with no effects; Hot Section then adds effects. For wraps, Traceroute tests all four maps plus the emissive mask.
 6. **Skins and wraps together** (section 2). No stacking at launch? RIVALS stacks them, but ours would need a bake per wrap and skin pair. Later, flat-colour universal wraps on skins through a tint mask?
 7. **HUD and kill feed** (rule 5). Base weapon silhouette in the cosmetic's colours in the feed, and the skin's model on the hotbar with the weapon's own name as the label?
 8. **Envelope and budgets.** Is about 10% the right size envelope (rule 14)? On thin axes (a blade's thickness, a pistol's width), is flattening the object OK, or should the rule use a per-axis tolerance, about 10% on length and height plus a small fixed allowance on width? Are the triangle caps and the 80% targets OK (Skin pipeline)?
@@ -861,8 +863,8 @@ Recommendation (pending designer OK), from the research:
 14. **Repo layout.** Where do the node library, each `.blend` (large files; Git LFS?), the prebuilt skin Models and the wrap SurfaceAppearances live? Rojo can sync model files, so they could go in `src/shared`, but that isn't researched here.
 15. **Base models and rigs.** Each base weapon's rig (for example a Cylinder part on the revolver, a Pump on the shotgun, a Pin on every grenade) has to exist before its skins. The knife comes first.
 16. **Map lighting and Bloom.** How glow reads depends on the map's lighting and any BloomEffect, which aren't set yet.
-17. **Custom animations.** May Flagship skins add their own inspect animation (RIVALS skins add animations), or do all skins share the base set (rule 15)?
-18. **Themed sets.** Do the three suggested sets (section 4) work as bundles, each with a knife skin and one Flagship lead (Collect Call, Hot Section, Needle Drop)?
+17. **Custom animations.** May Mythic skins add their own inspect animation (RIVALS skins add animations), or do all skins share the base set (rule 15)?
+18. **Themed sets.** Do the three suggested sets (section 4) work as bundles, each with a knife skin and one Mythic lead (Collect Call, Hot Section, Needle Drop)?
 19. **Two wrap names.** Stuck Pixel and Lampmoth share a word with RIVALS skins. Rename them?
 20. **Gadget type cue** (rule 14). Is one fixed type band per gadget OK (frag hazard yellow, smoke lime, flashbang white, impulse magenta, also on the base models)? And once thrown, does a gadget keep its skin model with the band, or switch to the base model so the skin shows only in the hand?
 21. **Core effects** (rule 17). Do skins keep the base weapon's core effect (the explosion, smoke, flash, impulse burst, muzzle flash and light, and tracers), adding only a small garnish? RIVALS lets richer skins replace them.

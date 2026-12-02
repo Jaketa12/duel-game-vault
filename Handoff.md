@@ -47,10 +47,10 @@ Update at the end of every session. Newest entry on top.
     - Item cards glow with light rays in the tier colour; weapon silhouettes are tinted in their skin's colours.
     - Map vote cards show distinct map thumbnails; settings has raised rows, chunky sliders and toggles.
     - Each one is buildable in Roblox. The new rules are in [[UI-Plan]] (rules 1, 2 and 4).
+  - **Rarity tiers decided:** Common (grey), Rare (blue), Epic (purple), Legendary (gold), Mythic (red). They replace Street, Tuned, Charged, Overclocked and Flagship tier for tier, in Figma (variables, ItemCard, shop and loadout), [[UI-Plan]], [[Skin-Design-Guide]] and [[Skin-Concept-Prompts]]. What each tier gets and where it comes from is still pending ([[Skin-Design-Guide]] Q3).
 - **Next:**
   - Build these as ScreenGuis in `src/client/UI` once PR 1, PR 2 and friend/arms are merged; it restyles the placeholder round screens.
   - Confirm the font weights in Studio.
-  - The designer picks the tier names and colours.
   - Make icon #33 `shop-wraps.png` ([[Icon-Art-Brief]]) for the shop's Wraps tab.
   - Prices, XP, map names and the other numbers on the new screens are placeholders.
 - **Figma:**

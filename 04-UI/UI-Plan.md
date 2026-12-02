@@ -77,7 +77,7 @@ Each colour has one job. Don't borrow a colour for another job.
 | state/health · warn · danger | #3EE07F · #FFC23D · #FF3D57 | HP, the low-time timer, warnings. Danger also fills every close and cancel button. |
 | buy/500 (600) | #2FD27A | Every purchase button. The currency shows by icon: Robux icon or coin icon. |
 | currency/coin | #FFC83D | Coin amounts only |
-| tier/street · tuned · charged · overclocked · flagship | #9AA5B4 · #3EE07F · #3D8BFF · #B45CFF · #FFC23D | Rarity only: the card bar, frame and label. Names and colours wait on the designer ([[Skin-Design-Guide]]). |
+| tier/common · rare · epic · legendary · mythic | #9AA5B4 · #3D8BFF · #B45CFF · #FFC23D · #F0283C | Rarity only: the card bar, frame, label and art glow. Decided 2026-12-01 ([[Decisions]]). Rare shares team blue and Mythic is close to team red, so rarity stays on cards and labels and never goes on the fight HUD. |
 
 - **Panels over the game:** ink/850 at 85–95 % opacity, with a 2 px ink/600 stroke. No blur; Roblox has no UI backdrop blur.
 - **Gradients,** always as a UIGradient, only for:
@@ -195,7 +195,6 @@ Type scale (px at 1080p, the same names as the Figma text styles):
 - **Bundles list their parts** joined by "+", with the price of each part bought alone.
 
 ## Open questions
-- **Rarity tiers:** names and colours are pending the designer.
 - **Font weights:** each one still needs confirming in Studio.
 - **Prices are placeholders:**
   - rerolls in Robux and in coins ([[Core]] Q10)
