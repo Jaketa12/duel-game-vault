@@ -4,6 +4,25 @@ Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 "(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation. "→ decided 2026-11-30 (skins clarification)" means the designer's 2026-11-30 clarification of what a skin is settled the item.
 
+## 2026-12-02 — Figma: phone versions of Settings, Loadout, Play and the three round screens
+Jaketa12 asked for phone versions of Settings, Loadout and the Play panel, plus the round screens "if any are missing". All six were missing on phone (desktop 04, 05 and 06 existed), so Claude built all six on the Mockups page, each 1560 × 720 with a "— notes" frame 120 px below:
+- **Row 1, y 9200:** P5 Phone — Settings (x 0), P6 Phone — Loadout (x 2080), P7 Phone — Play (x 4160).
+- **Row 2, y 10600:** P8 Phone — Round Start (x 0), P9 Phone — Round End (x 2080), P10 Phone — Match End (x 4160).
+
+Claude decided:
+- **Built from clones** of the desktop frame and P1–P4 (components, icons, text styles), so the style matches. Each phone frame is the desktop's centred 1560 × 720 safe box (UI-Plan rule 3), with the top-left 300 × 96 kept clear for Roblox's buttons and every tap target at least 80 px.
+- **Sources:** 09 Settings; 15c Lobby — Loadout, the newer lobby overlay (07 Loadout only for missing detail); 15b Lobby — Play; and 04, 05 and 06 for the round screens.
+- **P5 Settings** follows the phone layout PR 6's `Settings.luau` already builds: five tabs over a scrolling panel, RESET and APPLY in the bottom corners, a 90 % backdrop. "Mouse sensitivity" reads "Look sensitivity" on phone. The Audio tab sits in a hidden layer (Master 80, Music 60, Effects 100). Its sliders are detached copies: a phone Slider variant (520 px track, 52 px knob) belongs on the Design System page later.
+- **P6 Loadout** keeps desktop's rule: tap a skin to equip it, with no separate EQUIP step. The four slots become a row of tabs, and the skin grid drops to 3 columns and scrolls.
+- **P7 Play** docks the desktop Panel to the right edge as a full-height 640 px sheet. The mode list scrolls and PLAY is pinned bottom right.
+- **The lobby HUD hides under every overlay,** as PR 6's Router does. P7 first kept it under the scrim, following P4's notes, so Claude hid those layers and corrected P4's notes line to match the code.
+- **P8 Round Start** is the P2 touch HUD with the countdown banner. The touch controls are dimmed to 40 % because fighters are frozen until GO; the hotbar stays lit, since switching while frozen is allowed.
+- **P9 Round End** shows no touch controls, and **P10 Match End** has big LOBBY and PLAY AGAIN buttons in the bottom corners.
+- **Prototype links:** P4's SETTINGS, LOADOUT and mode chip open P5, P6 and P7. Their close buttons return to P4. PLAY goes to P8, P8 to P2 after 2.5 s, P9 to P10 after 3 s, and P10's LOBBY to P4 and PLAY AGAIN to P8.
+- **Not changed in existing frames** (flagged for later; see [[Handoff]]): P2's score bar and hotbar text is under 20 px, which P8 and P9 inherit. P3's coin pill (70 px) and crate Buy button (74 px) are under the 80 px minimum. 15b's CASUAL label is dark text on orange, against UI-Plan rule 2. UI-Plan still lists only 3 phone screens.
+
+**Decided by:** Claude, on Jaketa12's instruction; pending Jaketa12's look.
+
 ## 2026-12-02 — Sound plan: licensed sounds only, two SoundGroups, ids in config
 Jaketa12 asked Claude to write [[Sound-Plan]] while they were out, deciding without waiting and writing every decision down. Claude decided these while writing it; the plan has the reasons:
 - **Licensed first.** Every top pick is from Pro Sound Effects, APMOfficial, Roblox or Roblox Resources. Player uploads appear only as marked fallbacks, and anything that names another game or film or says it isn't the uploader's own is never used.

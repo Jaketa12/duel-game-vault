@@ -2,7 +2,7 @@
 #ui
 Figma file: **[Duel Game UI](https://www.figma.com/design/LinlKiHhXgxoOu8kkVhTNV)**
 - Page "Design System": tokens, type, components, icons, spacing, motion.
-- Page "Mockups": 14 screens at 1920 × 1080 and 3 phone screens at 1560 × 720, with notes under each, plus a click-through prototype.
+- Page "Mockups": desktop screens at 1920 × 1080 and phone screens P1–P10 at 1560 × 720, with notes under each, plus a click-through prototype.
 
 Why the screens look the way they do: [[UI-Breakdown]].
 
@@ -52,6 +52,13 @@ Effect styles: Shadow/Panel, Shadow/HUD text, Glow/Volt, Shadow/Title (hard 4 px
 | P1 Phone — Main Menu | Icon rail on the left, mode chip above a big PLAY bottom right, compact daily tasks |
 | P2 Phone — HUD (touch) | Move stick and SPRINT on the left; FIRE, AIM, JUMP, SLIDE, RELOAD on the right; health top left, tappable hotbar bottom centre, pause |
 | P3 Phone — Shop | Top tab strip, the featured bundle and crate at 115 %, the daily row scrolls up from below |
+| P4 Phone — Lobby HUD | The lobby HUD around the edges of the touch safe box; no main menu |
+| P5 Phone — Settings | Five tabs over a scrolling panel (PR 6's phone layout), 52 px slider knobs, RESET / APPLY in the bottom corners |
+| P6 Phone — Loadout | Four slot tabs, the selected item's card, a 3-column skin grid that scrolls; tap a skin to equip it |
+| P7 Phone — Play | The Play panel as a full-height 640 px sheet on the right; the mode list scrolls, PLAY pinned bottom right |
+| P8 Phone — Round Start | The P2 touch HUD with the countdown diamond; touch controls dimmed until GO, hotbar lit |
+| P9 Phone — Round End | ROUND WON band, recap, pips, both rolls, next round timer; no touch controls |
+| P10 Phone — Match End | VICTORY and the score on one row, two stat cards, rewards, LOBBY / PLAY AGAIN in the bottom corners |
 
 Every desktop mockup has a hidden layer, "Mobile safe box (1560×720)", to check the mobile rule below. The phone frames are that box at full size, with the top-left corner kept clear for Roblox's buttons.
 
@@ -59,7 +66,7 @@ Every desktop mockup has a hidden layer, "Mobile safe box (1560×720)", to check
 - **Play a match:** Main Menu → PLAY → Loadout → READY → Round Start → HUD → Round End → Match End → LOBBY. The fight screens move on by themselves after 2.5–3 s.
 - **From the menu:** Shop, Pass, settings, the party "+" and the What's New card open their screens, and every close button returns to the menu.
 - **Ranked free-for-all vote:** Map Vote → HUD.
-- **Timed offer, Phone:** the offer pop-up on its own, and the phone menu, which links to the phone HUD and shop.
+- **Timed offer, Phone:** the offer pop-up on its own, and the phone menu, which links to the phone HUD and shop. P4's SETTINGS, LOADOUT and mode chip open P5, P6 and P7 (close returns to P4), and P7's PLAY runs P8 → P2; P9 → P10 → LOBBY (P4) or PLAY AGAIN (P8). Nothing links into P4 from a flow start yet, so select P4 before pressing Play.
 
 Screen changes use a 0.2 s ease-out dissolve, the "Panel open" row of the motion table.
 
@@ -213,7 +220,7 @@ Type scale (px at 1080p, the same names as the Figma text styles):
 - **Not designed yet:**
   - ranks screen
   - contracts and backpack
-  - phone versions of the other screens (loadout, round screens, settings, pass, party)
+  - phone versions of the pass, party, map vote, What's New and timed offer (settings, loadout, Play and the round screens are P5–P10, added 2026-12-02)
 - **Game name and logo:** "DUEL//GAME" is a working title.
 
 ## Related
