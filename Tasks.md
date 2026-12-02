@@ -25,7 +25,13 @@ Format: `- [ ] Task — @name — branch: name/feature`
   - give the weapon controllers one shared HUD to call (hotbar and hit marker; see [[Knife-Plan]] → Feedback)
   - check the phone layouts on a real phone or emulator, and check reduced motion
   - add the old score number dropping out (only the new one drops in)
-- [ ] Menus integration, the rest: the knife checks the `MenuOpen` player attribute (or `MovementInput.blocked()`, which now does); agree the lobby camera rule (the camera branches lock first person in the lobby; the HUD frees the mouse while Left Alt is held)
+- [ ] Menus integration, the rest: the knife checks the `MenuOpen` player attribute (or `MovementInput.blocked()`, which now does). The lobby camera rule is decided: see the next item
+- [ ] Lobby camera ([[Decisions]] 2026-12-02): third person with a free mouse in the lobby. A match's fighters switch to first person when it starts and back to third person when they return to the lobby — @Jaketa12 (Claude) — branch: jake/lobby-camera, made from main **only once PR 2, PR 3 and PR 9 are merged**. The camera code is in cafinnell's movement files, which his Claude is changing now. Until then, Left Alt keeps freeing the mouse in the lobby. Done when:
+  - the lobby HUD and menus click normally, and a HUD click doesn't swing
+  - the target dummy can be hit
+  - the knife works in third person: aim, your own world knife and swing pose shown, the first-person arms and knife hidden
+  - the slide, vault and camera effects (bob, roll, FOV) behave in the lobby
+  - the Left Alt binding is removed
 - [ ] Make sure the UI images load in Randomized Duels: they belong to Jaketa12's account, not the group. If the account has Asset Privacy on, grant the game permission for all 46 (Creator Dashboard → Revamped Asset Manager bulk grant, or each image → Permissions). See [[Handoff]] 2026-12-02 "UI images uploaded"
 - [ ] Look at the real UI art in sap-test (HUD, Play panel, Shop, Loadout, Settings, the kit preview): sizes, tints and the swap from stand-ins. Not seen in Studio yet
 - [ ] Rounds replace `Router.play` (PLAY shows a "matchmaking isn't connected yet" toast) and set `RoundSlot`, which already hides the lobby HUD and closes the menus

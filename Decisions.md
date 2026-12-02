@@ -4,6 +4,18 @@ Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 "(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation. "→ decided 2026-11-30 (skins clarification)" means the designer's 2026-11-30 clarification of what a skin is settled the item.
 
+## 2026-12-02 — Lobby camera: third person with a free mouse
+In the lobby the camera is **third person with a free mouse**, so players click the HUD normally. A match's fighters switch to **first person when the match starts**, and back to third person when they return to the lobby. Everyone else stays in third person. The lobby references are third person too ([[KT-Lobby-Quests-Currency]], [[RV-Lobby-1v1-Pads-Daily-Tasks]]).
+- **Not built yet.** `CameraController.luau:157` sets `LockFirstPerson` for everyone; it's been on main since PR 1, and it's in cafinnell's movement files, which his Claude is changing now. Build on `jake/lobby-camera`, from main, once PR 2, PR 3 and PR 9 are merged. Until then, holding Left Alt frees the mouse in the lobby (`LobbyHud.luau:638-662`).
+- **Must still work in third person:**
+  - the lobby HUD and menus (a click on the HUD must not also swing)
+  - the lobby target dummy
+  - the knife: swing aim, your own world knife and swing pose visible to you, and the first-person arms and knife hidden
+- **Also check:** the slide, the vault (it turns the body to the camera's facing) and the first-person camera effects (bob, roll, FOV) in the lobby.
+- **Suggested switch point:** the `RoundSlot` attribute, set for a match's fighters and cleared when they're released. Turning to first person is also where PR 2's round-start facing fix goes (point the camera along the body's facing).
+- **Knock-ons:** a free mouse makes the Left Alt binding redundant, so the build removes it. The camera rule in [[Movement]] ("locked in first person") becomes matches only.
+- Decided by: Jaketa12
+
 ## 2026-12-02 — Match length stays first to 5
 Asked to pick first to 5 or first to 3, Jaketa12 picked **first to 5**. This confirms the 2026-11-30 rule; [[Rounds]] and the in-match HUD (PR 8, "FIRST TO 5") already use it, so nothing changes.
 - Decided by: Jaketa12

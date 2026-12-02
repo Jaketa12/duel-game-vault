@@ -29,7 +29,7 @@ The knife is the one standard melee weapon everyone always has ("not rolled and 
 - **Swing:** left click or R2, while the knife is out. One press, one swing. The swing plays at once; the hit marker waits for the server.
 - **Damage:** a body hit does 35, so three body hits kill. A headshot kills in one hit (Decided: every weapon kills with one headshot).
 - **Movement:** you can swing and switch in every state: walking, sprinting, sliding, in the air, vaulting and mantling. Neither slows you or ends a sprint or slide.
-- **Lobby:** you can swing, but it only hurts the target dummy (`canDamage` decides).
+- **Lobby:** you can swing, but it only hurts the target dummy (`canDamage` decides). The lobby will be third person with a free mouse ([[Decisions]] 2026-12-02), so the swing must aim and show properly there too (see the lobby camera item in [[Tasks]]).
 - **Not in this version:** backstab, throw, right-click attack, inspect, damage numbers. See "Decisions" and "Later".
 
 ## Slots, equipping and how guns plug in
@@ -155,7 +155,7 @@ The line numbers below are stale.
   - **Visible** only while the character's `Equipped` attribute is `Knife`, so a gun can replace it in the hand later.
   - **When:** CharacterSpawner swaps the body parts after the character appears, so `attach` also watches for a new `RightHand` and re-attaches.
   - **Who:** it runs for every player character, and for dummies through `Loadout.setup`. It's skipped if there's no RightGripAttachment (the R6 fallback).
-  - The knife sits inside the character, not in a Tool, so Roblox's first-person camera already hides it from its owner. No code needed.
+  - The knife sits inside the character, not in a Tool, so Roblox's first-person camera already hides it from its owner. No code needed. In the lobby's third person the owner sees it, which is what we want.
 - **Swing pose:**
   - CharacterPoser gets its own swing layer: a right-arm swing for `SwingPoseTime`, started by the `Swing` message (your own swing starts from your press). It runs even when no movement pose is active.
   - While it plays, the slide, vault and mantle poses leave `RightShoulder`, `RightElbow` and `RightWrist` alone. Today they set or reset them, which would hide the swing.

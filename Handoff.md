@@ -11,6 +11,7 @@ Update at the end of every session. Newest entry on top.
 - **WASD behind the menus is fixed and pushed to PR 6** (`jake/menus`, 5cd4d2a). `MovementInput.blocked()` also checks the `MenuOpen` attribute. In sap-test, with Shop, Settings or Loadout open, W, Shift+W, C and Space moved you 0 studs. Once closed, W moved you 36 studs. The console is clean. The Play panel had no button to test.
   - **Merge note:** friend/rounds edits the same `blocked()` line (it adds `GuiService.SelectedObject`), so expect a one-line conflict. Keep both checks.
 - **Rojo** serves `jake/menus` from terminal tab c7. sap-test is connected and synced to it. The `duel-game-menus` worktree is removed.
+- **Lobby camera decided** ([[Decisions]] 2026-12-02): third person with a free mouse in the lobby, and first person for fighters during a match. It's not built yet: it gets built on `jake/lobby-camera` from main once PR 2, 3 and 9 are merged. Left Alt stays until then. The checklist is in [[Tasks]], and [[Movement]] and [[Knife-Plan]] now point to it. Jaketa12 also tested the WASD fix by hand: it works.
 - **Branches vs main:** `jake/menus` (PR 6, 5cd4d2a) and `jake/match-hud` (PR 8, 77568c7) both already contain main (63a6565, the PR 1 merge), so a merge had nothing to bring in. Main has had nothing new since. PR 2, 3 and 9 aren't merged yet, so merge main into both branches again once they are.
 
 ## 2026-12-02 (evening): movement follow-ups in PR 9, notes for Jake (cafinnell, with Claude)

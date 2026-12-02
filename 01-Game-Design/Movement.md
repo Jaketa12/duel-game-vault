@@ -59,7 +59,7 @@ Good to know:
 ## Mechanics
 
 ### Camera
-The camera is locked in first person. Your view bobs as you walk, faster and bigger the faster you go. It sways a little when you stand still (breathing). It rolls when you strafe, leans into the turn when you steer a slide (level when you slide straight), and pitches down during a vault. It dips when you land from a big fall. FOV goes 80 → 88 when sprinting or flying fast, and → 92 when sliding. Everything resets when you respawn, so dying mid-slide doesn't carry the slide FOV or lean into the next life.
+In a match the camera is locked in first person. In the lobby it will be third person with a free mouse (decided 2026-12-02 and not built yet, see [[Decisions]]); today it's locked in first person everywhere. Your view bobs as you walk, faster and bigger the faster you go. It sways a little when you stand still (breathing). It rolls when you strafe, leans into the turn when you steer a slide (level when you slide straight), and pitches down during a vault. It dips when you land from a big fall. FOV goes 80 → 88 when sprinting or flying fast, and → 92 when sliding. Everything resets when you respawn, so dying mid-slide doesn't carry the slide FOV or lean into the next life.
 
 All camera and arm motion runs on time and on springs solved exactly for each frame's length, so it looks the same at any frame rate. The bob follows a smooth curve, so steps don't jolt the view.
 
