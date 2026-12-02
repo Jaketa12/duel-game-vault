@@ -11,6 +11,7 @@ Update at the end of every session. Newest entry on top.
 - **WASD behind the menus is fixed and pushed to PR 6** (`jake/menus`, 5cd4d2a). `MovementInput.blocked()` also checks the `MenuOpen` attribute. In sap-test, with Shop, Settings or Loadout open, W, Shift+W, C and Space moved you 0 studs. Once closed, W moved you 36 studs. The console is clean. The Play panel had no button to test.
   - **Merge note:** friend/rounds edits the same `blocked()` line (it adds `GuiService.SelectedObject`), so expect a one-line conflict. Keep both checks.
 - **Rojo** serves `jake/menus` from terminal tab c7. sap-test is connected and synced to it. The `duel-game-menus` worktree is removed.
+- **Branches vs main:** `jake/menus` (PR 6, 5cd4d2a) and `jake/match-hud` (PR 8, 77568c7) both already contain main (63a6565, the PR 1 merge), so a merge had nothing to bring in. Main has had nothing new since. PR 2, 3 and 9 aren't merged yet, so merge main into both branches again once they are.
 
 ## 2026-12-02 (evening): movement follow-ups in PR 9, notes for Jake (cafinnell, with Claude)
 - **[[Notes-for-Jake]]** is in the vault: what PR 1 to 3 changed and how to test them, for Jaketa12's Claude. A status block at the top says PR 1 is merged and decisions 1 to 3 are answered; decision 4 (`Guard.SustainedMaxSpeed`) is still open.
