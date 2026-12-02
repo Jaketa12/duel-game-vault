@@ -2,6 +2,20 @@
 
 Update at the end of every session. Newest entry on top.
 
+## 2026-12-02: round answers, branch prefixes and the PR 3 review (Jaketa12, with Claude)
+- **Round rules answered on PR 2:** https://github.com/Jaketa12/duel-game/pull/2#issuecomment-7346252202. Recorded in [[Decisions]] (2026-12-02) and [[Rounds]] → Needs a decision. Two changes to build on `friend/rounds` (task in [[Tasks]]):
+  - a leave before round 1 starts cancels the match; after that, a leave is a forfeit
+  - a fighter outside the arena gets a 3 s warning countdown, then is killed
+  - Everything else is confirmed as built.
+- **Branch prefixes:** `jake/` for Jaketa12, `friend/` for cafinnell. In [[Decisions]], and in CLAUDE.md on https://github.com/Jaketa12/duel-game/pull/7 (with the sap-test rename). PR 7 isn't merged yet.
+- **PR 3 (arms) reviewed, code only, no play-test:** https://github.com/Jaketa12/duel-game/pull/3#issuecomment-7346880612.
+  - No blockers. It can merge after PR 1 and PR 2, once its base is changed to `main` (auto-delete is off, so GitHub won't do it).
+  - Should fix before the knife: `Viewmodel.isShown()`. While the arms are hidden (dead, or waiting for `UniformBody`), `getGrip()` returns a frozen grip and `play()` silently drops the clip, so "Equip on every spawn" would be lost.
+  - Minor: `UniformBody` is only set when `settle()` succeeds; `build_arms.py` takes HitTime from the left hand for any clip not named `PunchRight`; layered-clothing sleeves aren't copied; the `.blend` holds local paths; the build output isn't gitignored; PR body wording.
+  - The knife notes (grip at Camera+3, clips baked in `build_arms.py`, which needs reworking for knife clips; the server never uses HitTime) are in the comment.
+- **Knife plan:** [[Knife-Plan]] now has the `MovementGuard.exempt` rule from the PR 1 fixes (55f610b): exempt after any server-side move, `true` for launches, never before, and the knife's animation ids go in the movement set so `playingEmote` doesn't skip the tripwire.
+- **PR 1 re-review:** drafted, not posted yet (Jaketa12 to decide). Verdict: ready to merge with a merge commit (PR 2 is stacked on it). The follow-ups are already in [[Tasks]] (answers 1, 6 and 7, the guard holes, the `MenuOpen` line).
+
 ## 2026-12-02: UI images uploaded (Jaketa12, with Claude)
 - **All 46 `Theme.Images` slots have real ids** (`jake/menus` 289aa36, PR 6):
   - the 33 glossy icons from `04-UI/Icons/256`
