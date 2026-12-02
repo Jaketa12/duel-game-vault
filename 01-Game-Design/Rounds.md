@@ -1,24 +1,45 @@
 # Rounds
 
-The 1v1 round system, built on branch `friend/rounds` (PR https://github.com/Jaketa12/duel-game/pull/2, stacked on the movement PR). The rules come from [[Core]] → Round and match flow. Every value lives in `src/shared/Config/Rounds.luau` (in game: `ReplicatedStorage.Config.Rounds`).
+The 1v1 round system, built on branch `friend/rounds` (PR https://github.com/Jaketa12/duel-game/pull/2, stacked on the movement PR). The rules come from [[Core]] → Round and match flow. Every value lives in `src/shared/Config/Rounds.luau` (in game: `ReplicatedStorage.Config.Rounds`). Rules decided on 2026-12-01 are in [[Decisions]] ("Queueing and 1v1 round rules"). The ones still open are under "Needs a decision" below.
 
 ## How a match goes
-1. **Queue:** everyone is queued when they join. In the lobby, **J** (gamepad **Y**) leaves or rejoins the queue. The banner at the top shows your place.
-2. **Intro (3 s):** the first two in the queue become fighter A (red pad) and B (blue pad). Invisible walls close the arena entrance, and anyone else inside is sent to the lobby.
+1. **Queue:** nobody is queued automatically (Decided 2026-12-01).
+   - In the lobby, **J** (gamepad **Y**) joins or leaves the queue.
+   - Touch players get a JOIN QUEUE / LEAVE QUEUE button to the right of the lobby banner.
+   - All three are a stand-in (not Decided) until lobby mode pads and party matchmaking exist.
+   - The banner shows your place.
+2. **Intro (3 s):** the first two in the queue become fighter A (red pad) and B (blue pad). The arena's `EntranceBarrier` part(s) close the entrance. Without one, the server warns and builds fallback walls from config. Anyone else inside is sent to the lobby.
 3. **Each round:**
-   1. *Prepare:* both fighters respawn fresh on their pads, frozen and shielded. A fighter not on their pad within 10 s loses the round.
+   1. *Prepare:* both fighters respawn fresh on their pads, frozen and shielded.
+      - A fighter the server hasn't respawned on their pad within 10 s (`PrepareTimeout`) loses the round (Decided 2026-12-01).
+      - If neither is in time, the round is a draw that scores nobody (not Decided).
+      - A fighter who is already out (died on the pad) loses the round, even while the other body is still loading.
    2. *Roll:* the loadout window. It is 0 s until loadouts exist; Decided is 15 s.
-   3. *Countdown:* 3-2-1. Dying before the fight loses the round.
-   4. *Fight:* up to 2 minutes. On a time-out, more health wins, then more damage dealt. Equal on both is a draw that scores nobody.
+   3. *Countdown:* 3-2-1. Dying before the fight (Prepare, Roll or Countdown) loses the round (Decided 2026-12-01). Both out is a draw that scores nobody.
+   4. *Fight:* up to 2 minutes. On a time-out, more health wins, and equal health is a draw that scores nobody.
+      - Health is compared in whole HP rounded up, as the HUD shows it (not Decided).
+      - There is no damage-dealt tiebreak in 1v1 (Decided 2026-12-01). Team modes keep theirs.
    5. *Round end:* a banner (4 s) shows the result and a one-line recap. The next round respawns both fighters, which is the round reset.
+
+   While a match runs, the server checks the arena every 0.05 s:
+   - A fighter outside it (the Floor plus `BoundsMargin`, up to `BoundsHeight`) is put back on their pad.
+   - Anyone else inside is sent to the lobby.
+
+   This is a design call that needs a decision (below).
 4. **Match end:**
    - **First to 5** round wins.
-   - Someone leaves. Before anything is scored, the match is cancelled and the other player goes back to the front of the queue. After that, it's a forfeit win.
-   - **3 drawn rounds in a row** end the match with no winner (not Decided, see below).
+   - **A fighter leaves:** always a forfeit win for the player who stays, in any phase, the 3 s intro included. This is a reading of the 2026-12-01 rule that needs confirming. If both leave, there is no winner.
+   - **3 time-out draws in a row** end the match with no winner.
+     - Only time-out draws count (Decided 2026-12-01), and a round win starts the count again.
+     - Some draws score nobody but leave the count as it is (a reading): a double knockout, both fighters out before the fight, or neither spawning.
+     - The value 3 is not Decided.
 
-   The end screen (10 s) offers Play again or Lobby, then everyone goes back to the lobby. Players are requeued unless they chose Lobby.
+   **End screen (10 s):** it offers Play again or Lobby, then everyone goes back to the lobby.
+   - Play again puts you at the back of the queue.
+   - Lobby, or no choice, leaves you unqueued (Decided 2026-12-01: nobody is requeued without choosing).
+   - A gamepad player's end screen starts on Play again, and movement pauses while a button is selected. Keyboard and touch players get no selection.
 
-Health regen is off for fighters, since the time-out compares health. The Reset button is hidden while you fight.
+Health regen is off for fighters (not Decided). The Reset button is hidden while you fight. The HUD scales down on screens smaller than 960 × 480, using one UIScale on a full-screen root frame.
 
 ## Values (`Config/Rounds.luau`)
 | Value | Default | What it does |
@@ -26,44 +47,121 @@ Health regen is off for fighters, since the time-out compares health. The Reset 
 | RoundsToWin | 5 | round wins to take the match (Decided) |
 | RoundTime | 120 | a round's hard limit in seconds (Decided) |
 | RollTime | 0 | loadout window; set to 15 once loadouts exist (Decided: 15) |
-| IntroTime / CountdownTime / RoundEndTime / MatchEndTime | 3 / 3 / 4 / 10 | phase lengths |
-| PrepareTimeout | 10 | most time to spawn both fighters |
-| DrawLimit | 3 | drawn rounds in a row that end the match; 0 turns it off. **Needs the designer's OK** |
-| HealthRegen | false | Roblox's 1%-a-second heal for fighters |
-| Arena.* | Arena1v1 | where the arena, its pads and floor are, and the barrier over the entrance |
-| Placeholder.* | 34 dmg, 8 studs, 40°, 0.6 s | the temporary punch |
-| StudioDummy.* | joins after 5 s | the Studio-only practice opponent |
-| QueueKeys | J, ButtonY | the queue key |
+| IntroTime / CountdownTime / RoundEndTime / MatchEndTime | 3 / 3 / 4 / 10 | phase lengths (not Decided) |
+| PrepareTimeout | 10 | a fighter not respawned on their pad within this loses the round (Decided 2026-12-01) |
+| DrawLimit | 3 | time-out draws in a row that end the match. Only time-out draws count (Decided); 0 turns it off. **The value needs the designer's OK** |
+| HealthRegen | false | Roblox's 1%-a-second heal for fighters (not Decided) |
+| Arena.* | Arena1v1 | see the notes after this table |
+| Placeholder.* | 34 dmg, 8 studs from the eye, 40°, 0.6 s | the temporary punch. 0.1 s Tolerance; the eye is 1.5 above the root (world up) |
+| StudioDummy.* | joins after 5 s, walks at 14 | the Studio-only practice opponent. Its own punch: 20 dmg, 6 studs, 40°, 1 s, eye 1.5. `Cooldown` stays for the knife |
+| QueueKeys | J, ButtonY | the queue key; a stand-in until lobby mode pads and party matchmaking (not Decided) |
+| MaxRequestsPerSecond | 20 | round requests (queue, end screen, punch) a player may send per second |
+
+The `Arena.*` values:
+- **Arena paths:** `Path`, `SpawnA` / `SpawnB` (`SpawnRed` / `SpawnBlue`), and `Floor`.
+- **`Barrier = "EntranceBarrier"`:** parts in the arena folder that collide and block line of sight only during a match.
+- **`FallbackBarriers`:** walls from config at fixed world positions. They're used, with a warning, when the arena has no Barrier part.
+- **`SpawnHeight`** 3.2.
+- **`BoundsMargin`** 2 and **`BoundsHeight`** 24, checked on every tick of a match.
 
 ## For weapons (the knife)
-- Just call `Humanoid:TakeDamage`. Outside the Fight phase, fighters carry an invisible ForceField named `RoundShield`, so damage does nothing. Damage dealt for the time-out is counted from health lost, so weapons don't report it.
-- For hit feedback, `RoundService.canDamage(attackerCharacter, victimCharacter)` says whether a hit would count right now.
-- **The placeholder punch is temporary.** Left click or R2 swings it; the server checks range, aim cone, line of sight and cooldown. When the knife deals damage, delete:
-  - `src/server/Rounds/PlaceholderAttack.luau`
-  - `src/client/Rounds/PlaceholderInput.luau`
-  - `Config.Rounds.Placeholder`
-  - the `Attack` branch in `RoundService`'s request handler
-  - the `require` in `Main.client.luau`
+**Before dealing damage:**
+- Every weapon must call `RoundService.canDamage(attackerCharacter, victimCharacter)` for each possible victim before `Humanoid:TakeDamage`, with nothing that yields in between. When it's false, deal no damage.
+- It's true only in two cases:
+  - A fight is live between this match's two fighters, and neither is eliminated.
+  - The victim is a model tagged `TrainingDummy`, the attacker is the character of a player who isn't fighting, and both are alive.
+- Everything else is false: lobby players, a fighter and a non-fighter, a dead attacker or victim, Prepare, Roll, Countdown and RoundEnd, and after the round is decided.
+- The invisible `RoundShield` ForceField outside the Fight phase is only a backstop. Weapons must not rely on it.
 
-  The practice dummy punches through PlaceholderAttack too, so give it the knife or keep a small punch for it.
+**How hits are checked:**
+- 1v1 doesn't track damage dealt. Team modes will count it from hits that pass `canDamage`, not from health lost.
+- The server validates every hit; the client sends only a look direction.
+- Range and line of sight start at the root plus an eye height (world up), never the Head part.
+- The cooldown is a schedule. Reject a swing if `now < nextAt − Tolerance`; otherwise set `nextAt = max(now, nextAt) + Cooldown`. The client waits exactly `Cooldown`.
+
+**The placeholder punch is temporary.** Left click or R2 swings it. Every code spot is marked `Placeholder punch`. The practice dummy's punch goes through the same gate and becomes `KnifeService.swing(model, direction)`.
+
+When the knife deals damage, delete these. The list is also in the `PlaceholderAttack.luau` header.
+- `src/server/Rounds/PlaceholderAttack.luau`: the whole file. `readDirection`, the schedule cooldown and the eye and line-of-sight checks move to KnifeService.
+- `src/client/Rounds/PlaceholderInput.luau`: the whole file. The input and the hit marker move to the knife's client.
+- `src/client/Main.client.luau`: the `PlaceholderInput` require and `task.spawn(PlaceholderInput.start)`.
+- `src/server/Rounds/RoundService.luau`:
+  - the `PlaceholderAttack` require
+  - `onAttack`, and the `Requests.Attack` branch in `onRequest`
+  - the dummy's punch: the third function passed to `StudioDummy.run` in `spawnFighter`. It becomes `KnifeService.swing(model, direction)`.
+  - the empty `RoundEvent.OnServerEvent` listener in `start`
+  - the header's "Placeholder punch" paragraph
+- `src/server/Rounds/StudioDummy.luau`: the `punch` callback of `run` and its reach check (root + `EyeHeight`, `Range`), and the header's punch lines.
+- `src/shared/Config/Rounds.luau`:
+  - `Placeholder` (the whole table)
+  - `StudioDummy.Damage`, `Range`, `MaxAngle` and `EyeHeight`. Keep `Cooldown` as the dummy's swing pace.
+  - the punch wording in the header and the `MaxRequestsPerSecond` comment
+- `src/shared/Rounds/RoundState.luau`: `Requests.Attack`, `Events`, `HitEvent`, and the `RoundEvent` remote (the `Handles` field, its line in `get`, the doc lines).
+- `src/server/Main.server.luau`: nothing. It requires only RoundService. The server only fails to start if RoundService still requires a deleted PlaceholderAttack.
+- After friend/arms is merged: its `Viewmodel.punch()` call in PlaceholderInput, and any punch clip it no longer needs.
+- Docs: this page (the `Placeholder.*` and `StudioDummy.*` rows and this section) and [[Tasks]] "When the knife deals damage".
+- Check afterwards: `grep -rniE 'Placeholder|punch|RoundEvent|Requests\.Attack|EyeHeight|MaxAngle|TakeDamage' src` should find only the knife's code.
 
 ## Testing alone
-In Studio, if you're alone in the queue for 5 s, a grey **Practice Dummy** joins as your opponent. It pathfinds to you and punches (20 damage a second). Set `StudioDummy.Aggressive = false` to make it stand still. It never runs in live servers. To test quickly, lower `RoundTime` for a session and put it back before committing.
+In Studio, press **J** first, since nobody is queued automatically. After 5 s alone in the queue, a grey **Practice Dummy** joins as your opponent.
+- It has the players' body scales (Config.Avatar).
+- It pathfinds to you and punches: 20 damage a second, reaching 6 studs from its eye (root + 1.5).
+- Set `StudioDummy.Aggressive = false` to make it stand still.
+- It never runs in live servers.
+- To test quickly, lower `RoundTime` for a session and put it back before committing.
 
 ## Arena setup
-The arena lives in the place, not in git: `Workspace.PrototypeMap.Arena1v1` with the parts `SpawnRed`, `SpawnBlue` and `Floor`. Fighters spawn 3.2 studs above a pad's top, facing the floor's centre. The floor's extents, plus a margin, count as "inside" when the arena is cleared. If the arena is missing, rounds turn off and the lobby banner says why.
+The arena lives in the place, not in git: `Workspace.PrototypeMap.Arena1v1` with the parts `SpawnRed`, `SpawnBlue` and `Floor`. Fighters spawn 3.2 studs above a pad's top, facing the floor's centre. If the arena is missing, rounds turn off and the lobby banner says why.
 
-When this is merged into the shared place, set every SpawnLocation's Duration to 0, or the round system removes the spawn ForceField anyway.
+**Entrance barriers:**
+- Put an `EntranceBarrier` part over each entrance, inside the arena folder.
+- Make it Anchored and full wall height, so it can't be vaulted or mantled. Set Transparency 1 to hide it.
+- The server turns its CanCollide and CanQuery on only during a match.
+- Without one, the server warns and uses Config `FallbackBarriers`.
+
+**Bounds:**
+- The floor's extents plus `BoundsMargin` count as "inside" on every tick of a match.
+- Both spawn pads must be inside the Floor's bounds plus `BoundsMargin`, or the out-of-arena check is off (with a warning).
+- Keep any lobby walkway, roof or doorway out of the Floor + 2 studs and 24 studs up, or passers-by get sent to the lobby.
+
+**Spawns:**
+- No enabled SpawnLocation may sit inside the arena (the server warns).
+- When this is merged into the shared place, set every SpawnLocation's Duration to 0, or the round system removes the spawn ForceField anyway.
 
 ## Code
 | File | What it does |
 |---|---|
 | `src/shared/Config/Rounds.luau` | every tunable value |
-| `src/shared/Rounds/RoundState.luau` | the replicated state (attributes on `ReplicatedStorage.RoundState`) and the remotes |
-| `src/server/Rounds/RoundService.luau` | the match loop: phases, scoring, leaves, requests |
-| `src/server/Rounds/Arena.luau` | pads, bounds, barriers |
+| `src/shared/Rounds/RoundState.luau` | the replicated state (attributes on `ReplicatedStorage.RoundState`): every attribute name (`Attr`, `FighterAttr`), `MatchReasons`, `NoWinner`, `TrainingDummyTag` and the remotes |
+| `src/shared/Util/RemoteFolder.luau` | finds or creates a folder of RemoteEvents. RoundState uses it; Movement/Remotes switches over later |
+| `src/server/Rounds/RoundService.luau` | the match loop: phases, scoring, leaves, requests, the arena guard, and `canDamage` (the damage gate) |
+| `src/server/Rounds/Arena.luau` | pads, bounds, EntranceBarrier parts (fallback walls) |
 | `src/server/Rounds/Queue.luau` | the queue |
 | `src/server/Rounds/StudioDummy.luau` | the Studio practice dummy |
 | `src/server/Rounds/PlaceholderAttack.luau` | TEMPORARY punch, server side |
 | `src/client/Rounds/RoundHud.luau` | top bar, countdown, banner, end screen, lobby banner |
 | `src/client/Rounds/PlaceholderInput.luau` | TEMPORARY punch, client side |
+
+Splitting RoundService (~980 lines) and RoundHud (~950 lines) into smaller files is a later cleanup.
+
+## Needs a decision
+**Readings of the 2026-12-01 rules:**
+- A leave during the Intro, or before round 1, is a forfeit (VICTORY 0-0).
+- Both leaving gives no winner.
+- A non-time-out draw leaves `DrawStreak` unchanged.
+- Neither fighter spawning is a drawn round.
+- Play again puts you at the back of the queue (A, then B).
+
+**Arena:**
+- A fighter outside the arena is put back on their pad. The alternatives are losing the round, or a MovementGuard strike. Side effect: a noclipper gets teleported back to their pad.
+- Bystanders are sent to the lobby on every tick.
+
+**Scoring and health:**
+- The time-out compares whole HP rounded up, so 0.4 vs 0.9 is a draw.
+- Health regen is off.
+
+**Other:**
+- A crashed match requeues nobody.
+- A gamepad player can't walk while Play again is selected on the 10 s end screen.
+- Values: `DrawLimit` 3; J, gamepad Y and the touch button as the queue stand-in; `IntroTime` 3, `CountdownTime` 3, `RoundEndTime` 4, `MatchEndTime` 10.
+- For Jake: the branch name `friend/rounds` (see the PR 1 reply).

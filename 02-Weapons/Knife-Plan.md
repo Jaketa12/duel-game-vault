@@ -108,6 +108,15 @@ The client sends only its look direction. It never sends a target, a position, a
 ## Replacing the placeholder punch
 The list is at `9de6a43`; redo it with the grep above after the merges.
 
+**Already done by the PR #2 fixes (2026-12-01):**
+- `forget` is gone.
+- `canDamage` already gates every hit, the dummy's punch included, and has the eliminated check and the `TrainingDummy` case.
+- The dummy has its own `StudioDummy.MaxAngle` and `EyeHeight` and swings from root + `EyeHeight`.
+- Every code spot is marked `Placeholder punch`.
+- The `PlaceholderAttack.luau` header and [[Rounds]] → For weapons hold the current delete list, with the closing grep.
+
+The line numbers below are stale.
+
 | Where | What happens |
 |---|---|
 | `src/server/Rounds/PlaceholderAttack.luau` | Deleted. `readDirection` and the checks move into `KnifeService`. |
@@ -155,7 +164,7 @@ The list is at `9de6a43`; redo it with the grep above after the merges.
 ## Movement
 - **States:** swings and switches are allowed in every movement state. If the `friend/arms` swing clashes with its vault pose in the play-test, presses during Vault and Mantle get ignored (one line). The server ignores movement state either way.
 - **Aim:** sent from `CameraController.getBaseCFrame().LookVector`, the look without bob, slide roll or vault pitch, so sliding doesn't bend your aim.
-- **Blocking:** no swing while `Frozen` (switching is fine then). No swing or switch while dead, or while `inputBlocked()` is true (menu open, text box focused, GUI selected). `MovementController.inputBlocked` gets exported (one line) instead of being copied.
+- **Blocking:** no swing while `Frozen` (switching is fine then). No swing or switch while dead, or while `inputBlocked()` is true (menu open, text box focused, GUI selected). Use `MovementInput.blocked()` (already exported since the PR #1 fixes) instead of copying it.
 - **Hitbox:** sliding lowers the root by 1.4 studs (HipHeight), so the eye and the body line follow it. The head's lean back is handled by `SlideHeadBack`. The vault and mantle poses tilt the head a little; that isn't adjusted in this version.
 
 ## Feedback
@@ -239,7 +248,6 @@ The Studio round dummy's pace (`StudioDummy.Cooldown`) stays in Config/Rounds wi
   - Main.server (+2 lines)
   - Main.client
   - shared Remotes (`Weapon`, folder rename)
-  - MovementController (export `inputBlocked`)
   - CharacterPoser (swing layer, right-arm skip)
 - **Deleted:** PlaceholderAttack, PlaceholderInput.
 - Every new Luau file starts with `--!strict`.
