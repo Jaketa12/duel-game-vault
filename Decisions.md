@@ -4,6 +4,17 @@ Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 "(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation. "→ decided 2026-11-30 (skins clarification)" means the designer's 2026-11-30 clarification of what a skin is settled the item.
 
+## 2026-12-02 — Movement answers to the PR #1 questions
+Answers to cafinnell's questions on PR #1 (https://github.com/Jaketa12/duel-game/pull/1#issuecomment-7335556135):
+1. **Slide-hop chains:** a little speed tech is fine, but chaining slide → jump → land → slide may beat sprinting by at most ~10%. Get there with a longer `Slide.Cooldown`. With sprint at 26 that's about 28.6 studs/s. 0.8 only brings the chain to about 32.3, so the cooldown has to go above 0.8.
+2. **Slide-jump onto the 8-stud ledge:** allowed. It's the reward for the slide-jump boost, so `SlideJump.HeightMultiplier` stays at 1.18. Map rule: normal climb max 7.5, slide-jump max about 8.7, and anything 9 or higher can't be reached.
+3. **Low cover under 1.25 studs** above the floor in front of it is jumped over from the air, never climbed. Keep it.
+4. **Emotes:** allowed in the lobby and in matches. The body tripwire stays skipped while one plays.
+5. **Teleport tolerance:** `Guard.ExcessDistance` stays at 12.
+6. **Avatar fails to load (`SpawnFailed`):** fall back to the default blocky body (everyone looks the same anyway). Show nothing on the HUD, and don't skip the player in the queue.
+7. **A crawl pinned against a wall under a ceiling** stops instead of slowly turning.
+- Decided by: Jaketa12
+
 ## 2026-12-01 — Rarity tier names and colours
 - Five tiers, lowest first: **Common** (grey `#9AA5B4`), **Rare** (blue `#3D8BFF`), **Epic** (purple `#B45CFF`), **Legendary** (gold `#FFC23D`), **Mythic** (red `#F0283C`).
 - They replace the names proposed in [[Skin-Design-Guide]] tier for tier: Street → Common, Tuned → Rare, Charged → Epic, Overclocked → Legendary, Flagship → Mythic.
@@ -22,9 +33,9 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 ## 2026-12-01 — Movement rules settled by the PR #1 fixes
 - 7.5 studs is the highest ledge anyone can climb, from the ground or the air. An air mantle never climbs higher than 7.5 above the ground you last stood on, so a slide-jump with Space held no longer reaches the 8 and 9 ledges. This follows the approved 7.5 maximum; Movement.md used to say a jump reached about 8.
 - A plain jump still lands on any ledge its body clears: R15 legs don't collide, so the Humanoid stands wherever the root's bottom gets over the edge. A normal jump reaches 7.5, but a slide-jump reaches about 8.7, so it can land on an 8-stud ledge without climbing. A jump pressed against a wall used to launch harder and reach 9. Its upward speed is now capped at the jump's own top (`Jump.RiseSlack`).
-  - Needs a decision (asked on PR #1): may a slide-jump land on an 8-stud ledge? If not, `SlideJump.HeightMultiplier` drops from 1.18 to about 1.08 (estimate).
+  - Needs a decision (asked on PR #1): may a slide-jump land on an 8-stud ledge? If not, `SlideJump.HeightMultiplier` drops from 1.18 to about 1.08 (estimate). → decided 2026-12-02: yes, it may (slide-jump max about 8.7, 9+ unreachable).
 - A jump pressed in a slide's first 0.1 s (`SlideJump.MinSlideTime`) waits until the slide has lasted 0.1 s, then fires as a slide-jump. Pressing slide and jump together no longer gives a slide-jump without a slide.
-- reading: the slide → jump → land → slide chain stays the fastest way to move, at about 34 studs/s on flat ground (sprint is 26), and doesn't count as the bunny hopping that "no bunny hops" rules out. Needs confirming (asked on PR #1). If it should be slower: `Slide.Cooldown` 0.8 gives about 32.3, `SlideJump.MinSlideTime` 0.2 about 32.4.
+- reading: the slide → jump → land → slide chain stays the fastest way to move, at about 34 studs/s on flat ground (sprint is 26), and doesn't count as the bunny hopping that "no bunny hops" rules out. Needs confirming (asked on PR #1). If it should be slower: `Slide.Cooldown` 0.8 gives about 32.3, `SlideJump.MinSlideTime` 0.2 about 32.4. → replaced 2026-12-02: the chain may beat sprinting by at most about 10% (about 28.6), through a longer `Slide.Cooldown`.
 - Why: Jake's PR #1 review found these as bugs against the approved movement.
 - Decided by: Claude (fixes for Jake's review); the chain speed needs the designer's OK
 
