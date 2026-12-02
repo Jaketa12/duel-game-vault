@@ -28,7 +28,9 @@ Why the screens look the way they do: [[UI-Breakdown]].
 | 06 Spacing & Layout | Spacing scale, radii, the safe box and the scaling rule |
 | 07 Motion | One row per animation, with its TweenService settings |
 | 08 Icon Art | The 32 glossy icons from [[Icon-Art-Brief]] as `Art/` components |
-| 09 Screen Parts | Slider (5 levels), MapCard (Default, Voted), PassTier (Claimed, Current, Locked), FriendRow (Duel, Lobby, Offline) |
+| 09 Screen Parts | Slider (5 levels), MapCard (Default, Voted, with a "Map art" swap slot), PassTier (Claimed, Current, Locked), FriendRow (Duel, Lobby, Offline), and stand-in map thumbnails (Map/Dockyard, Map/Rooftops, Map/Skyline Edge) |
+
+Effect styles: Shadow/Panel, Shadow/HUD text, Glow/Volt, Shadow/Title (hard 4 px drop under titles) and Depth/Raised (the top highlight and bottom lip on buttons and raised tiles). Rule 4 says how each one is built in Roblox.
 
 **Mockups page**
 | Frame | Shows |
@@ -72,13 +74,19 @@ Each colour has one job. Don't borrow a colour for another job.
 | signal/500 (400, 600, 900) | #FF6A1F | **The action colour:** primary buttons, the selected tab or mode, the countdown, the winner highlight. One signal focus per area of a screen. |
 | volt/500 (400, 600, 900) | #2DE2E6 | **Information and progress:** XP, rank and ELO, rolls and rerolls, odds links, role tags. Never a buy button. |
 | team/blue · team/red | #3D8BFF · #FF3D57 | Sides only: you and your team are blue, the enemy is red. |
-| state/health · warn · danger | #3EE07F · #FFC23D · #FF3D57 | HP, the low-time timer, warnings |
+| state/health · warn · danger | #3EE07F · #FFC23D · #FF3D57 | HP, the low-time timer, warnings. Danger also fills every close and cancel button. |
 | buy/500 (600) | #2FD27A | Every purchase button. The currency shows by icon: Robux icon or coin icon. |
 | currency/coin | #FFC83D | Coin amounts only |
 | tier/street · tuned · charged · overclocked · flagship | #9AA5B4 · #3EE07F · #3D8BFF · #B45CFF · #FFC23D | Rarity only: the card bar, frame and label. Names and colours wait on the designer ([[Skin-Design-Guide]]). |
 
 - **Panels over the game:** ink/850 at 85–95 % opacity, with a 2 px ink/600 stroke. No blur; Roblox has no UI backdrop blur.
-- **Gradients only for backdrops and banners**, as a UIGradient. Never on text.
+- **Gradients,** always as a UIGradient, only for:
+  - backdrops and banners
+  - the sheen on buttons and raised tiles (rule 4)
+  - item card art backgrounds: a soft glow and light rays in the tier colour
+  - the skin tint on a weapon silhouette in the menu, shop and loadout: a UIGradient on the ImageLabel in the skin's colours. Standard weapons and the whole fight HUD stay white.
+  - big gold banner titles (VICTORY, SEASON 1)
+- **Never on body text or labels.**
 
 ### 2. Fonts
 Both are in Roblox's built-in font list.
@@ -102,6 +110,8 @@ Type scale (px at 1080p, the same names as the Figma text styles):
 | Label/L · M | Titillium Bold, caps, +8 % / +10 % tracking | 24 · 20 |
 | Body/L · M | Titillium Regular · SemiBold | 24 · 20 |
 
+- **Text on bright fills** (orange, green and cyan buttons, tags and bars): white, with a 2–3 px ink/950 UIStroke. Never dark text on orange.
+- **Titles and big numbers** get a hard shadow (Shadow/Title): a second TextLabel behind, 4 px lower, in ink/950 at about 30 % transparency.
 - **Smallest text is 20 px** at 1080p.
 - **TextScaled stays off.** Size comes from the UIScale (rule 3).
 
@@ -123,8 +133,15 @@ Type scale (px at 1080p, the same names as the Figma text styles):
 
 ### 4. Building blocks: Figma → Roblox
 - **Panel:** Frame + UICorner (4 or 8) + UIStroke (2 px), 5–15 % background transparency.
-- **Button** (Primary, Secondary, Ghost, Buy × Normal, Hover, Pressed): TextButton + UICorner + UIStroke, with states tweened (rule 5). The glow is one shared soft 9-slice image behind the button.
-- **Images only for:** icons, weapon silhouettes, the glow and scene art. Everything else is frames, strokes and gradients, so it stays sharp at any scale.
+- **Button** (Primary, Secondary, Ghost, Buy × Normal, Hover, Pressed): chunky and raised.
+  - TextButton + UICorner + UIStroke + a UIGradient sheen (white at about 80 % transparency at the top, clear in the middle, black at about 80 % at the bottom).
+  - Two inset frames make the depth (Depth/Raised): a 2 px white top highlight and a 6 px dark bottom lip.
+  - The label is Label/L, white with a dark stroke (rule 2).
+  - States are tweened (rule 5). The glow is one shared soft 9-slice image behind the button.
+- **Raised tiles** (tabs, toggles, setting rows, currency pills, price bars) use the same sheen and lip.
+- **Screen headers:** the screen's art icon at 128 px, tilted −6° and overlapping the header rule, a Display/L title with Shadow/Title, and a 240 px signal accent under it.
+- **Map thumbnails:** the `Map/` components in Figma are stand-ins. In Roblox, use rendered thumbnails of our own maps.
+- **Images only for:** icons, weapon silhouettes, the glow, light rays, map thumbnails and scene art. Everything else is frames, strokes and gradients, so it stays sharp at any scale.
 - **Icons:** two kinds.
   - **Menus, shop, rewards and buttons:** glossy 3D cartoon icons in our colours, made in ChatGPT from [[Icon-Art-Brief]]. They're full-colour PNGs (512 px masters, 256 px for Roblox), never tinted.
     - **Backgrounds:** put them on dark panels, raised tiles or dark tinted cards. They melt into solid signal-orange or cyan fills, so on an orange or cyan button they sit in a round ink/900 well. The coin on buy green is fine.
@@ -138,7 +155,7 @@ Type scale (px at 1080p, the same names as the Figma text styles):
   - KillFeedRow (Highlight off/on)
   - Panel
   - ItemCard (5 tiers)
-  - Slider, MapCard, PassTier, FriendRow
+  - Slider (12 px track, glowing signal fill, white knob with a signal ring), MapCard (with a map art slot), PassTier, FriendRow
 
 ### 5. Motion
 "Smooth and fast": short ease-out tweens, with one bigger slam for the moments that matter. Every row is one TweenService call.

@@ -31,6 +31,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 - [x] UI design pass: sort the Murder Duels UI references (MD- notes), write [[UI-Breakdown]] and [[UI-Plan]], and build the Figma file "Duel Game UI" (design system page and 8 mockups) — @Jaketa12 (Claude) — branch: main (vault repo), no game code
 - [x] Icons 1–32 from [[Icon-Art-Brief]]: made in ChatGPT, trimmed to 512 px masters and 256 px Roblox copies in `04-UI/Icons` — @Jaketa12 (Claude) — vault only
 - [x] Figma upgrade pass: every mockup checked, icon art in the menus and shop, 6 new screens (settings, map vote, season pass, party & friends, what's new, timed offer), 3 phone screens and a click-through prototype — @Jaketa12 (Claude) — vault and Figma only, no game code
+- [x] Reference polish pass: chunky raised buttons, outlined text, red close buttons, glowing item cards, skin-tinted weapons, map thumbnails, settings rows and sliders; the rules are in [[UI-Plan]] — @Jaketa12 (Claude) — vault and Figma only, no game code
 - [x] Play-test fixes: slide steers and leans both ways, no hand jitter on other players, slide 30% shorter, slide-jump 18% higher, smoother motion — @cafinnell — branch: friend/movement (commit 2ba1554)
 - [x] Sort the references inbox (17 screenshots, 100-skin list) into topic notes — @cafinnell — branch: main (vault repo)
 - [x] Link the two skin reference sets (Skin-Refs per game ↔ Skins/References per skin) and log where they disagree — @cafinnell — branch: main (vault repo)
