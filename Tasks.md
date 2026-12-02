@@ -14,7 +14,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 - [ ] Play-test rounds with two real players (Studio → Test → 2 players): a real leave mid-match, a bystander sent out of the arena at match start, the queue with two people
 - [ ] When the knife deals damage: delete the placeholder punch (list in [[Rounds]] → For weapons) and use `RoundService.canDamage` for hit feedback
 - [ ] When loadouts exist: set `Config.Rounds.RollTime` to 15 and fill the Roll phase
-- [ ] Retest the play-test fixes (slide steering both ways, hands from a second player, shorter slide, slide-jump height, smoothness). The list is in [[Handoff - Claude finished writing fixes but ran out before testing. Needs Rojo connected to play-test.]] (2026-12-01)
+- [ ] Retest the play-test fixes (slide steering both ways, hands from a second player, shorter slide, slide-jump height, smoothness). The list is in [[Handoff]] (2026-12-01)
 - [ ] Save PrototypeMap to `assets/maps/prototype.rbxm` and commit it to friend/movement (right-click → Save to File)
 - [ ] Play-test the movement feel and tune `Config/Movement.luau` (list in [[Movement]] → What to try)
 - [ ] Mobile movement controls: thumbstick plus jump, sprint and slide buttons (the default touch controls are off)

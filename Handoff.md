@@ -27,7 +27,7 @@ Update at the end of every session. Newest entry on top.
     - the 03 Kill Feed score-bar fix
     - the cover board's stripes, which may render at full opacity
   - The file is in Jaketa12's drafts. Share it with cafinnell from Figma.
-- **Note:** this file was renamed from `Handoff.md` by an Obsidian auto-backup (commit 7371900): its first heading got used as the name. CLAUDE.md still says `vault/Handoff.md`. Rename it back in Obsidian when convenient.
+- **Note:** on 2026-12-01 an edit to this note's title in Obsidian renamed the file (auto-backup commit 7371900). It is renamed back to `Handoff.md`, the path CLAUDE.md uses, and the old title is kept as a status line under the play-test fixes entry below.
 
 ## 2026-12-01: 1v1 round system (cafinnell)
 - **Done** (branch `friend/rounds`, PR https://github.com/Jaketa12/duel-game/pull/2, commit 9de6a43). This is stacked on the movement PR: retarget it to `main` once PR 1 is merged. How it works, every value, and how to hook up the knife: [[Rounds]].
@@ -73,6 +73,7 @@ Update at the end of every session. Newest entry on top.
   - Studio's command bar gets its own copy of modules, so changing config there does nothing to the running game. Edit `Config/Rounds.luau` instead.
 
 ## 2026-12-01: Play-test fixes: slide steering, hand jitter, slide feel (cafinnell)
+- **Status (2026-12-01, 18:46; this was the note's title for a while):** "Claude finished writing fixes but ran out before testing. Needs Rojo connected to play-test." Those fixes are in local commit 50e1651 ("WIP - usage ran out mid-fix", 18:45) on `friend/movement`, not pushed yet.
 - **Done** (branch `friend/movement`, PR #1, commit 2ba1554): fixes from the first play-test. All values and the reasons are in [[Movement]].
   - **"Slide only turns left":** the steering code turned both ways the same (measured in Studio: D and A each turned 45°, and looking steered it). The cause was the lean. Every slide rolled the camera 6° and the arms 18° to the left, whichever way you steered, so a right turn still leaned left. They now lean into the turn you steer and stay level when sliding straight. Also, in a Studio play-test, holding Left Ctrl makes D Studio's Duplicate shortcut, so D never reaches the game: tap Ctrl or use C.
   - **Hands jiggling on other players' screens:** the cause was conflicting animations, not animation priority, and not HipHeight (which isn't replicated). Roblox's run animation kept playing under the slide pose at 2.7× speed, and the pose only set the shoulders, so the elbows swung 5°–61°. The pose now drives every body joint, and joints it doesn't list go to rest.
