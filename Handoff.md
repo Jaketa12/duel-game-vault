@@ -2,7 +2,7 @@
 
 Update at the end of every session. Newest entry on top.
 
-**READY TO MERGE (2026-12-02):** PR 2 (`friend/rounds`, 052ff15) https://github.com/Jaketa12/duel-game/pull/2#issuecomment-7362457089 and PR 9 (`friend/movement-followups`, 4c954a3) https://github.com/Jaketa12/duel-game/pull/9#issuecomment-7362457549. PR 3 follows once the Arms session's push is up. Merge order: PR 2, then PR 3, then PR 9.
+**READY TO MERGE (2026-12-02):** PR 2, PR 3 and PR 9, all tested in CAF-TEST. PR 2 (`friend/rounds`, 052ff15) https://github.com/Jaketa12/duel-game/pull/2#issuecomment-7362457089, PR 3 (`friend/arms`, c816fa1) https://github.com/Jaketa12/duel-game/pull/3#issuecomment-7362746485, PR 9 (`friend/movement-followups`, 4c954a3) https://github.com/Jaketa12/duel-game/pull/9#issuecomment-7362457549. Merge order: PR 2, then PR 3, then PR 9.
 
 ## 2026-12-02 (night, latest): PR 3's last review items pushed (cafinnell, with Claude)
 - **`friend/arms` is at c816fa1**, on top of 533b8af. The PR diff is still only its own 11 files, and it's mergeable.
@@ -14,7 +14,7 @@ Update at the end of every session. Newest entry on top.
     - `assets/arms/out/`, `arms_out/` and `*.blend1` are gitignored.
     - The PR description is rewritten: the knife calls, no `SleeveMaterial`, and the base retarget.
 - **Docs:** [[Knife-Plan]] "Arms contract" now names the real calls. The arm moves must be baked in `build_arms.py`, because `play()` can't take code keyframes or uploaded ids. [[Arms]] lists what a first new clip needs in the script.
-- **Not play-tested:** `onShown`. Studio was free, but nobody was around to connect Rojo.
+- **`onShown` play-tested afterwards in CAF-TEST** (no Rojo, temp copy; 11 lives over 2 matches at 60 fps): one call per showing, including round respawns while alive, none on death or while moving or punching; inside it `isShown()`, `getGrip()` and `play()` all work; a listener that errors doesn't stop the others. One case wasn't seen at runtime: hide and show within one frame (the client always got `UniformBody` 6–37 ms later). The code covers it. **READY TO MERGE** posted on PR 3: https://github.com/Jaketa12/duel-game/pull/3#issuecomment-7362746485
 
 ## 2026-12-02 (night, later): PR 2 and PR 9 ready to merge, PR 3 next, first duel map started (cafinnell, with Claude)
 - **PR 9 reworked to Jaketa12's answers** ([[Decisions]] "No slide cooldown; the slide boost needs a run-up"). [[Movement]] is updated.
