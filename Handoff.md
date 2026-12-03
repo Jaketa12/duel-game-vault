@@ -2,7 +2,22 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-03):** PR 2, PR 3, PR 9 and PR 6 are merged into main (647125a). In review: PR 10 (freeze/boost one-line fix), PR 11 (the first duel map, Relay), PR 12 (the lobby camera) and PR 8 (the in-match HUD). They don't conflict with each other: PR 12 and PR 10 both touch `MovementController.luau`, but a test merge is clean.
+**Merge status (2026-12-03):** PR 2, PR 3, PR 9, PR 6 and PR 12 are merged into main (749b21f). In review: PR 10 (freeze/boost fix) and PR 11 (Relay), both ready, in either order; PR 8 (the in-match HUD), not ready; PR 13 (the knife), draft until play-tested.
+
+## 2026-12-03: PR 12 merged; PR 8, 10 and 11 reviewed; the knife in draft PR 13 (Jaketa12, with Claude)
+- **Reviews** (told to Jaketa12 in chat, nothing posted on GitHub):
+  - **PR 10 and PR 11 are ready**, in either order. Relay isn't turned on by PR 11 (`Config.Rounds.Arena.Path` still points at PrototypeMap); to try it in sap-test, insert `assets/maps/Relay.rbxm` and set the path to `{ "Relay" }` for the session.
+  - **PR 8 isn't ready:** in a real match it shows its fake-data HUD over RoundHud. Main is merged into `jake/match-hud` (b6f9873, pushed). It needs the hookup (Tasks → Up next) before merging.
+- **The knife: draft PR 13**, https://github.com/Jaketa12/duel-game/pull/13 (`jake/knife`, from main at 749b21f, commit c4c1a6c). Built from [[Knife-Plan]]:
+  - Q / D-pad up takes out the knife, and 1 and 2 are the empty gun slots. Left click / R2 swings.
+  - The server checks every swing (range, angle, line of sight, cooldown, equip time) and deals damage only through `canDamage`.
+  - There's a lobby training dummy (Studio only for now). Third person works: your body turns to the swing and others see a right-arm swing pose.
+  - The punch, the placeholder attack and the old Attack/RoundEvent remotes are gone. The viewmodel clips are now `KnifeEquip` and `KnifeSwing` ([[Arms]]).
+  - Differences from the plan (hitbox, line of sight, own hit marker and hotbar until PR 8): [[Knife-Plan]] → Status.
+  - **Checked:** a multi-lens code review, with each finding checked by a second agent. Two real hit-check bugs were found and fixed: hits through thin walls, and point-blank upward swings missing. `rojo build` passes, and a Python copy of the hit test passes.
+  - **Not play-tested:** sap-test's Rojo sync has duplicate `Weapons` folders and a stale `Clips`. Jaketa12 was away and couldn't Disconnect/Connect the plugin. Next session: reconnect, check the sync, run the PR's play-test list, tune `WorldGripOffset`/`GripOffset` and the hitbox heights, then mark PR 13 ready.
+- **Docs updated:** [[Knife-Plan]] (status and differences), [[Rounds]] (For weapons, the dummy, values, code table), [[Movement]] (controls), [[Arms]] (the knife clips), [[Decisions]] (lobby camera merged), [[Tasks]].
+- **Local state:** the main checkout is on `jake/knife` with Rojo serving it (terminal tab c8, port 34872). `src/client/UI/Screens/.rojo-keep` is still untracked; delete it with Rojo stopped.
 
 ## 2026-12-03: PR 6 merged; lobby camera in review (PR 12) (Jaketa12, with Claude)
 - **Lobby camera:** https://github.com/Jaketa12/duel-game/pull/12 (branch `jake/lobby-camera`). The lobby is third person with a free mouse; a match's fighters are locked in first person from match start until they return to the lobby. The switch point is the `RoundSlot` attribute. The lobby zoom is 8–24 studs, the first-person arms and camera effects are off in third person, and the sprint and vault direction checks use the way you move. [[Decisions]] 2026-12-02 has the details.

@@ -58,10 +58,9 @@ Health regen is off for fighters (not Decided). The Reset button is hidden while
 | DrawLimit | 3 | time-out draws in a row that end the match. Only time-out draws count (Decided); 0 turns it off. **The value needs the designer's OK** |
 | HealthRegen | false | Roblox's 1%-a-second heal for fighters (not Decided) |
 | Arena.* | Arena1v1 | see the notes after this table |
-| Placeholder.* | 34 dmg, 8 studs from the eye, 40°, 0.6 s | the temporary punch. 0.1 s Tolerance; the eye is 1.5 above the root (world up) |
-| StudioDummy.* | joins after 5 s, walks at 14 | the Studio-only practice opponent. Its own punch: 20 dmg, 6 studs, 40°, 1 s, eye 1.5. `Cooldown` stays for the knife |
+| StudioDummy.* | joins after 5 s, walks at 14, swings every 1 s at most | the Studio-only practice opponent. It swings the real knife, so its reach and damage are the knife's ([[Knife-Plan]]) |
 | QueueKeys | J, ButtonY | the queue key; a stand-in until lobby mode pads and party matchmaking (not Decided) |
-| MaxRequestsPerSecond | 20 | round requests (queue, end screen, punch) a player may send per second |
+| MaxRequestsPerSecond | 20 | round requests (queue, end screen) a player may send per second |
 
 The `Arena.*` values:
 - **Arena paths:** `Path`, `SpawnA` / `SpawnB` (`SpawnRed` / `SpawnBlue`), and `Floor`.
@@ -87,33 +86,12 @@ The `Arena.*` values:
 - Range and line of sight start at the root plus an eye height (world up), never the Head part.
 - The cooldown is a schedule. Reject a swing if `now < nextAt − Tolerance`; otherwise set `nextAt = max(now, nextAt) + Cooldown`. The client waits exactly `Cooldown`.
 
-**The placeholder punch is temporary.** Left click or R2 swings it. Every code spot is marked `Placeholder punch`. The practice dummy's punch goes through the same gate and becomes `KnifeService.swing(model, direction)`.
-
-When the knife deals damage, delete these. The list is also in the `PlaceholderAttack.luau` header.
-- `src/server/Rounds/PlaceholderAttack.luau`: the whole file. `readDirection`, the schedule cooldown and the eye and line-of-sight checks move to KnifeService.
-- `src/client/Rounds/PlaceholderInput.luau`: the whole file. The input and the hit marker move to the knife's client.
-- `src/client/Main.client.luau`: the `PlaceholderInput` require and `task.spawn(PlaceholderInput.start)`.
-- `src/server/Rounds/RoundService.luau`:
-  - the `PlaceholderAttack` require
-  - `onAttack`, and the `Requests.Attack` branch in `onRequest`
-  - the dummy's punch: the third function passed to `StudioDummy.run` in `spawnFighter`. It becomes `KnifeService.swing(model, direction)`.
-  - the empty `RoundEvent.OnServerEvent` listener in `start`
-  - the header's "Placeholder punch" paragraph
-- `src/server/Rounds/StudioDummy.luau`: the `punch` callback of `run` and its reach check (root + `EyeHeight`, `Range`), and the header's punch lines.
-- `src/shared/Config/Rounds.luau`:
-  - `Placeholder` (the whole table)
-  - `StudioDummy.Damage`, `Range`, `MaxAngle` and `EyeHeight`. Keep `Cooldown` as the dummy's swing pace.
-  - the punch wording in the header and the `MaxRequestsPerSecond` comment
-- `src/shared/Rounds/RoundState.luau`: `Requests.Attack`, `Events`, `HitEvent`, and the `RoundEvent` remote (the `Handles` field, its line in `get`, the doc lines).
-- `src/server/Main.server.luau`: nothing. It requires only RoundService. The server only fails to start if RoundService still requires a deleted PlaceholderAttack.
-- After friend/arms is merged: its `Viewmodel.punch()` call in PlaceholderInput, and any punch clip it no longer needs.
-- Docs: this page (the `Placeholder.*` and `StudioDummy.*` rows and this section) and [[Tasks]] "When the knife deals damage".
-- Check afterwards: `grep -rniE 'Placeholder|punch|RoundEvent|Requests\.Attack|EyeHeight|MaxAngle|TakeDamage' src` should find only the knife's code.
+**The knife is wired in** (PR 13, https://github.com/Jaketa12/duel-game/pull/13, draft). `Main.server` calls `KnifeService.start(RoundService.canDamage, RoundService.creditHit)`, and the practice dummy swings through `KnifeService.swing(model, direction)`. The placeholder punch is gone: `PlaceholderAttack`, `PlaceholderInput`, `Requests.Attack`, `RoundEvent` and `HitEvent`, the `Placeholder` config and the dummy's punch values. A gun plugs in the same way: register it with `Weapons/Loadout` and pass it the same two functions. How the knife works: [[Knife-Plan]].
 
 ## Testing alone
 In Studio, press **J** first, since nobody is queued automatically. After 5 s alone in the queue, a grey **Practice Dummy** joins as your opponent.
 - It has the players' body scales (Config.Avatar).
-- It pathfinds to you and punches: 20 damage a second, reaching 6 studs from its eye (root + 1.5).
+- It pathfinds to you and swings the knife at most once a second when you're within the knife's range of its eye: 35 a body hit.
 - Set `StudioDummy.Aggressive = false` to make it stand still.
 - It never runs in live servers.
 - To test quickly, lower `RoundTime` for a session and put it back before committing.
@@ -146,10 +124,8 @@ The arena lives in the place, not in git: `Workspace.PrototypeMap.Arena1v1` with
 | `src/server/Rounds/Arena.luau` | pads, bounds, EntranceBarrier parts (fallback walls) |
 | `src/server/Rounds/Queue.luau` | the queue |
 | `src/server/Rounds/StudioDummy.luau` | the Studio practice dummy |
-| `src/server/Rounds/PlaceholderAttack.luau` | TEMPORARY punch, server side |
 | `src/client/Rounds/RoundHud.luau` | top bar, countdown, outside-arena warning, banner, end screen, lobby banner |
 | `src/client/Rounds/RoundFacing.luau` | turns your view to the floor's centre when a round places you on your pad (through `CameraController.faceAlong`) |
-| `src/client/Rounds/PlaceholderInput.luau` | TEMPORARY punch, client side |
 
 Splitting RoundService (~1100 lines) and RoundHud (~1000 lines) into smaller files is a later cleanup.
 

@@ -22,6 +22,9 @@ Every number lives in `src/shared/Config/Movement.luau` (in game: `ReplicatedSto
 | Jump, vault, mantle | Space | A |
 | Sprint | Left Shift (hold) | L3 (left stick click) |
 | Slide, or end a slide early | C or Left Ctrl | B |
+| Take out the knife | Q | D-pad up |
+| Gun slots (empty until guns exist) | 1, 2 | none yet |
+| Swing the knife | Left click | R2 |
 | Debug HUD | F3 | none |
 
 Mobile has no controls yet. The game switches off Roblox's default controls and reads the keys itself (`Config.Keys`), which also hides the default touch buttons.

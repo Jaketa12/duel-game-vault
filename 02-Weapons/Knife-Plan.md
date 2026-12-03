@@ -1,6 +1,17 @@
 # Knife plan
 
-**Status:** approved by the designer on 2026-12-01, with one change: the knife gets its own slot and key. No code yet. Building starts only after PR #1 (movement), PR #2 (rounds) and `friend/arms` are all merged into `main`. Task: [[Tasks]] → Knife combat (@Jaketa12, `jake/knife`). Decisions: [[Decisions]] (2026-12-01, "Knife slot, keys and plan").
+**Status:** approved by the designer on 2026-12-01, with one change: the knife gets its own slot and key. **Built** on `jake/knife`, in review as a draft PR 13 (https://github.com/Jaketa12/duel-game/pull/13, 2026-12-03), **not play-tested yet**; the play-test list is in the PR. Task: [[Tasks]] → Knife combat. Decisions: [[Decisions]] (2026-12-01, "Knife slot, keys and plan").
+
+**Where the build differs from this plan** (for Jaketa12's OK; also in the PR):
+- **Body capsule:** its line ends one `TorsoRadius` below the neck, not at the neck. With this plan's numbers the capsule covered the lower head, so a straight aim at the head scored a body hit.
+- **Line of sight:** also eye to the hitbox's centre. The hitboxes are wider than the body, so the hit point alone could sit on your side of a thin wall the victim stands behind.
+- **Angle check, body centre:** on the body's axis up to the neck, so a point-blank swing upward at the head (sliding into someone) is a body hit, not a miss.
+- **No `MovementGuard.exempt`:** the knife never moves a player on the server, and the third-person swing pose only changes the arm's Transforms on the client, so the `playingEmote` check is unaffected.
+- **Own HUD pieces:** PR 8 isn't merged, so the knife draws its own hit marker (DisplayOrder 21) and kit hotbar (DisplayOrder 15, matches only). Both are marked `ponytail:` in the code and move to the in-match HUD with the PR 8 hookup.
+- **Third-person facing:** a swing in the lobby turns your body to the camera's look, so the arm swings where the hit lands.
+- **Code layout:** the remote folder is now `ReplicatedStorage.Remotes` (was `MovementRemotes`), with a `Weapon` event. Server: `Weapons/Loadout`, `Weapons/KnifeService`, `Weapons/TrainingDummy`. Client: `Weapons/LoadoutController`, `Weapons/KnifeController`. Config: `Weapons/Knife`, `Weapons/Loadout`, `Weapons/KnifeModel.model.json`.
+
+The rest of this page is the plan as approved; the code follows it except as listed above.
 
 The knife is the one standard melee weapon everyone always has ("not rolled and not owned"). It lives in its own permanent slot, separate from the numbered gun slots, and replaces the placeholder punch from [[Rounds]].
 
