@@ -152,7 +152,7 @@ All Recommended. ADS for guns is still open ([[_Feel]]). The only traces are PR 
   - two body hits kill (exactly 100)
   - a body hit plus a knife hit (35) doesn't kill (85); a body hit and two knife hits do (120)
   - For comparison: Counter-Strike's scout does about 88, its AWP about 115 (a body kill). Ours is lower than both, so a body hit only sets up a kill.
-- **The time-out:** more health wins when time runs out, and there's no regen (Decided). One body hit is a 50-health lead, so a sniper who lands one and hides can still win the time-out, though by less than at 80. Watch it in play-tests (Q2).
+- **The time-out:** more health wins when time runs out, and there's no regen (Decided). One body hit is a 50-health lead, so a sniper who lands one and hides can still win the time-out, though by less than at 80. Watch it in play-tests (Q2). → 2026-12-03: answered. Hiding after a hit is a valid strategy and the time-out rule stays ([[Decisions]]); don't flag it.
 - **No leg zone, no falloff, no wallbangs** (Decided, Q30). 50 at any range up to `MaxRange`. Every CanCollide part stops a shot; accessories don't.
 
 ## Fire rate, bolt and ammo

@@ -17,7 +17,7 @@ The 1v1 round system, built on branch `friend/rounds` (PR https://github.com/Jak
       - A fighter who is already out (died on the pad) loses the round once the other body is on its pad. Prepare waits for both bodies, so if the other one still isn't there after 10 s, both count as out and the round is a draw that doesn't add to the draw streak.
    2. *Roll:* the loadout window. It is 0 s until loadouts exist; Decided is 15 s.
    3. *Countdown:* 3-2-1. Dying before the fight (Prepare, Roll or Countdown) loses the round (Decided 2026-12-01). Both out is a draw that scores nobody.
-   4. *Fight:* up to 2 minutes. On a time-out, more health wins, and equal health is a draw that scores nobody.
+   4. *Fight:* up to 2 minutes. On a time-out, more health wins, and equal health is a draw that scores nobody. Hiding after a hit to win the time-out is a valid strategy (Decided 2026-12-03, [[Decisions]]): don't flag it.
       - Health is compared in whole HP rounded up, as the HUD shows it (not Decided).
       - There is no damage-dealt tiebreak in 1v1 (Decided 2026-12-01). Team modes keep theirs.
    5. *Round end:* a banner (4 s) shows the result and a one-line recap. The next round respawns both fighters, which is the round reset.
