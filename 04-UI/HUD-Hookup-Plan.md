@@ -1,6 +1,6 @@
 # HUD hookup plan: the in-match HUD (PR 8) fed by rounds and the knife
 
-**Status:** **built 2026-12-03 on `jake/hud-hookup` (1bdb6c9), pushed and play-tested in sap-test. No PR yet:** it opens against main once PR 8 and PR 13 are merged (Jaketa12's instruction), after main is merged in and it's re-tested. The branch is stacked on `jake/knife` with `jake/match-hud` merged in. What changed from this plan is in "As built" right below; the rest of the plan is as it was written.
+**Status:** **in review: https://github.com/Jaketa12/duel-game/pull/15** (2026-12-03). Built on `jake/hud-hookup` (1bdb6c9) and play-tested in sap-test; after PR 8 and PR 13 merged, main is merged in (8477d73) and it's re-tested. What changed from this plan is in "As built" right below; the rest of the plan is as it was written.
 
 ### As built (2026-12-03)
 - **Answers to section 7 (Jaketa12):** Q1 b, the hit marker also shows on lobby Target Dummy hits. Q2: the HUD hides at MatchEnd. Q3: spectators lose the live HP and timer (accepted). **Q4 changed:** deaths with no killer get a row too, like "Jake fell.", so the kill feed comes from the server (next point), not from the knife's Swing message. Q5: the old score number's drop-out waits. Q6: the end screen and round dots keep the slot colours, and the round banner's score line is in viewer order. Q7: Settings → Kill feed is honoured. Q8: the Countdown sub-line stays.
@@ -15,7 +15,9 @@
   - Settings → Kill feed off: the message arrives and no row is drawn.
   - The HUD keeps working across respawns, and hides at MatchEnd behind the end screen.
   - No script errors.
-- **Not covered in sap-test:** the out-of-arena kill below the floor (the baseplate under PrototypeMap leaves nowhere to stand below the floor), the round banner's viewer order (I was slot A, so both orders read the same), phones, and the F4 preview (sap-test's Rojo sync made duplicate `MatchHud` scripts, so two previews answer F4 at once; a Disconnect/Connect in the Rojo plugin clears them). Jaketa12 asked: once PR 13 (the knife) merges, hook PR 8's HUD up for real on a new `jake/` branch (real HP, score, timer, opponent name and kill feed from rounds and the knife), remove the knife's own hotbar and hit marker so there's one of each, and remove the old round HUD parts it replaces, then play-test, push and open a PR. Task: [[Tasks]] → "Hook the in-match HUD". **The open questions in section 7 need Jaketa12's answers or OK on the defaults.**
+- **Re-test after merging main (8477d73), all passed:** the Rojo sync matches with no duplicates; the F4 preview works (with a "glitchFox fell." row); the countdown HUD with no crosshair, the crosshair in the fight; kill rows for a headshot kill, the dummy's kill and "Sapphirez left the arena." (now seen as a row), one message per fighter who went down; no script errors.
+- **Not covered in sap-test:** the out-of-arena kill below the floor (the baseplate under PrototypeMap leaves nowhere to stand below the floor), the round banner's viewer order (I was slot A, so both orders read the same), and phones.
+- Jaketa12's original ask: once PR 13 (the knife) merges, hook PR 8's HUD up for real on a new `jake/` branch (real HP, score, timer, opponent name and kill feed from rounds and the knife), remove the knife's own hotbar and hit marker so there's one of each, and remove the old round HUD parts it replaces, then play-test, push and open a PR. Task: [[Tasks]] → "Hook the in-match HUD".
 
 How this was made: four read-only agents mapped the round data, RoundHud, the knife's feedback and the HUD's API. One agent wrote the plan, two critics fact-checked it against the code and looked for gaps (14 points), and a last agent folded those in.
 

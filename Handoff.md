@@ -2,7 +2,18 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-03):** PR 2, PR 3, PR 9, PR 6 and PR 12 are merged into main (749b21f). In review: PR 10 (freeze/boost fix) and PR 11 (Relay), both ready, in either order; PR 8 (the in-match HUD), ready since 4750834 (it shows only in the F4 preview until the hookup); PR 13 (the knife), ready since 3468354 (play-tested in sap-test 2026-12-03). Any order works: all four merge cleanly with each other.
+**Merge status (2026-12-03):** everything up to PR 13 is merged into main (d60074b), including PR 8 (the in-match HUD), PR 10, PR 11 and PR 13 (the knife). In review: **PR 15 (the HUD hookup)**, ready.
+
+## 2026-12-03 (night): the HUD hookup in PR 15 (Jaketa12, with Claude)
+- **PR 15 is open and ready:** https://github.com/Jaketa12/duel-game/pull/15 (`jake/hud-hookup` → main, 10 files, +266/−347). After PR 8 and PR 13 merged, main is merged into the branch (8477d73) and it's re-tested in sap-test:
+  - the Rojo sync matches the files, with no duplicate scripts (the reconnect fixed them);
+  - the F4 preview works, with its "glitchFox fell." row;
+  - the countdown HUD and hidden crosshair; the crosshair during the fight;
+  - kill rows for a headshot kill, the dummy's kill and "Sapphirez left the arena.", one message per fighter who went down;
+  - no script errors.
+  - Not covered, as before: a real void fall, the banner from slot B's side, phones.
+- **Rank badges:** Jaketa12 decided Master and Apex get one badge each, so there are 17 ([[Decisions]], [[Icon-Art-Brief]]). They're made after the UI art check in sap-test.
+- **Local state:** the main checkout is on `jake/hud-hookup` (8477d73, pushed), with Rojo serving it.
 
 ## 2026-12-03 (evening): PR 13 play-tested and ready; rank badges noted; the HUD hookup building (Jaketa12, with Claude)
 - **PR 13 (the knife) is ready to merge** (3468354). Play-tested in sap-test; the results are in the PR. Two fixes came out of it:
