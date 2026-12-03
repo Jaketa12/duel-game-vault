@@ -7,7 +7,7 @@
 - **Line of sight:** also eye to the hitbox's centre. The hitboxes are wider than the body, so the hit point alone could sit on your side of a thin wall the victim stands behind.
 - **Angle check, body centre:** on the body's axis up to the neck, so a point-blank swing upward at the head (sliding into someone) is a body hit, not a miss.
 - **No `MovementGuard.exempt`:** the knife never moves a player on the server, and the third-person swing pose only changes the arm's Transforms on the client, so the `playingEmote` check is unaffected.
-- **Own HUD pieces:** PR 8 isn't merged, so the knife draws its own hit marker (DisplayOrder 21) and kit hotbar (DisplayOrder 15, matches only). Both are marked `ponytail:` in the code and move to the in-match HUD with the PR 8 hookup.
+- **Own HUD pieces:** PR 8 isn't merged, so the knife draws its own hit marker (DisplayOrder 21) and kit hotbar (DisplayOrder 15, matches only). Both are marked `ponytail:` in the code and move to the in-match HUD with the PR 8 hookup. → 2026-12-03: moved on `jake/hud-hookup` ([[HUD-Hookup-Plan]]); the knife's own pieces are gone there.
 - **Third-person facing:** a swing in the lobby turns your body to the camera's look, so the arm swings where the hit lands.
 - **Code layout:** the remote folder is now `ReplicatedStorage.Remotes` (was `MovementRemotes`), with a `Weapon` event. Server: `Weapons/Loadout`, `Weapons/KnifeService`, `Weapons/TrainingDummy`. Client: `Weapons/LoadoutController`, `Weapons/KnifeController`. Config: `Weapons/Knife`, `Weapons/Loadout`, `Weapons/KnifeModel.model.json`.
 
@@ -191,7 +191,7 @@ The line numbers below are stale.
 Hit feedback lives in `KnifeController`, and the hotbar in `LoadoutController`. Both draw at DisplayOrder 21 (above RoundHud) and stay out of the 36% band where the countdown and round banner sit. Hit feedback moves into a shared module when the first gun needs it.
 → 2026-12-02: the in-match HUD (https://github.com/Jaketa12/duel-game/pull/8, [[Decisions]] "In-match HUD") now draws the hotbar (DisplayOrder 15, bottom right) and the hit marker (DisplayOrder 21, centre) as described below.
 - So the controllers call it instead of drawing their own: `LoadoutController` uses `hud.hotbar.setSlot` and `hud.hotbar.select`, and `KnifeController` uses `hud.hitMarker("Hit" | "Kill" | "HeadshotKill")`.
-- Today the HUD is local to `MatchHud.client.luau`. The hookup gives the controllers one shared instance, for example a `MatchHud.get()` that builds it once.
+- Today the HUD is local to `MatchHud.client.luau`. The hookup gives the controllers one shared instance, for example a `MatchHud.get()` that builds it once. → 2026-12-03: built that way on `jake/hud-hookup`. The kill feed comes from the round system on the server (`RoundState.KillFeed`), not from the knife.
 - The red edge flash, hurt sound and hit effects below are still the knife's.
 - **Hotbar:**
   - bottom right, clear of the HP bar at bottom centre

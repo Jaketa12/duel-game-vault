@@ -124,7 +124,7 @@ The arena lives in the place, not in git: `Workspace.PrototypeMap.Arena1v1` with
 | `src/server/Rounds/Arena.luau` | pads, bounds, EntranceBarrier parts (fallback walls) |
 | `src/server/Rounds/Queue.luau` | the queue |
 | `src/server/Rounds/StudioDummy.luau` | the Studio practice dummy |
-| `src/client/Rounds/RoundHud.luau` | top bar, countdown, outside-arena warning, banner, end screen, lobby banner |
+| `src/client/Rounds/RoundHud.luau` | top bar, countdown, outside-arena warning, banner, end screen, lobby banner. → On `jake/hud-hookup` (2026-12-03): the top bar, your HP and the centre dot are gone; it feeds the in-match HUD (`UI/Screens/MatchHud`) names, HP, score, round, timer, crosshair and the server's kill feed rows |
 | `src/client/Rounds/RoundFacing.luau` | turns your view to the floor's centre when a round places you on your pad (through `CameraController.faceAlong`) |
 
 Splitting RoundService (~1100 lines) and RoundHud (~1000 lines) into smaller files is a later cleanup.

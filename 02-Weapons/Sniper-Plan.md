@@ -143,7 +143,7 @@ All Recommended. ADS for guns is still open ([[_Feel]]). The only traces are PR 
   - Black with a round hole about 90% of the screen height, thin black crosshair lines and a centre dot. No mil-dots, since there's no bullet drop.
   - One uploaded image (a ring with a transparent centre) plus black Frames on the sides for wide screens. It goes in Figma first, like the other UI art.
   - The UI rule "Clear centre: only the dot crosshair and the hit marker go there" (UI-Plan) has a written exception for the scope (Q8, added to UI-Plan on 2026-12-02).
-  - While scoped, the client sets a local `Scoped` attribute on the LocalPlayer, and the match HUD hides its dot crosshair. The HP bar, timer, score, kill feed and hit marker stay.
+  - While scoped, the client sets a local `Scoped` attribute on the LocalPlayer, and the match HUD hides its dot crosshair. The HP bar, timer, score, kill feed and hit marker stay. → 2026-12-03: put `Scoped` into `RoundHud.refresh`'s crosshair rule, not a separate `setCrosshair` call ([[Decisions]] "The in-match HUD is hooked up").
 
 ## Damage and headshots
 - **Headshot:** `Humanoid.MaxHealth`, not a setting (Decided: every weapon kills with one headshot).
