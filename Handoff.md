@@ -2,7 +2,7 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-03):** PR 2, PR 3, PR 9, PR 6 and PR 12 are merged into main (749b21f). In review: PR 10 (freeze/boost fix) and PR 11 (Relay), both ready, in either order; PR 8 (the in-match HUD), ready since 4750834 (it shows only in the F4 preview until the hookup); PR 13 (the knife), draft until play-tested. Any order works: all four merge cleanly with each other.
+**Merge status (2026-12-03):** PR 2, PR 3, PR 9, PR 6 and PR 12 are merged into main (749b21f). In review: PR 10 (freeze/boost fix) and PR 11 (Relay), both ready, in either order; PR 8 (the in-match HUD), ready since 4750834 (it shows only in the F4 preview until the hookup); PR 13 (the knife), ready since 3468354 (play-tested in sap-test 2026-12-03). Any order works: all four merge cleanly with each other.
 
 ## 2026-12-03 (later): PR 8 ready (preview only); the HUD hookup planned (Jaketa12, with Claude)
 - **PR 8 is ready to merge.** Asked by Jaketa12: until the hookup, the in-match HUD shows only in the Studio F4 preview (`jake/match-hud` 4750834, pushed; PR description updated). A real match shows only the round screens' HUD, so nothing is drawn twice. `rojo build` passes; not re-tested in Studio (the preview path is unchanged). [[Decisions]] "In-match HUD" has the note.

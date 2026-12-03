@@ -1,6 +1,6 @@
 # Knife plan
 
-**Status:** approved by the designer on 2026-12-01, with one change: the knife gets its own slot and key. **Built** on `jake/knife`, in review as a draft PR 13 (https://github.com/Jaketa12/duel-game/pull/13, 2026-12-03), **not play-tested yet**; the play-test list is in the PR. Task: [[Tasks]] → Knife combat. Decisions: [[Decisions]] (2026-12-01, "Knife slot, keys and plan").
+**Status:** approved by the designer on 2026-12-01, with one change: the knife gets its own slot and key. **Built** on `jake/knife`, PR 13 (https://github.com/Jaketa12/duel-game/pull/13, 2026-12-03), **play-tested in sap-test on 2026-12-03 and ready to merge**; the results are in the PR. Two fixes came out of the play-test: the world knife's guard and blade are welded with a `Weld` and the model's offset (a `WeldConstraint` left them where the knife was cloned), and the slide head values were measured (see Values). Task: [[Tasks]] → Knife combat. Decisions: [[Decisions]] (2026-12-01, "Knife slot, keys and plan").
 
 **Where the build differs from this plan** (for Jaketa12's OK; also in the PR):
 - **Body capsule:** its line ends one `TorsoRadius` below the neck, not at the neck. With this plan's numbers the capsule covered the lower head, so a straight aim at the head scored a body hit.
@@ -98,7 +98,7 @@ The client sends only its look direction. It never sends a target, a position, a
    - The eye never comes from the Head part, which varies in size and can be held away from the body.
 5. **Candidates:** every model directly under Workspace, other than the attacker, that passes the gate. In 1v1 that's only the opponent; in the lobby it's only the target dummy.
 6. **Hit test,** using fixed hitboxes, not body parts or accessories:
-   - **Head:** a sphere of `HeadRadius` at `root + HeadHeight`. While the victim's MoveState attribute is Slide, it moves back `SlideHeadBack` along the victim's flat facing. The slide pose leans the upper body about 40° back, so the head everyone sees is about 1 stud behind the standing spot. Both the pose and this offset come from that same attribute, so the hitbox matches what players see.
+   - **Head:** a sphere of `HeadRadius` at `root + HeadHeight`. While the victim's MoveState attribute is Slide, it moves back `SlideHeadBack` along the victim's flat facing. The slide pose leans the upper body about 40° back, so the head everyone sees is behind the standing spot. → Measured 2026-12-03: 1.35 studs back and 0.38 lower once the pose settles, so `SlideHeadBack` is 1.35 and a new `SlideHeadDown` (0.4) lowers the sphere too. Both the pose and this offset come from that same attribute, so the hitbox matches what players see.
    - **Body:** a vertical line from `root − BodyDown` up to the neck.
    - **Head or body:** decided by which one the aim **enters first**, the head sphere or a tight body capsule (`TorsoRadius`). Aiming up from below through the legs is a body hit, not a free headshot.
    - **When a near miss counts:** if the aim misses the tight capsule but passes within the generous `BodyRadius`, it still counts as a body hit. That keeps close swings fair.
@@ -226,7 +226,7 @@ Hit feedback lives in `KnifeController`, and the hotbar in `LoadoutController`. 
 - The Studio round dummy (`StudioDummy.Aggressive`) still works for testing the knife inside a round.
 
 ## Config
-All values are starting values to tune against the dummy. → 2026-12-02: `HeadHeight`, `HeadRadius`, `SlideHeadBack`, `TorsoRadius`, `BodyDown` and `EyeHeight` move to a shared `Hitbox.luau` when the sniper lands; `BodyRadius` stays here ([[Sniper-Plan]] Q9).
+All values are starting values to tune against the dummy. → 2026-12-02: `HeadHeight`, `HeadRadius`, `SlideHeadBack`, `SlideHeadDown`, `TorsoRadius`, `BodyDown` and `EyeHeight` move to a shared `Hitbox.luau` when the sniper lands; `BodyRadius` stays here ([[Sniper-Plan]] Q9).
 
 **`src/shared/Weapons/Knife.luau`** holds every knife tunable, and the client and server read the same file.
 
@@ -239,8 +239,8 @@ All values are starting values to tune against the dummy. → 2026-12-02: `HeadH
 | Head damage | MaxHealth | Decided: every weapon one-shots on a headshot (not a setting) |
 | Range / MaxAngle | 7 studs / 70° | reach from the eye, angle check |
 | BodyRadius / TorsoRadius / BodyDown | 1.5 / 1.0 / 2.5 | body hitbox (near miss / head-vs-body order / feet) |
-| HeadHeight / HeadRadius / SlideHeadBack | measure in Studio / 0.7 / measure | fixed head hitbox |
-| EyeHeight | measure in Studio | eye height above the root |
+| HeadHeight / HeadRadius / SlideHeadBack / SlideHeadDown | 1.5 / 0.7 / 1.35 / 0.4 | fixed head hitbox (measured 2026-12-03: head centre 1.56 above the root; sliding, 1.35 back and 1.12 up) |
+| EyeHeight | 1.5 | eye height above the root (measured 1.48) |
 | Cooldown / Tolerance | 0.5 s / 0.1 s | swing rate, and the jitter allowance for the cooldown and equip delay |
 | FxRadius | 150 studs | who gets swing and hit effects |
 | SwingPoseTime | 0.25 s | third-person swing |
