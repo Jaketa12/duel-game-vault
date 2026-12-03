@@ -2,7 +2,35 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-02):** PR 2 and PR 3 are merged into main (d03c64c). PR 9 (`friend/movement-followups`, 5a55ed5) has main merged in, is mergeable (clean) and is the last one to merge.
+**Merge status (2026-12-03):** PR 2, PR 3 and PR 9 are merged into main (9dace81). In review, both from main at 9dace81 and independent of each other: PR 10 (freeze/boost one-line fix) and PR 11 (the first duel map, Relay).
+
+## 2026-12-03 (early morning): first duel map Relay in review (PR 11), freeze/boost fix in review (PR 10) (cafinnell, with Claude)
+- **Relay, the first duel map:** https://github.com/Jaketa12/duel-game/pull/11 (branch `friend/map-1`). Design notes: [[Relay]] (plan, overview, numbers, play-test results, open questions).
+  - **What it is:** a mirrored rooftop arena for 1v1 knife and sniper fights. Greybox, 158 anchored parts, no scripts, in `Workspace.Relay` with `Floor`, `SpawnRed`, `SpawnBlue` and two `EntranceBarrier` parts.
+    - West lane: close range, with the roofed Pump House on the half line (the knife side).
+    - Centre: the plinth and a 50-stud mast (the mid fight).
+    - East lane: long range, with the 7-tall dock (the sniper perch).
+    - Every crossing of the half line goes through a slide slot, a door, a ramp or a ledge.
+  - **Files:** `assets/maps/Relay.rbxm` (sits at world 0,0,-400), the spec `Relay.json` (the Blue half is mirrored from it), and `mapgen.py`, which builds and checks it; `assets/maps/README.md` says how to rebuild.
+  - **Why this layout:** I made three designs, and three judges scored them on movement, fairness and pacing, and round fit and readability. Relay won 22 to 19.5 and 15; [[Relay]] → Why this layout.
+  - **Tested in CAF-TEST** (main's code from a temporary copy, practice dummy, place never saved, inventory checked byte for byte):
+    - a six-round match, with spawns, barriers and bounds;
+    - every slide slot, vault, mantle, ramp and gap jump;
+    - never-climb;
+    - corners and seams, over four rounds of fixes: no air hangs left, and box-end stalls down to 0.13 s or less;
+    - sightlines: nothing from yard to yard, no pad-to-pad line, longest line 81.5 (about 83 for the thinnest thread), first contact about 1.25 s.
+  - **Not re-checked at 60 fps:** two edge cases. Studio throttled its render to 15 fps when the window went to the background, which also slows the movement code. They're in Tasks → Up next.
+  - **To try it:** insert the `.rbxm` (or run its `build.luau`) and set `Config.Rounds.Arena.Path` to `{ "Relay" }`. The PR doesn't change the path; whether to turn it on now or with a map vote is open question 1 in [[Relay]].
+  - **Open questions for Jaketa12** ([[Relay]] → Open questions): turning it on; where it goes in Randomized Duels (lobby walkways must end at |z| ≥ 58); keeping the dock's 34% view; the 4x zoom on a map whose longest line is about 83.
+- **Freeze/boost clash from the PR 9 review:** https://github.com/Jaketa12/duel-game/pull/10 (branch `friend/freeze-boost-fix`). The one line Jaketa12's Claude suggested: `runningLastFrame = true` in the MovementController freeze block.
+  - A/B in CAF-TEST: after a slide and a 3 s freeze, main showed `SlideBoostIn` 1.60 and slid at 26; the fix showed 0 and slid at 38 (3/3 each).
+  - The freeze still holds still, there are no guard strikes, and the run-up is otherwise unchanged.
+  - The swap window itself couldn't be hit by key timing in Studio: Frozen arrived 70-143 ms after CharacterAdded.
+- **Code issues found while testing**, none of them map problems: the walk-squeeze under 3.5 slots, the slide-jump wall rebound, vault overshoot on long frames, and the sprinting torso catching on box ends. They're listed in Tasks → Up next and [[Relay]] → Code issues found.
+- **Local state:**
+  - CAF-TEST has `Workspace.Relay` (v2e) built in it but is **not saved**: save it yourself if you want to keep it there.
+  - Its scripts are as found: both Main scripts enabled, HttpEnabled off, no test folders.
+  - Worktrees: `duel-game-map` (friend/map-1) and `duel-game-freeze` (friend/freeze-boost-fix).
 
 ## 2026-12-02 (night, latest): PR 9 conflict resolved and pushed (Jaketa12, with Claude)
 - **PR 2 and PR 3 merged** into main: a41514c and d03c64c.
