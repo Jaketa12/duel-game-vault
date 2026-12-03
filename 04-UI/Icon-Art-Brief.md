@@ -84,13 +84,13 @@ Not in the list on purpose:
 
 ## Rank badges (not made yet)
 Asked by Jaketa12 on 2026-12-03: **every rank division gets its own badge image**, so Gold III, Gold II and Gold I are three different images ([[Decisions]] 2026-12-03).
-- **How many:** 17 with [[Economy]]'s divisions (Q24, not decided yet). Bronze, Silver, Gold, Platinum and Diamond have three divisions each, and Master and Apex have none: 5 × 3 + 1 + 1. If Master and Apex get three divisions too, it's 21.
+- **How many: 17** (decided by Jaketa12, 2026-12-03). Bronze, Silver, Gold, Platinum and Diamond have three divisions each, and Master and Apex get one badge each: 5 × 3 + 1 + 1.
 - **Files:** `rank-bronze-3.png`, `rank-bronze-2.png`, `rank-bronze-1.png`, and so on up to `rank-diamond-1.png`, then `rank-master.png` and `rank-apex.png`. The number is the division: 3 is the lowest (III) and 1 the highest (I).
 - **The division without text:** the style prompt allows no numbers, so the division has to be in the art, for example 1, 2 or 3 chevrons or gems on the badge, with more for a higher division. Each tier gets its own material, colour and shape, so tiers tell apart at a glance and the badge gets grander up the ladder.
 - **Size:** they have to read at 40 px, the badge in the lobby HUD's rank chip (`badgeArt` in `LobbyHud.luau`), so the division marks need to be big and few.
 - **`menu-rank.png` (#13) stays** as the general rank icon. Today the rank chip shows it next to the fake "GOLD II".
 - **When to make them:**
-  1. After Q24 is answered: how many divisions, and whether Master and Apex get any.
+  1. ~~After Q24 is answered~~ → done 2026-12-03: 17 badges.
   2. After the UI art check in sap-test ([[Tasks]] → "Look at the real UI art in sap-test"), so the badges match a style that's been seen in the game.
   3. Before the ranked system is built. It's the first code that shows a real rank, and nothing needs the badges before then.
 - **How:** the same steps as the icons, in the same chat as the approved coin (or a new chat with the coin attached). Claude writes the 17 subject lines when it's time.

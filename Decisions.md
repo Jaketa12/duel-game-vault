@@ -16,7 +16,7 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 
 ## 2026-12-03 — Every rank division gets its own badge image
 - **Each division of a rank has its own badge image.** Gold III, Gold II and Gold I are three different images, not one Gold badge for all three.
-- How many divisions there are is still [[Economy]] Q24. Jaketa12 said "probably 3", which matches its recommendation: III, II and I in every tier below Master, and none for Master or Apex. That makes 17 images. The list, and when to make them, are in [[Icon-Art-Brief]] → Rank badges.
+- **17 badges:** Bronze, Silver, Gold, Platinum and Diamond have three divisions each (III, II, I), and **Master and Apex get one badge each** (decided by Jaketa12 later on 2026-12-03). That settles the division part of [[Economy]] Q24; its ELO thresholds are still a recommendation. The list, and when to make them, are in [[Icon-Art-Brief]] → Rank badges.
 - Decided by: Jaketa12
 
 ## 2026-12-03 — The time-out rule stays, and hiding after a hit is a valid strategy
