@@ -2,9 +2,21 @@
 
 Update at the end of every session. Newest entry on top.
 
-**READY TO MERGE (2026-12-02):** PR 2, PR 3 and PR 9, all tested in CAF-TEST. PR 2 (`friend/rounds`, 052ff15) https://github.com/Jaketa12/duel-game/pull/2#issuecomment-7362457089, PR 3 (`friend/arms`, c816fa1) https://github.com/Jaketa12/duel-game/pull/3#issuecomment-7362746485, PR 9 (`friend/movement-followups`, 4c954a3) https://github.com/Jaketa12/duel-game/pull/9#issuecomment-7362457549. Merge order: PR 2, then PR 3, then PR 9.
+**Merge status (2026-12-02):** PR 2 and PR 3 are merged into main (d03c64c). PR 9 (`friend/movement-followups`, 5a55ed5) has main merged in, is mergeable (clean) and is the last one to merge.
 
-## 2026-12-02 (night, latest): PR 3's last review items pushed (cafinnell, with Claude)
+## 2026-12-02 (night, latest): PR 9 conflict resolved and pushed (Jaketa12, with Claude)
+- **PR 2 and PR 3 merged** into main: a41514c and d03c64c.
+- **PR 9: main merged in, CharacterSpawner resolved** exactly as the PR description says (5a55ed5, pushed to `friend/movement-followups`). Compared with main, the file is PR 9's default-body changes only; `rojo build` passes. GitHub: mergeable, clean, 6 files.
+- **Play-tested in sap-test** (Rojo live-synced the merge):
+  - normal spawn: R15, `UniformBody`, arms shown
+  - `TestFailLoads = 4` before a round's Prepare: 4 failed tries, then the default body 3.6 s in, on `SpawnRed`, with the classic colours and face and no clothes. The round went on, the arms copied it, and the next spawn used the own avatar again.
+  - slide: boosted to 38 after a run-up; a second slide 0.4 s later started at 26 (no boost)
+  - console: no script errors and no guard strikes; only the known `203785492` asset lines
+- **Review of the merge** (4 angles, each finding checked by a second reviewer): one minor clash, for cafinnell, not blocking. The round freeze doesn't count toward the slide-boost run-up: PR 2's freeze block in `MovementController` returns before the line that would count it. A fighter who slides during the respawn's body swap starts the fight without the boost. Fix: set `runningLastFrame = true` in the freeze block. Two other findings were checked and dropped (the fallback can miss a 10 s Prepare when loads fail slowly, which is the same as main; lobby put-backs on a slow swap, already on PR 9 alone).
+- **PR 9's open questions** are still Jaketa12's: staying low by tapping C, and keeping `MinEntrySpeed` 21 (no slide from a walk).
+- **Local state:** the main checkout is detached at 5a55ed5, with Rojo serving it from terminal tab c7. Going back to `jake/menus` deletes synced folders, so stop Rojo first, then reconnect in sap-test. sap-test has duplicate `Rounds`, `Config.Rounds`, `Util.RemoteFolder` and `ViewmodelArms` instances from a Rojo sync burst (ModuleScripts and folders only); a fresh Rojo connect should clear them. `src/client/UI/Screens/.rojo-keep` is an untracked placeholder; delete it with Rojo stopped.
+
+## 2026-12-02 (night): PR 3's last review items pushed (cafinnell, with Claude)
 - **`friend/arms` is at c816fa1**, on top of 533b8af. The PR diff is still only its own 11 files, and it's mergeable.
   - **`Viewmodel.onShown(listener)`:** runs each time the arms appear: every new life once the body is ready, and after being hidden. It runs after they're placed, so `getGrip()` and `play()` work inside it. A review found that on a quick round respawn the arms can hide and show again within one frame, so a knife waiting for `isShown()` to turn true would skip `Equip`. The knife plays `Equip` from `onShown` instead.
   - **Jaketa12's review items 3–7:**
