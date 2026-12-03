@@ -2,7 +2,12 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-03):** everything up to PR 13 is merged into main (d60074b), including PR 8 (the in-match HUD), PR 10, PR 11 and PR 13 (the knife). In review: **PR 15 (the HUD hookup)**, ready.
+**Merge status (2026-12-03):** everything up to PR 15 is merged into main (4c7fdbe), including PR 8 (the in-match HUD), PR 10, PR 11, PR 13 (the knife) and PR 15 (the HUD hookup). Open: PR 14 (cafinnell's `Arena.Path` → Relay).
+
+## 2026-12-03 (late night): PR 15 merged; main synced into Randomized Duels (Jaketa12, with Claude)
+- **PR 15 (the HUD hookup) is merged** into main (4c7fdbe). Jaketa12 is syncing main into the Team Create place with Rojo.
+- **`rojo serve` crashed when the checkout switched to main.** Git briefly checked out the old local main (9dace81) before fast-forwarding it, and Rojo 7.7.1 read `KnifeModel.model.json` mid-write, then lost a file and panicked (`change_processor.rs` line 179). It was restarted on main 4c7fdbe. Its live tree was checked against the files through its API: 63 scripts and the knife model, every source identical, no duplicates. **Next time:** update main first (`git fetch origin main:main`), then switch, or stop Rojo while switching.
+- **Local state:** the main checkout is on `main` (4c7fdbe), with `rojo serve` running in a new terminal tab. The local `jake/hud-hookup` branch is still there.
 
 ## 2026-12-03 (night): the HUD hookup in PR 15 (Jaketa12, with Claude)
 - **PR 15 is open and ready:** https://github.com/Jaketa12/duel-game/pull/15 (`jake/hud-hookup` → main, 10 files, +266/−347). After PR 8 and PR 13 merged, main is merged into the branch (8477d73) and it's re-tested in sap-test:

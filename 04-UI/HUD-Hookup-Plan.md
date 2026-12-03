@@ -1,6 +1,6 @@
 # HUD hookup plan: the in-match HUD (PR 8) fed by rounds and the knife
 
-**Status:** **in review: https://github.com/Jaketa12/duel-game/pull/15** (2026-12-03). Built on `jake/hud-hookup` (1bdb6c9) and play-tested in sap-test; after PR 8 and PR 13 merged, main is merged in (8477d73) and it's re-tested. What changed from this plan is in "As built" right below; the rest of the plan is as it was written.
+**Status:** **merged: https://github.com/Jaketa12/duel-game/pull/15** into main 2026-12-03 (4c7fdbe). Built on `jake/hud-hookup` (1bdb6c9) and play-tested in sap-test; after PR 8 and PR 13 merged, main is merged in (8477d73) and it's re-tested. What changed from this plan is in "As built" right below; the rest of the plan is as it was written.
 
 ### As built (2026-12-03)
 - **Answers to section 7 (Jaketa12):** Q1 b, the hit marker also shows on lobby Target Dummy hits. Q2: the HUD hides at MatchEnd. Q3: spectators lose the live HP and timer (accepted). **Q4 changed:** deaths with no killer get a row too, like "Jake fell.", so the kill feed comes from the server (next point), not from the knife's Swing message. Q5: the old score number's drop-out waits. Q6: the end screen and round dots keep the slot colours, and the round banner's score line is in viewer order. Q7: Settings → Kill feed is honoured. Q8: the Countdown sub-line stays.
