@@ -4,6 +4,15 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-03):** PR 2, PR 3, PR 9, PR 6 and PR 12 are merged into main (749b21f). In review: PR 10 (freeze/boost fix) and PR 11 (Relay), both ready, in either order; PR 8 (the in-match HUD), ready since 4750834 (it shows only in the F4 preview until the hookup); PR 13 (the knife), ready since 3468354 (play-tested in sap-test 2026-12-03). Any order works: all four merge cleanly with each other.
 
+## 2026-12-03 (evening): PR 13 play-tested and ready; rank badges noted; the HUD hookup building (Jaketa12, with Claude)
+- **PR 13 (the knife) is ready to merge** (3468354). Play-tested in sap-test; the results are in the PR. Two fixes came out of it:
+  - The world knife's guard and blade are welded with the model's offset; before, they floated where the knife was cloned.
+  - The slide head hitbox is measured: `SlideHeadBack` is 1.35 and a new `SlideHeadDown` is 0.4.
+  - Left for a look by eye: the third-person swing pose.
+- **The time-out rule stays** (Jaketa12): hiding after a hit is a valid strategy. It's in [[Decisions]] so reviews stop flagging it.
+- **Rank badges:** Jaketa12 wants one image per division (Gold III, II and I are three images). That's 17 with [[Economy]] Q24's divisions. Make them after Q24 is answered and the UI art check in sap-test: [[Icon-Art-Brief]] → Rank badges, and a task in [[Tasks]].
+- **HUD hookup:** being built on `jake/hud-hookup` (stacked on `jake/knife`, with PR 8 merged in), using Jaketa12's answers to [[HUD-Hookup-Plan]] section 7. One change from the plan: deaths with no killer get a kill feed row too ("Jake fell."), so the server sends the kill feed. Not pushed yet. The PR opens against main only after PR 8 and PR 13 merge.
+
 ## 2026-12-03 (later): PR 8 ready (preview only); the HUD hookup planned (Jaketa12, with Claude)
 - **PR 8 is ready to merge.** Asked by Jaketa12: until the hookup, the in-match HUD shows only in the Studio F4 preview (`jake/match-hud` 4750834, pushed; PR description updated). A real match shows only the round screens' HUD, so nothing is drawn twice. `rojo build` passes; not re-tested in Studio (the preview path is unchanged). [[Decisions]] "In-match HUD" has the note.
 - **Merge order:** PR 10, PR 11 and PR 8 in any order. All of them and PR 13 merge cleanly with each other (checked pairwise). PR 13 waits for its play-test.

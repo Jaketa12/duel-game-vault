@@ -28,6 +28,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
   - add the old score number dropping out (only the new one drops in)
 - [ ] Make sure the UI images load in Randomized Duels: they belong to Jaketa12's account, not the group. If the account has Asset Privacy on, grant the game permission for all 46 (Creator Dashboard → Revamped Asset Manager bulk grant, or each image → Permissions). See [[Handoff]] 2026-12-02 "UI images uploaded"
 - [ ] Look at the real UI art in sap-test (HUD, Play panel, Shop, Loadout, Settings, the kit preview): sizes, tints and the swap from stand-ins. Not seen in Studio yet
+- [ ] Rank badge art (Jaketa12): one image per division, so Gold III, II and I are three images ([[Decisions]] 2026-12-03). That's 17 with [[Economy]] Q24's divisions (Bronze to Diamond × 3, plus Master and Apex), made in ChatGPT like the icons: [[Icon-Art-Brief]] → Rank badges. **When:** after Q24 is answered and the UI art check in sap-test (above), and before the ranked system is built
 - [ ] Rounds replace `Router.play` (PLAY shows a "matchmaking isn't connected yet" toast) and set `RoundSlot`, which already hides the lobby HUD and closes the menus
 - [ ] Save settings in a DataStore (they only live on the player for the session) and give them effects (sensitivity, FOV, volume)
 - [ ] Polish the arm animations (the knife's equip and swing timing and feel, after the PR 13 play-test) and capture the vault and slide arm poses from a play-test; see [[Arms]]
