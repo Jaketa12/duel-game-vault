@@ -2,7 +2,14 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-03):** PR 2, PR 3, PR 9, PR 6 and PR 12 are merged into main (749b21f). In review: PR 10 (freeze/boost fix) and PR 11 (Relay), both ready, in either order; PR 8 (the in-match HUD), not ready; PR 13 (the knife), draft until play-tested.
+**Merge status (2026-12-03):** PR 2, PR 3, PR 9, PR 6 and PR 12 are merged into main (749b21f). In review: PR 10 (freeze/boost fix) and PR 11 (Relay), both ready, in either order; PR 8 (the in-match HUD), ready since 4750834 (it shows only in the F4 preview until the hookup); PR 13 (the knife), draft until play-tested. Any order works: all four merge cleanly with each other.
+
+## 2026-12-03 (later): PR 8 ready (preview only); the HUD hookup planned (Jaketa12, with Claude)
+- **PR 8 is ready to merge.** Asked by Jaketa12: until the hookup, the in-match HUD shows only in the Studio F4 preview (`jake/match-hud` 4750834, pushed; PR description updated). A real match shows only the round screens' HUD, so nothing is drawn twice. `rojo build` passes; not re-tested in Studio (the preview path is unchanged). [[Decisions]] "In-match HUD" has the note.
+- **Merge order:** PR 10, PR 11 and PR 8 in any order. All of them and PR 13 merge cleanly with each other (checked pairwise). PR 13 waits for its play-test.
+- **HUD hookup:** Jaketa12 asked for it after PR 13 merges, on a new `jake/` branch. Planned now so the build can start straight away: [[HUD-Hookup-Plan]]. No server changes (the round data is all on `RoundState`, and the knife's Swing message already says `Killed` and `Head`). **Its section 7 has 8 questions with defaults for Jaketa12** (lobby hit marker, the HUD at match end, spectators, kill event, score drop-out, end screen colours, the kill feed setting, the countdown sub-line).
+- **Relay:** Jaketa12 asked about the final art. Not planned anywhere yet; the art pass must keep the greybox's collision sizes ([[Relay]] numbers).
+- **Local state:** the main checkout is still on `jake/knife` with Rojo serving it. A scratch worktree (Claude's temp folder) holds the local PR 13 + PR 8 test merge the plan was checked on; nothing pushed from it.
 
 ## 2026-12-03: PR 12 merged; PR 8, 10 and 11 reviewed; the knife in draft PR 13 (Jaketa12, with Claude)
 - **Reviews** (told to Jaketa12 in chat, nothing posted on GitHub):
