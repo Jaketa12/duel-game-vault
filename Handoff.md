@@ -2,7 +2,16 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-03):** PR 2, PR 3 and PR 9 are merged into main (9dace81). In review, both from main at 9dace81 and independent of each other: PR 10 (freeze/boost one-line fix) and PR 11 (the first duel map, Relay).
+**Merge status (2026-12-03):** PR 2, PR 3, PR 9 and PR 6 are merged into main (647125a). In review: PR 10 (freeze/boost one-line fix), PR 11 (the first duel map, Relay), PR 12 (the lobby camera) and PR 8 (the in-match HUD). They don't conflict with each other: PR 12 and PR 10 both touch `MovementController.luau`, but a test merge is clean.
+
+## 2026-12-03: PR 6 merged; lobby camera in review (PR 12) (Jaketa12, with Claude)
+- **Lobby camera:** https://github.com/Jaketa12/duel-game/pull/12 (branch `jake/lobby-camera`). The lobby is third person with a free mouse; a match's fighters are locked in first person from match start until they return to the lobby. The switch point is the `RoundSlot` attribute. The lobby zoom is 8–24 studs, the first-person arms and camera effects are off in third person, and the sprint and vault direction checks use the way you move. [[Decisions]] 2026-12-02 has the details.
+  - **Tested:** Jaketa12 play-tested the camera in sap-test, then the lobby HUD and menus in third person with PR 6 merged in locally: the buttons click without Left Alt, and the overlays open, block movement and close.
+  - **Merge order:** PR 6 merged first (647125a), so main is merged into `jake/lobby-camera` and the Left Alt workaround is removed there (3b81c82). The Left Alt removal wasn't play-tested on its own, but the HUD already clicked without Alt.
+  - **Review:** 4 reviewers (camera transitions, movement and server checks, arms/HUD/input, whole PR), and a second agent checked each finding. No behaviour bugs; two stale comments fixed (the CameraController header, and the sprint and vault angle comments in `Config/Movement.luau`).
+  - **Still to check, with the knife:** the target dummy and the knife in third person (Tasks → Doing, lobby camera).
+  - **Docs updated:** [[Movement]] (camera rule, sprint and vault angles), [[Arms]] (`Viewmodel.isShown()` is false in the third-person lobby), [[Decisions]] (built, in review).
+- **Local state:** the main checkout is on `jake/lobby-camera` with Rojo serving it, and sap-test matches it (56 scripts, no duplicates). The local test branch `jake/lobby-camera-hud-test` was deleted; it was never pushed. `src/client/UI/Screens/.rojo-keep` is an untracked placeholder that keeps Rojo from crashing when the Screens folder empties on a branch switch; delete it with Rojo stopped.
 
 ## 2026-12-03 (early morning): first duel map Relay in review (PR 11), freeze/boost fix in review (PR 10) (cafinnell, with Claude)
 - **Relay, the first duel map:** https://github.com/Jaketa12/duel-game/pull/11 (branch `friend/map-1`). Design notes: [[Relay]] (plan, overview, numbers, play-test results, open questions).

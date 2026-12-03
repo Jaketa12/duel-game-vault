@@ -16,7 +16,7 @@ Jaketa12's answers on PR #9 (relayed by cafinnell). They replace answer 1 of "Mo
 
 ## 2026-12-02 — Lobby camera: third person with a free mouse
 In the lobby the camera is **third person with a free mouse**, so players click the HUD normally. A match's fighters switch to **first person when the match starts**, and back to third person when they return to the lobby. Everyone else stays in third person. The lobby references are third person too ([[KT-Lobby-Quests-Currency]], [[RV-Lobby-1v1-Pads-Daily-Tasks]]).
-- **Not built yet.** `CameraController.luau:157` sets `LockFirstPerson` for everyone; it's been on main since PR 1, and it's in cafinnell's movement files, which his Claude is changing now. Build on `jake/lobby-camera`, from main, once PR 2, PR 3 and PR 9 are merged. Until then, holding Left Alt frees the mouse in the lobby (`LobbyHud.luau:638-662`).
+- **Built** on `jake/lobby-camera`, in review as PR 12 (https://github.com/Jaketa12/duel-game/pull/12, 2026-12-03). The switch point is `RoundSlot`, as suggested below. The lobby zoom range is 8–24 studs (`Config.Movement.Camera.LobbyMinZoom`/`LobbyMaxZoom`; the minimum stays above ~1.25 so you can't scroll back into first person). The first-person arms and camera effects are off in third person, and the Left Alt binding is removed. Until PR 12 merges, main is still locked in first person everywhere, and holding Left Alt frees the mouse in the lobby.
 - **Must still work in third person:**
   - the lobby HUD and menus (a click on the HUD must not also swing)
   - the lobby target dummy

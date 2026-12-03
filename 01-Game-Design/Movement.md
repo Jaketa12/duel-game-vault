@@ -59,7 +59,7 @@ Good to know:
 ## Mechanics
 
 ### Camera
-In a match the camera is locked in first person. In the lobby it will be third person with a free mouse (decided 2026-12-02 and not built yet, see [[Decisions]]); today it's locked in first person everywhere. Your view bobs as you walk, faster and bigger the faster you go. It sways a little when you stand still (breathing). It rolls when you strafe, leans into the turn when you steer a slide (level when you slide straight), and pitches down during a vault. It dips when you land from a big fall. FOV goes 80 → 88 when sprinting or flying fast, and → 92 when sliding. Everything resets when you respawn, so dying mid-slide doesn't carry the slide FOV or lean into the next life.
+In a match the camera is locked in first person. In the lobby it's third person with a free mouse ([[Decisions]] 2026-12-02; built in PR 12, which is in review, so main is still locked in first person everywhere until it merges). The camera effects below are first person only: in the lobby they're off and the FOV stays at 80. Your view bobs as you walk, faster and bigger the faster you go. It sways a little when you stand still (breathing). It rolls when you strafe, leans into the turn when you steer a slide (level when you slide straight), and pitches down during a vault. It dips when you land from a big fall. FOV goes 80 → 88 when sprinting or flying fast, and → 92 when sliding. Everything resets when you respawn, so dying mid-slide doesn't carry the slide FOV or lean into the next life.
 
 All camera and arm motion runs on time and on springs solved exactly for each frame's length, so it looks the same at any frame rate. The bob follows a smooth curve, so steps don't jolt the view.
 
@@ -114,13 +114,13 @@ Two greybox arms sit in front of the camera. They are animated in code, so nothi
 | Walk.MaxSlopeAngle | 50 | steeper ground can't be walked up (the 60° ramp) |
 
 ### Sprint
-Hold Shift while moving forward. Sprinting only works within 50° of where you look, so you can't sprint backwards or sideways. There is no stamina.
+Hold Shift while moving forward. In first person, sprinting only works within 50° of where you look, so you can't sprint backwards or sideways. In the third-person lobby (PR 12) any direction works, because your body turns the way you move. There is no stamina.
 
 | Value | Default | What it does |
 |---|---|---|
 | Sprint.Speed | 26 | sprint speed |
 | Sprint.Mode | "Hold" | "Hold": hold the key. "Toggle": press once; it stops when you stop moving. "Auto": always sprint when moving forward |
-| Sprint.MaxAngleFromForward | 50 | sprint only within this angle of where you look |
+| Sprint.MaxAngleFromForward | 50 | in first person, sprint only within this angle of where you look |
 
 ### Jump
 One jump per press: holding Space doesn't keep jumping. A press just before landing still counts. A normal jump carries at most run speed, so chaining jumps (bunny hopping) gains nothing. A jump never lifts the body more than its jump height. Roblox's Humanoid sometimes launches harder than asked: pressed against a wall, a jump rose 7.2-7.95 instead of 5.5 and landed on the 9-stud ledge. The upward speed is now capped at what would still stop at the jump height.
@@ -196,7 +196,7 @@ Anything under 1.25 studs you just walk or jump over, on the ground or in the ai
 | Vault.MinHeight | 1.25 | lower obstacles are just stepped or jumped over |
 | Vault.MaxVaultHeight | 4.5 | thin cover up to this height is vaulted |
 | Vault.MaxThickness | 4 | thicker cover is mantled instead |
-| Vault.MaxAngleFromLook | 72.5 | you only vault or mantle while moving within this angle of where you look |
+| Vault.MaxAngleFromLook | 72.5 | in first person, you only vault or mantle while moving within this angle of where you look |
 | Vault.MaxMantleHeight | 7.5 | highest ledge you can climb, from the ground or the air, measured from the ground you last stood on |
 | Vault.AirMantleReach / AirMinHeight | 2.5 / 0.3 | in the air, a ledge must be between these heights above your feet |
 | Vault.ProbeFromShare | 0.6 | the wall check starts this share of the lowest climbable height above the feet |
