@@ -3,7 +3,7 @@
 
 The lobby: where players spawn before matches and come back to after them. It is the roof of the tallest tower in Relay's city, a concrete terrace 120 studs above the street with a glass rail all round. You spawn at the back and look down a runway of mode pads at the skyline, with the Mast (a white tower with orange bands and a red beacon) left of your character. On the left are five sniper booths shooting across the street at dummies on the next roofs, and a knife yard. On the right, two ramps drop 10 studs to a lower roof, the Test Track, for slides, vaults, mantles and gap jumps. Greybox only: parts, no scripts.
 
-- **Status:** greybox, 190 parts. Built and play-tested in CAF-TEST on 2026-12-03. In review: the lobby PR, branch `friend/lobby` (see [[Handoff]]).
+- **Status:** greybox, 190 parts. Built and play-tested in CAF-TEST on 2026-12-03. In review: [PR 17](https://github.com/Jaketa12/duel-game/pull/17), branch `friend/lobby`. Not in any place yet: insert the rbxm (see [[#Follow-ups]] → Place setup).
 - **Files:** `assets/maps/Skydeck.rbxm` (the model), `assets/maps/Skydeck.json` (the spec) and `assets/maps/mapgen.py` (builds the model; the PR adds lobby support). See [[#Editing and rebuilding]].
 - **Based on:** [[vision|Vision]], [[Core]], [[UI-Plan]] (the lobby HUD keeps the middle of the screen clear), [[Decisions]] 2026-12-02 "Lobby camera" (third person), [[Movement]], [[Knife-Plan]], [[Sniper-Plan]], [[Relay]].
 
@@ -155,7 +155,7 @@ The spec `assets/maps/Skydeck.json` is the source; never hand-edit the rbxm. Fro
 python -I assets/maps/mapgen.py assets/maps/Skydeck.json <outdir> 0,120,-900
 rojo build <outdir>/Skydeck.project.json -o assets/maps/Skydeck.rbxm
 ```
-mapgen checks the spec (`kind: "lobby"`: spawns, labels, keep-out boxes) and writes `parts.json`, a Rojo model and a `build.luau` you can paste into Studio's command bar. The lobby additions to mapgen: SpawnLocations, text labels on a part face, and keep-out boxes. Relay rebuilds byte-identical. The design scripts that produced the spec and ran the checks above (sightlines, HUD, glass, camera, labels) are in Claude's scratch folder, not the repo.
+mapgen checks the spec (`kind: "lobby"`: spawns, labels, keep-out boxes) and writes `parts.json`, a Rojo model and a `build.luau` you can paste into Studio's command bar. The lobby additions to mapgen: SpawnLocations, text labels on a part face, and keep-out boxes. Relay rebuilds byte-identical. Two independent review rounds of the mapgen change found 15 issues in the new code, none affecting Relay or Skydeck as built, all fixed in PR 17: label text in `build.luau` uses Luau `\u{XXXX}` escapes, mirrored labels keep their side, keep-out uses an exact test, and a bad label, duration or name prints a problem and writes nothing. The design scripts that produced the spec and ran the checks above (sightlines, HUD, glass, camera, labels) are in Claude's scratch folder, not the repo.
 
 ## Related
 - [[Relay]]: the match map; same city, palette and Mast.
