@@ -4,6 +4,12 @@ Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 "(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation. "→ decided 2026-11-30 (skins clarification)" means the designer's 2026-11-30 clarification of what a skin is settled the item.
 
+## 2026-12-03 — Sniper body damage stays at 50
+- **A sniper body hit does 50.** Max health is 100, so two body hits kill and one never does. A headshot still kills.
+- With the knife (35 a hit): a body hit plus a knife hit leaves 15 HP, and a second knife hit kills.
+- This confirms Q2 (entry "Sniper plan: questions 1 to 9 answered" below). Claude's recommended 80 is dropped for good. `BodyDamage` is 50 in `Weapons/Sniper.luau` (PR 16), and [[Sniper-Plan]] no longer gives 80 as the body damage.
+- Decided by: Jaketa12
+
 ## 2026-12-03 — The sniper is built (`jake/sniper`, PR 16)
 Built from [[Sniper-Plan]] with every answer above (Q1–Q31), on Jaketa12's request. These defaults were picked for the build and are flagged in the PR; each can change:
 - **Hooks in cafinnell's files are in PR 16** (`CameraController.setZoom`/`kick`, `MovementController.setScoped`, `Viewmodel.setHidden`/`setLeftGrip`/`setHoldOffset`/`stop`, a `CharacterPoser` rifle hold, five clips in `build_arms.py`). Q31 said to ask cafinnell first; Jaketa12 asked for the build now, so cafinnell reviews them in the PR.
@@ -159,7 +165,7 @@ Jaketa12 asked Claude to decide [[Sniper-Plan]] questions 10 to 31 using the pla
   - Q31 cafinnell is asked to add the camera, movement and arms hooks (`setZoom`, `kick`, `setScoped`, `setHidden`, the rifle hold and five clips) before the sniper PR starts.
 - **Depends on questions 1 to 9:**
   - Q14 assumes the sniper is a primary in slot 1 (Q1).
-  - Q10's and Q30's reasons assume two body hits kill (Q2's 80 damage).
+  - Q10's and Q30's reasons assume two body hits kill (Q2's 80 damage). → 2026-12-03: Q2 is 50 (entry "Sniper body damage stays at 50"). Two body hits still kill, so Q10 and Q30 stand.
   - Q11's reasons assume every shot unscopes (Q3) and unscoped shots spread (Q4). Q24's anti-cheat reason assumes unscoped shots spread (Q4).
   - Q17 and Q31's reload clip assume a reload exists (Q5).
   - If those answers change, these get revisited. → revisited 2026-12-02: none changes (entry "Sniper plan: questions 1 to 9 answered").
