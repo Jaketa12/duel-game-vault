@@ -4,6 +4,15 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-03):** everything up to PR 15 is merged into main (4c7fdbe), including PR 8 (the in-match HUD), PR 10, PR 11, PR 13 (the knife) and PR 15 (the HUD hookup). Open: PR 14 (cafinnell's `Arena.Path` → Relay), PR 16 (the sniper, ready to merge) and PR 17 (cafinnell's lobby greybox, Skydeck, ready to merge). PR 14, 16 and 17 touch different files except PR 14 and 17's `assets/maps/README.md`, which merges cleanly in either order.
 
+## 2026-12-03 (night, last): moving-dummy misses fixed in PR 16 (Jaketa12, with Claude)
+- **Bug (Jaketa12):** sniper shots didn't hit the Practice Dummy while it walked. Fixed in `jake/sniper` 1a39da3, pushed to PR 16, whose description is updated.
+  - **Cause 1:** only players were rewound for lag (through MovementGuard). A dummy was tested where the server has it now, ahead of where your screen draws it. SniperService now keeps a Heartbeat trail of each dummy's root and rewinds dummies the same way.
+  - **Cause 2:** `InterpDelay` was the plan's guess of 0.05 s. Measured in sap-test on a server-walked dummy at 1 ms ping: Roblox draws it 0.14–0.154 s late (median 0.147). It's now 0.15. This matters for real players too.
+  - **Tested in sap-test** (Claude, with Jaketa12's OK): scoped head-centre shots at a dummy crossing at sprint speed (26), aimed at the frame on screen. The old window covered 0 of 15 shots' needed rewind (168–178 ms); the new one covers 15 of 15. The server landed 44 of 45 head hits over three runs. Jaketa12's own test with only the dummy trail was "slightly better", which the measurement explains.
+- **For Jaketa12:** with the measured delay, the decided 0.3 s `RewindMax` (Q6) covers pings up to about 150 ms (before, on paper, about 250). Above that, shooters must lead moving targets. Raising it covers more, but is more forgiving to shooters. It's in [[Tasks]] → Up next, "Sniper follow-ups".
+- **Still unchecked:** `RewindSlack` and `OriginSlack` on a live server with two players.
+- **Local state:** as in the sniper entry below. sap-test's Rojo is still on port 34873 (tab c10); play mode is stopped and nothing in the place was changed.
+
 ## 2026-12-03 (night, latest): the lobby greybox, Skydeck, in PR 17, ready to merge; PR 14 open (cafinnell, with Claude)
 - **PR 17:** https://github.com/Jaketa12/duel-game/pull/17 (`friend/lobby` ac2dca8, from main 4c7fdbe). **Skydeck**, the lobby where players spawn before and after matches: a rooftop terrace 120 studs up in Relay's city, built like Relay (spec + `mapgen.py` + `.rbxm`), parts only, no game code. READY TO MERGE is posted: https://github.com/Jaketa12/duel-game/pull/17#issuecomment-7397444720
   - It has 10 spawns turned so the view frames the lobby HUD's clear middle, 10 mode pads (casual and ranked), a sniper range (25-300, the 117 thin-wall gap, a never-hit hidden dummy, a 20-stud spread board), a knife yard, and the Test Track (slide gates, vault lane, mantle row, a 12 and a boosted 16+4 gap run).
