@@ -4,6 +4,12 @@
 
 **Where the build differs from this plan** (for Jaketa12's OK; also in the PR):
 - **Body capsule:** its line ends one `TorsoRadius` below the neck, not at the neck. With this plan's numbers the capsule covered the lower head, so a straight aim at the head scored a body hit.
+- **Tight body (changed 2026-12-03 in PR 16, the sniper):** above the waist, the tight body is now a box the shape of the blocky torso instead of the capsule's rounded top. The box is 2 × 1, turned to the victim's facing, with a flat top at the shoulders 1.0 above the root, and it moves 0.6 back while sliding.
+  - For the knife, a swing at the band 0.8–1.0 above the root (the top of the torso) is now body, not head.
+  - Rising swings at the head (a slide-in) are still headshots.
+  - Head-on swings at a slider's chest are body.
+  - The near-miss capsule (`BodyRadius`) is unchanged.
+  - Why and the numbers: [[Sniper-Plan]] → As built, "Body shots".
 - **Line of sight:** also eye to the hitbox's centre. The hitboxes are wider than the body, so the hit point alone could sit on your side of a thin wall the victim stands behind.
 - **Angle check, body centre:** on the body's axis up to the neck, so a point-blank swing upward at the head (sliding into someone) is a body hit, not a miss.
 - **No `MovementGuard.exempt`:** the knife never moves a player on the server, and the third-person swing pose only changes the arm's Transforms on the client, so the `playingEmote` check is unaffected.

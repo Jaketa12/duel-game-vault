@@ -4,6 +4,26 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-03):** everything up to PR 15 is merged into main (4c7fdbe), including PR 8 (the in-match HUD), PR 10, PR 11, PR 13 (the knife) and PR 15 (the HUD hookup). Open: PR 14 (cafinnell's `Arena.Path` → Relay), PR 16 (the sniper, ready to merge) and PR 17 (cafinnell's lobby greybox, Skydeck, ready to merge). PR 14, 16 and 17 touch different files except PR 14 and 17's `assets/maps/README.md`, which merges cleanly in either order.
 
+## 2026-12-03 (late night): sniper body shots fixed in PR 16 (Jaketa12, with Claude)
+- **Bug (Jaketa12):** sniper body shots on the walking Practice Dummy did no damage, while headshots worked. Fixed in `jake/sniper` 412687a, 26aeb1d and a87f9d8, pushed to PR 16, whose description is updated.
+- **Cause:** the fixed hitbox's body capsule had a rounded top that ended 0.2 below the shoulders, and the head sphere filled the rest.
+  - As the dummy walks in, the ramp and the crates hide everything but the top of its chest. So a body shot there missed, or scored a headshot when aimed at the middle. It never did body damage.
+  - Measured on the dummy: 20% of the visible torso missed, and the centre band 0.8–1.0 above the root counted as head.
+  - The rewind lined up, and on a real body hit `canDamage`, `TakeDamage`, `HealthB` and the hit marker all worked.
+- **Fix:** the body is now the capsule up to the waist, plus a box the shape of the blocky torso.
+  - UpperTorso measures 2 × 1.6 × 1, so the box is 2 wide and 1 deep, turned to the victim's facing, with a flat top at the shoulders (1.0 above the root).
+  - For a sliding victim it keeps its height and moves 0.6 back.
+  - A four-lens review with adversarial verifiers found three real problems in the first version (a round column up to the shoulders), plus an older slide problem. All are fixed and checked offline, with self-checks for each. Details: [[Sniper-Plan]] → As built, "Body shots".
+- **Tested in sap-test** (Claude, as Jaketa12 asked):
+  - **Standing dummy:** unscoped hits at the top of the chest and mid-chest did 50, then killed.
+  - **Walking dummy, in rounds:** scoped body hits at 3–48 studs, including the top of the chest that used to miss. Unscoped body hits at 14–38 studs.
+  - **Two players** (Studio Server + 2 clients): body hits on a standing, a strafing and a walking player did 50 then killed. The victim's client saw every hit.
+  - The two-player runs used the first version of the fix. The dummy runs were repeated on the final box.
+- **For the knife:** a swing at the top of the torso (0.8–1.0) is now body, not head. Some slider headshots now score body (offline, 200 of 4929 head-on aims against 60 before). Arms still aren't in the hitbox.
+- **Still open for Jaketa12:** whether `RewindMax` 0.3 should go up (unanswered from last session; unchanged).
+- **Not checked:** a sliding victim in play (offline and self-checks only), and what the other player sees in a two-player game.
+- **Local state:** the main checkout is untouched (`main`). The sniper worktree is in Claude's scratch folder, pushed. sap-test is in Edit mode with nothing in the place changed; its Rojo is on port 34873 (tab c10).
+
 ## 2026-12-03 (night, latest): cafinnell's review of PR 16's hooks — READY TO MERGE (cafinnell, with Claude)
 - **Reviewed** the hooks PR 16 adds to cafinnell's files: `CameraController.setZoom`/`kick`, `MovementController.setScoped`, `Viewmodel.setHidden`/`setLeftGrip`/`setHoldOffset`/`stop`, the `CharacterPoser` rifle hold, the five sniper clips in `build_arms.py`, and `MovementGuard.positionAt`/`recentSpeed`. Read at 6d0257b; 1a39da3 since only changes `SniperService` and `InterpDelay`.
 - **No blockers.** Posted on the PR with cafinnell's OK: review https://github.com/Jaketa12/duel-game/pull/16#issuecomment-7398315579, then READY TO MERGE https://github.com/Jaketa12/duel-game/pull/16#issuecomment-7398316680.
