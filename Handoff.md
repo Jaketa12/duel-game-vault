@@ -4,6 +4,20 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-03):** everything up to PR 15 is merged into main (4c7fdbe), including PR 8 (the in-match HUD), PR 10, PR 11, PR 13 (the knife) and PR 15 (the HUD hookup). Open: PR 14 (cafinnell's `Arena.Path` → Relay), PR 16 (the sniper, ready to merge) and PR 17 (cafinnell's lobby greybox, Skydeck, ready to merge). PR 14, 16 and 17 touch different files except PR 14 and 17's `assets/maps/README.md`, which merges cleanly in either order.
 
+## 2026-12-03 (night, latest): cafinnell's review of PR 16's hooks — READY TO MERGE (cafinnell, with Claude)
+- **Reviewed** the hooks PR 16 adds to cafinnell's files: `CameraController.setZoom`/`kick`, `MovementController.setScoped`, `Viewmodel.setHidden`/`setLeftGrip`/`setHoldOffset`/`stop`, the `CharacterPoser` rifle hold, the five sniper clips in `build_arms.py`, and `MovementGuard.positionAt`/`recentSpeed`. Read at 6d0257b; 1a39da3 since only changes `SniperService` and `InterpDelay`.
+- **No blockers.** Posted on the PR with cafinnell's OK: review https://github.com/Jaketa12/duel-game/pull/16#issuecomment-7398315579, then READY TO MERGE https://github.com/Jaketa12/duel-game/pull/16#issuecomment-7398316680.
+- **Six non-blocking findings**, each confirmed by a second reviewer (one fresh, one trying to refute). The follow-ups are in [[Tasks]] → Up next:
+  - `Viewmodel`'s IK self-check is an `assert` at load. If a future rebake fails it, the client entry script (`Main.client.luau:10`) stops: no movement, camera or weapons. It passes today (0.868 of reach against 0.95).
+  - An early unscope (a quickscope or a quick tap) resets every camera effect at once, so mid slide-turn the arms' lean snaps up to 18°. Check in a play-test.
+  - At full scope and on unscope, the arms and rifle are out of step for one frame.
+  - **Jaketa12 to decide:** the scoped speed only drags you down in the air, so jump-peeks are fully scoped at 24–40 studs/s.
+  - The third-person rifle hold won't stay level once the slide, vault and mantle animation ids are filled.
+  - Later: `CharacterPoser` hard-codes the sniper's name and hold.
+- **Checked and fine:** the scope is undone on death, respawn, a new round, a vault or mantle, the freeze, a menu and the third-person lobby. The knife is unchanged. `make_luau.py` regenerates `Rig.luau` and `Clips.luau` exactly from the bake. The slide boost run-up and MovementGuard are unaffected.
+- **Not done:** no play-test.
+- **Local state:** the main checkout is untouched (`friend/movement`). A detached review worktree of `jake/sniper` is in Claude's scratch folder, nothing pushed from it.
+
 ## 2026-12-03 (night, last): moving-dummy misses fixed in PR 16 (Jaketa12, with Claude)
 - **Bug (Jaketa12):** sniper shots didn't hit the Practice Dummy while it walked. Fixed in `jake/sniper` 1a39da3, pushed to PR 16, whose description is updated.
   - **Cause 1:** only players were rewound for lag (through MovementGuard). A dummy was tested where the server has it now, ahead of where your screen draws it. SniperService now keeps a Heartbeat trail of each dummy's root and rewinds dummies the same way.
