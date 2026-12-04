@@ -10,7 +10,7 @@ Update at the end of every session. Newest entry on top.
 - **Fix:** a shot that fails the check waits up to `OriginCatchUp` 0.3 s for the server's eye to catch up to the origin. Logged in [[Decisions]] (refines Q7, for Jaketa12 to confirm) and [[Sniper-Plan]] → As built.
 - **Play-tested in sap-test:** hits walking backward, strafing, sprinting, backing off while jumping, and standing; an origin faked 2.5 studs to the side while standing is still dropped. luau-lsp: no new errors.
 - **Trade-off:** a moving shooter's hit lands up to 0.3 s late. Not checked on a live server.
-- **Maybe the knife too:** its server checks may drop swings from a moving attacker the same way. Not checked; in [[Tasks]] → Up next.
+- **The knife can't have this bug:** it sends only a look direction, and `KnifeService` swings from the server's own eye, so there's no origin to check.
 - **Rojo:** served from the `jake/sniper` worktree on port 34873, and sap-test is connected to it.
 - **Scoping in mid-air** (3fc5680, the entry below) is still for Jaketa12 to play-test.
 
