@@ -4,7 +4,17 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-03):** everything up to PR 15 is merged into main (4c7fdbe), including PR 8 (the in-match HUD), PR 10, PR 11, PR 13 (the knife) and PR 15 (the HUD hookup). Open: PR 14 (cafinnell's `Arena.Path` → Relay), PR 16 (the sniper, ready to merge) and PR 17 (cafinnell's lobby greybox, Skydeck, ready to merge). PR 14, 16 and 17 touch different files except PR 14 and 17's `assets/maps/README.md`, which merges cleanly in either order.
 
-## 2026-12-03 (late night, latest): scoping in mid-air keeps your speed, in PR 16 (Jaketa12, with Claude)
+## 2026-12-04 (latest): sniper shots fired while moving now count, in PR 16 (Jaketa12, with Claude)
+- **Found by Jaketa12:** walking backward from the dummy, no shots counted. Fixed in `jake/sniper` 61a9260, pushed to PR 16, whose description is updated.
+- **Cause:** not the hitbox. The server's origin check (step 5) dropped every shot fired while moving. Roblox shows the server a moving player's character late (0.155 s walking, measured in sap-test), so the server's eye trailed the camera by 2.6–3 studs, past the allowance of about 1.7.
+- **Fix:** a shot that fails the check waits up to `OriginCatchUp` 0.3 s for the server's eye to catch up to the origin. Logged in [[Decisions]] (refines Q7, for Jaketa12 to confirm) and [[Sniper-Plan]] → As built.
+- **Play-tested in sap-test:** hits walking backward, strafing, sprinting, backing off while jumping, and standing; an origin faked 2.5 studs to the side while standing is still dropped. luau-lsp: no new errors.
+- **Trade-off:** a moving shooter's hit lands up to 0.3 s late. Not checked on a live server.
+- **Maybe the knife too:** its server checks may drop swings from a moving attacker the same way. Not checked; in [[Tasks]] → Up next.
+- **Rojo:** served from the `jake/sniper` worktree on port 34873, and sap-test is connected to it.
+- **Scoping in mid-air** (3fc5680, the entry below) is still for Jaketa12 to play-test.
+
+## 2026-12-03 (late night): scoping in mid-air keeps your speed, in PR 16 (Jaketa12, with Claude)
 - **Asked by Jaketa12:** "keep the movement when scoped mid air". Done in `jake/sniper` 3fc5680, pushed to PR 16, whose description is updated.
 - **What changed:** before, scoping in the air dragged your speed toward 12. Now carried air speed drags down only as it would unscoped, and it still can't build past 12. Landing eases you down to 12, a normal scoped jump still carries at most 12, and a slide-jump keeps the slide's speed. Unscoped movement is unchanged. Logged in [[Decisions]] (refines Q20) and [[Sniper-Plan]] → Movement.
 - **For cafinnell:** the change is in your `MovementController` (`updateAir` gets the sprint input whether or not scoped, plus a small `airSpeedStep` with a load-time self-check that compares scoped and unscoped air, so no movement retune can trip it).
