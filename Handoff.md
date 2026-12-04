@@ -2,7 +2,21 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-03):** everything up to PR 15 is merged into main (4c7fdbe), including PR 8 (the in-match HUD), PR 10, PR 11, PR 13 (the knife) and PR 15 (the HUD hookup). Open: PR 14 (cafinnell's `Arena.Path` → Relay).
+**Merge status (2026-12-03):** everything up to PR 15 is merged into main (4c7fdbe), including PR 8 (the in-match HUD), PR 10, PR 11, PR 13 (the knife) and PR 15 (the HUD hookup). Open: PR 14 (cafinnell's `Arena.Path` → Relay) and PR 16 (the sniper, ready to merge).
+
+## 2026-12-03 (night, latest): the sniper in PR 16, ready to merge (Jaketa12, with Claude)
+- **PR 16:** https://github.com/Jaketa12/duel-game/pull/16 (`jake/sniper` 6d0257b, from main 4c7fdbe). Built from [[Sniper-Plan]] with every answer in [[Decisions]]; it sits in gun slot 1. READY TO MERGE is posted on the PR.
+  - Server-checked shots: bolt, magazine, reload, equip time, origin against the eye, lag rewind up to 0.3 s, head or body, line of sight both ways, the round gate.
+  - Hold right click / L2 to scope (FOV 80→24 in 0.3 s, overlay, slower mouse and walk), 1.25 s bolt that unscopes, 5-round magazine with R / X and automatic reload, spread unless fully scoped, tracer, glint, muzzle flash, sounds, recoil.
+  - Shared with the knife: `Hitbox`, `HitTest` and `HitFeedback` (the knife plays the same, but its sounds are at 0.8 volume through the new Effects group).
+  - **cafinnell:** the camera, movement and arms hooks in your files are in this PR for your review (PR body → "For cafinnell").
+  - Defaults picked for the build: [[Decisions]] 2026-12-03 "The sniper is built". Differences from the plan: [[Sniper-Plan]] → As built.
+- **Checked:** `rojo build`; luau-lsp 1.70.1 (now in Claude's scratch folder) shows no new type errors; a six-lens review with each finding verified found 17, all fixed.
+- **Play-tested in sap-test, one player:** everything in [[Sniper-Plan]] → As built passed. **Not covered:** two players and lag, the countdown scope block on the client, vault or menu unscoping, the `MaxRange` 200 test, the sounds by ear, the third-person rifle angle. They're in [[Tasks]] → Up next, "Sniper follow-ups".
+- **Studio MCP lesson:** `execute_luau`'s `require` gets separate copies of modules, so `MovementGuard.exempt` from it does nothing and a teleported character gets put back. Walk with `character_navigation` instead, and aim with a RenderStep bind (details in [[Sniper-Plan]] → As built).
+- **Local state:**
+  - The main checkout is still on `main` (4c7fdbe) with `rojo serve` on port 34872 (terminal tab c9) for the Team Create sync. Untouched.
+  - The sniper was built in a worktree in Claude's scratch folder, served by a second `rojo serve` on **port 34873** (tab c10). **sap-test's Rojo plugin is connected to 34873:** switch it back to 34872 or stop tab c10 when you're done with the sniper.
 
 ## 2026-12-03 (late night): PR 15 merged; main synced into Randomized Duels (Jaketa12, with Claude)
 - **PR 15 (the HUD hookup) is merged** into main (4c7fdbe). Jaketa12 is syncing main into the Team Create place with Rojo.

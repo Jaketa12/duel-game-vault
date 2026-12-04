@@ -1,6 +1,6 @@
 # Sniper plan
 
-**Status:** draft by Claude on 2026-12-02. Questions 10 to 31 were decided on 2026-12-02 as recommended. Jaketa12 answered questions 1 to 9 the same day: the sniper is rolled like every other weapon and never guaranteed (Q1), a body hit does 50 with 100 HP (Q2), and 3 to 9 as recommended. No code. Building starts only after the knife PR (the loadout layer, the `Weapon` remote and the hit test), PR #2 (rounds), PR #3 (arms), PR #6 (menus: settings and `MenuOpen`) and `jake/match-hud` (https://github.com/Jaketa12/duel-game/pull/8: crosshair, hotbar and hit marker) are all merged into `main`. Task: [[Tasks]] → Sniper plan (@Jaketa12, Claude). The build gets its own task, Sniper (@Jaketa12, `jake/sniper`), added when building starts. Pattern: [[Knife-Plan]].
+**Status:** built in https://github.com/Jaketa12/duel-game/pull/16 (`jake/sniper`, 6d0257b, 2026-12-03), play-tested in sap-test with one player and ready to merge. What was built and where it differs from this plan: "As built" below. The rest of this note is the plan as written on 2026-12-02 (draft by Claude; Q10 to Q31 decided as recommended, Q1 to Q9 answered by Jaketa12: rolled and never guaranteed, Q1; 50 body damage with 100 HP, Q2).
 
 **Marks:** **Decided** means it's recorded in [[Decisions]] or [[Core]]. **Recommended** means Claude's pick, pending Jaketa12's OK. A Recommended pick tied to Q3 to Q31 is now Decided ([[Decisions]] 2026-12-02 "Sniper plan: questions 1 to 9 answered" and "Sniper plan: questions 10 to 31 decided"). Q1 and Q2 were answered differently: the sniper is rolled and never guaranteed, though still a primary in gun slot 1 (Q1), and body damage is 50, not 80 (Q2). Every pick that changes how the sniper plays, or touches approved code, is also listed under "Questions 1 to 9" or "Decided questions (10 to 31)"; config starting values are tuned in the play-test instead. **Qn** is question n below; **Core Qn** is one of [[Core]]'s. **reading:** means a reading to confirm. Numbers from other games are from memory, not checked against patch notes. Line numbers and names from other branches are from the heads on 2026-12-02 (`friend/rounds` c78b994, `friend/arms` 3ad9a74, `jake/menus` 289aa36) and will move.
 
@@ -12,6 +12,31 @@ What keeps it fair:
 - The scope glints at the player it faces, everyone sees the tracer, and the shot is heard across the map (Recommended, Q24 to Q26).
 - Smoke is "an out against a long gun" (Decided, [[Core]]). A counter for every perch (a flank, a broken sightline, cover below) is a suggestion only ([[RV-Dockyard-Rooftop-Sniper-Overlook]]). Anything 9 studs or higher can't be reached (Decided 2026-12-02), so those spots are never perches.
 - The server checks every shot (Decided: the server validates every hit).
+
+## As built (PR 16, 2026-12-03)
+**Where things are:**
+- `src/shared/Weapons/Sniper.luau`: every number, key, sound, clip name and grip offset. `Hitbox.luau`: the head sphere and body capsule both weapons use (moved out of `Knife.luau`). `Loadout.luau`: gun slots 1 and 2 (keys 1/2, D-pad left/right) and `DevGuns`. `SniperModel.model.json`: the rifle.
+- `src/server/Weapons/SniperService.luau` checks shots; `HitTest.luau` is the hit maths shared with the knife.
+- `src/client/Weapons/SniperController.luau` (scope, prediction, effects, glint) and `HitFeedback.luau` (shared with the knife).
+- Hooks in cafinnell's files, for his review in the PR: `CameraController.setZoom` and `kick`, `MovementController.setScoped`, `Viewmodel.setHidden`, `setLeftGrip`, `setHoldOffset` and `stop`, a `CharacterPoser` rifle hold, and five baked clips in `build_arms.py`.
+
+**Differences from the plan** (each also in [[Decisions]] 2026-12-03 "The sniper is built"):
+- **Slots:** `Gun1 = "Sniper"` and `Gun1Ammo` are character attributes. Until the roll exists, `Loadout.DevGuns` gives every player character the sniper in slot 1, in Studio only; dummies keep the knife.
+- **Reload is asked for by the client** (`"Reload"`), the automatic one too; the server refuses it during the bolt. A reload within `Tolerance` of its end counts as done.
+- **The server unscopes right after spending the bolt and round** (step 4), not at step 6, so a shot dropped for a bad origin still unscopes and the glint stays in step.
+- **Dead characters aren't hitboxes:** a corpse doesn't block or take a shot.
+- **Scope-on is refused** during the equip delay, the bolt, a reload, while Frozen and while dead. Scope-off is always accepted. The scope cap counts only Scope-on.
+- **Scoped walk speed starts when the scope starts,** not at full scope, so a quickscope doesn't skip the slowdown. The `Scoped` attribute (which hides the dot) turns on at full scope.
+- **No scoping in the third-person lobby.** Firing still works there, from the server's eye point.
+- **Left hand on the rifle is code IK** (`Viewmodel.setLeftGrip`); the clips only move the right arm. The right arm is lowered while the rifle is out (`Sniper.HoldOffset`, which must match `SNIPER_HOLD` in `build_arms.py`), because the knife guard pose put the stock over the top right of the screen.
+- **Rifle tuck:** a wall between your eye and the muzzle tips the rifle down (`TuckProbe`, `TuckAngle`), so it doesn't sink into cover.
+- **Sounds:** all weapon sounds, the knife included, go through an `Effects` SoundGroup set from the Master and Effects volumes. At the default Master of 80 the knife is at 0.8 of its old volume. Your own shot is a Sound in that group, not `PlayLocalSound`.
+- **Left out:** the 0.05 s overlay fade (separate black frames would show seams), gamepad and touch sensitivity while scoped (only the mouse is scaled), and a dedicated sniper image (the hotbar and kill feed use `WeaponRifle`).
+- **The scoped mouse ratio** is tan(24/2)/tan(80/2) × ADS sensitivity, with `BaseFov` 80, because the FOV setting isn't applied anywhere yet. ADS sensitivity now defaults to 1.0.
+
+**Play-test (sap-test, one player):** passed: scope (80→24 in 0.3 s, then the overlay; sensitivity 0.253 scoped; walk 12, no sprint or slide), bolt and re-scope at 1.25 s, a 300-stud scoped headshot, thin walls blocking, unscoped spread 2.7–3.8° (inside 4°), damage (50 body, headshot kills, body plus knife leaves 15), the magazine and both reloads, a full magazine every round and respawn, every cheat in the PR's list dropped or spread, death while scoped resetting everything, the HUD over the overlay, the kill feed icons, no script errors. **Not covered:** two players and lag (so `InterpDelay`, `RewindSlack` and `OriginSlack` are still guesses), the client blocking scope in the countdown, a vault or menu unscoping you, the `MaxRange` 200 test, the sounds by ear, and the third-person rifle angle by eye. Task: [[Tasks]] → Up next, "Sniper follow-ups".
+
+**Testing tip for the Studio MCP:** `execute_luau`'s `require` gets its own copy of each module, so it can't drive module state (`CameraController`, `MovementGuard.exempt`). Teleporting a player's character from it gets put back by MovementGuard: walk there with `character_navigation` instead. To aim, bind a RenderStep just after `Enum.RenderPriority.First` that sets `Camera.CFrame`. Test dummies must sit directly in Workspace, since only Models with a Humanoid there count as characters.
 
 ## Before any code (after the merges)
 1. Run `git pull` in `vault/` and re-read Handoff, Tasks and Decisions. Pull `main` and cut `jake/sniper` from it. Add and claim "Sniper" in Tasks.md → Doing (@Jaketa12, branch `jake/sniper`).

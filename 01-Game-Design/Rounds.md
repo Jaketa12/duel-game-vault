@@ -82,7 +82,7 @@ The `Arena.*` values:
 
 **How hits are checked:**
 - 1v1 doesn't track damage dealt. Team modes will count it from hits that pass `canDamage`, not from health lost.
-- The server validates every hit; the client sends only a look direction. → 2026-12-02: guns will also send a camera origin and shot time, which the server checks ([[Sniper-Plan]] Q7, Jaketa12); the knife keeps sending only a direction.
+- The server validates every hit. The knife sends only a look direction; guns also send a checked origin, a scope flag and a shot time ([[Sniper-Plan]] Q7, Jaketa12; built for the sniper in PR 16).
 - Range and line of sight start at the root plus an eye height (world up), never the Head part.
 - The cooldown is a schedule. Reject a swing if `now < nextAt − Tolerance`; otherwise set `nextAt = max(now, nextAt) + Cooldown`. The client waits exactly `Cooldown`.
 
