@@ -4,6 +4,17 @@ Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 "(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation. "→ decided 2026-11-30 (skins clarification)" means the designer's 2026-11-30 clarification of what a skin is settled the item.
 
+## 2026-12-03 — The lobby is Skydeck, a rooftop terrace (`friend/lobby`, PR 17)
+- **Layout:** the roof of the tallest tower in Relay's city, 120 studs up. A spawn plaza at the back with 10 spawns, a runway of mode pads (casual left, ranked right), a sniper range across the street on the left with a knife yard behind it, and the Test Track for movement on a lower deck to the right. Details: [[Skydeck]].
+- **Why:** three designs were drawn from different angles and each was judged twice. Skydeck won on the view at spawn with the HUD on: the only open skyline, the Mast and a second tower framed in the HUD's clear middle, the closest continuation of Relay's city, a sniper range that is part of the city, and a movement deck a crowd can't block. A flat runway slab looked plain through tinted glass; a three-level courtyard kept pulling the third-person camera in.
+- **Trade-offs accepted:** the Test Track isn't in the spawn shot (a sign over it is); the glass rail crosses the view; no indoor spaces; fixed sniper targets; 5 booths and 8 knife dummies for a full server.
+- **Rules it sets for later lobby edits:**
+  - every floor within 12 of the glass stays 10 below its top;
+  - no vaultable or mantleable part may let a body land in or past the glass;
+  - the spawn view keeps the HUD's middle clear;
+  - glass the sniper must shoot through is its own part (`RangeGlass`), left out of the sniper's ray in code.
+- Who: Claude picked it, on cafinnell's instruction to choose the layout and write down why. cafinnell reviews it in PR 17.
+
 ## 2026-12-03 — Sniper body damage stays at 50
 - **A sniper body hit does 50.** Max health is 100, so two body hits kill and one never does. A headshot still kills.
 - With the knife (35 a hit): a body hit plus a knife hit leaves 15 HP, and a second knife hit kills.

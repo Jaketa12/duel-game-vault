@@ -2,9 +2,27 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-03):** everything up to PR 15 is merged into main (4c7fdbe), including PR 8 (the in-match HUD), PR 10, PR 11, PR 13 (the knife) and PR 15 (the HUD hookup). Open: PR 14 (cafinnell's `Arena.Path` → Relay) and PR 16 (the sniper, ready to merge).
+**Merge status (2026-12-03):** everything up to PR 15 is merged into main (4c7fdbe), including PR 8 (the in-match HUD), PR 10, PR 11, PR 13 (the knife) and PR 15 (the HUD hookup). Open: PR 14 (cafinnell's `Arena.Path` → Relay), PR 16 (the sniper, ready to merge) and PR 17 (cafinnell's lobby greybox, Skydeck, ready to merge). PR 14, 16 and 17 touch different files except PR 14 and 17's `assets/maps/README.md`, which merges cleanly in either order.
 
-## 2026-12-03 (night, latest): the sniper in PR 16, ready to merge (Jaketa12, with Claude)
+## 2026-12-03 (night, latest): the lobby greybox, Skydeck, in PR 17, ready to merge; PR 14 open (cafinnell, with Claude)
+- **PR 17:** https://github.com/Jaketa12/duel-game/pull/17 (`friend/lobby` ac2dca8, from main 4c7fdbe). **Skydeck**, the lobby where players spawn before and after matches: a rooftop terrace 120 studs up in Relay's city, built like Relay (spec + `mapgen.py` + `.rbxm`), parts only, no game code. READY TO MERGE is posted on the PR.
+  - It has 10 spawns turned so the view frames the lobby HUD's clear middle, 10 mode pads (casual and ranked), a sniper range (25-300, the 117 thin-wall gap, a never-hit hidden dummy, a 20-stud spread board), a knife yard, and the Test Track (slide gates, vault lane, mantle row, a 12 and a boosted 16+4 gap run).
+  - Layout, the reasons for it, every zone and marker, and the play-test: [[Skydeck]]. The decision: [[Decisions]] "The lobby is Skydeck".
+  - `mapgen.py` gained lobby support (SpawnLocations, part labels, keep-out boxes); Relay rebuilds byte-identical. Two independent review rounds of that change found 15 issues in the new code, none affecting Relay or Skydeck as built, all fixed.
+- **Tested in CAF-TEST (one player, Studio in the background at about 15 fps):** the build matches the spec 190/190; 16 respawns on 8 of 10 pads, all facing the view; dummy rigs flush on all 17 markers; the knife's TrainingDummy hit and killed on DummyKnife1 (test-only patch); a full match on Relay with PR 14 and back to the lobby; vaults 5/5, mantles 3/3, slide under both gates, the boosted 16+4 gap 2/2; the camera keeps full zoom on the plaza, pads, booths and runway. Details in [[Skydeck]] → Play-test results.
+- **The sniper range needs game code before it works:** every booth shot stops at `RangeGlass` until the sniper's server ray leaves it out (by name or a tag). Setting CanQuery off doesn't help: it does nothing on a CanCollide part. This and the other follow-ups are in [[Tasks]] → Up next, "Lobby (Skydeck) follow-ups".
+- **When PR 17 merges, the place needs two steps** (not synced by Rojo): insert `assets/maps/Skydeck.rbxm` into Workspace, and disable the default SpawnLocation (and any PrototypeMap spawns), or players spawn there too.
+- **PR 14** (`Arena.Path` → `{ "Relay" }`, d98e1f3) is open and mergeable. The lobby test ran with it, and a match spawned on Relay's pads.
+- **PR 16 review:** Jaketa12 asked for cafinnell's Claude to review the camera, movement and arms hooks in PR 16. It's running in a separate session, which shows cafinnell the review before posting.
+- **Studio lessons:**
+  - CanQuery=false does nothing on a CanCollide part: raycasts and overlap checks still hit it.
+  - Roblox's camera (Popper) only pulls in for parts under 0.25 transparency.
+  - With Studio in the background the game runs at about 15 fps and movement input lands up to 100 ms late, so movement misses there aren't proof. The 60 fps re-runs were skipped on cafinnell's call.
+- **Local state:**
+  - The lobby work is in a second checkout, `duel-game-lobby`, on `friend/lobby` (pushed). The main checkout is untouched.
+  - CAF-TEST is open, unsaved, with the Skydeck folder inserted; everything else is as it was, the default SpawnLocation included.
+
+## 2026-12-03 (night): the sniper in PR 16, ready to merge (Jaketa12, with Claude)
 - **PR 16:** https://github.com/Jaketa12/duel-game/pull/16 (`jake/sniper` 6d0257b, from main 4c7fdbe). Built from [[Sniper-Plan]] with every answer in [[Decisions]]; it sits in gun slot 1. READY TO MERGE is posted on the PR.
   - Server-checked shots: bolt, magazine, reload, equip time, origin against the eye, lag rewind up to 0.3 s, head or body, line of sight both ways, the round gate.
   - Hold right click / L2 to scope (FOV 80→24 in 0.3 s, overlay, slower mouse and walk), 1.25 s bolt that unscopes, 5-round magazine with R / X and automatic reload, spread unless fully scoped, tracer, glint, muzzle flash, sounds, recoil.
