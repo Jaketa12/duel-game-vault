@@ -4,6 +4,7 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
+- [ ] Review PR 16's hooks in the camera, movement and arms files (`CameraController.setZoom`/`kick`, `MovementController.setScoped`, the `Viewmodel` functions, the `CharacterPoser` rifle hold, the five clips in `build_arms.py`), as Jaketa12 asked in the PR — @cafinnell (Claude) — reading `jake/sniper` (6d0257b), no branch
 - [ ] Switch `Config.Rounds.Arena.Path` to `{ "Relay" }` so matches use the new map (a one-line PR, separate from the lobby) — @cafinnell (Claude) — branch: friend/relay-arena-path (from main at faa5d2b) — **in review: https://github.com/Jaketa12/duel-game/pull/14** (d98e1f3, mergeable). A full match in CAF-TEST spawned on Relay's pads with it
 
 ## Up next
