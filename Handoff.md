@@ -4,6 +4,14 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-03):** everything up to PR 15 is merged into main (4c7fdbe), including PR 8 (the in-match HUD), PR 10, PR 11, PR 13 (the knife) and PR 15 (the HUD hookup). Open: PR 14 (cafinnell's `Arena.Path` → Relay), PR 16 (the sniper, ready to merge) and PR 17 (cafinnell's lobby greybox, Skydeck, ready to merge). PR 14, 16 and 17 touch different files except PR 14 and 17's `assets/maps/README.md`, which merges cleanly in either order.
 
+## 2026-12-03 (late night, latest): scoping in mid-air keeps your speed, in PR 16 (Jaketa12, with Claude)
+- **Asked by Jaketa12:** "keep the movement when scoped mid air". Done in `jake/sniper` 3fc5680, pushed to PR 16, whose description is updated.
+- **What changed:** before, scoping in the air dragged your speed toward 12. Now carried air speed drags down only as it would unscoped, and it still can't build past 12. Landing eases you down to 12, a normal scoped jump still carries at most 12, and a slide-jump keeps the slide's speed. Unscoped movement is unchanged. Logged in [[Decisions]] (refines Q20) and [[Sniper-Plan]] → Movement.
+- **For cafinnell:** the change is in your `MovementController` (`updateAir` gets the sprint input whether or not scoped, plus a small `airSpeedStep` with a load-time self-check that compares scoped and unscoped air, so no movement retune can trip it).
+- **Checked:** `rojo build`, luau-lsp (no new errors), the self-check against five retunes, and a three-lens review with adversarial verifiers. Its three real findings are fixed: the first self-check depended on tuning numbers, comments overstated "keeps your speed", and a scoped slide-jump isn't capped.
+- **Not play-tested yet.** To see it: sprint-jump, keep Shift held and scope in the air (26 kept instead of about 23), or scope during a long drop. In Hold sprint mode, letting go of Shift in the air still drags you toward 18, the same as unscoped.
+- **Trade-off:** air snipes get stronger, most of all on long drops. Q18's air spread is the fallback.
+
 ## 2026-12-03 (late night): sniper body shots fixed in PR 16 (Jaketa12, with Claude)
 - **Bug (Jaketa12):** sniper body shots on the walking Practice Dummy did no damage, while headshots worked. Fixed in `jake/sniper` 412687a, 26aeb1d and a87f9d8, pushed to PR 16, whose description is updated.
 - **Cause:** the fixed hitbox's body capsule had a rounded top that ended 0.2 below the shoulders, and the head sphere filled the rest.

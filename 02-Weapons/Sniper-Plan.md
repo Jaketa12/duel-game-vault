@@ -227,6 +227,7 @@ From PR #3: `Viewmodel.play(name, speed?)`, `Viewmodel.getClipTiming(name)` and 
   - Scoping stops a sprint, and you can't start one. Scoped walking is `ScopedWalkSpeed` 12 (walk 18, sprint 26).
   - You can't start a slide. The slide start (`speed >= S.MinEntrySpeed`, 21) reads the real speed, which only eases down at 50 studs/s, so a scope out of a sprint, or a slide-jump landing at up to 42, could still start one. `setScoped` blocks it outright. A slide already going keeps its speed (Q19).
   - Jumping is allowed. A vault or mantle unscopes you.
+  - In the air (changed 2026-12-03, Jaketa12): scoping keeps the speed you carry, which drags down only as it would unscoped. You can't build speed past 12 in the air, landing eases you down to 12, and a normal jump while scoped carries at most 12 (a slide-jump keeps the slide's speed, Q19).
   - This trades against [[_Feel]] ("must handle well while sliding, sprinting and vaulting") and the knife, which never slows you or ends a sprint or slide.
   - `MovementController` hard-codes its speed targets in three places, so it needs one hook (cafinnell's file): `MovementController.setScoped(on)`, which caps walking, blocks sprint at the sprint decision and adds `and not scoped` to the slide start.
   - The server doesn't enforce the scoped speed: MovementGuard only caps top speed, and MoveState is cosmetic (see "Known limits").
@@ -357,7 +358,7 @@ The scoped mouse scale isn't a key: it's worked out from `ZoomFov` and the curre
 - **Aimbots and triggerbots:** the checks stop impossible shots, not perfect ones.
 - **Grace windows:** for 2 s after a spawn and 1 s after a put-back or `CharacterSpawner.place`, the origin allowance is the full `OriginMax` (Q7).
 - **Backtracking:** a cheat picks its own shot time, so it can shoot where a target was up to `RewindMax` (0.3 s) ago. An honest victim can be hit up to about 0.3 s after reaching cover.
-- **Scoped speed** is client-side only. Later, the server could deny scoped accuracy when MovementGuard's samples show the shooter faster than `ScopedWalkSpeed`.
+- **Scoped speed** is client-side only. Later, the server could deny scoped accuracy when MovementGuard's samples show the shooter faster than `ScopedWalkSpeed`. Such a check has to allow an honest scoped shooter's extra speed: in the air (since 2026-12-03), while landing (it eases down at 50 studs/s) and in a slide (Q19).
 - **Not rewound:** victims in a MovementGuard grace window, and the head's slide offset. (Dummies are rewound since 2026-12-03.)
 - **Glass:** every CanCollide part stops shots, so a see-through pane still blocks. Maps avoid glass until a `ShotPassable` tag exists.
 - **Modes:** `canDamage` covers 1v1 only, so the sniper can't hurt anyone in team modes or free-for-all until it's extended.
