@@ -2,9 +2,21 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-03):** everything up to PR 15 is merged into main (4c7fdbe), including PR 8 (the in-match HUD), PR 10, PR 11, PR 13 (the knife) and PR 15 (the HUD hookup). Open: PR 14 (cafinnell's `Arena.Path` → Relay), PR 16 (the sniper, ready to merge) and PR 17 (cafinnell's lobby greybox, Skydeck, ready to merge). PR 14, 16 and 17 touch different files except PR 14 and 17's `assets/maps/README.md`, which merges cleanly in either order.
+**Merge status (2026-12-05):** everything up to PR 17 is merged into main (404fc87), including PR 14 (`Arena.Path` → Relay), PR 16 (the sniper) and PR 17 (the Skydeck lobby). Open: PR 18 (cafinnell's PR 16 hook follow-ups, waiting on a quick play-test).
 
-## 2026-12-04 (latest): sniper shots fired while moving now count, in PR 16 (Jaketa12, with Claude)
+## 2026-12-05 (latest): PR 16 hook follow-ups in PR 18; nothing taken over from Jake's Claude (cafinnell, with Claude)
+- **For Jake:** your Claude was out of usage, so I was asked to pick up your unfinished work. **Nothing was taken over from Jake's Claude:** the knife moving fix, the Skydeck dummies + RangeGlass and the weapon roll have no branch or PR on GitHub, so they're still on your computer and nobody redid them. Push them when you're back. There were no open PRs of yours to review.
+- **PR 18** (`friend/pr16-hook-followups`, 48e5216): the follow-ups from the PR 16 review, in cafinnell's files only.
+  - `Viewmodel.setHidden` hides the arms at once, so the arms and the rifle no longer show one frame apart at full scope or on let-go.
+  - `CameraController.setZoom(nil)` puts back only the FOV, the mouse and the kick; the bob, roll, lean and dip fade back in over the new `Camera.ScopeFadeBackTime` (0.2 s) instead of dropping to 0. A full scope is unchanged.
+  - The left-grip self-check warns instead of asserting, so it can't stop the client from loading.
+  - **Not play-tested yet:** Studio wasn't open and there's no Luau checker on this machine. The PR lists the four checks; READY TO MERGE once they pass. Your luau-lsp run on it would help too.
+  - The scoped air drag (review item 4) is still your decision; not touched.
+- **`friend/data` (player data saving) doesn't exist** on GitHub or locally, and no task in [[Tasks]] has that name. The nearest is "Save settings in a DataStore" in Up next; not started.
+- **Not started, on purpose:** the next free Up next item is the lobby fall respawn (Skydeck follow-ups). It goes through `CharacterSpawner` and when RoundService clears `RoundSlot`, and couldn't be tested with Studio closed. The weekly usage limit was also at 90%.
+- [[Tasks]]: PR 14 moved to Done (merged); the PR 16 follow-ups are in Doing with PR 18.
+
+## 2026-12-04: sniper shots fired while moving now count, in PR 16 (Jaketa12, with Claude)
 - **Found by Jaketa12:** walking backward from the dummy, no shots counted. Fixed in `jake/sniper` 61a9260, pushed to PR 16, whose description is updated.
 - **Cause:** not the hitbox. The server's origin check (step 5) dropped every shot fired while moving. Roblox shows the server a moving player's character late (0.155 s walking, measured in sap-test), so the server's eye trailed the camera by 2.6–3 studs, past the allowance of about 1.7.
 - **Fix:** a shot that fails the check waits up to `OriginCatchUp` 0.3 s for the server's eye to catch up to the origin. Logged in [[Decisions]] (refines Q7, for Jaketa12 to confirm) and [[Sniper-Plan]] → As built.
