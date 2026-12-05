@@ -2,7 +2,7 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-05):** everything up to PR 17 is merged into main (404fc87), including PR 14 (`Arena.Path` → Relay), PR 16 (the sniper) and PR 17 (the Skydeck lobby). Open: PR 18 (cafinnell's PR 16 hook follow-ups, waiting on a quick play-test).
+**Merge status (2026-12-05):** everything up to PR 17 is merged into main (404fc87), including PR 14 (`Arena.Path` → Relay), PR 16 (the sniper) and PR 17 (the Skydeck lobby). Open: PR 18 (cafinnell's PR 16 hook follow-ups, ready to merge).
 
 ## 2026-12-05 (latest): PR 16 hook follow-ups in PR 18; nothing taken over from Jake's Claude (cafinnell, with Claude)
 - **For Jake:** your Claude was out of usage, so I was asked to pick up your unfinished work. **Nothing was taken over from Jake's Claude:** the knife moving fix, the Skydeck dummies + RangeGlass and the weapon roll have no branch or PR on GitHub, so they're still on your computer and nobody redid them. Push them when you're back. There were no open PRs of yours to review.
@@ -10,7 +10,7 @@ Update at the end of every session. Newest entry on top.
   - `Viewmodel.setHidden` hides the arms at once, so the arms and the rifle no longer show one frame apart at full scope or on let-go.
   - `CameraController.setZoom(nil)` puts back only the FOV, the mouse and the kick; the bob, roll, lean and dip fade back in over the new `Camera.ScopeFadeBackTime` (0.2 s) instead of dropping to 0. A full scope is unchanged.
   - The left-grip self-check warns instead of asserting, so it can't stop the client from loading.
-  - **Not play-tested yet:** Studio wasn't open and there's no Luau checker on this machine. The PR lists the four checks; READY TO MERGE once they pass. Your luau-lsp run on it would help too.
+  - **Play-tested in CAF-TEST, READY TO MERGE posted.** The arms and rifle were never out of step (0 of 839 frames checked); the effects fade back in over 0.2 s with no jump; the mouse speed and FOV are normal after a shot, a death while scoped and a new match; no errors on load. A let-go partway through the 0.3 s rise couldn't be reproduced with Studio's input tools (each press adds about 0.25 s), so one hand test is worth it: slide, steer, tap scope. A luau-lsp run from you would help too (none on this machine).
   - The scoped air drag (review item 4) is still your decision; not touched.
 - **`friend/data` (player data saving) doesn't exist** on GitHub or locally, and no task in [[Tasks]] has that name. The nearest is "Save settings in a DataStore" in Up next; not started.
 - **Not started, on purpose:** the next free Up next item is the lobby fall respawn (Skydeck follow-ups). It goes through `CharacterSpawner` and when RoundService clears `RoundSlot`, and couldn't be tested with Studio closed. The weekly usage limit was also at 90%.
