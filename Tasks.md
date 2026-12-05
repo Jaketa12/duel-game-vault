@@ -4,6 +4,7 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
+- [ ] Hook the lobby HUD and menus to the saved data instead of `FakeData`: the `Coins`, `Level`, `Xp`, `XpToNext`, `Elo_<mode>`, `OwnedSkins` and `Equipped_<slot>` attributes on the Player (PR 19), the Loadout screen's equip to `DataRemotes.EquipSkin`, and rank names from Elo (Economy Q24) — @cafinnell — branch: friend/data-ui
 
 ## Up next
 - [ ] Lobby (Skydeck) follow-ups after PR 17, all game code or place setup ([[Skydeck]] → Follow-ups):
@@ -29,7 +30,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 - [ ] Rank badge art (Jaketa12): one image per division, so Gold III, II and I are three images ([[Decisions]] 2026-12-03). **17 in total** (decided 2026-12-03: Bronze to Diamond × 3 divisions, plus one each for Master and Apex), made in ChatGPT like the icons: [[Icon-Art-Brief]] → Rank badges. **When:** after the UI art check in sap-test (above), and before the ranked system is built
 - [ ] Rounds replace `Router.play` (PLAY shows a "matchmaking isn't connected yet" toast) and set `RoundSlot`, which already hides the lobby HUD and closes the menus
 - [ ] Give the saved settings their effects (sensitivity, FOV, volume). Saving them is done (PR 19); `SettingsStore.load()` returns the saved values
-- [ ] Hook the lobby HUD and menus to the saved data instead of `FakeData`: the `Coins`, `Level`, `Xp`, `XpToNext`, `Elo_<mode>`, `OwnedSkins` and `Equipped_<slot>` attributes on the Player (PR 19), and the Loadout screen's equip to `DataRemotes.EquipSkin`. Then match rewards (`PlayerData.addCoins`/`addXp`), rank names from Elo (Economy Q24), and a skin catalog for `grantSkin`
+- [ ] After the HUD hookup: match rewards (`PlayerData.addCoins`/`addXp`) and a skin catalog for `grantSkin`
 - [ ] Polish the arm animations (the knife's equip and swing timing and feel, after the PR 13 play-test) and capture the vault and slide arm poses from a play-test; see [[Arms]]
 - [ ] Play-test rounds with two real players (Studio → Test → 2 players): a real leave mid-match, a bystander sent out of the arena at match start, the queue with two people
 - [ ] When loadouts exist: set `Config.Rounds.RollTime` to 15 and fill the Roll phase
