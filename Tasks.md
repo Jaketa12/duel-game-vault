@@ -4,7 +4,7 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
-- [ ] Hook the lobby HUD and menus to the saved data instead of `FakeData`: the `Coins`, `Level`, `Xp`, `XpToNext`, `Elo_<mode>`, `OwnedSkins` and `Equipped_<slot>` attributes on the Player (PR 19), the Loadout screen's equip to `DataRemotes.EquipSkin`, and rank names from Elo (Economy Q24) — @cafinnell — branch: friend/data-ui
+- [ ] Hook the lobby HUD and menus to the saved data instead of `FakeData`: the `Coins`, `Level`, `Xp`, `XpToNext`, `Elo_<mode>`, `OwnedSkins` and `Equipped_<slot>` attributes on the Player (PR 19), the Loadout screen's equip to `DataRemotes.EquipSkin`, and rank names from Elo (Economy Q24) — @cafinnell — branch: friend/data-ui — **PR 20, READY TO MERGE after PR 19** (play-tested in Untitled Experience)
 
 ## Up next
 - [ ] Lobby (Skydeck) follow-ups after PR 17, all game code or place setup ([[Skydeck]] → Follow-ups):
@@ -21,7 +21,8 @@ Format: `- [ ] Task — @name — branch: name/feature`
 - [ ] Settings → Crosshair colour isn't used: the HUD's crosshair stays white (`SettingCrosshairColor`, default "Cyan", `Settings.luau` and `SettingsStore.luau`). Make `MatchHud` read it
 - [ ] Re-check two Relay cases at 60 fps (run 19 only saw them at 15 fps, because Studio throttles rendering to 15 fps when its window is in the background, and movement runs in RenderStep): a late jump that stood 1.0 s on the plinth edge in front of the west box, and the straight-on mantle onto the west box next to HutTipPost. Keep the Studio window in front during the test. See [[Relay]] → Play-test results
 - [ ] Movement code issues found while testing Relay (none needs a map change): a walking body squeezes under 3.5 slide slots; a slide-jump into a wall throws you back up to 9.6 studs; the vault overshoots on long frames; the sprinting UpperTorso leans 1.25 ahead and catches on box ends (0.10-0.15 s stalls). Suggested fixes in [[Relay]] → Code issues found
-- [ ] Answer the [[Economy]] open questions (Jaketa12), Q1 (pay-to-win in ranked) and Q32 (rarity) first, then record them in [[Decisions]]
+- [ ] Answer the [[Economy]] open questions (Jaketa12), Q1 (pay-to-win in ranked) and Q32 (rarity) first, then record them in [[Decisions]]. Q24's Elo thresholds are now in `Config/Ranks` (PR 20); change them there
+- [ ] Decide (Jaketa12): the lobby HUD's rank chip shows the rank and Elo of the mode picked in the Play panel (PR 20). Keep that, or show the best mode
 - [ ] Listen to the [[Sound-Plan]] top picks (Creator Store page or a Sound in Studio) and answer its 8 questions; swap any pick that sounds wrong
 - [ ] Look at the Figma phone frames P5–P10 (Jaketa12). Then, once the economy answers are in, update the mockups listed in [[Economy]] → Follow-ups (shop, crate, match end, loadout reroll, pass, timed offer, daily tasks)
 - [ ] Figma fixes in existing frames: P2's score bar and hotbar text is under 20 px (P8 and P9 inherit it); P3's coin pill (70 px) and crate Buy (74 px) are under the 80 px tap minimum; 15b's CASUAL label is dark text on orange (UI-Plan rule 2); a phone Slider variant (520 px track, 52 px knob) on the Design System page for P5
@@ -30,7 +31,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 - [ ] Rank badge art (Jaketa12): one image per division, so Gold III, II and I are three images ([[Decisions]] 2026-12-03). **17 in total** (decided 2026-12-03: Bronze to Diamond × 3 divisions, plus one each for Master and Apex), made in ChatGPT like the icons: [[Icon-Art-Brief]] → Rank badges. **When:** after the UI art check in sap-test (above), and before the ranked system is built
 - [ ] Rounds replace `Router.play` (PLAY shows a "matchmaking isn't connected yet" toast) and set `RoundSlot`, which already hides the lobby HUD and closes the menus
 - [ ] Give the saved settings their effects (sensitivity, FOV, volume). Saving them is done (PR 19); `SettingsStore.load()` returns the saved values
-- [ ] After the HUD hookup: match rewards (`PlayerData.addCoins`/`addXp`) and a skin catalog for `grantSkin`
+- [ ] After the HUD hookup (PR 20): match rewards (`PlayerData.addCoins`/`addXp`); a skin catalog (ids, names, art, slot) to replace `FakeData.slots` and for `grantSkin` to check against; show "Unranked" before a player's first ranked match in a mode (needs `RankedPlayed` on an attribute; today a new player shows Silver III); check the phone lobby HUD with a long rank name ("PLATINUM III" may touch the tile row at 1,560 px wide)
 - [ ] Polish the arm animations (the knife's equip and swing timing and feel, after the PR 13 play-test) and capture the vault and slide arm poses from a play-test; see [[Arms]]
 - [ ] Play-test rounds with two real players (Studio → Test → 2 players): a real leave mid-match, a bystander sent out of the arena at match start, the queue with two people
 - [ ] When loadouts exist: set `Config.Rounds.RollTime` to 15 and fill the Roll phase

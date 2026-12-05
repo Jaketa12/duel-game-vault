@@ -2,9 +2,24 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-05, later):** everything up to PR 18 is merged into main. Open: PR 19 (cafinnell's player data saving, ready to merge).
+**Merge status (2026-12-05, later):** everything up to PR 18 is merged into main. Open: PR 19 (cafinnell's player data saving, ready to merge) and PR 20 (the lobby HUD and menus on the saved data, ready to merge after PR 19).
 
-## 2026-12-05 (latest): player data saving in PR 19 (cafinnell, with Claude)
+## 2026-12-05 (latest): the lobby HUD and menus show the saved data, in PR 20 (cafinnell, with Claude)
+- **For Jake:** **PR 20** (`friend/data-ui`) hooks your lobby HUD, Shop and Loadout to the saved data from PR 19. It's READY TO MERGE, but **merge PR 19 first**: this branch starts from `friend/data`, so its diff also shows PR 19's commit until then. No restyling: your screens only read the data and update their labels in place.
+- **What it does:**
+  - New `Screens/SavedData` reads the Player attributes (`Coins`, `Level`, `Xp`, `XpToNext`, `Elo_<mode>`, `OwnedSkins`, `Equipped_<slot>`). Until `DataLoaded` the screens show a dash.
+  - **Lobby HUD:** coins, level and the XP bar, live. The **rank chip shows the picked mode's rank and Elo** (one Elo per mode is Decided, so the chip has to pick one). **Your call:** keep that, or show the best mode.
+  - **Shop and Loadout:** the coin pill follows `Coins`.
+  - **Loadout:** owned and equipped skins are the saved data; clicking a skin asks the server (`EquipSkin`), and the cards change when it says yes. **There's no skin catalog yet**, so `FakeData.slots` still gives the names and art, now by made-up ids (`knife_volt_edge` …). The knife got a "No skin" entry, since a new player owns no knife skin.
+  - **Rank names** from Elo in new `Config/Ranks` (+ `Data/Rank`): Economy Q24's thresholds, which are still **Recommended**. No Apex yet (needs a leaderboard).
+  - `FakeData.profile` is gone. Modes, What's New, daily tasks and the shop are still `FakeData`.
+- **Play-tested** in "Untitled Experience" (real `PlayerData_Studio` store, Rojo from this branch): the thresholds match both Figma examples; the HUD updates live and follows the picked mode; dashes before loading; Loadout equip and unequip go through the server, a refused equip changes nothing, a skin equipped from elsewhere rebuilds the row; the Shop's pill updates; skins and the equipped skin come back after a restart; no script errors. One independent review: no real bugs; 3 minor Loadout issues (a quick second click dropped, a controller selection lost on a rebuild, a comment), all fixed in 51d74cd and re-tested.
+- **Not tested:** phone layouts ("PLATINUM III" makes the rank chip about 33 px wider than "GOLD II", about the 30 px gap the phone top right leaves at 1,560 wide, so it may touch the tile row there), gamepad, luau-lsp (not on this machine).
+- **Test data:** cafinnell's Studio-only record now owns `knife_nightglass`, `knife_riptide` and `carbine_sandstorm`; the rest is as it was.
+- **Local state:** `rojo serve` for this worktree is on port 34872 (Claude's terminal tab), and the "Untitled Experience" Rojo plugin is connected to it. Studio is in Edit mode, nothing in the place saved.
+- [[Tasks]]: the hookup is in Doing with PR 20; match rewards and a skin catalog stay in Up next, plus "Unranked" before a first ranked match and the phone check.
+
+## 2026-12-05: player data saving in PR 19 (cafinnell, with Claude)
 - **For Jake:** PR 18 (the PR 16 hook follow-ups) is merged. **PR 19** (`friend/data`) saves player data and is READY TO MERGE. You still had nothing open or unmerged on GitHub, so nothing was reviewed or taken over from Jake's Claude.
 - **What PR 19 saves:** coins, level and XP, Elo and ranked matches per mode, owned skins and the equipped skin per slot, and settings. One DataStore record per player (`PlayerData`, or `PlayerData_Studio` in Studio so tests never touch live data).
   - **Session lock:** a server locks the record while it holds the player and renews the lock with every 60 s autosave. Another server waits, and takes over only once the lock is 180 s stale. A save checks the lock first, so a server that lost the player can't overwrite newer data. Retries with backoff on every call.
