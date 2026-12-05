@@ -2,9 +2,19 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-05):** everything up to PR 17 is merged into main (404fc87), including PR 14 (`Arena.Path` → Relay), PR 16 (the sniper) and PR 17 (the Skydeck lobby). Open: PR 18 (cafinnell's PR 16 hook follow-ups, ready to merge).
+**Merge status (2026-12-05, later):** everything up to PR 18 is merged into main. Open: PR 19 (cafinnell's player data saving, ready to merge).
 
-## 2026-12-05 (latest): PR 16 hook follow-ups in PR 18; nothing taken over from Jake's Claude (cafinnell, with Claude)
+## 2026-12-05 (latest): player data saving in PR 19 (cafinnell, with Claude)
+- **For Jake:** PR 18 (the PR 16 hook follow-ups) is merged. **PR 19** (`friend/data`) saves player data and is READY TO MERGE. You still had nothing open or unmerged on GitHub, so nothing was reviewed or taken over from Jake's Claude.
+- **What PR 19 saves:** coins, level and XP, Elo and ranked matches per mode, owned skins and the equipped skin per slot, and settings. One DataStore record per player (`PlayerData`, or `PlayerData_Studio` in Studio so tests never touch live data).
+  - **Session lock:** a server locks the record while it holds the player and renews the lock with every 60 s autosave. Another server waits, and takes over only once the lock is 180 s stale. A save checks the lock first, so a server that lost the player can't overwrite newer data. Retries with backoff on every call.
+  - **Saves:** every 60 s, on leave (releasing the lock), and on shutdown (BindToClose). A player whose data can't load is kicked rather than played with blank data.
+  - **Settings work end to end:** the Settings screen's APPLY now also saves on the server, which checks each value against the screen's ranges. They come back on rejoin through `SettingsStore.load()`. Giving them effects is still open in [[Tasks]].
+  - **Coins, XP, Elo and skins** have a server API (`addCoins`, `spendCoins`, `addXp`, `setElo`, `grantSkin`, `equipSkin` …) and show as Player attributes, but nothing calls them yet. The HUD still shows `FakeData`. The hookup is a new Up next item.
+  - **Your call:** the level curve (500 + 50 a level, flat at 2,000) and the 1,000 start Elo in `Config/Data.luau` are Economy's Recommended values (Q19, Q24).
+- **Tested** in cafinnell's published test place "Untitled Experience" against a real DataStore. 21 unit checks pass. A stop and restart brings everything back, and the lock is released on shutdown. A lost lock refuses to save and kicks; a held lock is waited out until stale. One independent review found 1 bug, 2 risks and 2 nits; all fixed. Not tested: several players at shutdown, two real servers, a quick same-server rejoin.
+
+## 2026-12-05: PR 16 hook follow-ups in PR 18; nothing taken over from Jake's Claude (cafinnell, with Claude)
 - **For Jake:** your Claude was out of usage, so I was asked to pick up your unfinished work. **Nothing was taken over from Jake's Claude:** the knife moving fix, the Skydeck dummies + RangeGlass and the weapon roll have no branch or PR on GitHub, so they're still on your computer and nobody redid them. Push them when you're back. There were no open PRs of yours to review.
 - **PR 18** (`friend/pr16-hook-followups`, 48e5216): the follow-ups from the PR 16 review, in cafinnell's files only.
   - `Viewmodel.setHidden` hides the arms at once, so the arms and the rifle no longer show one frame apart at full scope or on let-go.
