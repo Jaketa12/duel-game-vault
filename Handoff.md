@@ -2,9 +2,28 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-06, latest):** everything up to PR 20 is merged into main (b8c73fb). Open and READY TO MERGE: **PR 21** (`friend/data-safety`), **PR 22** (`friend/knife-moving`), **PR 23** (`friend/skydeck-dummies`) and **PR 24** (`friend/rewards`). PRs 21, 22 and 23 merge cleanly together, in any order. **PR 24 is stacked on PR 21: merge PR 21 first.**
+**Merge status (2026-12-06, latest):** everything up to PR 20 is merged into main (b8c73fb). Open and READY TO MERGE: **PR 21** (`friend/data-safety`), **PR 22** (`friend/knife-moving`), **PR 23** (`friend/skydeck-dummies`), **PR 24** (`friend/rewards`) and **PR 25** (`friend/weapon-roll`). PRs 21, 22 and 23 merge cleanly together, in any order. **PR 24 is stacked on PR 21, and PR 25 on PR 24: merge 21, then 24, then 25.**
 
-## 2026-12-06 (latest): match rewards, daily tasks and coin purchases in PR 24 (cafinnell, with Claude, on Jaketa12's list)
+## 2026-12-06 (latest): the weapon roll in PR 25 (cafinnell, with Claude, on Jaketa12's list)
+- **PR 25: https://github.com/Jaketa12/duel-game/pull/25 (READY TO MERGE).** It is stacked on PR 24, so merge 21, then 24, then 25. The plan came first: [[Roll-Plan]].
+- **`Config.Rounds.RollTime` is 15.** When the Roll phase starts, `Rounds/RollService` rolls each player fighter's gun slots from the `Weapons/Roll` pools.
+  - `Gun1` rolls from `{ "Sniper" }` and `Gun2` has no pool yet. The knife is never rolled, and the dummy keeps the knife.
+  - **With one gun in the game, every roll is knife + sniper.** A new gun joins by adding it to its pool.
+- **Rerolls** are open only in the Roll phase, on the new `RoundState.RerollRequest`. A reroll never gives a slot back its gun while the pool holds another (Q12).
+  - **1 free reroll a round** for everyone (Q1 b, applied to every match since there's no ranked queue yet).
+  - **Coin rerolls for 400** (Q11), unlimited (Decided), checked on the server.
+  - Paid rerolls and their odds are hidden, and refused on the server, for players with `ArePaidRandomItemsRestricted`. A failed policy check counts as restricted.
+  - Robux tokens (Q33) are a "coming soon" button.
+- **Roll panel** on the round HUD: the loadout, REROLL (click, F, or Y on a controller), a second press within 3 s to confirm a coin reroll, and the odds from your current roll.
+- **Tested in Untitled Experience** with a test-only second gun registered from a temp script:
+  - The roll, the free and coin rerolls (1,200 → 800), and refusals outside the window, for doubles and for bogus requests.
+  - The confirm timeout, the one-gun view and the restricted view.
+- **Not tested:** two players, controller, touch, a real restricted account, luau-lsp.
+- **For Jaketa12:** three questions in [[Roll-Plan]] → Open: the free reroll in every match or only ranked; the 400-coin price and Robux tokens (they need a developer product); and "never the same gun".
+- **Not built:** the round-end reroll counts (Q15) and VIP's reroll.
+- **Jake's list is done except task 1** (the weapon models). It still waits on cafinnell: where the old knife MeshParts are, which folder to allow for uploads, and `.rbxm` or asset ids.
+
+## 2026-12-06: match rewards, daily tasks and coin purchases in PR 24 (cafinnell, with Claude, on Jaketa12's list)
 - **PR 24: https://github.com/Jaketa12/duel-game/pull/24 (READY TO MERGE).** It starts from `friend/data-safety`, because both change `PlayerDataSchema` and `PlayerData`. **Merge PR 21 first.** Until then its diff also shows PR 21's commit.
 - **Match rewards** (new `Rounds/MatchRewards`, numbers in `Config/Rewards`) follow [[Economy]] Q16:
   - Finish: 20 coins, and 13 XP a round up to 100. It needs a kill or 100 damage.
