@@ -4,7 +4,8 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
-- [ ] Hook the lobby HUD and menus to the saved data instead of `FakeData`: the `Coins`, `Level`, `Xp`, `XpToNext`, `Elo_<mode>`, `OwnedSkins` and `Equipped_<slot>` attributes on the Player (PR 19), the Loadout screen's equip to `DataRemotes.EquipSkin`, and rank names from Elo (Economy Q24) — @cafinnell — branch: friend/data-ui — **PR 20, READY TO MERGE after PR 19** (play-tested in Untitled Experience)
+- [ ] Import the knife and sniper models from `jake/weapon-models` (OpenCode) as MeshParts with SurfaceAppearance (AlphaMode Overlay), replace the greybox `KnifeModel`/`SniperModel` keeping part names, attachments and grips, upload to Soft Sky Studio, re-tune `GripOffset`, `HoldOffset` and `TuckProbe`, play-test first and third person (lobby, match, scoped) — @cafinnell (Claude) — branch: friend/weapon-models — waiting on cafinnell: where the old knife MeshParts are, the MCP upload folder, `.rbxm` vs asset ids
+- [ ] Data safety review of PR 19 by a fresh-eyes subagent (session locking, leave/shutdown saves, retries, DataStore failures, two servers) and fixes, plus the 4 luau-lsp type notes in [[Handoff]] 2026-12-05 — @cafinnell (Claude) — branch: friend/data-safety (from main at b8c73fb)
 
 ## Up next
 - [ ] Lobby (Skydeck) follow-ups after PR 17, all game code or place setup ([[Skydeck]] → Follow-ups):
@@ -46,6 +47,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 - [ ] Play-test R15 vault and mantle live, and look at the slide, vault and mantle poses from a second player (Studio → Test → 2 players)
 
 ## Done
+- [x] Hook the lobby HUD and menus to the saved data instead of `FakeData`: the `Coins`, `Level`, `Xp`, `XpToNext`, `Elo_<mode>`, `OwnedSkins` and `Equipped_<slot>` attributes on the Player (PR 19), the Loadout screen's equip to `DataRemotes.EquipSkin`, and rank names from Elo (Economy Q24) — @cafinnell — branch: friend/data-ui — **merged: https://github.com/Jaketa12/duel-game/pull/20** (play-tested in Untitled Experience)
 - [x] Player data saving (coins, level/XP, Elo per mode, owned and equipped skins, settings) with retries, session locking, and saving on leave and shutdown — @cafinnell (Claude) — branch: friend/data — **ready to merge: https://github.com/Jaketa12/duel-game/pull/19**, tested against a real DataStore in Studio
 - [x] PR 16 hook follow-ups in cafinnell's files (after PR 16 merges; review: https://github.com/Jaketa12/duel-game/pull/16#issuecomment-7398315579): make `Viewmodel`'s left-grip self-check a `warn` or a unit test (as an `assert` at load, a failing rebake would stop the whole client entry script); have `CameraController.setZoom(nil)` restore only the FOV and mouse sensitivity and fade the other effects back in (an early unscope mid slide-turn snaps the arms' lean up to 18°; check in a play-test first); have `Viewmodel.setHidden` write the arms' Transparency at once (one frame of rifle without arms on unscope, arms without rifle at full scope) — @cafinnell (Claude) — branch: friend/pr16-hook-followups (from main at 404fc87) — **merged: https://github.com/Jaketa12/duel-game/pull/18**
 - [x] Switch `Config.Rounds.Arena.Path` to `{ "Relay" }` so matches use the new map (a one-line PR, separate from the lobby) — @cafinnell (Claude) — branch: friend/relay-arena-path (from main at faa5d2b) — **merged: https://github.com/Jaketa12/duel-game/pull/14**. A full match in CAF-TEST spawned on Relay's pads with it
