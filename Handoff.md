@@ -2,9 +2,25 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-06, latest):** everything up to PR 20 is merged into main (b8c73fb). Open: **PR 21** (`friend/data-safety`, READY TO MERGE).
+**Merge status (2026-12-06, latest):** everything up to PR 20 is merged into main (b8c73fb). Open and READY TO MERGE: **PR 21** (`friend/data-safety`), **PR 22** (`friend/knife-moving`), **PR 23** (`friend/skydeck-dummies`). All three merge cleanly together, in any order.
 
-## 2026-12-06 (latest): data safety fixes in PR 21; weapon models waiting (cafinnell, with Claude, taking over Jaketa12's list)
+## 2026-12-06 (latest): knife reach while moving in PR 22; Skydeck dummies and RangeGlass in PR 23 (cafinnell, with Claude, on Jaketa12's list)
+- **PR 22, the knife moving-attacker fix: https://github.com/Jaketa12/duel-game/pull/22 (READY TO MERGE).**
+  - No swing was thrown out (the knife had no origin check), but moving attackers still lost hits. The server swung from its own eye, which trails a moving player by about 0.155 s.
+  - Measured with the dummy: a standing swing at 6 studs hit, a sprinting one at 4.6 missed.
+  - The fix works like the sniper's. The client sends `{ Aim, Origin }`, and the server uses the origin once its view catches up (`HitTest.caughtUp`, moved out of `SniperService`; `Knife.OriginSlack` 0.75, `OriginCatchUp` 0.3). If it never catches up, the server uses its own eye.
+  - After the fix: sprinting at 4.45 studs hits, with damage after 0.23 s. A standing swing with an origin faked 4 studs closer still misses.
+  - Not covered: a slide-in swing, and two players with lag.
+- **PR 23, Skydeck: https://github.com/Jaketa12/duel-game/pull/23 (READY TO MERGE).**
+  - A training dummy now stands on all 17 `Dummy*` markers, in every server.
+  - A hit on DummySniperHidden warns.
+  - The sniper's world ray, back-check and third-person aim pass through `RangeGlass` (new `Weapons/ShotPassable`, by name or a `ShotPassable` tag).
+  - Tested from the middle booth: 25 and 117 take body hits through the glass, and the hidden dummy is never hit.
+- **How Studio testing works now:** a test worktree `duel-game-test` (detached HEAD) is served by Rojo on **port 34875**, and Untitled Experience is connected to it. To test another branch, check it out there; Rojo syncs it without reconnecting. It's on PR 23's branch now. Studio is in Edit mode, nothing saved.
+- **Still waiting on cafinnell:** the weapon models (see the entry below). **Not started:** match rewards and the shop, then the weapon roll.
+- [[Tasks]]: PRs 22 and 23 are in Doing.
+
+## 2026-12-06: data safety fixes in PR 21; weapon models waiting (cafinnell, with Claude, taking over Jaketa12's list)
 - **For Jake:** your Claude was out of usage, so cafinnell's Claude took over your list, in order. **PR 21** (`friend/data-safety`) is READY TO MERGE: https://github.com/Jaketa12/duel-game/pull/21. A rerun of luau-lsp from you would help (none on this machine).
 - **What PR 21 fixes.** A fresh-eyes subagent, one that didn't write PR 19, reviewed the data saving and found six problems; all six are fixed:
   - `reconcile` dropped data a newer update added (a mode, slot, setting or field) when an older server saved; it now keeps it unchanged.
