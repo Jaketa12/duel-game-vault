@@ -2,9 +2,40 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-06, latest):** everything up to PR 20 is merged into main (b8c73fb). Open and READY TO MERGE: **PR 21** (`friend/data-safety`), **PR 22** (`friend/knife-moving`), **PR 23** (`friend/skydeck-dummies`). All three merge cleanly together, in any order.
+**Merge status (2026-12-06, latest):** everything up to PR 20 is merged into main (b8c73fb). Open and READY TO MERGE: **PR 21** (`friend/data-safety`), **PR 22** (`friend/knife-moving`), **PR 23** (`friend/skydeck-dummies`) and **PR 24** (`friend/rewards`). PRs 21, 22 and 23 merge cleanly together, in any order. **PR 24 is stacked on PR 21: merge PR 21 first.**
 
-## 2026-12-06 (latest): knife reach while moving in PR 22; Skydeck dummies and RangeGlass in PR 23 (cafinnell, with Claude, on Jaketa12's list)
+## 2026-12-06 (latest): match rewards, daily tasks and coin purchases in PR 24 (cafinnell, with Claude, on Jaketa12's list)
+- **PR 24: https://github.com/Jaketa12/duel-game/pull/24 (READY TO MERGE).** It starts from `friend/data-safety`, because both change `PlayerDataSchema` and `PlayerData`. **Merge PR 21 first.** Until then its diff also shows PR 21's commit.
+- **Match rewards** (new `Rounds/MatchRewards`, numbers in `Config/Rewards`) follow [[Economy]] Q16:
+  - Finish: 20 coins, and 13 XP a round up to 100. It needs a kill or 100 damage.
+  - Each round won: 5 coins and 20 XP. Each kill: 3 coins and 10 XP, plus 5 XP for a headshot. Win: 80 coins and 100 XP.
+  - Odd endings: a forfeit win pays the win bonus × rounds won ÷ 5. A forfeit before round 2 pays nobody. A cancelled match pays nothing. DrawLimit pays no win. A crash pays rounds and kills only.
+  - Leavers and private servers (`PrivateServerOwnerId ~= 0`) get nothing.
+  - `RoundService` now counts kills, headshot kills and damage per fighter in `creditHit`.
+  - The end screen shows the totals, what each part paid, and "LEVEL UP! Level N".
+  - For forfeit wins I scaled the win XP the same way as the coins. Economy only says how to scale the coins.
+- **Daily tasks** (new `Data/DailyTasks`, saved `Daily` field, no version bump):
+  - One Easy, one Medium and one Hard task a UTC day, from Economy's pool. Gadget tasks wait for gadgets.
+  - Matches add minutes, match XP and wins.
+  - A finished task pays when the player is back in the lobby. It is never lost at 00:00 UTC: finished, unpaid tasks pay before the reroll.
+  - The lobby HUD's Daily tasks row and list are live, with a reset countdown. `FakeData.tasks` is removed.
+- **Shop:**
+  - New shared `Shop/Catalog`: 10 knife and sniper wraps at Economy's coin prices (Common 250, Rare 600, Epic 1,500). No coin skins, so the Figma daily row's coin knife skins are gone.
+  - The daily row shows 6 wraps per UTC day, the same everywhere. `Data/ShopService` checks every buy on the server (`DataRemotes.BuyItem` / `BuyResult`).
+  - Click a wrap, then click again within 4 s to buy it. Clicking an owned wrap equips it.
+  - Robux items stay "coming soon".
+  - A wrap doesn't change how a weapon looks yet: that waits for the skin catalog task.
+- **Tested in Untitled Experience:**
+  - A 5-0 against the dummy paid 140 coins and 325 XP, exactly Economy's math, with a level 3 → 4 on the end screen.
+  - "Win a match" paid back in the lobby.
+  - Every odd ending checked against `compute`.
+  - Shop buys from the remote and the UI (840 → 590 coins).
+  - A save and reload kept the coins, level, wraps and tasks.
+  - The rollover, with yesterday's tasks faked.
+- **Not tested:** two real players, a real forfeit or crash in a match, a private server, phone layout, and luau-lsp. A luau-lsp run from Jake would help.
+- **Next on the list:** the weapon roll (task 6), planned in the vault first. Task 1 (the weapon models) still waits on cafinnell's three answers.
+
+## 2026-12-06: knife reach while moving in PR 22; Skydeck dummies and RangeGlass in PR 23 (cafinnell, with Claude, on Jaketa12's list)
 - **PR 22, the knife moving-attacker fix: https://github.com/Jaketa12/duel-game/pull/22 (READY TO MERGE).**
   - No swing was thrown out (the knife had no origin check), but moving attackers still lost hits. The server swung from its own eye, which trails a moving player by about 0.155 s.
   - Measured with the dummy: a standing swing at 6 studs hit, a sprinting one at 4.6 missed.
