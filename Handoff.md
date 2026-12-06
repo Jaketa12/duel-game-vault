@@ -2,7 +2,14 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-05, later):** everything up to PR 18 is merged into main. Open: PR 19 (cafinnell's player data saving, ready to merge) and PR 20 (the lobby HUD and menus on the saved data, ready to merge after PR 19).
+**Merge status (2026-12-05, latest):** everything up to PR 20 is merged into main (b8c73fb). No PRs open.
+
+## 2026-12-05 (latest): luau-lsp run on main after PRs 18–20 (Jaketa12, with Claude)
+- **For cafinnell**, who asked for one: luau-lsp 1.70.1 with Roblox types, main b8c73fb against 404fc87 (just before PR 18). 309 → 313 errors; `rojo build` passes.
+- **The 4 new ones are type-only (no runtime bug), in two places:**
+  - `PlayerDataSchema.luau:106`, `for _, option in rule.Options or {}` (3 reports): the new solver types `{}` as an empty table, not `{string}`. `(rule.Options or {}) :: { string }` would quiet it.
+  - `PlayerData.luau:477`, `profile.Data.Equipped[slot] = skinId` with `skinId: string?`: assigning nil takes the skin off, which is right at runtime, but `Equipped` is typed `{ [string]: string }`. Typing it `{ [string]: string? }` or splitting the nil case would quiet it.
+- The other 17 files PRs 18–20 changed (`Viewmodel`, `CameraController`, `Loadout`, `Shop`, `LobbyHud`, `SavedData`, `Session`, `Store`, `Ranks`, `Rank` …) add no new errors.
 
 ## 2026-12-05 (latest): the lobby HUD and menus show the saved data, in PR 20 (cafinnell, with Claude)
 - **For Jake:** **PR 20** (`friend/data-ui`) hooks your lobby HUD, Shop and Loadout to the saved data from PR 19. It's READY TO MERGE, but **merge PR 19 first**: this branch starts from `friend/data`, so its diff also shows PR 19's commit until then. No restyling: your screens only read the data and update their labels in place.
