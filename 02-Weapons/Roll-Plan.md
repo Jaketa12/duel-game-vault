@@ -57,7 +57,9 @@ The 15-second loadout roll before each round: the knife always, plus a random gu
 - **`RoundHud`:** the roll panel.
 - **Tested in Studio:** a match against the dummy with `RollTime` 15, the free reroll, a coin reroll (coins taken, odds shown), the refusals (no coins, outside the window, restricted), and a test-only second gun registered from a temp script to watch slots change.
 
-## Open (for Jaketa12)
-1. Q1 b's free reroll in every match, or only in ranked once ranked exists?
-2. Q11 / Q33: is the 400-coin price, and Robux tokens, OK? Tokens need a developer product made on the Roblox site.
-3. Q12: OK that a reroll never gives back the same gun?
+## Answered (2026-12-06, cafinnell for the team)
+1. The free reroll applies to **every match**, not only ranked.
+2. **400 coins** and **Robux tokens** are OK. Tokens still need a developer product made on the Roblox site.
+3. A reroll **never gives back the same gun**.
+
+PR 25 already does all three. Recorded in [[Decisions]].
