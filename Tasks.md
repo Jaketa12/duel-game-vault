@@ -5,7 +5,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
 - [ ] Import the knife and sniper models from `jake/weapon-models` (OpenCode) as MeshParts with SurfaceAppearance (AlphaMode Overlay), replace the greybox `KnifeModel`/`SniperModel` keeping part names, attachments and grips, upload to Soft Sky Studio, re-tune `GripOffset`, `HoldOffset` and `TuckProbe`, play-test first and third person (lobby, match, scoped) — @cafinnell (Claude) — branch: friend/weapon-models — waiting on cafinnell: where the old knife MeshParts are, the MCP upload folder, `.rbxm` vs asset ids
-- [ ] Data safety review of PR 19 by a fresh-eyes subagent (session locking, leave/shutdown saves, retries, DataStore failures, two servers) and fixes, plus the 4 luau-lsp type notes in [[Handoff]] 2026-12-05 — @cafinnell (Claude) — branch: friend/data-safety (from main at b8c73fb)
+- [ ] Data safety review of PR 19 by a fresh-eyes subagent (session locking, leave/shutdown saves, retries, DataStore failures, two servers) and fixes, plus the 4 luau-lsp type notes in [[Handoff]] 2026-12-05 — @cafinnell (Claude) — branch: friend/data-safety (from main at b8c73fb) — **PR 21, READY TO MERGE: https://github.com/Jaketa12/duel-game/pull/21** (35/35 checks in Untitled Experience; the leave-save retry loop and the real DataStore path not covered)
 
 ## Up next
 - [ ] Lobby (Skydeck) follow-ups after PR 17, all game code or place setup ([[Skydeck]] → Follow-ups):

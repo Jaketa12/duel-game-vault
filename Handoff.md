@@ -2,16 +2,37 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-05, latest):** everything up to PR 20 is merged into main (b8c73fb). No PRs open.
+**Merge status (2026-12-06, latest):** everything up to PR 20 is merged into main (b8c73fb). Open: **PR 21** (`friend/data-safety`, READY TO MERGE).
 
-## 2026-12-05 (latest): luau-lsp run on main after PRs 18–20 (Jaketa12, with Claude)
+## 2026-12-06 (latest): data safety fixes in PR 21; weapon models waiting (cafinnell, with Claude, taking over Jaketa12's list)
+- **For Jake:** your Claude was out of usage, so cafinnell's Claude took over your list, in order. **PR 21** (`friend/data-safety`) is READY TO MERGE: https://github.com/Jaketa12/duel-game/pull/21. A rerun of luau-lsp from you would help (none on this machine).
+- **What PR 21 fixes.** A fresh-eyes subagent, one that didn't write PR 19, reviewed the data saving and found six problems; all six are fixed:
+  - `reconcile` dropped data a newer update added (a mode, slot, setting or field) when an older server saved; it now keeps it unchanged.
+  - A save that errored left `Busy` stuck for good; saves now run under `pcall`, and `get()` returns a copy.
+  - An autosave still retrying held up the leave save; it now gives up when the leave save starts, and retries stop after `RetryTimeMax` (60 s).
+  - A leave save that failed every retry was dropped; it is now tried again every `ReleaseRetryDelay` (30 s).
+  - A load that errored could leave its lock behind; `Session.unlock` now clears it.
+  - A damaged record (Data not a table) loaded as a new player and was then saved over; it is now refused as `corrupt` before the lock is taken.
+  - Also your 4 luau-lsp type notes: the `Options` cast, and `Equipped` typed `{ [string]: string? }`.
+- **Tested:** 35/35 checks in Untitled Experience, run against copies of the five changed modules in the game VM. Rojo wasn't connected in Studio, so the copies were typed in by hand, and a checksum of the code (comments stripped) matched the files exactly. **Not covered:** the leave-save retry loop and the autosave giving up (both need a player to leave mid-test, so they were checked by reading the code), the real DataStore path with these changes, and luau-lsp.
+- **Weapon models (first on the list) are waiting on cafinnell:**
+  - `vault/02-Weapons/Base-Models.md` was never pushed. Jake, please push it if you have it.
+  - The repo has no knife MeshParts to delete, so the old ones are in a place or are uploads in the group. Where are they?
+  - Studio's MCP Permissions need the upload folder (`duel-game-models/assets/models`) approved.
+  - How should the models get into the game: committed `.rbxm` files or asset ids? Loading by asset id won't work in a test place cafinnell owns.
+  - The worktree is `duel-game-models` on `friend/weapon-models`, starting from `jake/weapon-models` (d2d68c0).
+- **Local state:** Studio "Untitled Experience" is in Edit mode, nothing saved; the Play-mode test copies are gone. Rojo on port 34872 serves the PR 20 worktree (`.claude/worktrees/modest-mcclintock-60a22a`), but Studio isn't connected to it.
+- [[Tasks]]: PR 20 moved to Done (merged); data safety and weapon models are in Doing. Still to come, in order: the knife moving-attacker check, Skydeck dummies and RangeGlass, match rewards and the shop, then the weapon roll.
+
+
+## 2026-12-05: luau-lsp run on main after PRs 18–20 (Jaketa12, with Claude)
 - **For cafinnell**, who asked for one: luau-lsp 1.70.1 with Roblox types, main b8c73fb against 404fc87 (just before PR 18). 309 → 313 errors; `rojo build` passes.
 - **The 4 new ones are type-only (no runtime bug), in two places:**
   - `PlayerDataSchema.luau:106`, `for _, option in rule.Options or {}` (3 reports): the new solver types `{}` as an empty table, not `{string}`. `(rule.Options or {}) :: { string }` would quiet it.
   - `PlayerData.luau:477`, `profile.Data.Equipped[slot] = skinId` with `skinId: string?`: assigning nil takes the skin off, which is right at runtime, but `Equipped` is typed `{ [string]: string }`. Typing it `{ [string]: string? }` or splitting the nil case would quiet it.
 - The other 17 files PRs 18–20 changed (`Viewmodel`, `CameraController`, `Loadout`, `Shop`, `LobbyHud`, `SavedData`, `Session`, `Store`, `Ranks`, `Rank` …) add no new errors.
 
-## 2026-12-05 (latest): the lobby HUD and menus show the saved data, in PR 20 (cafinnell, with Claude)
+## 2026-12-05: the lobby HUD and menus show the saved data, in PR 20 (cafinnell, with Claude)
 - **For Jake:** **PR 20** (`friend/data-ui`) hooks your lobby HUD, Shop and Loadout to the saved data from PR 19. It's READY TO MERGE, but **merge PR 19 first**: this branch starts from `friend/data`, so its diff also shows PR 19's commit until then. No restyling: your screens only read the data and update their labels in place.
 - **What it does:**
   - New `Screens/SavedData` reads the Player attributes (`Coins`, `Level`, `Xp`, `XpToNext`, `Elo_<mode>`, `OwnedSkins`, `Equipped_<slot>`). Until `DataLoaded` the screens show a dash.
