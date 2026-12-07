@@ -356,10 +356,11 @@ Other traps worth remembering, all caught by the check table rather than by eye:
 
 ## Open
 
-- **Move the assets to the group?** They are on cafinnell's account (see Swapping). Moving them means
-  re-importing with the group as Creator, ideally with World Forward = Back, and swapping the new ids
-  into the two `.rbxm` files. If the parts come in unturned, the `PivotOffset` code still works, since
-  the offset would be identity.
+- **The assets stay on cafinnell's account** (decided 2026-12-06, [[Decisions]]); no group re-import.
+  If that account has Asset Privacy on, Randomized Duels needs permission for the 11 meshes and 8
+  images before they load there ([[Tasks]]). A later re-import, to the group or after a model fix,
+  means swapping the new ids into the two `.rbxm` files. If those parts come in unturned (World
+  Forward = Back), the `PivotOffset` code still works, because the offset is then identity.
 - No emissive mask. The skin guide proposes one as an optional fifth map for Epic tier; the base
   weapons have no glow, so there is nothing to put in it yet.
 - `Bolt` and `Magazine` are separate meshes, ready for the Motor6D the skin guide describes, but no

@@ -11,8 +11,8 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
   - Scripts set `PrimaryPart = Root` themselves, because Rojo's live sync drops it from a `.rbxm`.
 - **Why:** cafinnell chose to keep the imported meshes rather than re-import them with World Forward = Back. The pivot change is three lines of code, and the hold offsets didn't have to change.
 - **Also decided:** in first person the knife is turned half a turn about its blade (`Knife.GripOffset`), so the cutting edge faces forward instead of at the camera.
-- **For now the assets are on cafinnell's account** (user 596694268), not the Soft Sky Studio group. The MCP can't create group assets, and the Studio import ran with Creator = Me. Moving them to the group is open ([[Base-Models]] → Open).
-- Decided by: cafinnell (keep the turned meshes); Claude (the knife's turn, after the play-test)
+- **The assets stay on cafinnell's account** (user 596694268), not the Soft Sky Studio group, with no re-import. They got there because the MCP can't create group assets and the Studio import ran with Creator = Me. If that account has Asset Privacy on, Randomized Duels needs permission for them ([[Tasks]]).
+- Decided by: cafinnell (keep the turned meshes, keep the assets on their account); Claude (the knife's turn, after the play-test)
 
 ## 2026-12-06 — Weapon roll answers ([[Roll-Plan]])
 - **One free reroll a round in every match**, casual and ranked alike. This settles [[Economy]] Q1 b's free reroll for all modes. Q1 b's cap of one paid reroll a round in ranked is still open.

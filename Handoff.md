@@ -24,7 +24,7 @@ Update at the end of every session. Newest entry on top.
   - First person: the rifle is parallel to the view and the knife's edge faces forward.
   - Scoped: firing and the tuck work.
   - No script errors.
-- **The assets are on cafinnell's account, not the Soft Sky Studio group.** Ids are in [[Base-Models]] → Swapping. A group re-import is open there.
+- **The assets are on cafinnell's account, not the Soft Sky Studio group, and stay there** (cafinnell decided, no re-import). Ids are in [[Base-Models]] → Swapping. If that account has Asset Privacy on, grant Randomized Duels permission for them ([[Tasks]] → Up next).
 - **Jake's list is done:** tasks 1 to 6 are PRs 21 to 26.
 - **Local state:**
   - Studio "Untitled Experience" is in Edit mode, nothing saved. `ServerStorage.WeaponBuild` holds the build copies.
