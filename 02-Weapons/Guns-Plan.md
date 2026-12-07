@@ -35,7 +35,7 @@ TTK is the fastest body kill with every shot landing. For comparison, the knife 
 | Shot to shot | 0.25 s (240 a minute) | 0.125 s (480 a minute) | 0.85 s (pump included) |
 | Body TTK | 0.75 s | 0.5 s | 0.85 s (two shots) |
 | Spread | 0.6° first shot, +0.7° a shot, up to 2.5° | 1.25° first shot, +0.4° a shot, up to 4.5° | fixed 8-pellet pattern, 4° wide |
-| Spread recovery | after 0.15 s without firing, 8° a second | after 0.15 s, 10° a second | none |
+| Spread recovery | after 0.3 s without firing, 8° a second | after 0.15 s, 10° a second | none |
 | Range | 500 studs | 600 studs | 60 studs |
 | Magazine | 12 | 30 | 5 |
 | Reload | 1.5 s | 2.2 s | 2.4 s (whole tube, Q8) |
@@ -44,7 +44,7 @@ TTK is the fastest body kill with every shot landing. For comparison, the knife 
 
 ### Pistol
 - **Role:** the secondary everyone has. It's quick to draw (0.35 s, quicker than the knife's 0.4) and accurate on the first shot, so it finishes what the primary started: a sniper body hit (50) plus two pistol hits kills, about 0.6 s after the snipe.
-- **Spread:** 0.6° on a fresh first shot is a 0.5-stud circle at 50 studs, so a careful head tap lands. Spamming adds 0.7° a shot, and 0.25 s between shots only takes 0.8° back off, so steady taps stay accurate and panic clicks don't.
+- **Spread:** 0.6° on a fresh first shot is a 0.5-stud circle at 50 studs, so a careful head tap lands. Each shot adds 0.7°, and only the part of a gap past 0.3 s comes back (8° a second). So taps 0.4 s apart stay accurate, and spamming at the 0.25 s cap gets nothing back and reaches 2.5° in 3 shots. (Changed in review: with the first draft's 0.15 s, more came back between shots at the cap than each shot added, so spamming never bloomed.)
 - **Against the knife:** wins in the open (0.75 s TTK against 1.0 s, from range). Up close a sliding knife is hard to track, and a knife headshot ends it.
 - **Against the sniper:** loses at long range. Wins once the sniper misses up close, during the 1.25 s bolt.
 
@@ -75,7 +75,7 @@ The sniper's checks, moved out of `SniperService` into a shared server module, `
 - **3 and 4:** a round in the magazine, not reloading, and the gun's `Cycle` on a schedule (a miss uses it too). Then the magazine goes down by one.
 - **5, the origin:** within `OriginSlack + speed × (age + 0.05)` of the server's eye, capped at `OriginMax`. A moving shooter's shot waits up to `OriginCatchUp` for the server's eye to catch up (`HitTest.caughtUp`, the moving-shooter catch-up). Then root to eye and eye to origin must be clear.
 - **6, spread:** the server turns the aim to a random point in the gun's current cone (pistol and rifle), or lays the shotgun's pattern around it.
-- **7 to 9, the ray:** the world ray up to the gun's range (characters left out, `ShotPassable` glass passed), every other character's fixed hitbox at its rewound positions (the lag rewind: `MovementGuard.positionAt` for players, the dummy trail for dummies, `InterpDelay`, `RewindSlack`, `RewindMax`), and the back-check from the hit to the origin. The shotgun runs 7 to 9 once per pellet.
+- **7 to 9, the ray:** the world ray up to the gun's range (characters left out, `ShotPassable` glass passed), every other character's fixed hitbox at its rewound positions (the lag rewind: `MovementGuard.positionAt` for players, the dummy trail for dummies, `InterpDelay`, `RewindSlack`, `RewindMax`), and the back-check from the hit to the origin. The shotgun's pellets are all tested against the same rewound moment of each victim: the step closest to when the shooter saw it at which any pellet hits (`GunShot.traceAll`).
 - **10, damage:** `RoundService.canDamage(attacker, victim)`, then `TakeDamage` straight after with nothing that yields in between, then `creditHit` with the gun's id and whether it was a headshot. The shotgun adds up its pellets first and deals one `TakeDamage` per victim.
 - **11, the message:** a `Shot` message to everyone within `FxRadius`, now with the gun's id (`Weapon`), so each client controller only draws its own gun's shots. The shotgun's message lists every pellet's end point.
 
@@ -101,6 +101,32 @@ The lag numbers (`OriginSlack` 0.75, `OriginMax` 3, `OriginCatchUp` 0.3, `Interp
 - Damage on the dummy: pistol 4 body hits kill, rifle 5, shotgun 2 close shots, a headshot kills with each, the shotgun's head rule near and far, nothing past the range.
 - The server dropping a shot faster than the cycle, an empty magazine and a bad origin.
 - No script errors. The sniper still works as before.
+
+## As built (2026-12-07, `friend/guns`, PR 28: https://github.com/Jaketa12/duel-game/pull/28)
+Built with every recommended answer above; the questions stay open for Jaketa12.
+- **Files:**
+  - Config: `src/shared/Weapons/Guns.luau` (shared keys, `ById`, `displayName`), `Pistol.luau`, `AssaultRifle.luau`, `Shotgun.luau`. The lag numbers moved from `Weapons/Sniper` to `Weapons/Shots` (same values).
+  - Server: `src/server/Weapons/GunShot.luau` (the sniper's steps 5 to 11, moved out of `SniperService` unchanged), `GunService.luau` (the three guns).
+  - Client: `src/client/Weapons/GunController.luau`, `ShotEffects.luau` (flash, tracer and impact, shared with the sniper).
+  - Models: `PistolModel`, `AssaultRifleModel` and `ShotgunModel` `.model.json` in `src/shared/Weapons`. The two long guns put `GripL` where the sniper's is, `(0, 0.29, -0.95)` from the grip, so the sniper's arm clips fit.
+- **Shot message:** every `Shot` now carries `Weapon`. A gun's lists every pellet's end (`Ends`, `OnBody`), with `Victims`, `Head` and `Killed`.
+- **Shared ammo attribute:** the Gun1 guns share `Gun1Ammo`, so a gun losing the slot clears it only if the slot is left empty (both services).
+- **Silhouettes:** `WeaponShotgun` 92810542233696 and `WeaponSniper` 137756318839549, group-owned, from `04-UI/Weapons/weapon-shotgun.png` and `weapon-sniper.png`.
+- **Changed in review** (an adversarial review workflow before the PR):
+  - **One rewind step a shot.** Each pellet first picked its own lag-rewind step, so pellets that never landed together at one moment could add up to 3 head pellets on a sprinting target and kill. `GunShot.traceAll` now tests every pellet against the one step per victim closest to when the shooter saw it at which any pellet hits. `trace` is the one-ray case, so the sniper is unchanged. A self-check covers a sideways runner.
+  - **Pistol bloom:** `Delay` 0.15 → 0.3 (above, Spread).
+  - **Reloads** are refused while dead or before the gun is out (its `EquipTime` after a switch), on the sniper too; before, a modified client could reload during the equip delay.
+  - Strict-mode type fixes: `ShotEffects.Impact.Feedback` lists all six config fields, two `x or {}` loops are cast, and the sniper's `Weapon` field is typed `string`.
+- **Changed in the play-test:** a 0.1 s tap on the rifle fired 2 rounds, because the frame slack (`SCHEDULE_SLACK`, 34 ms) also applied to the first follow-up after a pause. It now applies only while the trigger is held.
+- **Play-test results** (Untitled Experience, against the dummy):
+  - Roll: the shotgun, sniper and assault rifle all came up. The reroll changed the gun, and the odds line reads "Sniper 50%, Assault Rifle 50%".
+  - Shotgun: 96 to the chest at 5 studs (no kill). Head-aimed, 10 and 15 studs killed (6 of 8 pellets landed); at 34 studs one pellet landed for 12.
+  - Pistol: 25 a body hit, 4 kill. Rifle: 20 a hit, 7 rounds in a 0.87 s hold, 5 hits kill at 20 studs.
+  - Ammo: auto reload on empty, R reload, a switch cancelling a reload.
+  - Sniper after the move: 50 for a scoped body shot.
+  - Server: 10 Fire requests at once landed 1; a faked origin and a NaN aim were dropped; a 5-second-old shot time got only the capped rewind.
+  - Third person: the rifle held at the shoulder. No script errors.
+- **Not covered:** two players and lag, the sounds by ear, the shotgun and pistol in third person by eye (the pistol in the rifle pose looks odd, as expected).
 
 ## Not in this version
 Aim-down-sights, shell-by-shell shotgun reloads, gun arm clips of their own, damage numbers, a spread crosshair, skins and wraps for the new guns (the shop's catalog has knife and sniper wraps only), the lobby try-out range with every gun.

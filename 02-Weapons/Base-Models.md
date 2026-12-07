@@ -378,3 +378,9 @@ Other traps worth remembering, all caught by the check table rather than by eye:
 - The skin guide's template table has no `ScopeFront`, and the sniper greybox has no `MagazineAttach`
   on `Magazine` even though the guide puts one there. Both are included here; the guide should catch
   up.
+- **Three greybox guns wait for models** ([[Guns-Plan]], `friend/guns`): `PistolModel`, `AssaultRifleModel`
+  and `ShotgunModel` `.model.json` in `src/shared/Weapons`. Same frame as the sniper: `Root` is the grip at
+  the origin, +Y up, -Z the muzzle, with `GripR` on `Root`, `GripL` (the left hand) and `Muzzle`. The rifle and
+  shotgun keep `GripL` at the sniper's `(0, 0.29, -0.95)`, so the sniper's arm clips still fit. OpenCode's
+  models replace them as `.rbxm` files of the same names, with the same part and attachment names, uploaded
+  to the group.

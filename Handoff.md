@@ -2,9 +2,42 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-07, latest):** everything up to PR 26 is merged into main (02e6ba1). Open and READY TO MERGE: **PR 27** (`friend/group-assets`), from current main, so it merges cleanly.
+**Merge status (2026-12-07, latest):** everything up to PR 27 is merged into main (4be5961). Open and READY TO MERGE: **PR 28** (`friend/guns`), from current main, so it merges cleanly.
 
-## 2026-12-07 (latest): every weapon and UI asset moved to the Soft Sky Studio group in PR 27 (cafinnell, with Claude)
+## 2026-12-07 (latest): pistol, assault rifle and shotgun in the roll, PR 28 (cafinnell, with Claude)
+- **PR 28: https://github.com/Jaketa12/duel-game/pull/28 (READY TO MERGE).** The plan came first: [[Guns-Plan]].
+  - It was built with the plan's recommendations. **For Jake:** the 12 open questions at the bottom of the plan are still yours to answer.
+- **The roll:** Gun1 rolls from Sniper, Assault Rifle and Shotgun; Gun2 is always the Pistol. In the Studio lobby, `DevGuns` gives Sniper + Pistol.
+- **Code:**
+  - `server/Weapons/GunShot` holds the sniper's server checks after the cycle, and every gun calls it ([[Decisions]] 2026-12-07).
+  - The lag numbers moved from `Weapons/Sniper` to `Weapons/Shots`.
+  - `GunService` and `GunController` run the three guns from their configs (`Weapons/Pistol`, `AssaultRifle`, `Shotgun`, listed in `Weapons/Guns`). `ShotEffects` is shared with the sniper.
+  - Every `Shot` message now carries `Weapon`.
+- **Models:** greybox `.model.json` for all three, for OpenCode to replace with the same names ([[Base-Models]] → Open).
+- **Hotbar:** new silhouettes for the shotgun (92810542233696) and the sniper (137756318839549), uploaded to the group through Studio's Importer. The PNGs are in `04-UI/Weapons`.
+- **Play-tested in Untitled Experience** against the dummy:
+  - Roll and reroll work.
+  - Each gun's damage, fire rate, reload, auto reload and switch-cancel are right.
+  - The shotgun head rule holds near and far.
+  - The sniper still works.
+  - Spammed, faked-origin and NaN Fire requests are dropped.
+  - No script errors.
+  - Results: [[Guns-Plan]] → As built.
+- **Review:** an adversarial review workflow confirmed 7 issues. All are fixed and re-tested:
+  - the shotgun's pellets mixing rewind steps;
+  - the pistol bloom never building up (`Delay` is now 0.3);
+  - reloads accepted during the equip delay (the sniper too);
+  - four strict-mode type spots.
+- **Not tested:**
+  - two players and lag;
+  - the sounds by ear (ProSoundEffects stand-ins);
+  - luau-lsp (none on this machine; a run from Jake would help);
+  - the pistol and shotgun in third person by eye. The pistol uses the rifle's two-handed pose, which looks odd until it has its own.
+- **Local state:**
+  - Studio "Untitled Experience" is in Edit mode, nothing saved. Its Import Queue still lists the uploads.
+  - Rojo on port 34875 now serves the `duel-game-guns` worktree at `friend/guns`.
+
+## 2026-12-07: every weapon and UI asset moved to the Soft Sky Studio group in PR 27 (cafinnell, with Claude)
 - **PR 27: https://github.com/Jaketa12/duel-game/pull/27 (READY TO MERGE).** From now on every upload goes to the group ([[Decisions]] 2026-12-07).
 - **Weapons.** `KnifeModel.rbxm` and `SniperModel.rbxm` now use group-owned assets:
   - the 11 meshes;
