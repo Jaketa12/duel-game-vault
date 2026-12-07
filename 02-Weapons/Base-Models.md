@@ -4,7 +4,8 @@ The base knife and base sniper rifle, modelled to replace the greybox Parts with
 are built by script in Blender, not by hand, so they can be rebuilt from a number change. Nothing
 in `src/` was touched: the meshes are sized and named so they drop into the same `CFrame`s the
 greybox uses, which is the "no code change" rule from [[Knife-Plan]] → Knife model and
-[[Sniper-Plan]] → Sniper model.
+[[Sniper-Plan]] → Sniper model. The swap in PR 26 still needed a few small code changes, because the
+import turned the meshes; see Swapping.
 
 Style: clean and stylized to sit with the blocky R15 body, following the Knife Tools map references
 (Decided, see [[Decisions]]). What the references actually said, and what was taken from them, is in
@@ -157,12 +158,19 @@ Per weapon, once:
    `None` and `Apply Scalings = FBX Unit Scale`, which is Roblox's documented path, so one Blender
    unit is one stud and nothing needs resizing. Check **File Dimensions**: about
    `0.18 x 1.53 x 0.42` for the knife and `0.60 x 4.50 x 0.72` for the sniper.
-3. **File Transform → World Forward = Front, World Up = Top.**
+3. **File Transform → World Forward = Back, World Up = Top.** Not Front: these FBX files have their
+   front at `+Z`, and Front turned both weapons 180° about Y in the first import (see Swapping). Back
+   should import them unturned, but it hasn't been tried yet, so check that the knife's edge is at
+   `-Z` and the muzzle points along `-Z` after importing.
 4. **Merge Meshes OFF.** The parts must stay separate: the services find them by name, and `Bolt` and
    `Magazine` are meant to move later.
 5. **Make Double Sided OFF.** Both are watertight with outward normals, so double-siding would only
    cost triangles.
 6. **Use Imported Pivot ON**, so each origin stays at its greybox centre.
+
+7. **Creator:** pick the **Soft Sky Studio group** on each row of the Import Queue. The importer
+   uploads the meshes and textures to whatever creator the row has. The first import ran with Creator
+   = Me, so those assets are on cafinnell's account.
 
 You get a Model of MeshParts named exactly as the tables above.
 
@@ -170,10 +178,20 @@ Then on every MeshPart, matching the greybox and [[Knife-Plan]]: `CanCollide`, `
 `CanTouch` **off**, `Massless` **on**, `CollisionFidelity` **Box**, `RenderFidelity` **Automatic**.
 Set the Model's `PrimaryPart` to `Root`.
 
+**A script can't change `CollisionFidelity` on an existing MeshPart.** Set it in the Properties
+panel, or remake the part with `AssetService:CreateMeshPartAsync(Content.fromUri(meshId),
+{ CollisionFidelity = Enum.CollisionFidelity.Box, RenderFidelity = Enum.RenderFidelity.Automatic })`
+and copy the properties and children across. The second way is what the first import used.
+
 ### SurfaceAppearance
 
 Upload the four PNGs as images. Add **one SurfaceAppearance to each MeshPart** of that weapon, and
 give them all the **same four asset IDs** — the meshes share one UV layout, which is the point.
+
+The 3D importer does most of this for you: the FBX links its four PNGs, so it uploads them and
+creates a SurfaceAppearance on each MeshPart. **It also adds an empty SurfaceAppearance for each
+extra material a part uses.** For example, `Blade` uses `Knife_Blade` and `Knife_Edge`, so it got
+two. Delete the empty ones so each MeshPart has exactly one, with all four maps.
 
 | SurfaceAppearance property | Knife | Sniper |
 |---|---|---|
@@ -189,7 +207,8 @@ a beta flag). Since the colour maps carry no alpha channel, Roblox treats every 
 `Transparency`** — that mode reads the alpha channel and is meant for lace and foliage; on a map
 with no alpha it is at best pointless and it is what makes a part look hollow.
 
-Leave `EnvironmentSpecularScale` near 1, or the metalness maps do nothing.
+`EnvironmentSpecularScale` is a `Lighting` property, not a SurfaceAppearance one. Keep it near 1
+(it is 1 now), or metal surfaces lose their reflections and the metalness maps barely show.
 
 ### Attachments
 
@@ -221,12 +240,72 @@ Sniper:
 `SniperController` looks attachments up by name anywhere inside the model, so they only have to exist
 and be correctly placed.
 
+These positions are for parts at the greybox orientation. In the current `.rbxm` files every part is
+turned 180° about Y (see Swapping), so each attachment's local position is `(-x, y, -z)` of the table,
+turned the same way. That puts each attachment in the same place in the world as the greybox.
+
 ### Swapping the greybox for the mesh
 
-Save the finished Model as a `.rbxm` named `KnifeModel` or `SniperModel` and put it where the
-`.model.json` is now, replacing it. Same name, so no code changes: both services clone
-`ReplicatedStorage.Weapons.<name>` and find `Root` by name. **Not done yet** — the meshes are built
-and exported but nothing in `src/` has been changed.
+**Done in PR 26** (`friend/weapon-models`, 2026-12-06):
+https://github.com/Jaketa12/duel-game/pull/26. `src/shared/Weapons/KnifeModel.rbxm` and
+`SniperModel.rbxm` replace the two `.model.json` files. Both services clone
+`ReplicatedStorage.Weapons.<name>` and find `Root` by name, as before.
+
+**The import turned both weapons 180° about Y** (World Forward = Front, step 3). We kept those meshes
+instead of re-importing:
+- Each part sits at its greybox position, turned back by 180° about Y.
+- `Root.PivotOffset` is that same half turn, so the model's pivot is the greybox frame.
+
+That needed three code changes:
+- `KnifeService.attach` and `SniperService.attach` weld the grip with `C1 = handle.PivotOffset`.
+- `SniperController`'s `rootSpace` measures from `root:GetPivot()`, not `root.CFrame`.
+- Anything new that places a weapon must go through its pivot (`Model:PivotTo`, `GetPivot`), not
+  `Root.CFrame`.
+
+**Rojo's live sync drops the `.rbxm`'s `PrimaryPart`.** A `rojo build` keeps it. So every script that
+uses a weapon's pivot sets `PrimaryPart = Root` itself: both services and both controllers.
+
+**Re-tuned in first person:**
+- `Knife.GripOffset` gets a half turn about the blade, because the cutting edge faced the camera.
+  `WorldGripOffset` was already right.
+- `Sniper.TuckProbe` is re-measured on the mesh rifle: `(0.74, -0.47, -4.58)`.
+- The sniper's `GripOffset`, `WorldGripOffset` and `HoldOffset` didn't need changes. With the
+  pivot as the greybox frame, the hands land on `GripL` and `GripR` within about 0.07 studs.
+
+**Play-tested** in Untitled Experience: the lobby (third person), a match against the dummy (first
+person) and scoped (fire, tuck). Results are in the PR.
+
+**Assets.** All are approved. They belong to **cafinnell (user 596694268), not the Soft Sky Studio
+group**: the MCP's Open Cloud token can't create group assets, and the Studio import ran with Creator =
+Me.
+
+| Knife part | Mesh id |
+|---|---|
+| `Root` | 109743440788472 |
+| `Guard` | 77432019445383 |
+| `Blade` | 111325642301522 |
+
+| Sniper part | Mesh id |
+|---|---|
+| `Root` | 93301548533920 |
+| `Receiver` | 114221331844532 |
+| `Stock` | 131175564794277 |
+| `Handguard` | 133576430056971 |
+| `Barrel` | 91265150684359 |
+| `Scope` | 83842300775098 |
+| `Bolt` | 127135116654250 |
+| `Magazine` | 76265145164615 |
+
+| SurfaceAppearance map | Knife | Sniper |
+|---|---|---|
+| `ColorMap` | 81399207484437 | 79574106186456 |
+| `NormalMap` | 88895062438830 | 139028706975889 |
+| `RoughnessMap` | 71518382329544 | 131222921031444 |
+| `MetalnessMap` | 102729718616442 | 96184487366892 |
+
+To export a Model as `.rbxm` from a script (the MCP can't save files):
+- `SerializationService:SerializeInstancesAsync({ model })` returns a buffer.
+- Base64-encode the buffer and decode it on disk.
 
 One trap when re-importing after a fix: a MeshPart keeps the mesh asset it was created with, so
 re-importing a corrected FBX makes a *new* asset and the old MeshParts keep the old geometry. Delete
@@ -277,9 +356,10 @@ Other traps worth remembering, all caught by the check table rather than by eye:
 
 ## Open
 
-- Neither model has been play-tested in first person. The viewmodel framing, `GripOffset` and the
-  sniper's `HoldOffset` and `TuckProbe` were tuned against the greybox and may want re-tuning against
-  the real silhouettes.
+- **Move the assets to the group?** They are on cafinnell's account (see Swapping). Moving them means
+  re-importing with the group as Creator, ideally with World Forward = Back, and swapping the new ids
+  into the two `.rbxm` files. If the parts come in unturned, the `PivotOffset` code still works, since
+  the offset would be identity.
 - No emissive mask. The skin guide proposes one as an optional fifth map for Epic tier; the base
   weapons have no glow, so there is nothing to put in it yet.
 - `Bolt` and `Magazine` are separate meshes, ready for the Motor6D the skin guide describes, but no

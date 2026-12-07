@@ -4,6 +4,16 @@ Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 "(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation. "→ decided 2026-11-30 (skins clarification)" means the designer's 2026-11-30 clarification of what a skin is settled the item.
 
+## 2026-12-06 — The mesh knife and sniper keep their turned import, with the pivot as the greybox frame (PR 26, [[Base-Models]])
+- **Rule:** the imported MeshParts stay turned 180° about Y, as Studio's importer brought them in (World Forward = Front on FBX files whose front is `+Z`). Each part sits at its greybox position, turned back, and `Root.PivotOffset` makes the model's pivot the greybox frame.
+  - The server grips weld with `C1 = handle.PivotOffset`.
+  - Anything that places a weapon goes through its pivot (`PivotTo`, `GetPivot`), never `Root.CFrame`.
+  - Scripts set `PrimaryPart = Root` themselves, because Rojo's live sync drops it from a `.rbxm`.
+- **Why:** cafinnell chose to keep the imported meshes rather than re-import them with World Forward = Back. The pivot change is three lines of code, and the hold offsets didn't have to change.
+- **Also decided:** in first person the knife is turned half a turn about its blade (`Knife.GripOffset`), so the cutting edge faces forward instead of at the camera.
+- **For now the assets are on cafinnell's account** (user 596694268), not the Soft Sky Studio group. The MCP can't create group assets, and the Studio import ran with Creator = Me. Moving them to the group is open ([[Base-Models]] → Open).
+- Decided by: cafinnell (keep the turned meshes); Claude (the knife's turn, after the play-test)
+
 ## 2026-12-06 — Weapon roll answers ([[Roll-Plan]])
 - **One free reroll a round in every match**, casual and ranked alike. This settles [[Economy]] Q1 b's free reroll for all modes. Q1 b's cap of one paid reroll a round in ranked is still open.
 - **A coin reroll costs 400 coins**, and **Robux rerolls are tokens** bought in the lobby shop (Economy Q11, Q33).

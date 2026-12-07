@@ -2,9 +2,35 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-06, latest):** everything up to PR 20 is merged into main (b8c73fb). Open and READY TO MERGE: **PR 21** (`friend/data-safety`), **PR 22** (`friend/knife-moving`), **PR 23** (`friend/skydeck-dummies`), **PR 24** (`friend/rewards`) and **PR 25** (`friend/weapon-roll`). PRs 21, 22 and 23 merge cleanly together, in any order. **PR 24 is stacked on PR 21, and PR 25 on PR 24: merge 21, then 24, then 25.**
+**Merge status (2026-12-06, latest):** everything up to PR 25 is merged into main (5f8fe2a). Open and READY TO MERGE: **PR 26** (`friend/weapon-models`), with main merged in, so it merges cleanly.
 
-## 2026-12-06 (latest): the weapon roll in PR 25 (cafinnell, with Claude, on Jaketa12's list)
+## 2026-12-06 (latest): the mesh knife and sniper in PR 26 (cafinnell, with Claude, on Jaketa12's list)
+- **PR 26: https://github.com/Jaketa12/duel-game/pull/26 (READY TO MERGE).** It is task 1 on Jake's list, and it includes Jake's assets commit (d2d68c0).
+- **`KnifeModel.rbxm` and `SniperModel.rbxm`** replace the greybox `.model.json` files.
+  - Each part is a MeshPart with one SurfaceAppearance (AlphaMode Overlay) and CollisionFidelity Box.
+  - Part names, attachments and part positions match the greybox.
+- **The import turned both weapons 180° about Y** (World Forward = Front). cafinnell chose to keep those meshes ([[Decisions]]):
+  - `Root.PivotOffset` turns the model's frame back to the greybox.
+  - The server grips weld with `C1 = handle.PivotOffset`.
+  - `SniperController`'s `rootSpace` measures from the pivot.
+  - Next import: use World Forward = Back ([[Base-Models]] → Importing).
+- **Re-tuned in first person:**
+  - The knife's `GripOffset` gets a half turn, because its edge faced the camera.
+  - `Sniper.TuckProbe` is now `(0.74, -0.47, -4.58)`.
+  - The sniper's `GripOffset`, `WorldGripOffset` and `HoldOffset` didn't need changes.
+- **Rojo's live sync drops a `.rbxm`'s `PrimaryPart`** (a `rojo build` keeps it). `KnifeService` now sets it, as the sniper and both controllers already did.
+- **Tested in Untitled Experience**, after merging main:
+  - Lobby and match: the server pivots sit exactly at the grip.
+  - First person: the rifle is parallel to the view and the knife's edge faces forward.
+  - Scoped: firing and the tuck work.
+  - No script errors.
+- **The assets are on cafinnell's account, not the Soft Sky Studio group.** Ids are in [[Base-Models]] → Swapping. A group re-import is open there.
+- **Jake's list is done:** tasks 1 to 6 are PRs 21 to 26.
+- **Local state:**
+  - Studio "Untitled Experience" is in Edit mode, nothing saved. `ServerStorage.WeaponBuild` holds the build copies.
+  - Rojo on port 34875 serves `duel-game-test` at `friend/weapon-models`.
+
+## 2026-12-06: the weapon roll in PR 25 (cafinnell, with Claude, on Jaketa12's list)
 - **PR 25: https://github.com/Jaketa12/duel-game/pull/25 (READY TO MERGE).** It is stacked on PR 24, so merge 21, then 24, then 25. The plan came first: [[Roll-Plan]].
 - **`Config.Rounds.RollTime` is 15.** When the Roll phase starts, `Rounds/RollService` rolls each player fighter's gun slots from the `Weapons/Roll` pools.
   - `Gun1` rolls from `{ "Sniper" }` and `Gun2` has no pool yet. The knife is never rolled, and the dummy keeps the knife.
