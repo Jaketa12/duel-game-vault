@@ -11,6 +11,7 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 - **Why:** the group owns Randomized Duels. Assets on a personal account can fail to load there when the account has Asset Privacy on, and they depend on one person.
 - **How:** Studio's Importer (Home → Import; the Import Queue's add-file button takes PNGs too) with **Creator = Soft Sky Studio** on every row. The MCP's Open Cloud token is refused for group uploads, and `AssetService:CreateAssetAsync` isn't available from the MCP.
   - A member's role needs the group permission to upload development items before the Importer offers the group.
+  - Done in PR 27: all 11 meshes, the 8 maps and the 46 images are group-owned.
 - Decided by: cafinnell
 
 ## 2026-12-06 — The mesh knife and sniper keep their turned import, with the pivot as the greybox frame (PR 26, [[Base-Models]])
@@ -276,7 +277,7 @@ Answers to cafinnell's [[Rounds]] → Needs a decision list (https://github.com/
 - Why: PR #1's review flagged `friend/` as not naming whose branch it is. cafinnell pointed out that renaming an open PR's head branch closes the PR.
 - Decided by: Jaketa12
 
-## 2026-12-02 — UI images are owned by Jaketa12's account, not the group
+## 2026-12-02 — UI images are owned by Jaketa12's account, not the group → replaced 2026-12-07: they moved to the group (PR 27)
 - The 46 UI images in `Theme.Images` were uploaded to Jaketa12's own Roblox account. The game belongs to the group Soft Sky Studio (group 878818473), but the Studio assistant has no Open Cloud asset scopes, so it can't upload for the group.
 - If the account has Asset Privacy on, the images are Restricted and the game needs a permission grant to show them (see [[Handoff]] 2026-12-02). Moving them to the group later means re-uploading them and changing every id.
 - Decided by: Jaketa12.

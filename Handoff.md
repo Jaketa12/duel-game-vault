@@ -2,9 +2,33 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-06, latest):** everything up to PR 25 is merged into main (5f8fe2a). Open and READY TO MERGE: **PR 26** (`friend/weapon-models`), with main merged in, so it merges cleanly.
+**Merge status (2026-12-07, latest):** everything up to PR 26 is merged into main (02e6ba1). Open and READY TO MERGE: **PR 27** (`friend/group-assets`), from current main, so it merges cleanly.
 
-## 2026-12-06 (latest): the mesh knife and sniper in PR 26 (cafinnell, with Claude, on Jaketa12's list)
+## 2026-12-07 (latest): every weapon and UI asset moved to the Soft Sky Studio group in PR 27 (cafinnell, with Claude)
+- **PR 27: https://github.com/Jaketa12/duel-game/pull/27 (READY TO MERGE).** From now on every upload goes to the group ([[Decisions]] 2026-12-07).
+- **Weapons.** `KnifeModel.rbxm` and `SniperModel.rbxm` now use group-owned assets:
+  - the 11 meshes;
+  - both SurfaceAppearance map sets;
+  - the texture packs Roblox made for them.
+  An XML diff of old against new shows that only the asset ids changed. The new ids are in [[Base-Models]] → Assets.
+- **UI.** All 46 `Theme.Images` are group-owned copies of the same PNGs, which are byte-identical to the vault files.
+- **How:** Studio's Importer (Import Queue) with Creator = Soft Sky Studio on every row.
+  - It worked once the owner (Jakeyflip) gave cafinnell's Admin role the upload permission.
+  - Studio caches the creator list, so a fresh Studio window was needed to see the group.
+  - The MCP's Open Cloud token still can't create group assets.
+  - The Importer takes PNGs: type a path into the add-file dialog, even though the dialog says 3D files.
+  - Each row's right-click menu has "Copy AssetId".
+- **Checks.**
+  - `GetProductInfo` shows group ownership for every new id.
+  - In Play, all 46 images drew next to the old ones: they loaded and they match.
+  - Lobby UI, the hotbar silhouettes, the third-person sniper, and the first-person sniper and knife (match against the dummy) all render as before.
+  - Group assets also load in Untitled Experience, which is a user-owned place.
+- **No longer needed:** the Asset Privacy grant for Jaketa12's images in Randomized Duels. The old copies on cafinnell's and Jaketa12's accounts are now unused.
+- **Local state:**
+  - Studio "Untitled Experience" is in Edit mode, nothing saved.
+  - Rojo on port 34875 now serves the `duel-game-assets` worktree at `friend/group-assets`.
+
+## 2026-12-06: the mesh knife and sniper in PR 26 (cafinnell, with Claude, on Jaketa12's list)
 - **PR 26: https://github.com/Jaketa12/duel-game/pull/26 (READY TO MERGE).** It is task 1 on Jake's list, and it includes Jake's assets commit (d2d68c0).
 - **`KnifeModel.rbxm` and `SniperModel.rbxm`** replace the greybox `.model.json` files.
   - Each part is a MeshPart with one SurfaceAppearance (AlphaMode Overlay) and CollisionFidelity Box.

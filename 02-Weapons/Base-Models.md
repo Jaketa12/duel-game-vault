@@ -169,8 +169,9 @@ Per weapon, once:
 6. **Use Imported Pivot ON**, so each origin stays at its greybox centre.
 
 7. **Creator:** pick the **Soft Sky Studio group** on each row of the Import Queue. The importer
-   uploads the meshes and textures to whatever creator the row has. The first import ran with Creator
-   = Me, so those assets are on cafinnell's account.
+   uploads the meshes and textures to whatever creator the row has. Your group role needs the
+   permission to upload development items, and Studio only refreshes the list in a new window. The
+   first import ran with Creator = Me; PR 27 re-imported to the group.
 
 You get a Model of MeshParts named exactly as the tables above.
 
@@ -275,33 +276,42 @@ uses a weapon's pivot sets `PrimaryPart = Root` itself: both services and both c
 **Play-tested** in Untitled Experience: the lobby (third person), a match against the dummy (first
 person) and scoped (fire, tuck). Results are in the PR.
 
-**Assets.** All are approved. They belong to **cafinnell (user 596694268), not the Soft Sky Studio
-group**: the MCP's Open Cloud token can't create group assets, and the Studio import ran with Creator =
-Me.
+**Assets.** All belong to the **Soft Sky Studio group (878818473)** since PR 27 (2026-12-07). They were
+re-imported with Studio's Importer, Creator = Soft Sky Studio, from the same FBX files and textures. The
+MCP's Open Cloud token can't create group assets, so uploads go through the Importer. PR 26's first
+import (Creator = Me, on cafinnell's account) is no longer used.
 
 | Knife part | Mesh id |
 |---|---|
-| `Root` | 109743440788472 |
-| `Guard` | 77432019445383 |
-| `Blade` | 111325642301522 |
+| `Root` | 104664598759737 |
+| `Guard` | 94814474819302 |
+| `Blade` | 79226603595547 |
 
 | Sniper part | Mesh id |
 |---|---|
-| `Root` | 93301548533920 |
-| `Receiver` | 114221331844532 |
-| `Stock` | 131175564794277 |
-| `Handguard` | 133576430056971 |
-| `Barrel` | 91265150684359 |
-| `Scope` | 83842300775098 |
-| `Bolt` | 127135116654250 |
-| `Magazine` | 76265145164615 |
+| `Root` | 89496737841129 |
+| `Receiver` | 91222993701022 |
+| `Stock` | 131689027520254 |
+| `Handguard` | 74145973991856 |
+| `Barrel` | 129230330929662 |
+| `Scope` | 88234003163114 |
+| `Bolt` | 102187521907919 |
+| `Magazine` | 83310072841780 |
 
-| SurfaceAppearance map | Knife | Sniper |
+| SurfaceAppearance | Knife | Sniper |
 |---|---|---|
-| `ColorMap` | 81399207484437 | 79574106186456 |
-| `NormalMap` | 88895062438830 | 139028706975889 |
-| `RoughnessMap` | 71518382329544 | 131222921031444 |
-| `MetalnessMap` | 102729718616442 | 96184487366892 |
+| `ColorMap` | 126673088590040 | 91605307842881 |
+| `NormalMap` | 73467225716209 | 110743426403265 |
+| `RoughnessMap` | 126609617093236 | 129280509750074 |
+| `MetalnessMap` | 125423344399381 | 120049203541374 |
+| Texture pack (Roblox makes it from the four maps) | 96089868545592 | 71752445192181 |
+
+To swap a template's assets without rebuilding it:
+1. For each part, make a MeshPart from the new id with
+   `AssetService:CreateMeshPartAsync(Content.fromUri(id), { CollisionFidelity = Box })`.
+2. Call `part:ApplyMesh(newMeshPart)`. That keeps the part's size, CFrame, PivotOffset and children.
+3. Set the four `*MapContent` properties on its SurfaceAppearance.
+4. Compare old and new: `rojo build` each `.rbxm` to `.rbxmx`, then diff the XML.
 
 To export a Model as `.rbxm` from a script (the MCP can't save files):
 - `SerializationService:SerializeInstancesAsync({ model })` returns a buffer.
@@ -356,11 +366,9 @@ Other traps worth remembering, all caught by the check table rather than by eye:
 
 ## Open
 
-- **The assets stay on cafinnell's account** (decided 2026-12-06, [[Decisions]]); no group re-import.
-  If that account has Asset Privacy on, Randomized Duels needs permission for the 11 meshes and 8
-  images before they load there ([[Tasks]]). A later re-import, to the group or after a model fix,
-  means swapping the new ids into the two `.rbxm` files. If those parts come in unturned (World
-  Forward = Back), the `PivotOffset` code still works, because the offset is then identity.
+- A later re-import, after a model fix, goes to the group too and means swapping the new ids into the
+  two `.rbxm` files (Assets above shows how). If those parts come in unturned (World Forward = Back),
+  the `PivotOffset` code still works, because the offset is then identity.
 - No emissive mask. The skin guide proposes one as an optional fifth map for Epic tier; the base
   weapons have no glow, so there is nothing to put in it yet.
 - `Bolt` and `Magazine` are separate meshes, ready for the Motor6D the skin guide describes, but no
