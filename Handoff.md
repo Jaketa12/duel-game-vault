@@ -2,9 +2,68 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-07, latest):** everything up to PR 28 is merged into main (af1f6ee). Roadmap PRs are being built from it: see [[Tasks]] → Doing.
+**Merge status (2026-12-07, latest):** everything up to PR 28 is merged into main (af1f6ee). PRs 29-33, the first [[Roadmap]] PRs, are open and READY TO MERGE. Each merges cleanly into main and with the other four, in any order.
 
-## 2026-12-07 (latest): pistol, assault rifle and shotgun in the roll, PR 28 (cafinnell, with Claude)
+## 2026-12-07 (latest): the roadmap, and five roadmap PRs 29-33 (cafinnell, with Claude)
+- **[[Roadmap]]** (new, `01-Game-Design/Roadmap.md`) lists everything missing between main and a real game.
+  - It compares [[vision|Vision]], [[Core]], [[Economy]], the Figma frames and [[Tasks]] against main at af1f6ee.
+  - It's grouped into Content, Systems and Polish. Each row says who does it (Claude, OpenCode, Jake or cafinnell) and what it waits on.
+  - The eight decisions that block the most rows are at the top. The questions behind them are the list below.
+- **Built, one PR each, all READY TO MERGE.** These are the Roadmap items with no open question and no new art:
+  - [PR 29](https://github.com/Jaketa12/duel-game/pull/29) `friend/play-queue`: PLAY joins the Casual 1v1 queue. Pressed again while you're queued, it shows your place. Other modes toast that they aren't open yet.
+  - [PR 30](https://github.com/Jaketa12/duel-game/pull/30) `friend/lobby-fall`: a lobby player who falls below y 90 is respawned on a Skydeck spawn about 0.6 s later. Fighters are skipped.
+  - [PR 31](https://github.com/Jaketa12/duel-game/pull/31) `friend/policy`: one server PolicyService check (`server/Data/Policy`) for every paid random item, failing closed. The Shop's own client check is gone.
+  - [PR 32](https://github.com/Jaketa12/duel-game/pull/32) `friend/menu-motion`: panels fade, Settings tabs cross-fade, and the old score number drops out. Reduced motion is on if Roblox's flag or the Settings toggle is on.
+  - [PR 33](https://github.com/Jaketa12/duel-game/pull/33) `friend/movement-fixes`: the four movement bugs from the Relay play-test (walk-squeeze, slide-jump wall throw, vault overshoot, sprint torso catching).
+- **How they were checked:** each was play-tested in Untitled Experience (results in each PR), then reviewed by an adversarial review workflow. Every confirmed finding was fixed and re-tested:
+  - PR 29: PLAY toggled the queue, so a second press left it.
+  - PR 32: the saved setting overrode Roblox's flag; the old Settings page stayed clickable during the cross-fade; menus held a CanvasGroup the whole time they were open.
+  - PR 33: the UpperTorso didn't collide again after death; the walk look-ahead could skip a thin beam below about 14 fps.
+  - PR 30's one finding wasn't a real bug (the comment now explains it). PR 31 had none.
+- **Merge order:** any. Some share files (`RoundHud`, `Router`, `Shop`, `CharacterSpawner`, `Main.server`), and every pair was checked to merge cleanly.
+- **Not tested:**
+  - two players;
+  - a real phone or controller (Studio can't drive gamepad navigation, so the D-pad during a tab fade is unchecked);
+  - Roblox's own Reduced Motion flag (a script can't set it);
+  - luau-lsp (not on this machine; a run from Jake would help).
+- **Deferred:** splitting `RoundService` and `RoundHud` (1,221 and 1,086 lines). It would conflict with every round PR, and the team-mode shape isn't designed.
+- **Found, not fixed:**
+  - Untitled Experience has an enabled `Workspace.SpawnLocation` at (0, 0.5, 0), outside Skydeck, and about 1 lobby spawn in 11 lands there. It isn't in Rojo.
+  - The `PaidRandomItemsRestricted` attribute replicates to every client, as `PaidRerollsHidden` did before. Moving it to something only the owner sees is a Claude follow-up.
+  - A slide-jump at a glancing angle along a wall still carries slide speed sideways. This predates PR 33.
+- **Vault:**
+  - [[Tasks]]: PR links, and the stale Up next items cleared.
+  - [[Decisions]]: the PR 29, 31 and 32 readings.
+  - [[Roll-Plan]]: the policy attribute and the PR 28 pools.
+  - [[Relay]] and [[Movement]]: the PR 33 fixes and Relay's status.
+- **Local state:**
+  - Studio "Untitled Experience" is in Edit mode, nothing saved, no temp scripts left. The play-tests spent 400 test coins in the Studio-only data store.
+  - Rojo on port 34875 serves the `duel-game-play-queue` worktree at `friend/play-queue`.
+  - The five worktrees sit next to the repo (`duel-game-play-queue`, `-lobby-fall`, `-policy`, `-menu-motion`, `-movement-fixes`), all clean.
+  - An empty Place1 that opened by mistake was closed without saving.
+
+### Design questions for Jake
+Each one unblocks rows in [[Roadmap]]. The notes' own question numbers are in brackets.
+1. **More than one match per server:** in-server arena copies, or reserved match servers? And how big is a lobby server? (Decisions 2026-12-01 "global"; Core Q5)
+2. **Launch maps:** how many duel, team and FFA maps, with what themes? Mirrored or rotated, and how is a 1v1 map picked? (Relay Open 6, 8)
+3. **Platforms:** phones and controllers at launch, and aim assist on controller? (Core Q11; UI-Plan "Touch controls")
+4. **Gadgets:** single use or cooldown, which key, and quick-throw or cook? No gadget plan can be written until this is answered. (Core Q13; UI-Plan "Gadget key")
+5. **Weapon list:** which 2 more primaries and 3 secondaries? Also the 12 Guns-Plan questions. (Skin-Design-Guide Q1; Guns-Plan Q1-Q12)
+6. **Robux:** pay-to-win in ranked and rarity first, then which products launch and at what prices. (Economy Q1, Q32, then Q3, Q4, Q8, Q9, Q14, Q33)
+7. **Sounds:** listen to the [[Sound-Plan]] picks and answer its Q1-Q8.
+8. **Wraps on weapons:** are wraps equipped per weapon, how does the Loadout's Primary list wraps for three guns, and which wraps launch? (Skin-Design-Guide Q6, Q14, Q3)
+9. **Settings defaults:** FOV 90 or 80; crosshair Cyan or white; dot or plus. And what ends a toggle scope: a shot, a reload, a vault, a menu?
+10. **The shop's fake offers:** hide the FakeData bundle and crate cards until they're real, or show honest placeholders?
+11. **Smaller calls:** "Unranked" for new players, and which mode the rank chip shows; a one- or two-handed pistol in third person; and what a new player sees on first join (onboarding isn't in the vault yet).
+
+### For cafinnell
+- Disable the stray `Workspace.SpawnLocation` in Untitled Experience, and check Randomized Duels for one.
+- Maps in Rojo, or keep inserting them by hand? Keep PrototypeMap as a test map, or drop it? ([[Roadmap]] → Maps)
+- Which Skydeck framing fixes, if any ([[Roadmap]] → Lobby).
+- The release process to Randomized Duels: who publishes, a staging place, version numbers.
+- luau-lsp: OK installing it here (a download), or ask Jake to run it on PRs 29-33.
+
+## 2026-12-07: pistol, assault rifle and shotgun in the roll, PR 28 (cafinnell, with Claude)
 - **PR 28: https://github.com/Jaketa12/duel-game/pull/28 (READY TO MERGE).** The plan came first: [[Guns-Plan]].
   - It was built with the plan's recommendations. **For Jake:** the 12 open questions at the bottom of the plan are still yours to answer.
 - **The roll:** Gun1 rolls from Sniper, Assault Rifle and Shotgun; Gun2 is always the Pistol. In the Studio lobby, `DevGuns` gives Sniper + Pistol.

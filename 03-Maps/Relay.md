@@ -3,7 +3,7 @@
 
 Our first duel map: a small rooftop arena for 1v1 knife and sniper fights, mirrored end to end. Every way across the half line runs through a slot, a door, a ramp or a ledge. The fast ways are moves: slides, vaults and mantles. Greybox only: parts, no scripts.
 
-- **Status:** greybox v2e (158 parts). Built and play-tested in CAF-TEST on 2026-12-02 and 2026-12-03. In review: [PR 11](https://github.com/Jaketa12/duel-game/pull/11), branch `friend/map-1`.
+- **Status:** greybox v2e (158 parts). Built and play-tested in CAF-TEST on 2026-12-02 and 2026-12-03. Merged in [PR 11](https://github.com/Jaketa12/duel-game/pull/11). The match arena since [PR 14](https://github.com/Jaketa12/duel-game/pull/14) (`Arena.Path` = `{ "Relay" }`).
 - **Files:** `assets/maps/Relay.rbxm` (the model), `assets/maps/Relay.json` (the source spec), `assets/maps/mapgen.py` (builds the model from the spec). See [[#Editing and rebuilding]].
 - **Based on:** [[vision|Vision]], [[Core]], [[Movement]], [[Rounds]], [[Knife-Plan]], [[Sniper-Plan]], and the rooftop references in 03-Maps.
 
@@ -52,7 +52,7 @@ Relay won two of the three judges. Skidway was the most open map: 42% of its flo
 - Every vault wall is 3 to 4 tall and at most 4 thick. The wider low blocks (the corner crate, and the crate step from the south) are mantles.
 - Every high perch is a mantle, 6 or 7 tall, inside the 7.5 limit. The low walls and the baffle can be stood on (eye 7.5 to 8.5).
 - Everything taller is 19 or more, so no jump reaches it ([[#Never-climb]]).
-- Slide-under slots are 3.5 clear. You slide under them; walking is meant to be blocked (one code issue lets a walking body squeeze under two of them, see [[#Code issues found]]).
+- Slide-under slots are 3.5 clear. You slide under them; walking is meant to be blocked (a walking body could squeeze under two of them until [PR 33](https://github.com/Jaketa12/duel-game/pull/33), see [[#Code issues found]]).
 - Every ramp is 26.6°. A slide down one holds or gains speed: the dock ramp is worth about +11 against flat ground.
 - The 16-stud gap from the plinth to the dock needs a boosted slide-jump.
 
@@ -249,7 +249,7 @@ Measured in Studio from the Red pad, sprint 26, 60 fps. Blue mirrors within 0.02
 - **Bounds:** the floor's extents plus `BoundsMargin` 2 give |x| ≤ 39 and |z| ≤ 57, with feet allowed up to 24 above the floor. Tested: no jump, slide-jump or chain got past them (the highest feet were 13.7, the furthest |x| 37.1).
 - **Barriers:** both `EntranceBarrier` parts are invisible and off (CanCollide and CanQuery false) outside a match. The server turns them on during a match. Tested: on in every phase from Intro to MatchEnd and off again in Waiting. The gate blocked every attempt during a fight, and 9,918 rays per gate opening hit the barrier.
 - **Spawns:** tested at every countdown of a six-round match: the root is placed 3.2 above the pad top (5.2), facing the other end.
-- **Turning it on:** `Config.Rounds.Arena.Path` is still `{ "PrototypeMap", "Arena1v1" }`. To use Relay it must become `{ "Relay" }`, or an ordered list that takes the first arena found. This PR doesn't change it (see [[#Open questions]]). The play-tests patched it in a temporary copy.
+- **Turning it on:** done in [PR 14](https://github.com/Jaketa12/duel-game/pull/14): `Config.Rounds.Arena.Path` is `{ "Relay" }`.
 - **Position:** the model sits at world (0, 0, -400), so the floor spans x -37..37 and z -455..-345 with its top at y 0. That's clear of the default Baseplate and SpawnLocation at the origin, matching CAF-TEST.
   - To move it after inserting it (a Folder has no pivot), move every part by the same offset, measured from the floor:
     ```lua
@@ -288,15 +288,15 @@ Everything ran in CAF-TEST with main's code loaded from a temporary copy (no Roj
 They found the long thin lines the coarse Studio sample missed. Those lines led to the duct posts, the jambs, the lintel, the hut-tip post and the corner fillers.
 
 ### Code issues found
-None of these is a map problem, and none needs a map change.
+None of these is a map problem, and none needs a map change. The four movement bugs are fixed in [PR 33](https://github.com/Jaketa12/duel-game/pull/33) (ready to merge), and play-tested on Relay and Skydeck. A slide-jump at a glancing angle along a wall still carries slide speed sideways; that's older than PR 33 and still open.
 
 | Issue | Seen at | Suggested fix |
 |---|---|---|
-| **Walk-squeeze:** a walking or sprinting body can squeeze under a 3.5 slot, because only the root and torso collide. The root gets pushed down to about 2.2 and you walk on. | billboard slot east to west (3 of 3), the south pump vent from outside; v1 run 12 too | Enforce the standing height: block forward motion, or force a crouch or slide, when there's no room to stand ahead. Or give the head a collider. |
-| **Slide-jump into a wall throws you backward**, up to 9.6 studs at about 26 studs/s. | dock post, east screen | Don't carry slide speed that points back against the move after wall contact. |
-| **Vault overshoot on long frames:** during a 170-370 ms Studio hitch the vault carried the root to 11.5-12.8, inside the pump room roof with collision off. It still landed normally. | pump baffle | Drive the vault by CFrame along its planned path, or clamp to it each frame. |
+| **Walk-squeeze:** a walking or sprinting body can squeeze under a 3.5 slot, because only the root and torso collide. The root gets pushed down to about 2.2 and you walk on. | billboard slot east to west (3 of 3), the south pump vent from outside; v1 run 12 too | **Fixed in PR 33:** walking or sprinting into a gap only a slide fits stops at its face like a wall. Slides still pass under. |
+| **Slide-jump into a wall throws you backward**, up to 9.6 studs at about 26 studs/s. | dock post, east screen | **Fixed in PR 33:** slide speed is only carried into a jump when the body isn't moving back against the slide. |
+| **Vault overshoot on long frames:** during a 170-370 ms Studio hitch the vault carried the root to 11.5-12.8, inside the pump room roof with collision off. It still landed normally. | pump baffle | **Fixed in PR 33:** the root is put back on the planned vault path after physics each frame. |
 | **The practice dummy sticks** at the shutter beam's north face. | Red shutter | Studio-only. Route the dummy round the beam. |
-| **The sprinting torso reaches over low walls:** while sprinting, the posed UpperTorso leans about 26° forward and reaches 1.25 ahead of the root. It catches on a taller part set less than about 0.7 behind a low wall you are pressed against. | plinth box ends: stalls of 0.10-0.15 s in 4 of 16 sprint strafes along the plinth faces (walking: 0.067 s or less) | Make the posed UpperTorso non-colliding (the root and LowerTorso still hold the body up), or keep its collider upright. |
+| **The sprinting torso reaches over low walls:** while sprinting, the posed UpperTorso leans about 26° forward and reaches 1.25 ahead of the root. It catches on a taller part set less than about 0.7 behind a low wall you are pressed against. | plinth box ends: stalls of 0.10-0.15 s in 4 of 16 sprint strafes along the plinth faces (walking: 0.067 s or less) | **Fixed in PR 33:** the UpperTorso doesn't collide while alive (`Rig.PassThroughGroup`); it collides again on death. |
 | **Freeze/boost clash:** a fighter who spends the slide boost during the respawn body swap starts the fight without it. | round countdown | Fixed in [PR 10](https://github.com/Jaketa12/duel-game/pull/10): the boost now refills during the countdown freeze. |
 
 ## Changes
@@ -339,7 +339,7 @@ The spec `assets/maps/Relay.json` is the source of truth. Every part comes from 
 Don't hand-edit the `.rbxm`. Changes made in Studio are lost the next time it's rebuilt from the spec.
 
 ## Open questions
-1. **Turning Relay on:** switch `Config.Rounds.Arena.Path` to `{ "Relay" }`, or make it an ordered list (Relay first, PrototypeMap as fallback)? And should that happen now or with the map vote?
+1. **Turning Relay on:** switch `Config.Rounds.Arena.Path` to `{ "Relay" }`, or make it an ordered list (Relay first, PrototypeMap as fallback)? And should that happen now or with the map vote? → answered: `{ "Relay" }`, in [PR 14](https://github.com/Jaketa12/duel-game/pull/14).
 2. **Where Relay goes in Randomized Duels:** it needs a spot clear of the lobby, and a lobby walkway to each gate that ends at |z| ≥ 58.
 3. **The dock is the strongest position:** its best spot sees about 34% of the enemy half. Keep it as the sniper's perch with the knife counters above, or cut its view? Decide once the sniper exists.
 4. **Sniper zoom:** the 4x zoom is tuned for about 117 studs, and the longest line here is about 83. Is a zoom that over-covers a 1v1 map fine?

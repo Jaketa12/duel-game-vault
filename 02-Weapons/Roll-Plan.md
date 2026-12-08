@@ -11,11 +11,11 @@ The 15-second loadout roll before each round: the knife always, plus a random gu
 ## What is rolled
 - **Knife:** one standard knife for everyone. It is never rolled, and a reroll never touches it (Decided, round 4).
 - **Gun slots:** each gun slot with a non-empty pool gets one gun from it, all equally likely (Pick).
-  - `Gun1`, the primary, rolls from the primaries. Today that is the **Sniper** only (Decided, Sniper-Plan Q1: never guaranteed, only from the roll).
-  - `Gun2`, the secondary, rolls from the secondaries. There are none yet, so it stays empty.
+  - `Gun1`, the primary, rolls from the primaries. Since [PR 28](https://github.com/Jaketa12/duel-game/pull/28) that's the **Sniper**, **AssaultRifle** or **Shotgun** (the sniper: Decided, Sniper-Plan Q1, never guaranteed, only from the roll).
+  - `Gun2`, the secondary, rolls from the secondaries. Since PR 28 that's the **Pistol** only, so a reroll never changes it.
   - The gadget slot joins once gadgets exist.
-- **Pools** live in a new config `Weapons/Roll` (`Pools.Gun1 = { "Sniper" }`). A new gun joins its pool there.
-- **With one primary, every roll is knife + sniper.** The reroll system is still built and tested, with a test-only second gun.
+- **Pools** live in a new config `Weapons/Roll` (`Pools.Gun1 = { "Sniper", "AssaultRifle", "Shotgun" }`, `Pools.Gun2 = { "Pistol" }`). A new gun joins its pool there.
+- **Before PR 28, every roll was knife + sniper.** The reroll system was built and tested then with a test-only second gun.
 - **Ammo:** the magazine is full after every roll and reroll (Decided, Sniper-Plan Q5).
 - **The Studio dummy** keeps the knife only. It can't use a gun.
 - **`Loadout.DevGuns`** stays a lobby-only Studio aid. In a match, the roll sets the guns.
@@ -32,7 +32,7 @@ The 15-second loadout roll before each round: the knife always, plus a random gu
   - Q1 b's cap of one paid reroll a round is for ranked, so it isn't used yet.
 - **Paid with Robux:** tokens bought in the lobby shop (Recommended, Q33, 15 Robux). They need a developer product, so for now the button only says "coming soon", like the shop's other Robux items.
 - **Odds:** the roll panel shows, before you pay, what a paid reroll can give in each slot and how likely each gun is, from your current roll. The chances total 100% per slot, and the gun you have now is left out (Recommended, Q12; the paid random items rule).
-- **Restricted players:** `PolicyService` `ArePaidRandomItemsRestricted` is checked once per session on the server. If the check fails, the player counts as restricted.
+- **Restricted players:** `PolicyService` `ArePaidRandomItemsRestricted` is checked once per session on the server, in `server/Data/Policy` ([PR 31](https://github.com/Jaketa12/duel-game/pull/31); before that, in `RollService`). If the check fails, the player counts as restricted.
   - Restricted players never see paid rerolls or their odds, and the server refuses them (Decided, round 4 and C:81).
   - They keep the free reroll.
 
@@ -52,7 +52,8 @@ The 15-second loadout roll before each round: the knife always, plus a random gu
 - **`Rounds/RollService` (server):**
   - Rolls each fighter at the start of the Roll phase.
   - Handles reroll requests on a new `RoundState` remote, `RerollRequest` ("Free" or "Coins").
-  - Sets the player attributes `RerollsFree`, `RerollsUsed` and `PaidRerollsHidden`. The guns are already on the character's slot attributes.
+  - Sets the player attributes `RerollsFree` and `RerollsUsed`. The guns are already on the character's slot attributes.
+  - Whether paid rerolls show comes from the `PaidRandomItemsRestricted` attribute (shared `Data/Policy.RestrictedAttribute`), which the server's `Data/Policy` sets. Coin rerolls are refused through `Policy.isRestricted()`. This replaced `PaidRerollsHidden` in [PR 31](https://github.com/Jaketa12/duel-game/pull/31).
 - **`RoundService`:** calls `RollService.roll` when the Roll phase starts and `RollService.close` when it ends. Rerolls are only accepted in between.
 - **`RoundHud`:** the roll panel.
 - **Tested in Studio:** a match against the dummy with `RollTime` 15, the free reroll, a coin reroll (coins taken, odds shown), the refusals (no coins, outside the window, restricted), and a test-only second gun registered from a temp script to watch slots change.

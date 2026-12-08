@@ -64,7 +64,7 @@ Good to know:
 ## Mechanics
 
 ### Camera
-In a match the camera is locked in first person. In the lobby it's third person with a free mouse ([[Decisions]] 2026-12-02; built in PR 12, which is in review, so main is still locked in first person everywhere until it merges). The camera effects below are first person only: in the lobby they're off and the FOV stays at 80. Your view bobs as you walk, faster and bigger the faster you go. It sways a little when you stand still (breathing). It rolls when you strafe, leans into the turn when you steer a slide (level when you slide straight), and pitches down during a vault. It dips when you land from a big fall. FOV goes 80 → 88 when sprinting or flying fast, and → 92 when sliding. Everything resets when you respawn, so dying mid-slide doesn't carry the slide FOV or lean into the next life.
+In a match the camera is locked in first person. In the lobby it's third person with a free mouse ([[Decisions]] 2026-12-02; built in PR 12, merged 2026-12-03). The camera effects below are first person only: in the lobby they're off and the FOV stays at 80. Your view bobs as you walk, faster and bigger the faster you go. It sways a little when you stand still (breathing). It rolls when you strafe, leans into the turn when you steer a slide (level when you slide straight), and pitches down during a vault. It dips when you land from a big fall. FOV goes 80 → 88 when sprinting or flying fast, and → 92 when sliding. Everything resets when you respawn, so dying mid-slide doesn't carry the slide FOV or lean into the next life.
 
 All camera and arm motion runs on time and on springs solved exactly for each frame's length, so it looks the same at any frame rate. The bob follows a smooth curve, so steps don't jolt the view.
 
@@ -256,6 +256,14 @@ A panel in the top-left shows:
 - how hard you're steering a slide (-1 full left to +1 full right)
 - the sprint mode
 - how many times the server corrected you, and why
+
+### Fixes from the Relay play-test (PR 33)
+Four bugs found testing [[Relay]] (→ Code issues found), fixed in [PR 33](https://github.com/Jaketa12/duel-game/pull/33) on `friend/movement-fixes` (ready to merge):
+- **Slide-only gaps stop walking.** Walking or sprinting into a gap only a slide fits (like a 3.5 slot) stops at its face like a wall, or slides along it if you move diagonally. Slides still pass under. A body already under something moves as before, so nothing can trap it. The look-ahead checks every footprint out to this frame's move, so it holds at low frame rates.
+- **A slide-jump into a wall** no longer throws you backward. Slide speed is only carried into a jump when the body isn't moving back against the slide.
+- **The vault holds its path.** `holdVaultPath` puts the root back on the planned vault path after physics each frame, so a long frame can't overshoot into a roof.
+- **The UpperTorso doesn't collide while alive** (`Rig.PassThroughGroup`), so the sprint lean can't catch on a taller part behind a low wall. It collides again on death, so the body lies on the floor whole.
+- **Still open:** a slide-jump at a glancing angle along a wall carries slide speed sideways.
 
 ## Server checks (anti speed hack, teleport, fly and noclip)
 Each client moves its own character, so the server checks the result. It never trusts what the client says it is doing (the MoveState attribute is only for poses). Every check works from where the character's parts really are (`src/server/Movement/MovementGuard.luau`).

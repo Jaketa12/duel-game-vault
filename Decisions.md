@@ -4,6 +4,14 @@ Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 "(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation. "→ decided 2026-11-30 (skins clarification)" means the designer's 2026-11-30 clarification of what a skin is settled the item.
 
+## 2026-12-07 — PLAY, reduced motion and paid random items as built in the roadmap PRs (PR 29, 31, 32)
+- **PLAY only joins the queue** ([PR 29](https://github.com/Jaketa12/duel-game/pull/29)). Pressed while you're queued, it shows your place and you stay in. J, gamepad Y and the touch button still toggle. Only Casual 1v1 queues; the other modes toast that they aren't open yet.
+- **Reduced motion is on if Roblox's Reduced Motion is on, or the player turned the Settings toggle on** ([PR 32](https://github.com/Jaketa12/duel-game/pull/32)). A saved "off" never overrides Roblox's flag. With it on, slides, rises and scales stop and only fades play.
+- **Screens use a CanvasGroup only while they fade** ([PR 32](https://github.com/Jaketa12/duel-game/pull/32)), then go back into a plain Frame. A screen-sized CanvasGroup left open can render blank at low graphics quality and blurs text.
+- **One server PolicyService check decides every paid random item** ([PR 31](https://github.com/Jaketa12/duel-game/pull/31)), in `server/Data/Policy`. It fails closed: a failed or unanswered check counts as restricted. Clients read the `PaidRandomItemsRestricted` attribute only to hide things; the server refuses on its own.
+- **Why:** the [[Roadmap]] items with no open design question; CLAUDE.md's server rule for the policy check.
+- Decided by: Claude (cafinnell's session), waiting for Jaketa12's OK
+
 ## 2026-12-07 — Every gun shares one server shot check, and a shot's pellets share one rewind moment ([[Guns-Plan]], `friend/guns`)
 - **Rule:** the sniper's server checks after the cycle (the origin allowance and moving-shooter catch-up, line of sight, the world ray, the lag-rewound hitboxes, the back-check, telling nearby clients) live in one module, `server/Weapons/GunShot`, and every gun calls it. The lag numbers are in `Weapons/Shots`, one set for every gun (moved from `Weapons/Sniper`, same values). A gun's own service keeps its inputs, magazine, cycle, spread, damage and `canDamage`.
 - **A shot with several rays** (the shotgun's 8 pellets) tests every ray against the same rewound moment of each victim: the rewind step closest to when the shooter saw it at which any ray hits (`GunShot.traceAll`). Pellets picking their own steps could add up to a head kill that never happened at any one moment.
@@ -276,7 +284,7 @@ Answers to cafinnell's [[Rounds]] → Needs a decision list (https://github.com/
 - **No health regen.**
 - **A crashed match** sends both players to the lobby, with no requeue.
 - **A gamepad player can't walk while "Play again" is selected:** fine for now.
-- **Values:** `DrawLimit` 3; J, gamepad Y or a touch button to queue; `IntroTime` 3, `CountdownTime` 3, `RoundEndTime` 4, `MatchEndTime` 10.
+- **Values:** `DrawLimit` 3; J, gamepad Y or a touch button to queue (→ PLAY joins too since [PR 29](https://github.com/Jaketa12/duel-game/pull/29)); `IntroTime` 3, `CountdownTime` 3, `RoundEndTime` 4, `MatchEndTime` 10.
 - Decided by: Jaketa12 (designer)
 
 ## 2026-12-02 — Branch prefixes: jake/ and friend/
