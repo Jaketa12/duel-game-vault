@@ -2,17 +2,36 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-08, latest):** main is at 52b6b0d, with PRs 31, 32 and 34-38 merged. PRs 29, 30 and 33 are still open (READY TO MERGE). `jake/ui-import` (the old UI backup) has no PR yet.
+**Merge status (2026-12-08, latest):** main is at 52b6b0d, with PRs 31, 32 and 34-38 merged. PRs 29, 30 and 33 are still open (READY TO MERGE). The old UI work is PRs 39-46 (below).
 
-## 2026-12-08: old UI backed up, import plan waiting for approval (Jaketa12, with Claude)
-- **Backup (phase 1):** branch `jake/ui-import` (e1103b0) adds `assets/ui-import/`.
-  - It holds the 26 old ScreenGuis from sap-test's StarterGui, one `.rbxm` each, 19,618 instances in all.
+## 2026-12-08: the old UI rebuilt in our code, PRs 39-46 (Jaketa12, with Claude)
+- **Backup (phase 1):** [PR 39](https://github.com/Jaketa12/duel-game/pull/39) `jake/ui-import` adds `assets/ui-import/`, READY TO MERGE.
+  - It holds the 26 old ScreenGuis from sap-test's StarterGui, one `.rbxm` each, 19,618 instances.
   - The 63 screenshots are in `04-UI/Old-UI/`.
-  - Nothing was deleted, and sap-test wasn't saved: every value toggled for the screenshots was put back.
-- **Plan (phase 2):** [[UI-Import-Plan]] matches every old screen to ours as use, adapt or drop, and splits phase 3 into 7 PRs.
-  - **Waiting for Jaketa12's yes**, plus three answers: art rights, branding, and the Codex redesign.
-- **Rojo:** the old `rojo serve` from the `jake/sniper` worktree (port 34873) was already stopped, and sap-test's Rojo plugin shows Connect. Rojo doesn't manage StarterGui, so a resync can't touch the old UI anyway.
-- **cafinnell:** phase 3 rebuilds the Shop, Loadout, Settings, LobbyHud and RoundHud screens in the old look. Until it merges, say in [[Tasks]] before changing those files.
+- **Plan (phase 2):** [[UI-Import-Plan]], approved with Jaketa12's answers ([[Decisions]] 2026-12-08):
+  - our own images only;
+  - the name is `Theme.GameName = "UNKNOWN"` until one is picked;
+  - Codex is ignored;
+  - the look is changed a little.
+- **Rebuild (phase 3):** one PR per area. All are stacked on PR 40, and PR 46 is stacked on PR 45.
+  - **Merge order:** 40 first. Then 41, 42, 43, 44 and 45 in any order, then 46. All seven merge together with no conflicts.
+  - [PR 40](https://github.com/Jaketa12/duel-game/pull/40) `jake/ui-theme`: Theme and the components (navy panels, Oswald, the red square close button).
+  - [PR 41](https://github.com/Jaketa12/duel-game/pull/41) `jake/ui-lobby`: lobby HUD (text logo, bottom dock, profile bar), Play panel, toasts.
+  - [PR 42](https://github.com/Jaketa12/duel-game/pull/42) `jake/ui-shop`: Shop, with Inspect, purchase confirm, "you got" and odds windows.
+  - [PR 43](https://github.com/Jaketa12/duel-game/pull/43) `jake/ui-loadout`: Loadout.
+  - [PR 44](https://github.com/Jaketa12/duel-game/pull/44) `jake/ui-settings`: Settings.
+  - [PR 45](https://github.com/Jaketa12/duel-game/pull/45) `jake/ui-match`: match HUD, hotbar, intro, roll reel, queue banner (now hidden while a menu is open).
+  - [PR 46](https://github.com/Jaketa12/duel-game/pull/46) `jake/ui-end`: end screen and round banner.
+- **Checked:**
+  - Each branch was play-tested on PC in sap-test (Rojo on port 34872), then all seven merged together. A full dummy match ran to the VICTORY screen.
+  - luau-lsp shows no new errors.
+  - The fixes from testing are in the PRs: the logo, the Shop header and toasts were under Roblox's buttons or the queue banner in short windows.
+- **Not checked yet:**
+  - **Phones.** This needs Studio's device emulator. Then mark PRs 40-46 READY TO MERGE.
+  - Each PR lists what else wasn't checked: a real purchase, equipping an owned skin, the killed-by card.
+- **Design question 10 (hide the fake bundle and crate):** not done in PR 42. The Shop still shows FakeData's offers, as main does. That's its own change.
+- **Studio:** sap-test was never saved, and the old UI's ScreenGuis were only turned off in play sessions.
+- **cafinnell:** these PRs rewrite Shop, Loadout, Settings, LobbyHud, PlayPanel, Router, MatchHud, Hotbar and RoundHud. Until they merge, a change to those files on main means a merge for both of us, so say in [[Tasks]] first.
 
 ## 2026-12-07: five more roadmap PRs 34-38 (cafinnell, with Claude)
 - **Built, one PR each, all READY TO MERGE.** These are the Claude code items in [[Roadmap]] that don't wait on the 11 design questions below:

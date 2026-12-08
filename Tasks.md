@@ -4,7 +4,18 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
-- [ ] Replace the Figma look with Jaketa12's old FPS UI: back it up, plan it, rebuild one PR per area ([[UI-Import-Plan]]) — @Jaketa12 (Claude) — branch: jake/ui-import (from main at 52b6b0d) — phase 1 pushed (26 `.rbxm` + 63 screenshots); plan approved 2026-12-08; **phase 3 in progress** (branches `jake/ui-theme`, then one per area), touching Theme, Components, Shop, Loadout, Settings, LobbyHud, PlayPanel, MatchHud, RoundHud
+- [ ] Replace the Figma look with Jaketa12's old FPS UI: back it up, plan it, rebuild one PR per area ([[UI-Import-Plan]]) — @Jaketa12 (Claude) — branches: jake/ui-import, jake/ui-theme, jake/ui-lobby, jake/ui-match, jake/ui-end, jake/ui-shop, jake/ui-loadout, jake/ui-settings (from main at 52b6b0d) — **PRs:**
+  - [39](https://github.com/Jaketa12/duel-game/pull/39), the backup: READY TO MERGE.
+  - The rebuild:
+    - [40](https://github.com/Jaketa12/duel-game/pull/40) theme;
+    - [41](https://github.com/Jaketa12/duel-game/pull/41) lobby;
+    - [42](https://github.com/Jaketa12/duel-game/pull/42) shop;
+    - [43](https://github.com/Jaketa12/duel-game/pull/43) loadout;
+    - [44](https://github.com/Jaketa12/duel-game/pull/44) settings;
+    - [45](https://github.com/Jaketa12/duel-game/pull/45) match;
+    - [46](https://github.com/Jaketa12/duel-game/pull/46) end screen.
+  - All 7 are play-tested on PC in sap-test, merged together too. The phone check is still to do, so none says READY TO MERGE yet.
+  - They touch Theme, Components, Shop, Loadout, Settings, LobbyHud, PlayPanel, Router, FakeData, MatchHud, Hotbar and RoundHud.
 - [ ] Make PLAY join the queue for Casual 1v1 (other modes and Ranked say they aren't open yet), from [[Roadmap]] — @cafinnell (Claude) — branch: friend/play-queue (from main at af1f6ee) — **PR: https://github.com/Jaketa12/duel-game/pull/29 (READY TO MERGE)** (PLAY joins once and toasts your place if pressed again; other modes toast; queued and fought the dummy in Untitled Experience)
 - [ ] Respawn lobby players who fall off Skydeck (below world y 90, fighters skipped), from [[Roadmap]] and [[Skydeck]] → Follow-ups — @cafinnell (Claude) — branch: friend/lobby-fall (from main at af1f6ee) — **PR: https://github.com/Jaketa12/duel-game/pull/30 (READY TO MERGE)** (respawned about 0.6 s after falling below y 90; no respawn while fighting on Relay)
 - [ ] One server PolicyService result for every paid random item (the Shop stops its own client check), from [[Roadmap]] — @cafinnell (Claude) — branch: friend/policy (from main at af1f6ee) — **PR: https://github.com/Jaketa12/duel-game/pull/31 (READY TO MERGE)** (server `Data/Policy`, fails closed; crates, odds and paid rerolls hidden and refused when restricted, shown when allowed)

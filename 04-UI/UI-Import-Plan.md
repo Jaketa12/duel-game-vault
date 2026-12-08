@@ -1,6 +1,6 @@
 # UI Import Plan
 
-**Status (2026-12-08): approved by Jaketa12 with the changes under Answers. Phase 3 is in progress.**
+**Status (2026-12-08): approved by Jaketa12 with the changes under Answers. Phase 3 is built as PRs 40-46, all play-tested on PC. The phone check is still to do ([[Handoff]]).**
 
 Jaketa12 copied the UI from their old FPS game into sap-test and wants it to replace the Figma designs ([[Decisions]] 2026-12-08).
 - **Backup:** branch `jake/ui-import`, `assets/ui-import/`. One `.rbxm` per ScreenGui, 26 in all, 19,618 instances, exported from sap-test's StarterGui. Nothing was deleted or saved in Studio.
