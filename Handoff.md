@@ -44,8 +44,8 @@ Update at the end of every session. Newest entry on top.
 
 ### Design questions for Jake
 Each one unblocks rows in [[Roadmap]]. The notes' own question numbers are in brackets.
-1. **More than one match per server:** in-server arena copies, or reserved match servers? And how big is a lobby server? (Decisions 2026-12-01 "global"; Core Q5)
-2. **Launch maps:** how many duel, team and FFA maps, with what themes? Mirrored or rotated, and how is a 1v1 map picked? (Relay Open 6, 8)
+1. **More than one match per server:** in-server arena copies, or reserved match servers? And how big is a lobby server? (Decisions 2026-12-01 "global"; Core Q5) reserved match servers, lobby can be about 30 people
+2. **Launch maps:** how many duel, team and FFA maps, with what themes? Mirrored or rotated, and how is a 1v1 map picked? (Relay Open 6, 8) probably about 10 maps and 1v1s just choose a map.
 3. **Platforms:** phones and controllers at launch, and aim assist on controller? (Core Q11; UI-Plan "Touch controls")
 4. **Gadgets:** single use or cooldown, which key, and quick-throw or cook? No gadget plan can be written until this is answered. (Core Q13; UI-Plan "Gadget key")
 5. **Weapon list:** which 2 more primaries and 3 secondaries? Also the 12 Guns-Plan questions. (Skin-Design-Guide Q1; Guns-Plan Q1-Q12)
