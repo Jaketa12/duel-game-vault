@@ -102,15 +102,15 @@ Update at the end of every session. Newest entry on top.
 Each one unblocks rows in [[Roadmap]]. The notes' own question numbers are in brackets.
 1. **More than one match per server:** in-server arena copies, or reserved match servers? And how big is a lobby server? (Decisions 2026-12-01 "global"; Core Q5) reserved match servers, lobby can be about 30 people
 2. **Launch maps:** how many duel, team and FFA maps, with what themes? Mirrored or rotated, and how is a 1v1 map picked? (Relay Open 6, 8) probably about 10 maps and 1v1s just choose a map.
-3. **Platforms:** phones and controllers at launch, and aim assist on controller? (Core Q11; UI-Plan "Touch controls")
-4. **Gadgets:** single use or cooldown, which key, and quick-throw or cook? No gadget plan can be written until this is answered. (Core Q13; UI-Plan "Gadget key")
-5. **Weapon list:** which 2 more primaries and 3 secondaries? Also the 12 Guns-Plan questions. (Skin-Design-Guide Q1; Guns-Plan Q1-Q12)
-6. **Robux:** pay-to-win in ranked and rarity first, then which products launch and at what prices. (Economy Q1, Q32, then Q3, Q4, Q8, Q9, Q14, Q33)
-7. **Sounds:** listen to the [[Sound-Plan]] picks and answer its Q1-Q8.
-8. **Wraps on weapons:** are wraps equipped per weapon, how does the Loadout's Primary list wraps for three guns, and which wraps launch? (Skin-Design-Guide Q6, Q14, Q3)
-9. **Settings defaults:** FOV 90 or 80; crosshair Cyan or white; dot or plus. And what ends a toggle scope: a shot, a reload, a vault, a menu?
-10. **The shop's fake offers:** hide the FakeData bundle and crate cards until they're real, or show honest placeholders?
-11. **Smaller calls:** "Unranked" for new players, and which mode the rank chip shows; a one- or two-handed pistol in third person; and what a new player sees on first join (onboarding isn't in the vault yet).
+3. **Platforms:** phones and controllers at launch, and aim assist on controller? (Core Q11; UI-Plan "Touch controls") pc too and auto shoot on phone too w/ aim assist, console aim assist
+4. **Gadgets:** single use or cooldown, which key, and quick-throw or cook? No gadget plan can be written until this is answered. (Core Q13; UI-Plan "Gadget key") cooldown different for each gadget
+5. **Weapon list:** which 2 more primaries and 3 secondaries? Also the 12 Guns-Plan questions. (Skin-Design-Guide Q1; Guns-Plan Q1-Q12) come up with one your own
+6. **Robux:** pay-to-win in ranked and rarity first, then which products launch and at what prices. (Economy Q1, Q32, then Q3, Q4, Q8, Q9, Q14, Q33) idk come up with ideas and good prices
+7. **Sounds:** listen to the [[Sound-Plan]] picks and answer its Q1-Q8. cant listen rn
+8. **Wraps on weapons:** are wraps equipped per weapon, how does the Loadout's Primary list wraps for three guns, and which wraps launch? (Skin-Design-Guide Q6, Q14, Q3) yes, default wraps, a good amount launch
+9. **Settings defaults:** FOV 90 or 80; crosshair Cyan or white; dot or plus. And what ends a toggle scope: a shot, a reload, a vault, a menu? 80, white, all of the above or if they stop holding right click
+10. **The shop's fake offers:** hide the FakeData bundle and crate cards until they're real, or show honest placeholders? hide
+11. **Smaller calls:** "Unranked" for new players, and which mode the rank chip shows; a one- or two-handed pistol in third person; and what a new player sees on first join (onboarding isn't in the vault yet). whatevers best
 
 ### For cafinnell
 - Disable the stray `Workspace.SpawnLocation` in Untitled Experience, and check Randomized Duels for one.
