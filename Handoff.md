@@ -15,7 +15,7 @@ Update at the end of every session. Newest entry on top.
   - [PR 52](https://github.com/Jaketa12/duel-game/pull/52) `jake/ui-real-match`: match HUD, roll, intro, queue status, death screen.
   - [PR 53](https://github.com/Jaketa12/duel-game/pull/53) `jake/ui-real-end`: round result and match end screens. **Stacked on PR 52.**
 - **Jaketa12's play-test fixes (same day), on PRs 52 and 53, re-tested in sap-test:**
-  - The roll is a slot machine: one reel per slot, copies of `Window_Case.specialRoll`. Gun reels spin and land on your weapon. The odds go in a small chip under each reel, and the reroll buttons sit under the machine.
+  - The roll is a slot machine: one reel per slot, copies of `Window_Case.specialRoll`. Gun reels spin and land on your weapon. The odds go in a small chip under each reel, and the reroll buttons sit under the machine. The chip above it ends with the time left to reroll ("ROUND 1  ·  0:12").
   - The score bar is flush with the top edge.
   - ROUND WON shows whole, with the score and a short recap line under it. The server's recaps are now short pieces ([[Rounds]]).
   - Weapon pictures come from `Theme.Images.Weapon*`, one line each, for when the model renders arrive.
