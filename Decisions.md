@@ -10,7 +10,8 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
   - **Edits to the templates:** made in the files, never in Studio (Rojo overwrites Studio). The old game's scripts are stripped.
   - **Missing pieces:** a feature the old UI lacks is built by cloning one of its own elements and changing the text. Old features we don't have are dropped.
   - **Old screens:** our code-built screens are deleted as each area moves over, so there are never two UIs.
-- **Images:** re-uploaded to Soft Sky Studio and the ids swapped. Only images from Jaketa12's old account are re-uploaded; others are listed for Jaketa12. The font is Teko, a free Roblox font, so it isn't re-uploaded.
+- **Images:** the old images aren't re-uploaded. Our own images replace them, so the UI looks different from the old game. Where one of our Soft Sky Studio images fits, it's swapped in. The rest stay as stand-ins until Jaketa12 or cafinnell makes or picks a replacement, tracked in [[Image-Swap-List]]. No AI-made art. The font is Teko, a free Roblox font.
+- **Only wiring:** players notice AI-made UI right away, so code changes nothing visual. Anything added copies their elements and their wording, and each PR lists every element added or changed. Phone problems get flagged, not fixed by nudging layouts.
 - **Replaces:** answers 1 and 4 of the entry below ("own images only", "change the look a little"), and the restyle PRs 40-46, which are closed. Answers 2 and 3 still hold (name undecided; Codex ignored). The old logo isn't used, since it names the old game.
 - **Why:** Jaketa12: "I don't want our UI restyled to look like mine. I want my actual UI used."
 - Decided by: Jaketa12 (recorded by Claude in Jaketa12's session)

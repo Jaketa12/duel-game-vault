@@ -13,7 +13,7 @@ Jaketa12 copied the UI from their old FPS game into sap-test, and it replaces th
 
 ## Answers (Jaketa12, 2026-12-08)
 
-1. ~~Art: our own images only.~~ **Replaced:** the old UI is used as it is, images included. Images from Jaketa12's old account are re-uploaded to Soft Sky Studio and their ids swapped. Images from anyone else are listed for Jaketa12, not re-uploaded.
+1. **Art:** the old UI is used as it is, except its images. Old images aren't re-uploaded (Jaketa12 may not be able to get them back). Our own images replace them, so it looks different from the old game. Where one of our Soft Sky Studio images fits, it's swapped in; the rest are stand-ins in [[Image-Swap-List]], for Jaketa12 and cafinnell to make or pick. No AI-made art.
 2. **Name and logo: undecided.** The old logo names the old game, so it's dropped. No name is shown until one is picked.
 3. **The Codex redesign: ignored.**
 4. ~~Change the look a little.~~ **Replaced:** don't change the look. Our code changes only text, visibility and images.
@@ -42,9 +42,11 @@ Jaketa12 copied the UI from their old FPS game into sap-test, and it replaces th
   - `jake/ui-real-loadout`
   - `jake/ui-real-settings`
   - Each is play-tested in sap-test, then marked READY TO MERGE. Once all have merged, a cleanup PR removes the Figma kit (Theme drawing, Components, Preview).
-- **Images:**
-  - **Count and owners:** the kept templates use 211 image ids: Legionary Studio group 131, kenami 26, RBLXImagineer 28, Roblox 7, Psychem 6, twqox 3, and a few singles.
-  - **Re-uploading:** to Soft Sky Studio (878818473), then swapping the ids in the `.rbxm` files in their own PR. It waits on which account is Jaketa12's old one, and on a way to download the files (Studio's `legacy-asset:manage` permission, or Jaketa12 downloading them).
+- **Images:** the kept templates use 211 old image ids.
+  - **Swapped:** seven fit one of our `Theme.Images` and are swapped in the template files, covering 62 slots: coin, trophy, eye, check, gift, bag and crate.
+  - **Set by code:** weapon and skin pictures come from our data at runtime.
+  - **The rest:** stand-ins, listed with thumbnails in [[Image-Swap-List]].
+  - **The old logo banner:** hidden, because it names the old game.
 
 ## Which old element becomes which screen
 
