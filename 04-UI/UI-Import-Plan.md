@@ -1,6 +1,6 @@
 # UI Import Plan
 
-**Status (2026-12-08, later): redone. Jaketa12 wants their real ScreenGuis used as the UI, not our screens restyled to look like them ([[Decisions]] 2026-12-08 "real ScreenGuis"). PRs 40-46 (the restyle) are closed. The new PRs are being built and tested, one per area ([[Handoff]]).**
+**Status (2026-12-08, later): redone. Jaketa12 wants their real ScreenGuis used as the UI, not our screens restyled to look like them ([[Decisions]] 2026-12-08 "real ScreenGuis"). PRs 40-46 (the restyle) are closed. The new PRs are built and play-tested, one per area: PRs 47-53, all READY TO MERGE ([[Handoff]]).**
 
 Jaketa12 copied the UI from their old FPS game into sap-test, and it replaces the Figma designs.
 - **Backup:** branch `jake/ui-import`, `assets/ui-import/`. One `.rbxm` per ScreenGui, 26 in all, 19,618 instances, exported from sap-test's StarterGui. Nothing was deleted or saved in Studio.

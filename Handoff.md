@@ -2,7 +2,51 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-08, latest):** main is at 52b6b0d, with PRs 31, 32 and 34-38 merged. PRs 29, 30 and 33 are still open (READY TO MERGE). The old UI work is PRs 39-46 (below).
+**Merge status (2026-12-08, latest):** main is at 52b6b0d, with PRs 31, 32 and 34-38 merged. Open and READY TO MERGE: PRs 29, 30 and 33, the UI backup PR 39, and the real-UI stack PRs 47-53 (below). PRs 40-46 are closed.
+
+## 2026-12-08 (later): Jaketa12's real ScreenGuis wired up, PRs 47-53 (Jaketa12, with Claude)
+- **What:** the game now runs on Jaketa12's own ScreenGuis ([[Decisions]] 2026-12-08 "real ScreenGuis"). Our code-built screens for each area are deleted. Code changes only text, visibility and images, and each PR lists every element it added or changed.
+- **PRs, all READY TO MERGE:**
+  - [PR 47](https://github.com/Jaketa12/duel-game/pull/47) `jake/ui-real` (base, into main): the templates in `src/shared/Guis`, synced to `ReplicatedStorage.Guis`, and `UI/Guis`, which clones them.
+  - [PR 48](https://github.com/Jaketa12/duel-game/pull/48) `jake/ui-real-lobby`: lobby (`1v1Menu`), Select Mode, daily tasks, What's New.
+  - [PR 49](https://github.com/Jaketa12/duel-game/pull/49) `jake/ui-real-loadout`: Loadout (`DontDelete.Window_Loadout_Preview`).
+  - [PR 50](https://github.com/Jaketa12/duel-game/pull/50) `jake/ui-real-shop`: Shop, purchase prompt, new-item window.
+  - [PR 51](https://github.com/Jaketa12/duel-game/pull/51) `jake/ui-real-settings`: Settings, with the description text made lighter (the one approved visual change).
+  - [PR 52](https://github.com/Jaketa12/duel-game/pull/52) `jake/ui-real-match`: match HUD, roll, intro, queue status, death screen.
+  - [PR 53](https://github.com/Jaketa12/duel-game/pull/53) `jake/ui-real-end`: round result and match end screens. **Stacked on PR 52.**
+- **Merge order:**
+  1. PR 47 into main.
+  2. PRs 48-52 in any order. GitHub moves them onto main once `jake/ui-real` is deleted; otherwise change their base by hand.
+  3. PR 53 after PR 52.
+  - All seven merge onto main (52b6b0d) with no conflicts, and also merge cleanly with PRs 30 and 33.
+- **Conflicts with PR 29** (cafinnell's `friend/play-queue`): PR 48 in `PlayPanel.luau` and `Router.luau`, and PRs 52 and 53 in `RoundHud.luau`. Whichever merges second needs a small merge. PR 47 doesn't conflict.
+- **Checked:**
+  - All six areas were loaded together in sap-test over Rojo (port 34872). A full run against the Practice Dummy: lobby, queue, roll, fight, round end, DEFEAT and VICTORY, RETURN TO LOBBY, QUEUE NEXT.
+  - Shop purchase with coins won from dummy matches; Loadout equip and unequip; Settings Apply saved.
+  - No script errors in the output. luau-lsp shows no new warnings.
+- **For Jaketa12 to check by eye:** each PR has a list under "For Jaketa12 to check by eye". The main ones:
+  - the toast's position (code-chosen), and that it covers the shop's top bar;
+  - the NEW! badges touching the level bar;
+  - the empty MISSIONS column;
+  - in the Loadout: wide silhouettes over card names, and the Secondary pistol drawn larger;
+  - the shop's empty left side and the prompt's empty area;
+  - Settings' code-chosen sizes;
+  - the crosshair, which uses an engine texture as a stand-in;
+  - the round result word clipped on short screens;
+  - the dummy's stand-in avatar.
+- **Images:** [[Image-Swap-List]] now lists every picture our code swaps at runtime, by PR. The weapon pictures keep the skin's colour tint (Jaketa12's call). The KILLSTREAK banner is destroyed with `1v1Menu.Window.Window_Play`.
+- **Follow-ups (not in these PRs):**
+  - **Phone layout:** not checked or fixed. Jaketa12 said leave it for later ([[Decisions]] 2026-12-08 "three answers").
+  - Roblox's own health bar still shows in matches (main doesn't hide it either).
+  - `MobileButtons` isn't synced: we have no phone controls to wire it to yet.
+  - FakeData is still the source of the mode list, the What's New text and the Primary and Secondary skins.
+  - A cleanup PR, once 47-53 merge: remove the Figma kit (Theme drawing, Components, Preview).
+  - Every old image that isn't swapped is still a stand-in ([[Image-Swap-List]]).
+- **cafinnell:** these PRs rewrite LobbyHud, PlayPanel, Router, Shop, Loadout, Settings, MatchHud and RoundHud. Until they merge, say in [[Tasks]] before changing those files.
+- **Local state:**
+  - Studio sap-test is in Edit mode and hasn't been saved.
+  - Rojo on port 34872 serves the scratch worktree `wt-ui-theme` at a test merge of all six branches. It was never pushed. Point Rojo back at your own checkout before testing anything else.
+
 
 ## 2026-12-08: the old UI rebuilt in our code, PRs 39-46 (Jaketa12, with Claude)
 - **Backup (phase 1):** [PR 39](https://github.com/Jaketa12/duel-game/pull/39) `jake/ui-import` adds `assets/ui-import/`, READY TO MERGE.

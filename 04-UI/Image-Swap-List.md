@@ -8,7 +8,7 @@ Jaketa12's UI ([[UI-Import-Plan]]) still uses the old game's images. They aren't
   - **Where:** each ScreenGui that uses the image, with its first element path and the count of other uses.
   - **Size:** the element's Size (scale+offset). A sprite cell means only part of the image shows.
   - **Screenshot:** the file in `04-UI/Old-UI/`.
-- **Pictures from our data:** weapon and skin pictures that our code sets from Theme.Images at runtime are covered in each area's PR.
+- **Pictures from our data:** pictures our code sets from Theme.Images at runtime are listed under "Swapped at runtime" at the end, with the PR that does it. The table's Status is for the image as saved in the template, so an id can still be a stand-in in slots our code doesn't touch.
 - **Count:** 211 images. Stand-in: needs a replacement: 154; 3D model in a ViewportFrame (replace the model): 46; Particle texture: 3; Swapped to `Theme.Images.MenuTrophy`: 1; Swapped to `Theme.Images.Coin`: 1; Swapped to `Theme.Images.IconEye`: 1; Names the old game: hidden in code: 1; Swapped to `Theme.Images.IconCheck`: 1; Swapped to `Theme.Images.ShopBag`: 1; Swapped to `Theme.Images.ShopGift`: 1; Swapped to `Theme.Images.ShopCrate`: 1.
 
 | # | Old id | Shows | Status | Where | Size | Screenshot |
@@ -80,7 +80,7 @@ Jaketa12's UI ([[UI-Import-Plan]]) still uses the old game's images. They aren't
 | 65 | `72987381072838` | gold ticket | Stand-in: needs a replacement | `1v1Menu` Window.Window_Play.ImageDisplay.ZoneDisplay.menuList.MoreOptions.ButtonBonus.Icon (+1 more) | 0.5 x 0.5, 1.2 x 1.2 | 1v1Menu.jpg |
 | 66 | `101730993931611` | eye | Swapped to `Theme.Images.IconEye` | `1v1Menu` Window.Window_Play.ImageDisplay.ZoneDisplay.menuList.MoreOptions.ButtonSpectate.Icon | 1.3 x 1.3 | 1v1Menu.jpg |
 | 67 | `98901810358277` | star outline | Stand-in: needs a replacement | `1v1Menu` Window.Window_Play.ImageDisplay.ZoneDisplay.menuList.SpawnButtonMode.Icon | 0.4 x 0.4 | 1v1Menu.jpg |
-| 68 | `128234641628178` | KILLSTREAK banner (the old game's name) | Names the old game: hidden in code | `1v1Menu` Window.Window_Play.RightDisplay.main.list.COPYMENU.base.mask.image_banner | 1 x 1 | 1v1Menu.jpg |
+| 68 | `128234641628178` | KILLSTREAK banner (the old game's name) | Names the old game: destroyed at runtime with `1v1Menu.Window.Window_Play` (#48) | `1v1Menu` Window.Window_Play.RightDisplay.main.list.COPYMENU.base.mask.image_banner | 1 x 1 | 1v1Menu.jpg |
 | 69 | `94216305939246` | purple weapon-skin promo art (Night Skies) | Stand-in: needs a replacement | `1v1Menu` Window.Window_Play.RightDisplay.main.list.FEATUREDBUNDLE.base.mask.image_banner<br>`MENU/Window_Shop` main.view.header.dynamicSize.thumbnail.icon_weapon | 1 x 1 | 1v1Menu.jpg, MENU__Window_Shop.jpg |
 | 70 | `103137193980587` | shooting range picture | Stand-in: needs a replacement | `1v1Menu` Window.Window_Play.RightDisplay.main.list.GAMEMODEFEATURE.base.mask.image_banner<br>`MENU/Window_Mode` main.ratio.zone.1v1.thumbnail.ImageLabel | 1 x 1 | 1v1Menu.jpg, MENU__Window_Mode.jpg |
 | 71 | `87123038621645` | dark banner with gold trophy and stripes | Stand-in: needs a replacement | `1v1Menu` Window.Window_Play.RightDisplay.main.list.Leaderboard.base.mask.image_banner | 1 x 1 | 1v1Menu.jpg |
@@ -224,3 +224,28 @@ Jaketa12's UI ([[UI-Import-Plan]]) still uses the old game's images. They aren't
 | 209 | `117321222963998` | exit (arrow out of a door) | Stand-in: needs a replacement | `PostmatchEnd` Window_End.rightSide.button_close.textIcon<br>`MENU/Window_Inspect` leftSide.listControl.button_close.textIcon | 1+4 x 0.7+4 | MENU__Window_Inspect.jpg, PostmatchEnd.jpg |
 | 210 | `91953653244485` | blurred pill outline | Stand-in: needs a replacement | `PostmatchEnd` Window_End.rightSide.levelFrame.main.progressBar.cornerSlice (+1 more)<br>`MENU/Window_Inspect` leftSide.header.list.inspect.viewModel.listAttribute.ownedPill.cornerSlice (+1 more)<br>`MENU/Window_Shop` main.view.header.dynamicSizeNewFeature.mask.caseDisplay.viewModel.listAttribute.ownedPill.cornerSlice (+3 more) | 1 x 1, 1 x 1.2 … | MENU__Window_Inspect.jpg, MENU__Window_Shop.jpg, PostmatchEnd.jpg |
 | 211 | `112643761792973` | white glow dot | Stand-in: needs a replacement | `VFX` zone.pointGlow.icon | 1 x 1 | VFX.jpg |
+
+## Swapped at runtime
+
+Our code sets these when the screen opens: PRs #48 to #53, stacked on #47. The old id stays in the template.
+
+| PR | Element | Old id (#) | Ours |
+|---|---|---|---|
+| #48 lobby | `1v1Menu` MoreOptions Loadout, Settings, Shop, DailyCase and Profile `Icon` | `98638663804764` (#4) | StatKnife, MenuSettings, ShopBag, MenuTasks, MenuNews |
+| #48 lobby | `1v1Menu` levelFrame...bg.Leaderboard.Icon | `96304204088958` (#9) | MenuRank |
+| #48 lobby | `1v1Menu` basic_stats.HighestStreak.icon, `MENU/Window_Mode` 1v1 winstreak.icon | `75971100138422` (#6) | IconRank |
+| #48 lobby | `MENU/Window_Missions` footer and task rows' icon_mask.icon | `80000554794475` (#13) | MenuTasks, StatDuel, StatHeadshot, MenuTrophy |
+| #48 lobby | `MENU/Window_Missions` task rows' RewardType.animated | `80000554794475` (#13) | Coin |
+| #49 loadout | `DontDelete` SlotType_Primary item_icon and its shadow | `94690104080562` (#92) | WeaponRifle |
+| #49 loadout | `DontDelete` SlotType_Secondary item_icon and its shadow | `90365955330732` (#95) | WeaponPistol |
+| #49 loadout | `DontDelete` SlotType_Melee item_icon and its shadow | `99641906430498` (#91) | WeaponKnife |
+| #49 loadout | `DontDelete` card info.item_image and its shadow | `95882844040756` (#101) | the selected slot's weapon, with the skin's colour tint kept |
+| #50 shop | `MENU/Window_Shop` card thumbnail.icon | `116348226064692` (#174) | WeaponKnife / WeaponSniper |
+| #50 shop | `MENU/Window_Shop` card RobuxButton.PriceValue.animated | `88589208634770` (#128) | Coin (sprite crop cleared) |
+| #50 shop | `MENU/Window_Shop` shortcut.cash icon, `MENU/Window_Prompt` CashCost | `112993562664772` (#10) | Coin |
+| #50 shop | `MENU/Window_NewItem` item_icon and its shadow | `98488069435069` (#155) | WeaponKnife / WeaponSniper |
+| #52 match | `HUD` hotbar WeaponIcon, kill-row KeyImage | `105415848676892` (#81) | WeaponKnife, WeaponRifle, WeaponPistol, WeaponShotgun, WeaponSniper |
+| #52 match | `MENU/Window_Case` reel bg.glow | (per reel slot) | the rolled weapon's picture |
+| #52 match | `DeathScreen` profile...mask.spray | `84877840351662` (#64) | the killer's Roblox avatar |
+| #52 match | `HUD` crosshair (no image saved) | none | engine texture `rbxasset://textures/MouseLockedCursor.png`: **stand-in, needs our own crosshair** |
+| #53 end | `PostmatchEnd` user_scoreboard...mask.icon | avatar of user 5649499 | each fighter's Roblox avatar |
