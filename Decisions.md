@@ -4,6 +4,17 @@ Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 "(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation. "→ decided 2026-11-30 (skins clarification)" means the designer's 2026-11-30 clarification of what a skin is settled the item.
 
+## 2026-12-08 (later) — Jaketa12's real ScreenGuis are the UI, not a look-alike
+- **Rule:** the game's UI is Jaketa12's own ScreenGuis, with their exact images, gradients, strokes, fonts, sizes and layout. Our code wires the game into them and changes only text, visibility and images. It doesn't redraw them.
+  - **Templates:** the kept ScreenGuis are synced by Rojo from `src/shared/Guis` (`.rbxm`) to `ReplicatedStorage.Guis`. MENU is a folder with one file per window. `UI/Guis` clones one into PlayerGui when a screen first needs it.
+  - **Edits to the templates:** made in the files, never in Studio (Rojo overwrites Studio). The old game's scripts are stripped.
+  - **Missing pieces:** a feature the old UI lacks is built by cloning one of its own elements and changing the text. Old features we don't have are dropped.
+  - **Old screens:** our code-built screens are deleted as each area moves over, so there are never two UIs.
+- **Images:** re-uploaded to Soft Sky Studio and the ids swapped. Only images from Jaketa12's old account are re-uploaded; others are listed for Jaketa12. The font is Teko, a free Roblox font, so it isn't re-uploaded.
+- **Replaces:** answers 1 and 4 of the entry below ("own images only", "change the look a little"), and the restyle PRs 40-46, which are closed. Answers 2 and 3 still hold (name undecided; Codex ignored). The old logo isn't used, since it names the old game.
+- **Why:** Jaketa12: "I don't want our UI restyled to look like mine. I want my actual UI used."
+- Decided by: Jaketa12 (recorded by Claude in Jaketa12's session)
+
 ## 2026-12-08 — The old UI replaces the Figma designs
 - **Rule:** our screens get the look and layout of Jaketa12's old FPS UI in place of the Figma frames.
   - The backup is on `jake/ui-import` and the plan is [[UI-Import-Plan]].
