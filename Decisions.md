@@ -9,10 +9,11 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
   - The backup is on `jake/ui-import` and the plan is [[UI-Import-Plan]].
   - Theme takes the old UI's fonts and colours. The components and every screen's logic stay.
 - **Why:** Jaketa12 thinks the old UI is better than what we built from the Figma designs.
-- **Not built yet.** Phase 3 waits for Jaketa12 to approve the plan and answer three questions:
-  - the rights to the art (193 of its 258 images belong to the Legionary Studio group);
-  - what replaces the KILLSTREAK and WAR CORP branding;
-  - whether the Codex redesign from 2026-12-07 is dropped.
+- **Jaketa12's answers (same day), which approved the plan:**
+  - We use only our own images, and none of the old art or font is re-uploaded.
+  - The name and logo are undecided, so the placeholder is `Theme.GameName = "UNKNOWN"`.
+  - The Codex redesign is ignored.
+  - Change the look a little so it doesn't read as the old game: our Signal and Volt accents, Sarpanch numbers, no stripes or scanlines.
 - **Rules still hold:** decisions about rules and placement that came with the Figma screens stay unless the plan changes them: first to 5, the win rule text, phone layouts. Only the look changes.
 - Decided by: Jaketa12 (recorded by Claude in Jaketa12's session)
 

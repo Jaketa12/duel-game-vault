@@ -1,6 +1,6 @@
 # UI Import Plan
 
-**Status (2026-12-08): waiting for Jaketa12's approval. Nothing is built yet.** Phase 3 (rebuilding our screens) starts only after a yes, and only after the three questions below are answered.
+**Status (2026-12-08): approved by Jaketa12 with the changes under Answers. Phase 3 is in progress.**
 
 Jaketa12 copied the UI from their old FPS game into sap-test and wants it to replace the Figma designs ([[Decisions]] 2026-12-08).
 - **Backup:** branch `jake/ui-import`, `assets/ui-import/`. One `.rbxm` per ScreenGui, 26 in all, 19,618 instances, exported from sap-test's StarterGui. Nothing was deleted or saved in Studio.
@@ -11,26 +11,27 @@ Jaketa12 copied the UI from their old FPS game into sap-test and wants it to rep
   - `__all` means every child element was turned on to show the whole layout.
   - Most frames start hidden because the old game's scripts showed them at runtime. A few screens look empty for that reason: MESSAGEUI, SlideUI, UI, FloatingIndicators.
 
-## Questions before phase 3
+## Answers (Jaketa12, 2026-12-08)
 
-1. **Do you have the rights to this UI's art?**
-   - Of its 258 images, 193 belong to the **Legionary Studio** group. The rest belong to kenami (29), kokoacatt (12), Hexadecagons (8), twqox (3), Latte Softworks (2), Builderloid (4), four others and 3 that couldn't be looked up. None belong to Soft Sky Studio.
-   - Text also uses a custom font, `rbxassetid://12187376174`.
-   - Phase 3 re-uploads the images to Soft Sky Studio and copies the look. That's only OK if you made it or the owners agreed. If not, we keep the layouts and redraw the art.
-2. **What replaces the old branding?**
-   - The UI says **KILLSTREAK** (the logo, the Community window, the tutorial) and **WAR CORP** (the tutorial screens, the Investor Report).
-   - All of that goes. Phase 3 needs our game's name and a logo to put in its place.
-3. **Is the Codex redesign replaced by this?** There is a separate redesign from 2026-12-07 outside the repo:
-   - `C:\Users\keife\.codex\visualizations\2026\12\08\01a25360-…\studio-ui\`
-   - It contains `Randomized-Duels-UI-Redesign.rbxl` and screenshots of the combat HUD, the shop and the lobby.
-   - That's also where `sap-test-UI-backup.rbxl` came from.
+1. **Art: our own images only.**
+   - None of the old UI's images (mostly the Legionary Studio group's) or its custom font are re-uploaded.
+   - The look is drawn in code: frames, strokes and gradients.
+   - Where a picture is needed, we use our Soft Sky Studio images (`Theme.Images`) or leave a stand-in for art we make later.
+2. **Name and logo: undecided.**
+   - Where the old logo sat, the game's name is drawn as text from one constant, `Theme.GameName = "UNKNOWN"`.
+   - When the name is picked, change that constant.
+3. **The Codex redesign: ignored.**
+4. **Change the look a little,** so it doesn't read as the old game.
+   - We keep the old layouts and the flat dark-panel construction.
+   - We use our own accents, Signal orange and Volt cyan, instead of its blue, green and gold. Big numbers stay in our Sarpanch font.
+   - No hazard stripes or scanlines, and corners are slightly rounded. Some layouts change anyway to fit our game.
 
 ## How phase 3 is built
 
 - **Rebuilt in code** in `src/client/UI`, like today: `--!strict` and synced by Rojo. The old instances are a reference only, and none of the old game's LocalScripts are reused.
 - **Theme gets the old look** in place of the Figma tokens:
-  - **Fonts:** Oswald (titles and buttons), Titillium Web (labels), Source Sans Pro (body).
-  - **Panels:** dark navy, `#101119` and `#12141E`, with a 1-2 px stroke (`#181C26` or black). Accents are blue `#4D99DC`, green `#66B877` and gold, plus the old UI's hazard stripes and scanline overlay.
+  - **Fonts:** Oswald (titles and buttons) and Titillium Web (labels and body), which are Roblox's own fonts. Big numbers stay Sarpanch.
+  - **Panels:** dark navy, `#101119` and `#12141E`, with a 1-2 px stroke (`#181C26` or black), a lighter title strip, and a red square close button. Accents are ours: Signal orange and Volt cyan. Buy buttons stay green.
   - **Text** is white on dark.
   - **Kept as today:** the components (Button, Panel, Header, ItemCard, Hotbar…) keep their APIs, so the screens change look without changing logic.
 - **Kept working:**
@@ -41,9 +42,7 @@ Jaketa12 copied the UI from their old FPS game into sap-test and wants it to rep
   - the Router's overlay lock;
   - phone layouts and controller selection.
 - **Phones:** the old UI is desktop-first. It has 136 `UIAspectRatioConstraint`s and 1,424 of its 1,793 texts are `TextScaled`. Every screen gets a phone check, like the Figma P-frames had.
-- **Images:**
-  - Only the images the kept screens use are re-uploaded, to Soft Sky Studio (878818473).
-  - Jaketa12 does this in Studio's Importer with Creator = Soft Sky Studio. The MCP can't upload to the group ([[Decisions]] 2026-12-07).
+- **Images:** no re-upload. We use our own images (see Answers).
 - **One PR per area,** all stacked on the Theme PR. Each is play-tested in sap-test, then marked READY TO MERGE:
   1. `jake/ui-theme`: Theme and the shared components
   2. `jake/ui-lobby`: lobby HUD, Play panel, daily tasks, What's New, queue banner
