@@ -2,7 +2,7 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-07, latest):** everything up to PR 27 is merged into main (4be5961). Open and READY TO MERGE: **PR 28** (`friend/guns`), from current main, so it merges cleanly.
+**Merge status (2026-12-07, latest):** everything up to PR 28 is merged into main (af1f6ee). Roadmap PRs are being built from it: see [[Tasks]] → Doing.
 
 ## 2026-12-07 (latest): pistol, assault rifle and shotgun in the roll, PR 28 (cafinnell, with Claude)
 - **PR 28: https://github.com/Jaketa12/duel-game/pull/28 (READY TO MERGE).** The plan came first: [[Guns-Plan]].
