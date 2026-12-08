@@ -4,11 +4,39 @@ Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 "(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation. "→ decided 2026-11-30 (skins clarification)" means the designer's 2026-11-30 clarification of what a skin is settled the item.
 
+## 2026-12-07 — The paid random items answer goes only to its own player ([PR 34](https://github.com/Jaketa12/duel-game/pull/34), `friend/policy-private`)
+- **Rule:** `server/Data/Policy` sends a player's result only to that player, on `DataRemotes.PolicyResult(restricted)`. It sends once the check is back, and again on the client's first `DataRemotes.PolicyRequest`, so a client whose scripts start late still gets it. Later asks get nothing.
+- Nothing about it is on the Player. Shared `Data/Policy` is a client-side store with `hidden()` (unknown counts as hidden) and `onChanged()`. Client code that shows a paid random item (the Robux crate buy flow, a VIP card) uses those, never a Player attribute. The server still refuses through `Policy.isRestricted`.
+- **Why:** Player attributes replicate to every client, so `PaidRandomItemsRestricted` (PR 31) let anyone read who is restricted.
+- Decided by: Claude (cafinnell's session), recording how it's built; waiting for Jaketa12's OK, like the PR 31 entry
+
+## 2026-12-07 — Mouse sensitivity, field of view and crosshair colour take effect, with interim defaults ([PR 35](https://github.com/Jaketa12/duel-game/pull/35), `friend/settings-effects`)
+- **Mouse sensitivity is a multiplier** on the player's own Roblox camera sensitivity (`UserInputService.MouseDeltaSensitivity`), default 1.0. UI-Plan's 0.42 was an absolute placeholder; the meaning and the range go with design question 9.
+- **Field of view** is the camera's base FOV in the lobby and in first person. The sprint (+8) and slide (+12) kicks add on top. Default `Camera.BaseFov` 80.
+- **Crosshair colour** colours the HUD dot. Default White (Ink50). The shape stays a dot. The colours are `Theme.CrosshairColors`, shared with the Settings swatches.
+- **`CameraController` is the only writer of FOV and `MouseDeltaSensitivity`.** Scoped: mouse × tan(24/2) / tan(FOV setting/2) × ADS. The scope stays at FOV 24. This replaces the 2026-12-03 line "The scoped mouse ratio uses `BaseFov` 80, since the FOV setting isn't applied yet".
+- **All three defaults are interim** until Jaketa12 answers [[Handoff]] question 9. They keep today's look (80, white, 1.0×).
+- **No data migration** for the Figma placeholders (0.42, 90, Cyan) that APPLY saved before. Only test accounts have them; testers press RESET TO DEFAULT then APPLY. A `Config.Data.Version` 2 bump would make every Version 1 server (main and other branches, all sharing `PlayerData_Studio`) kick a migrated record as "newer". If real players ever have such saves before this merges, add Version 2 with `Migrations[1]` dropping exactly MouseSensitivity 0.42, FieldOfView 90 and CrosshairColor "Cyan".
+- Decided by: Claude (cafinnell's session), as interim choices; waiting for Jaketa12's answer to question 9
+
+## 2026-12-07 — A wrap only goes in its own slot ([PR 38](https://github.com/Jaketa12/duel-game/pull/38), `friend/loadout-knife-wraps`)
+- **Rule:** `PlayerData.equipSkin` refuses a `Shop/Catalog` item whose Slot isn't the requested slot (`PlayerDataSchema.fitsSlot`), and on load `reconcile` drops a Catalog item saved in a slot it doesn't fit. Ids the Catalog doesn't have keep the ownership-only rule. `grantSkin` still takes any id.
+- **The Loadout reads `Shop/Catalog` for the Knife slot only.** Primary, Secondary and Gadget show what they did before until question 8 (wraps per weapon) is answered.
+- **Why:** a knife wrap equipped in Primary would show on the wrong weapon; the server shouldn't trust the client's slot.
+- Decided by: Claude (cafinnell's session), waiting for Jaketa12's OK
+
+## 2026-12-07 — Right-to-erasure requests are handled with `server/Data/Erasure` ([PR 36](https://github.com/Jaketa12/duel-game/pull/36))
+- **Rule:** an operator runs `Erasure.preview(id)` then `Erasure.erase(id, { Confirm = id })` from Studio's command bar (or a live server's console) for each of our experiences named in a Roblox erasure request. Steps: [[Erasure-Runbook]].
+- It refuses while the player is in that server (`Kick = true`) or another server holds a fresh lock (`Force = true`). No backup and no log: a log would keep the UserId.
+- Any new per-player saved data must be added to Erasure's TARGETS and the runbook.
+- **Not decided:** who watches the Soft Sky Studio owner's Roblox messages, and whether to also set up Roblox's automatic RTBF templates (Creator Dashboard → Data stores manager → RTBF Deletion).
+- Decided by: Claude (cafinnell's session), waiting for cafinnell's and Jaketa12's OK
+
 ## 2026-12-07 — PLAY, reduced motion and paid random items as built in the roadmap PRs (PR 29, 31, 32)
 - **PLAY only joins the queue** ([PR 29](https://github.com/Jaketa12/duel-game/pull/29)). Pressed while you're queued, it shows your place and you stay in. J, gamepad Y and the touch button still toggle. Only Casual 1v1 queues; the other modes toast that they aren't open yet.
 - **Reduced motion is on if Roblox's Reduced Motion is on, or the player turned the Settings toggle on** ([PR 32](https://github.com/Jaketa12/duel-game/pull/32)). A saved "off" never overrides Roblox's flag. With it on, slides, rises and scales stop and only fades play.
 - **Screens use a CanvasGroup only while they fade** ([PR 32](https://github.com/Jaketa12/duel-game/pull/32)), then go back into a plain Frame. A screen-sized CanvasGroup left open can render blank at low graphics quality and blurs text.
-- **One server PolicyService check decides every paid random item** ([PR 31](https://github.com/Jaketa12/duel-game/pull/31)), in `server/Data/Policy`. It fails closed: a failed or unanswered check counts as restricted. Clients read the `PaidRandomItemsRestricted` attribute only to hide things; the server refuses on its own.
+- **One server PolicyService check decides every paid random item** ([PR 31](https://github.com/Jaketa12/duel-game/pull/31)), in `server/Data/Policy`. It fails closed: a failed or unanswered check counts as restricted. Clients read the `PaidRandomItemsRestricted` attribute only to hide things; the server refuses on its own. → replaced 2026-12-07 ([PR 34](https://github.com/Jaketa12/duel-game/pull/34)): the answer goes only to its own player, on `DataRemotes.PolicyResult`, after a `PolicyRequest` (entry above). Client code uses shared `Data/Policy.hidden()` and `onChanged()`. There is no `PaidRandomItemsRestricted` attribute any more.
 - **Why:** the [[Roadmap]] items with no open design question; CLAUDE.md's server rule for the policy check.
 - Decided by: Claude (cafinnell's session), waiting for Jaketa12's OK
 
@@ -84,7 +112,7 @@ Built from [[Sniper-Plan]] with every answer above (Q1–Q31), on Jaketa12's req
 - **First person:** the left hand is placed on the rifle by code IK, and the right arm is lowered while the rifle is out (`Sniper.HoldOffset`, matched by `SNIPER_HOLD` in `build_arms.py`). No scoping in the third-person lobby; firing still works there.
 - **Scoped walk speed starts with the scope-in;** the `Scoped` attribute (dot hidden) turns on at full scope and goes into `RoundHud.refresh`'s crosshair rule.
 - **All weapon sounds go through an `Effects` SoundGroup** (Master × Effects volume), the knife included, so the knife is at 0.8 of its old volume at the default Master of 80.
-- **The scoped mouse ratio uses `BaseFov` 80,** since the FOV setting isn't applied yet. ADS sensitivity defaults to 1.0.
+- **The scoped mouse ratio uses `BaseFov` 80,** since the FOV setting isn't applied yet. ADS sensitivity defaults to 1.0. → replaced 2026-12-07 ([PR 35](https://github.com/Jaketa12/duel-game/pull/35)): the ratio uses the Field of view setting.
 - **The server:** it unscopes right after spending the bolt and round; corpses aren't hitboxes; Scope-on is refused during the equip delay, bolt, reload, Frozen or death; a reload within `Tolerance` of its end counts as done.
 - **Not in this build:** the 0.05 s overlay fade, gamepad and touch scoped sensitivity, sniper animation ids in MovementGuard (no Animator tracks), a dedicated sniper image (`WeaponRifle` stands in). The Sound-Plan ids are used unheard.
 - Who: Claude, on Jaketa12's instruction to build from the plan and answers. Details and the play-test: [[Sniper-Plan]] → As built.

@@ -6,19 +6,19 @@ The 1v1 round system, built on branch `friend/rounds` (PR https://github.com/Jak
 1. **Queue:** nobody is queued automatically (Decided 2026-12-01).
    - In the lobby, **J** (gamepad **Y**) joins or leaves the queue.
    - Touch players get a JOIN QUEUE / LEAVE QUEUE button to the right of the lobby banner.
-   - All three are a stand-in (not Decided) until lobby mode pads and party matchmaking exist.
+   - J, Y and the touch button are Decided (2026-12-02). PLAY joins too ([PR 29](https://github.com/Jaketa12/duel-game/pull/29)).
    - The banner shows your place.
 2. **Intro (3 s):** the first two in the queue become fighter A (red pad) and B (blue pad). The arena's `EntranceBarrier` part(s) close the entrance. Without one, the server warns and builds fallback walls from config. Anyone else inside is sent to the lobby.
 3. **Each round:**
    1. *Prepare:* both fighters respawn fresh on their pads, frozen and shielded, facing the floor's centre.
       - The view turns that way too, level, once per placement. The server puts the direction on the character as the `RoundFacing` attribute right after it places the body, and the client's `Rounds/RoundFacing` hands it to `CameraController.faceAlong`. Lobby spawns have none and keep Roblox's default.
       - A fighter the server hasn't respawned on their pad within 10 s (`PrepareTimeout`) loses the round (Decided 2026-12-01).
-      - If neither is in time, the round is a draw that scores nobody (not Decided).
+      - If neither is in time, the round is a draw that scores nobody (Decided 2026-12-02).
       - A fighter who is already out (died on the pad) loses the round once the other body is on its pad. Prepare waits for both bodies, so if the other one still isn't there after 10 s, both count as out and the round is a draw that doesn't add to the draw streak.
-   2. *Roll:* the loadout window. It is 0 s until loadouts exist; Decided is 15 s.
+   2. *Roll:* the loadout window, 15 s (Decided).
    3. *Countdown:* 3-2-1. Dying before the fight (Prepare, Roll or Countdown) loses the round (Decided 2026-12-01). Both out is a draw that scores nobody.
    4. *Fight:* up to 2 minutes. On a time-out, more health wins, and equal health is a draw that scores nobody. Hiding after a hit to win the time-out is a valid strategy (Decided 2026-12-03, [[Decisions]]): don't flag it.
-      - Health is compared in whole HP rounded up, as the HUD shows it (not Decided).
+      - Health is compared in whole HP rounded up, as the HUD shows it (Decided 2026-12-02).
       - There is no damage-dealt tiebreak in 1v1 (Decided 2026-12-01). Team modes keep theirs.
    5. *Round end:* a banner (4 s) shows the result and a one-line recap. The next round respawns both fighters, which is the round reset.
       - A fight's recap names the winner ("A eliminated B in 0:21") only if a hit of theirs landed on the loser that round. A death with no hit from the opponent reads "B was eliminated in 0:21", and an outside-arena kill reads "B stayed outside the arena too long (0:21)".
@@ -35,8 +35,8 @@ The 1v1 round system, built on branch `friend/rounds` (PR https://github.com/Jak
    - **A fighter leaves after that**, or after any round has been scored: a forfeit win for the player who stays. If both leave, there is no winner.
    - **3 time-out draws in a row** end the match with no winner.
      - Only time-out draws count (Decided 2026-12-01), and a round win starts the count again.
-     - Some draws score nobody but leave the count as it is (a reading): a double knockout, both fighters out before the fight, or neither spawning.
-     - The value 3 is not Decided.
+     - Some draws score nobody but leave the count as it is (Decided 2026-12-02): a double knockout, both fighters out before the fight, or neither spawning.
+     - The value 3 is Decided (2026-12-02).
 
    **End screen (10 s):** it offers Play again or Lobby, then everyone goes back to the lobby.
    - Play again puts you at the back of the queue.
@@ -45,21 +45,21 @@ The 1v1 round system, built on branch `friend/rounds` (PR https://github.com/Jak
    - A crashed match sends both fighters to the lobby, unqueued, even after a pick (Decided 2026-12-02). Its end screen closes at once, and picks still on their way are dropped for 3 s (`CRASH_PICK_IGNORE`).
    - A gamepad player's end screen starts on Play again, and movement pauses while a button is selected. Keyboard and touch players get no selection.
 
-Health regen is off for fighters (not Decided). The Reset button is hidden while you fight. The HUD scales down on screens smaller than 960 × 480, using one UIScale on a full-screen root frame.
+Health regen is off for fighters (Decided 2026-12-02). The Reset button is hidden while you fight. The HUD scales down on screens smaller than 960 × 480, using one UIScale on a full-screen root frame.
 
 ## Values (`Config/Rounds.luau`)
 | Value | Default | What it does |
 |---|---|---|
 | RoundsToWin | 5 | round wins to take the match (Decided) |
 | RoundTime | 120 | a round's hard limit in seconds (Decided) |
-| RollTime | 0 | loadout window; set to 15 once loadouts exist (Decided: 15) |
-| IntroTime / CountdownTime / RoundEndTime / MatchEndTime | 3 / 3 / 4 / 10 | phase lengths (not Decided) |
+| RollTime | 15 | loadout window (Decided: 15) |
+| IntroTime / CountdownTime / RoundEndTime / MatchEndTime | 3 / 3 / 4 / 10 | phase lengths (Decided 2026-12-02) |
 | PrepareTimeout | 10 | a fighter not respawned on their pad within this loses the round (Decided 2026-12-01) |
-| DrawLimit | 3 | time-out draws in a row that end the match. Only time-out draws count (Decided); 0 turns it off. **The value needs the designer's OK** |
-| HealthRegen | false | Roblox's 1%-a-second heal for fighters (not Decided) |
+| DrawLimit | 3 | time-out draws in a row that end the match. Only time-out draws count (Decided); 0 turns it off. The value is Decided (2026-12-02) |
+| HealthRegen | false | Roblox's 1%-a-second heal for fighters (Decided 2026-12-02) |
 | Arena.* | Arena1v1 | see the notes after this table |
 | StudioDummy.* | joins after 5 s, walks at 14, swings every 1 s at most | the Studio-only practice opponent. It swings the real knife, so its reach and damage are the knife's ([[Knife-Plan]]) |
-| QueueKeys | J, ButtonY | the queue key; a stand-in until lobby mode pads and party matchmaking (not Decided) |
+| QueueKeys | J, ButtonY | the queue keys (Decided 2026-12-02); PLAY joins too (PR 29) |
 | MaxRequestsPerSecond | 20 | round requests (queue, end screen) a player may send per second |
 
 The `Arena.*` values:

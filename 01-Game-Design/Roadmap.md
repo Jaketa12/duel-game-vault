@@ -158,7 +158,7 @@ These decisions block the most rows below.
 ### Settings
 | Item | Missing on main | Who | Waits on |
 |---|---|---|---|
-| Give the saved settings their effects | Sensitivity, FOV and crosshair colour are saved but unread. The camera uses FOV 80, the setting 90. Reduced motion skips no camera effect. | Jake → Claude | UI-Plan open question "Other placeholder content" (defaults); dot or plus crosshair; Sound-Plan Q3 |
+| Give the saved settings their effects | Sensitivity, FOV and crosshair colour are saved but unread. The camera uses FOV 80, the setting 90. Reduced motion skips no camera effect. | Jake → Claude | **Partly built:** [PR 35](https://github.com/Jaketa12/duel-game/pull/35), ready to merge: mouse sensitivity, FOV and crosshair colour take effect, with interim defaults (1.0×, 80, white). Left: question 9 (defaults, dot or plus); which camera effects Reduced motion calms (question 12); Sound-Plan Q3 (music); gamepad and touch sensitivity |
 | Make the in-game Reduced motion toggle drive the UI | `Util.reducedMotion` reads only `GuiService`, so the toggle does nothing. `RoundHud`'s pop ignores both. | Claude | **Built:** [PR 32](https://github.com/Jaketa12/duel-game/pull/32), ready to merge |
 | Add the toggle-scope setting | Scope is hold-only. Sniper-Plan Q22 decided "a toggle in Settings later". | Claude | Jake: what turns the toggle off (shot, reload, vault, menu), and the row's place and label |
 | Design and build the Controls tab | "Coming soon". The key-binds card is display only, with a fake G gadget key and Tab "Scoreboard". No sprint-mode setting. | Jake → Claude | UI-Plan open question "Gadget key"; Core Q11; Auto Sprint (a suggestion); rebinding never decided |
@@ -257,8 +257,8 @@ These decisions block the most rows below.
 ### Wraps on weapons
 | Item | Missing on main | Who | Waits on |
 |---|---|---|---|
-| Build one item catalog with per-weapon ownership | Skins come from FakeData, `grantSkin` takes any id, and equips are per slot, so a sniper wrap in Primary means nothing when the shotgun rolls. | Claude → Jake | Skin-Design-Guide Q6, Q11; Core Q16, Q17; Economy Q35 |
-| Make the Loadout list the wraps the shop sells | The Loadout builds rows from FakeData, so bought wraps never show. Shop cards draw the sniper as the rifle. | Claude | Jake: how Primary lists wraps for three weapons; per-weapon equip first |
+| Build one item catalog with per-weapon ownership | Skins come from FakeData, `grantSkin` takes any id, and equips are per slot, so a sniper wrap in Primary means nothing when the shotgun rolls. [PR 38](https://github.com/Jaketa12/duel-game/pull/38) checks an equip's slot against `Shop/Catalog`. | Claude → Jake | Skin-Design-Guide Q6, Q11; Core Q16, Q17; Economy Q35 |
+| Make the Loadout list the wraps the shop sells | The Loadout builds rows from FakeData, so bought wraps never show. Shop cards draw the sniper as the rifle (fixed in [PR 37](https://github.com/Jaketa12/duel-game/pull/37)). | Claude | **Knife slot built:** [PR 38](https://github.com/Jaketa12/duel-game/pull/38), ready to merge. Primary: Jake: how Primary lists wraps for three weapons; per-weapon equip first |
 | Make an equipped wrap change the weapon's look for everyone | Weapons clone the base template by name, in first and third person, so wraps change nothing. | Claude → cafinnell | Skin-Design-Guide Q4, Q6, Q14; per-weapon equip; art: one baked wrap per weapon |
 | Swap in a skin's whole model in first and third person | The same clone sites mean a skin model can never appear. | Claude → cafinnell | Skin-Design-Guide Q6, Q9, Q14; art: a first skin to test |
 | Add universal wraps and "Equip to all" | Every Catalog item has one weapon. Concrete and Frost are sold twice, like a universal wrap split in two. | Jake → OpenCode → Claude | Economy Q35; Core Q17; Skin-Design-Guide Q11; art: one bake per wrap and weapon |
@@ -275,7 +275,7 @@ These decisions block the most rows below.
 | Check scoped movement speed on the server | Only the client caps scoped speed, so a modified client can sprint while scoped. | Jake → Claude | the scoped air speed call (PR 16 review item 4) |
 | Add a soft shutdown for a running match | `BindToClose` saves data only. An update ends a match with no result or pay. No `TeleportService`. | Jake → Claude → cafinnell | pay it like a crash? (not in the vault); the matchmaking shape |
 | Test data saving under live conditions | Not covered: retry loops, many players at shutdown, the session-lock handover between servers, the 200-player autosave budget. | cafinnell → Claude | the live place set up |
-| Handle right-to-erasure requests | No runbook or script to delete a player's `PlayerData` record. | Claude → cafinnell | who watches for requests; manual or script |
+| Handle right-to-erasure requests | No runbook or script to delete a player's `PlayerData` record. | Claude → cafinnell | **Built:** [PR 36](https://github.com/Jaketa12/duel-game/pull/36), ready to merge: `server/Data/Erasure` and [[Erasure-Runbook]]. Still open: who watches the group owner's Roblox messages; whether to set up Roblox's RTBF templates as well |
 | Settle private server rules beyond pay | Private servers already pay nothing. Ranked, price and FFA in them aren't decided. | Jake → cafinnell → Claude | Economy Q16; ranked; the matchmaking shape |
 
 ## Polish
@@ -326,19 +326,28 @@ These decisions block the most rows below.
 | Set up the experience page and Dashboard settings | No real name, logo, icon, thumbnails, description, device list or maturity questionnaire. | Jake → cafinnell | UI-Plan open question "Game name and logo"; Core Q11; art: logo, icon, thumbnails |
 
 ## Built
-Code Claude built from this roadmap, with no new art or decisions, one PR each. All five were play-tested in Untitled Experience, reviewed, and posted READY TO MERGE. Each merges cleanly into main (af1f6ee) and with the other four.
+Code Claude built from this roadmap, with no new art or decisions, one PR each. Each was play-tested in Untitled Experience, reviewed, and posted READY TO MERGE. All ten merge into main (af1f6ee) together with no conflicts; PRs 34-38 were play-tested in one build with PRs 29-33.
 - [PR 29](https://github.com/Jaketa12/duel-game/pull/29) `friend/play-queue`: PLAY joins the Casual 1v1 queue. If you're already in it, PLAY shows your place instead of leaving.
 - [PR 30](https://github.com/Jaketa12/duel-game/pull/30) `friend/lobby-fall`: a lobby player who falls off Skydeck is put back on a lobby spawn. Fighters are skipped.
 - [PR 31](https://github.com/Jaketa12/duel-game/pull/31) `friend/policy`: one server PolicyService check (`Data/Policy`) for every paid random item. It fails closed, and the Shop and roll window read it.
 - [PR 32](https://github.com/Jaketa12/duel-game/pull/32) `friend/menu-motion`: the Reduced motion toggle drives the UI. Panels fade, Settings tabs cross-fade, and the old score number drops out.
 - [PR 33](https://github.com/Jaketa12/duel-game/pull/33) `friend/movement-fixes`: the four Relay movement bugs.
+- [PR 34](https://github.com/Jaketa12/duel-game/pull/34) `friend/policy-private`: the paid random items answer goes only to its own player, on a remote, not a Player attribute. Stacked on PR 31: merge PR 31 first.
+- [PR 35](https://github.com/Jaketa12/duel-game/pull/35) `friend/settings-effects`: mouse sensitivity, field of view and crosshair colour take effect, with interim defaults until question 9. Stacked on PR 32: merge PR 32 first.
+- [PR 36](https://github.com/Jaketa12/duel-game/pull/36) `friend/erasure`: a right-to-erasure tool for one player's saved data, with [[Erasure-Runbook]].
+- [PR 37](https://github.com/Jaketa12/duel-game/pull/37) `friend/stale-text`: the Shop's sniper wrap cards draw the sniper; stale comments and the maps README fixed.
+- [PR 38](https://github.com/Jaketa12/duel-game/pull/38) `friend/loadout-knife-wraps`: the Loadout's Knife slot lists bought knife wraps, and the server checks a wrap's slot.
 
 Deferred, though buildable: splitting `RoundService` and `RoundHud`. It would conflict with every round PR, and the team-mode shape isn't designed yet.
 
 Found while building, not fixed:
-- Untitled Experience has an enabled `Workspace.SpawnLocation` at (0, 0.5, 0) that isn't part of Skydeck, so about 1 lobby spawn in 11 lands there (cafinnell: disable or delete it, and check Randomized Duels).
-- The `PaidRandomItemsRestricted` attribute replicates to every client, so other players could read who is restricted. It was like this before PR 31 (Claude: move it to a per-player remote).
+- Untitled Experience has an enabled `Workspace.SpawnLocation` at (0, 0.5, 0) that isn't part of Skydeck, so about 1 lobby spawn in 11 lands there. **Disabled** in Studio on 2026-12-07 (`Enabled = false`), **not saved yet** (cafinnell: save or publish the place, and check Randomized Duels).
+- **Built in [PR 34](https://github.com/Jaketa12/duel-game/pull/34).** The `PaidRandomItemsRestricted` attribute replicated to every client, so other players could read who is restricted. Now the answer goes only to its own player, on `DataRemotes.PolicyResult`.
 - A slide-jump at a glancing angle along a wall still carries slide speed sideways. It was like this before PR 33 (Claude, after Jake or cafinnell's feel call).
+- Settings' Reduced motion row says "Fewer camera shakes and flashes", but it calms no camera effect (Jake: which ones; [[Handoff]] question 12).
+- Accounts that pressed APPLY before PR 35 have Figma's placeholders saved (mouse 0.42, FOV 90, Cyan), which PR 35 makes take effect. Testers: RESET TO DEFAULT, then APPLY.
+- The Loadout's knife row header says "KNIFE SKINS · N OWNED" while its cards say KNIFE WRAP (Jake: the word).
+- Every Play logs `ContentId: rbxassetid://203785492 failed due to: Asset type does not match requested type`. The id isn't in `src/`; where it comes from isn't known.
 
 ## Stale vault notes found
 Bullets marked **Fixed** were corrected in the vault on 2026-12-07. The rest still need an edit or a call.
@@ -353,11 +362,11 @@ Bullets marked **Fixed** were corrected in the vault on 2026-12-07. The rest sti
 - **[[Arms]] status line:** "in review, PR #3 … Not merged yet". It merged on 2026-12-02.
 - **Fixed.** **[[Movement]] → Camera:** says PR 12 is in review, so main is first person everywhere. It's merged.
 - **[[Sniper-Plan]] → Known limits:** glass blocks shots "until a `ShotPassable` tag exists". `Weapons/ShotPassable` exists (PR 23).
-- **Fixed,** except `Roll.luau`'s comments (code). **[[Roll-Plan]] → What is rolled:** Gun1 is the sniper only and Gun2 is empty. Main rolls the sniper, rifle or shotgun in Gun1 and the pistol in Gun2 (PR 28). `Roll.luau` also still calls the free reroll, 400-coin price and no-repeat rule "Recommended", though Decisions 2026-12-06 settled them.
+- **Fixed** (`Roll.luau`'s comments in [PR 37](https://github.com/Jaketa12/duel-game/pull/37)). **[[Roll-Plan]] → What is rolled:** Gun1 is the sniper only and Gun2 is empty. Main rolls the sniper, rifle or shotgun in Gun1 and the pistol in Gun2 (PR 28). `Roll.luau` also still calls the free reroll, 400-coin price and no-repeat rule "Recommended", though Decisions 2026-12-06 settled them.
 - **[[Skydeck]] status:** "In review PR 17" and "Not in any place yet". It's merged, and the dummies are live. Its Follow-ups still list the dummies and RangeGlass.
 - **Fixed.** **[[Relay]] status:** "In review PR 11", and `Arena.Path` is still the PrototypeMap path. It's `{ "Relay" }` since PR 14, so Relay Open 1 is answered.
-- **`assets/maps/README.md` on main:** says nothing reads the `Dummy*` markers and booth shots stop at RangeGlass. Both are done.
-- **[[Rounds]] and [[Notes-for-Jake]]:** the arena setup still describes `PrototypeMap.Arena1v1`. [[Rounds]] also calls J and Y a stand-in in its Values table, but lists them as confirmed under "Decided and open".
+- **Fixed** in [PR 37](https://github.com/Jaketa12/duel-game/pull/37). **`assets/maps/README.md` on main:** says nothing reads the `Dummy*` markers and booth shots stop at RangeGlass. Both are done.
+- **[[Rounds]] and [[Notes-for-Jake]]:** the arena setup still describes `PrototypeMap.Arena1v1`. (**Fixed:** [[Rounds]] no longer calls J and Y a stand-in, and its other 2026-12-02 rules are marked Decided.)
 - **Fixed.** **[[Handoff]] merge status:** lists PR 28 as open. Main has it (af1f6ee).
 - **[[Core]] Q12:** ammo for "other guns" is open, but [[Guns-Plan]] gives all three the sniper's rule with no Decisions entry.
 - **[[Core]] Q22:** still open, but Skydeck already built option a (a ranked pad per mode).
@@ -365,7 +374,7 @@ Bullets marked **Fixed** were corrected in the vault on 2026-12-07. The rest sti
 - **[[Economy]] → Follow-ups:** points at FakeData task and profile lines that PR 20 and PR 24 removed. Only the shop bundle and crate are left.
 - **"Eliminated" text:** UI-Plan rule 6 and Knife-Plan Feedback say none. Knife-Plan Later, [[_Feel]] and Skin-Design-Guide rule 7 list an "Eliminated" banner.
 - **Kill feed colours:** Skin-Design-Guide rule 5 and Q7 put the skin's colours in the feed. UI-Plan rule 1 keeps the fight HUD white.
-- **FOV default:** Settings defaults to 90 (`SettingsStore.luau`), while the camera and [[Movement]] use 80.
+- **Fixed** in [PR 35](https://github.com/Jaketa12/duel-game/pull/35) (Settings defaults to 80, interim). **FOV default:** Settings defaults to 90 (`SettingsStore.luau`), while the camera and [[Movement]] use 80.
 - **`FakeData.whatsNew`:** tells players "Ranked free-for-all is live". No free-for-all or ranked queue exists. `FakeData.modes` shows fake "N playing" counts.
 - **`FakeData.shop`:** prices a Mythic knife skin in coins (skins are Robux, Decided) and gives the crate Legendary and Mythic odds (Economy Q3 recommends wraps only, up to Epic).
 - **Settings key-binds card:** lists "Scoreboard: Tab". There's no scoreboard; Tab switches Casual and Ranked in the Play panel.

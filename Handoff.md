@@ -2,9 +2,55 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-07, latest):** everything up to PR 28 is merged into main (af1f6ee). PRs 29-33, the first [[Roadmap]] PRs, are open and READY TO MERGE. Each merges cleanly into main and with the other four, in any order.
+**Merge status (2026-12-07, latest):** everything up to PR 28 is merged into main (af1f6ee). PRs 29-38, the [[Roadmap]] PRs, are READY TO MERGE. cafinnell said 29-33 were merged, but GitHub still showed them open when PRs 34-38 were opened. Merge PR 31 before PR 34 and PR 32 before PR 35 (stacked); otherwise any order. All ten merge together with no conflicts.
 
-## 2026-12-07 (latest): the roadmap, and five roadmap PRs 29-33 (cafinnell, with Claude)
+## 2026-12-07 (latest): five more roadmap PRs 34-38 (cafinnell, with Claude)
+- **Built, one PR each, all READY TO MERGE.** These are the Claude code items in [[Roadmap]] that don't wait on the 11 design questions below:
+  - [PR 34](https://github.com/Jaketa12/duel-game/pull/34) `friend/policy-private`: the paid random items answer goes only to its own player, on `DataRemotes.PolicyResult`. Before, it was a Player attribute that every client could read. Shared `Data/Policy` is now a client store: `hidden()` and `onChanged()`. **Stacked on PR 31.**
+  - [PR 35](https://github.com/Jaketa12/duel-game/pull/35) `friend/settings-effects`: mouse sensitivity, field of view and crosshair colour take effect. Mouse sensitivity is a multiplier on the player's Roblox sensitivity. Interim defaults: 1.0×, 80 and white. **Stacked on PR 32.**
+  - [PR 36](https://github.com/Jaketa12/duel-game/pull/36) `friend/erasure`: `server/Data/Erasure`, a right-to-erasure tool that deletes one player's saved data. How to use it: [[Erasure-Runbook]].
+  - [PR 37](https://github.com/Jaketa12/duel-game/pull/37) `friend/stale-text`: the Shop's sniper wrap cards draw the sniper. Comments and the maps README now match what's built and decided.
+  - [PR 38](https://github.com/Jaketa12/duel-game/pull/38) `friend/loadout-knife-wraps`: the Loadout's Knife slot lists the knife wraps you bought, and the server refuses a wrap in the wrong slot. Primary waits on question 8.
+- **Merge order:** PR 31 before PR 34, and PR 32 before PR 35. Otherwise any order. All ten (29-38) were merged together onto main with no conflicts, and the result is exactly the build that was play-tested.
+- **How they were checked:** each branch got an adversarial review while it was built, and every finding was fixed (each PR lists them). Then main plus PRs 29-38 were play-tested together in Untitled Experience (results in each PR).
+- **Before play-testing PR 35 (and again after it merges), both testers:** open Settings, press RESET TO DEFAULT, then APPLY. Do it in Studio and in the published Untitled Experience.
+  - Why: APPLY has always saved every row. So an account that pressed it before has Figma's placeholders saved: mouse 0.42, FOV 90 and Cyan.
+  - Those had no effect before. Now they do: the mouse turns at 42% of your Roblox speed, the FOV is 90 and the dot is cyan, which looks like a bug.
+  - There's no data migration, because only test accounts have these saves ([[Decisions]] 2026-12-07).
+- **Not tested:**
+  - two players;
+  - real phones and controllers;
+  - holding the scope with a real mouse (the scoped mouse ratio was checked by calling `CameraController.setZoom`);
+  - erasure's `Kick = true`, and running it from a live server;
+  - luau-lsp.
+- **Untitled Experience:** the stray `Workspace.SpawnLocation` at (0, 0.5, 0) is disabled (`Enabled = false`) in Studio but **not saved**. cafinnell: save or publish the place.
+- **Found:**
+  - Roblox has automatic RTBF templates (Creator Dashboard → Data stores manager → RTBF Deletion). Two key templates would make Roblox delete our record on every request: `PlayerData` and `PlayerData_Studio`, key `Player_{UserId}`. Decide (cafinnell, Jake) whether to set them up, and who watches the Soft Sky Studio owner's Roblox messages.
+  - Settings' Reduced motion row says "Fewer camera shakes and flashes", but it calms no camera effect yet (question 12).
+  - The Loadout's knife row header says "KNIFE SKINS · N OWNED", while its cards say KNIFE WRAP (question 14).
+  - Every Play logs a ContentId warning for `rbxassetid://203785492` ("Asset type does not match requested type"). The id isn't in `src/`.
+- **Vault:**
+  - [[Tasks]]: PR links.
+  - [[Roadmap]]: the Built list, the Settings, Wraps and Live game rows, and the stale notes.
+  - [[Decisions]]: four entries.
+  - [[Erasure-Runbook]]: new.
+  - [[Roll-Plan]], [[Rounds]], [[Sniper-Plan]] and [[Movement]]: brought up to date with the code and Decisions.
+- **Local state:**
+  - Studio "Untitled Experience" is in Edit mode. Nothing is saved, including the SpawnLocation change, and no temp scripts are left. The erasure test wrote, then deleted, records for a fake UserId.
+  - Rojo on port 34875 serves the `duel-game-test2` worktree (main + PRs 29-38).
+  - Next to the repo are the five branch worktrees, plus `duel-game-scout`, `duel-game-test2` and `duel-game-verify` (detached, safe to remove).
+
+### More design questions for Jake (12-14)
+12. **Reduced motion:** which camera effects should it calm? Head bob, idle sway, strafe roll, slide lean, landing dip, the sprint and slide FOV kick? Settings already promises "Fewer camera shakes and flashes".
+13. **Mouse sensitivity** (goes with question 9): PR 35 makes it a multiplier on the player's own Roblox sensitivity, default 1.0×. The slider runs 0.1 to 1.2 (`PlayerDataSchema`), so a player can only turn 20% faster than their Roblox setting. Keep the multiplier and widen the range, or an absolute value like Figma's 0.42? Changing the defaults to FOV 90 or Cyan is one line in `SettingsStore.defaults`, but it won't reach accounts that already pressed APPLY.
+14. **"Skin" or "wrap":** the Loadout's knife row says KNIFE SKINS, while its cards and the Shop say KNIFE WRAP. Which word?
+
+### For cafinnell (this session)
+- Save or publish Untitled Experience, so the SpawnLocation stays disabled. Check Randomized Duels for one too.
+- RESET TO DEFAULT + APPLY in Settings before testing PR 35.
+- RTBF: who watches the group owner's messages, and whether to set up Roblox's RTBF templates ([[Erasure-Runbook]]).
+
+## 2026-12-07: the roadmap, and five roadmap PRs 29-33 (cafinnell, with Claude)
 - **[[Roadmap]]** (new, `01-Game-Design/Roadmap.md`) lists everything missing between main and a real game.
   - It compares [[vision|Vision]], [[Core]], [[Economy]], the Figma frames and [[Tasks]] against main at af1f6ee.
   - It's grouped into Content, Systems and Polish. Each row says who does it (Claude, OpenCode, Jake or cafinnell) and what it waits on.

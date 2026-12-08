@@ -64,13 +64,13 @@ Good to know:
 ## Mechanics
 
 ### Camera
-In a match the camera is locked in first person. In the lobby it's third person with a free mouse ([[Decisions]] 2026-12-02; built in PR 12, merged 2026-12-03). The camera effects below are first person only: in the lobby they're off and the FOV stays at 80. Your view bobs as you walk, faster and bigger the faster you go. It sways a little when you stand still (breathing). It rolls when you strafe, leans into the turn when you steer a slide (level when you slide straight), and pitches down during a vault. It dips when you land from a big fall. FOV goes 80 → 88 when sprinting or flying fast, and → 92 when sliding. Everything resets when you respawn, so dying mid-slide doesn't carry the slide FOV or lean into the next life.
+In a match the camera is locked in first person. In the lobby it's third person with a free mouse ([[Decisions]] 2026-12-02; built in PR 12, merged 2026-12-03). The camera effects below are first person only: in the lobby they're off and the FOV stays at the Field of view setting (default 80, [PR 35](https://github.com/Jaketa12/duel-game/pull/35)). Your view bobs as you walk, faster and bigger the faster you go. It sways a little when you stand still (breathing). It rolls when you strafe, leans into the turn when you steer a slide (level when you slide straight), and pitches down during a vault. It dips when you land from a big fall. FOV goes up by 8 from the Field of view setting when sprinting or flying fast, and by 12 when sliding (80 → 88 / 92 at the default). Everything resets when you respawn, so dying mid-slide doesn't carry the slide FOV or lean into the next life.
 
 All camera and arm motion runs on time and on springs solved exactly for each frame's length, so it looks the same at any frame rate. The bob follows a smooth curve, so steps don't jolt the view.
 
 | Value | Default | What it does |
 |---|---|---|
-| Camera.BaseFov | 80 | normal field of view |
+| Camera.BaseFov | 80 | the default field of view; the player's Field of view setting replaces it (PR 35) |
 | Camera.SprintFovKick | 8 | added while sprinting |
 | Camera.SlideFovKick | 12 | added while sliding |
 | Camera.FovSpringFrequency / FovSpringDamping | 3 / 1 | how fast the FOV changes, and whether it overshoots (below 1) |
