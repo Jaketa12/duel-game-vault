@@ -2,9 +2,19 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-07, latest):** everything up to PR 28 is merged into main (af1f6ee). PRs 29-38, the [[Roadmap]] PRs, are READY TO MERGE. cafinnell said 29-33 were merged, but GitHub still showed them open when PRs 34-38 were opened. Merge PR 31 before PR 34 and PR 32 before PR 35 (stacked); otherwise any order. All ten merge together with no conflicts.
+**Merge status (2026-12-08, latest):** main is at 52b6b0d, with PRs 31, 32 and 34-38 merged. PRs 29, 30 and 33 are still open (READY TO MERGE). `jake/ui-import` (the old UI backup) has no PR yet.
 
-## 2026-12-07 (latest): five more roadmap PRs 34-38 (cafinnell, with Claude)
+## 2026-12-08: old UI backed up, import plan waiting for approval (Jaketa12, with Claude)
+- **Backup (phase 1):** branch `jake/ui-import` (e1103b0) adds `assets/ui-import/`.
+  - It holds the 26 old ScreenGuis from sap-test's StarterGui, one `.rbxm` each, 19,618 instances in all.
+  - The 63 screenshots are in `04-UI/Old-UI/`.
+  - Nothing was deleted, and sap-test wasn't saved: every value toggled for the screenshots was put back.
+- **Plan (phase 2):** [[UI-Import-Plan]] matches every old screen to ours as use, adapt or drop, and splits phase 3 into 7 PRs.
+  - **Waiting for Jaketa12's yes**, plus three answers: art rights, branding, and the Codex redesign.
+- **Rojo:** the old `rojo serve` from the `jake/sniper` worktree (port 34873) was already stopped, and sap-test's Rojo plugin shows Connect. Rojo doesn't manage StarterGui, so a resync can't touch the old UI anyway.
+- **cafinnell:** phase 3 rebuilds the Shop, Loadout, Settings, LobbyHud and RoundHud screens in the old look. Until it merges, say in [[Tasks]] before changing those files.
+
+## 2026-12-07: five more roadmap PRs 34-38 (cafinnell, with Claude)
 - **Built, one PR each, all READY TO MERGE.** These are the Claude code items in [[Roadmap]] that don't wait on the 11 design questions below:
   - [PR 34](https://github.com/Jaketa12/duel-game/pull/34) `friend/policy-private`: the paid random items answer goes only to its own player, on `DataRemotes.PolicyResult`. Before, it was a Player attribute that every client could read. Shared `Data/Policy` is now a client store: `hidden()` and `onChanged()`. **Stacked on PR 31.**
   - [PR 35](https://github.com/Jaketa12/duel-game/pull/35) `friend/settings-effects`: mouse sensitivity, field of view and crosshair colour take effect. Mouse sensitivity is a multiplier on the player's Roblox sensitivity. Interim defaults: 1.0×, 80 and white. **Stacked on PR 32.**
