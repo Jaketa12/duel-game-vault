@@ -21,7 +21,7 @@ The 1v1 round system, built on branch `friend/rounds` (PR https://github.com/Jak
       - Health is compared in whole HP rounded up, as the HUD shows it (Decided 2026-12-02).
       - There is no damage-dealt tiebreak in 1v1 (Decided 2026-12-01). Team modes keep theirs.
    5. *Round end:* a banner (4 s) shows the result and a one-line recap. The next round respawns both fighters, which is the round reset.
-      - A fight's recap names the winner ("A eliminated B in 0:21") only if a hit of theirs landed on the loser that round. A death with no hit from the opponent reads "B was eliminated in 0:21", and an outside-arena kill reads "B stayed outside the arena too long (0:21)".
+      - A fight's recap names the winner ("A eliminated B · 0:21") only if a hit of theirs landed on the loser that round. A death with no hit from the opponent reads "B was eliminated · 0:21", and an outside-arena kill reads "B stayed outside the arena · 0:21". A time-out reads "Time-out · A 100 HP, B 40 HP". (Short pieces since PR 53: the result screen shows the score on its own line.)
 
    While a match runs, the server checks the arena every 0.05 s:
    - **A fighter outside it during a fight** (past the Floor plus `BoundsMargin`, above `BoundsHeight`, or fallen below the floor) gets `Arena.OutsideTime` (3 s) to come back (Decided 2026-12-02).

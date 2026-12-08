@@ -245,7 +245,7 @@ Our code sets these when the screen opens: PRs #48 to #53, stacked on #47. The o
 | #50 shop | `MENU/Window_Shop` shortcut.cash icon, `MENU/Window_Prompt` CashCost | `112993562664772` (#10) | Coin |
 | #50 shop | `MENU/Window_NewItem` item_icon and its shadow | `98488069435069` (#155) | WeaponKnife / WeaponSniper |
 | #52 match | `HUD` hotbar WeaponIcon, kill-row KeyImage | `105415848676892` (#81) | WeaponKnife, WeaponRifle, WeaponPistol, WeaponShotgun, WeaponSniper |
-| #52 match | `MENU/Window_Case` reel bg.glow | (per reel slot) | the rolled weapon's picture |
+| #52 match | `MENU/Window_Case` slot-machine reel cells (copies of `zoneLarge.header.item.bg.glow`) | none | the weapons in each slot's pool |
 | #52 match | `DeathScreen` profile...mask.spray | `84877840351662` (#64) | the killer's Roblox avatar |
 | #52 match | `HUD` crosshair (no image saved) | none | engine texture `rbxasset://textures/MouseLockedCursor.png`: **stand-in, needs our own crosshair** |
 | #53 end | `PostmatchEnd` user_scoreboard...mask.icon | avatar of user 5649499 | each fighter's Roblox avatar |
