@@ -2,7 +2,7 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-08, latest):** main is at 620c91b, with PRs 29, 30, 33, 39 and 47 merged. PRs 48-53 show as merged but never reached main (below). Open and READY TO MERGE: PR 54 first, then PRs 55, 56 and 57 in any order.
+**Merge status (2026-12-08, latest):** main is at 6cafec1, with PRs 54, 55 and 56 merged (54 landed 48-53). Open and READY TO MERGE: PR 57 (phone buttons). After a pull that deletes a synced folder, restart `rojo serve` and click Connect (Rojo 7.7.1 crash).
 
 ## 2026-12-08 (evening): PR 54 lands the UI on main; follow-ups PRs 55-57 (Jaketa12, with Claude)
 - **Found:** PRs 48-53 were merged into their stacked bases (`jake/ui-real`, `jake/ui-real-match`) after those bases had already merged, so main has only PR 47's templates. [PR 54](https://github.com/Jaketa12/duel-game/pull/54) `jake/ui-real-landing` merges both bases onto main.
