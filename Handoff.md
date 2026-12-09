@@ -2,7 +2,31 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-09, afternoon):** main is at cc082ed, with PRs 54-57 merged (54 landed 48-53). Open and READY TO MERGE: PRs 58-66. **Merge order: 58, 59, 63, 60, 61, 62, 64, 65, 66** (only 59 before 63 and 62 before 64 matter). All nine were test-merged in that order with no conflicts, and the merged code type-checks with no new errors against main. PRs 63 and 64 now target `main` (they targeted 59's and 62's branches, and the repo doesn't delete merged branches, so merging them would have gone into a dead branch). After a pull that deletes a synced folder, restart `rojo serve` and click Connect (Rojo 7.7.1 crash).
+**Merge status (2026-12-09, evening):** main is at 429d5ce, with PRs 58-66 merged. Open and READY TO MERGE: PR 67 (gadgets step 1). Earlier status: PRs 58-66 were open and READY TO MERGE. **Merge order: 58, 59, 63, 60, 61, 62, 64, 65, 66** (only 59 before 63 and 62 before 64 matter). All nine were test-merged in that order with no conflicts, and the merged code type-checks with no new errors against main. PRs 63 and 64 now target `main` (they targeted 59's and 62's branches, and the repo doesn't delete merged branches, so merging them would have gone into a dead branch). After a pull that deletes a synced folder, restart `rojo serve` and click Connect (Rojo 7.7.1 crash).
+
+## 2026-12-09 (evening): gadgets step 1 built, PR 67 (Claude, Jaketa12 on Remote Control)
+- **PRs 58-66 are merged** (Jaketa12), so main is at 429d5ce.
+- **[PR 67](https://github.com/Jaketa12/duel-game/pull/67) `jake/gadgets-slot`, READY TO MERGE:** [[Gadgets-Plan]] build order step 1.
+  - **What it does:** each fighter rolls a gadget with the guns, and a reroll changes it. G, D-pad down or the `Input_UseUtilityAction` touch button throws it at once (quick-throw). The server checks the throw like a shot (`GunShot.check`), starts the cooldown and throws a server-owned greybox ball that disappears at the end of its fuse. No effects yet.
+  - **HUD:** Jaketa12's `UseUtility` row in the key list is the gadget slot (`G · FRAG`, then `FRAG 7s` while cooling). The roll window has a fourth reel. All four gadgets use the `WeaponGrenade` picture until their own silhouettes.
+  - **Play-tested in sap-test:**
+    - lobby: no gadget
+    - Roll phase: G does nothing, and a reroll changes the gadget
+    - Fight: three quick presses throw one ball (65 studs/s, 8° up, 2.0 s fuse, 20 s cooldown), and the gun stays out
+    - back against the barrier: the throw counts
+    - fake far and through-wall origins: refused, gadget kept
+    - point-blank into the barrier: starts at the eye and bounces back
+    - a flood of 30 waiting fake throws: no ball
+  - **Found and fixed:**
+    - every throw was refused (`HitTest.finite` caps at 1e6, and a server time is about 1.8e9)
+    - a client could keep unlimited catch-up waits going; now one check runs at a time per thrower
+  - **Review:** a three-lens review workflow confirmed both, and found nothing else.
+- **Next:** step 2, Frag (damage, falloff, line of sight, credit).
+- **Jake, needed for later steps:**
+  - silhouettes for the four gadgets
+  - a cooldown sweep frame for the `UseUtility` row
+  - a kill-feed icon for the frag
+- **Local state:** the shared checkout is on `jake/gadgets-slot`, and sap-test is in Edit mode, not saved.
 
 ## 2026-12-09 (afternoon): gadgets plan OK'd, merge order checked (Claude, Jaketa12 on Remote Control)
 - **Jaketa12 answered "All OK" to [[Gadgets-Plan]]:** every pick and number is Decided ([[Decisions]] 2026-12-09). Key G, quick-throw, the plan's numbers.

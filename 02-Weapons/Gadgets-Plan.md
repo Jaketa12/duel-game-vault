@@ -87,6 +87,8 @@ The same shape as the shot check ([[Guns-Plan]] → How the server checks a shot
 - **Needed from Jaketa12:** hotbar silhouettes for the four, the hotbar gadget slot and the touch button frames, and a kill-feed icon for the frag. Sounds come after the [[Sound-Plan]] listening pass.
 
 ## Build order
+**Step 1 is built: [PR 67](https://github.com/Jaketa12/duel-game/pull/67) (2026-12-09).** Where it differs from "How it plugs in": the key and button live in `Weapons/Gadgets` (as the knife's do in `Weapons/Knife`), not a `Loadout.GadgetSlot`; Jaketa12's frames already had the gadget row (`UseUtility` in the HUD's key list) and touch button (`Input_UseUtilityAction`); and the throw reaches `GadgetService` through `Loadout.registerAction`, whatever weapon is out.
+
 1. The slot, the roll pool, the config, the hotbar slot, and the throw of a greybox ball with its cooldown and server check, with no effect yet.
 2. Frag (damage, falloff, line of sight, credit).
 3. Impulse (exempt, launch message, jumpTopY).
