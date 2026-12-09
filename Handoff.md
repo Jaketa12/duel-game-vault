@@ -9,7 +9,7 @@ Update at the end of every session. Newest entry on top.
   - **Cause:** Roblox's first-person camera sits 0.5 studs behind your head. Guns and the sniper sent the camera as the shot origin, so with your back to a wall it was inside the wall, and `GunShot.check`'s eye-to-origin ray hit the wall. Measured at `Relay.EntranceBarrier`: camera z 309.575, the barrier face at 309.6.
   - **Fix:** `CameraController.getShotOrigin()`, the point on the same view line nearest your head. The aim is unchanged, and the origin now matches the server's eye within hundredths of a stud instead of 0.5. The knife already sent the eye.
   - **Tested in sap-test:** with my back to the barrier, all 3 shotgun shots were accepted (counted from the server's Shot messages). The server is unchanged.
-  - **Not tested:** the sniper in a match (the roll didn't give one); it's the same one-line change.
+  - **Sniper too:** with my back to the barrier, both hip-fire shots were accepted, starting at my head.
 - **[[Gadgets-Plan]] written (vault only):** the gadget slot, the roll, quick-throw, the server check for a throw, and numbers for frag, smoke, flashbang and impulse.
   - **Jake, answer its 11 questions** (bottom of the plan; "all OK" takes every pick). The two answer 4 left open are Q1 (the key: G?) and Q2 (quick-throw or cook).
   - Once answered, it's built in 5 PRs (the build order is in the plan).
