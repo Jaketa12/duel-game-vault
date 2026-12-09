@@ -35,6 +35,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 - [ ] Toggle scope for the sniper (Jake answer 9): the saved setting and the logic; Jake's Settings adds the row, from [[Roadmap]] → Settings — @cafinnell (Claude) — branch: friend/toggle-scope (from main)
   - Jake answer 9: a shot, a reload, a vault or a menu ends a toggle scope; a held scope ends when right click is let go. PR 57 (merged) already has a touch-only toggle (`touchScope`) in `SniperController`
 - [ ] A one-handed third-person hold for the Pistol, Revolver and Machine Pistol; the Sawed-Off keeps the rifle hold (Jake answer 11; changed 2026-12-09: the Sawed-Off is one-handed in PR 71, and its `OneHanded` field can be set on these too), from [[Roadmap]] → Animations — @cafinnell (Claude) — branch: friend/pistol-hold (stacked on Jake's PR 60, jake/more-guns)
+- [ ] Aim assist on controllers too, not just phones (Jake's answer 2026-12-09, completes answer 3): the pull also runs while the last input was a gamepad — @cafinnell (Claude) — branch: friend/aim-assist-controllers (from main). Touches `GunController` only; the Settings row's helper ("On phones") is Jake's UI file
 
 ## Up next
 - [ ] **Everything missing for a real game is in [[Roadmap]]**, with who does each item and what it waits on. The design questions blocking the most rows are one list in [[Handoff]] (2026-12-07). The items below are the older list.
