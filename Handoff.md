@@ -2,7 +2,23 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-09, late):** main is at 961bdbc, with PRs 58-67 merged. Open and READY TO MERGE: PR 68 (gun models). Earlier status: PRs 58-66 were open and READY TO MERGE. **Merge order: 58, 59, 63, 60, 61, 62, 64, 65, 66** (only 59 before 63 and 62 before 64 matter). All nine were test-merged in that order with no conflicts, and the merged code type-checks with no new errors against main. PRs 63 and 64 now target `main` (they targeted 59's and 62's branches, and the repo doesn't delete merged branches, so merging them would have gone into a dead branch). After a pull that deletes a synced folder, restart `rojo serve` and click Connect (Rojo 7.7.1 crash).
+**Merge status (2026-12-09, night):** main is at c8734c0, with PRs 58-68 merged. Open and READY TO MERGE, any order: PR 69 (headshots), PR 70 (end screen), PR 71 (gun holds).
+
+## 2026-12-09 (night): fixes from the test with cafinnell, PRs 69-71 (Claude, Jaketa12)
+- **Merged since the last entry:** PR 68 (gun models), so main is at c8734c0.
+- **Jaketa12 asked for four things** after testing with cafinnell (Decisions 2026-12-09 has the three calls):
+  - **[PR 69](https://github.com/Jaketa12/duel-game/pull/69) `jake/headshots`:** only the sniper kills with one headshot. Every other gun's head hit does its new `HeadDamage` (about 1.5× body), and no gun one-shots from full. The shotgun's body pellet went from 12 to 10 so a head pellet (12) can beat it. The knife is unchanged.
+  - **[PR 70](https://github.com/Jaketa12/duel-game/pull/70) `jake/end-screen-spacing`:** the end screen's panels spread over the whole height because `RoundHud` hid ORDER4. Now only its contents are hidden, so the panels pack at the top as in the design.
+    - The "cut off" right edge looks like the screenshot's crop: the layout says the game view was about 30 px wider than the image. A full-screen capture would settle it.
+  - **[PR 71](https://github.com/Jaketa12/duel-game/pull/71) `jake/gun-holds`:** third person holds the gun where first person does (new `RIFLE_HOLD` right arm, every `WorldGripOffset` re-measured on the R15 rig). The Sawed-Off is one-handed in both views (`OneHanded`).
+- **Checks:** the type check (no new warnings), and one review per PR with a check of each finding, no Studio. The review found a left-arm snap and two stale comments; all three are fixed.
+- **Not tested in play:** Rojo is stopped, so none of the three has been seen in Studio. The new hold angles come from a solve on the live rig in sap-test.
+- **Still open:**
+  - **Third-person pitch:** the gun stays level when its holder looks up or down; nothing sends look pitch to others.
+  - **Third-person left hand:** it can't reach a forend that far out on the blocky body.
+  - **First person, Sawed-Off:** the left fist rests at the knife guard, low left.
+  - **The pistols** are still two-handed in first person. cafinnell's one-handed pistol task can use `OneHanded`.
+- **Usage:** weekly all-models was 27% near the end of this session.
 
 ## 2026-12-09 (late): the eight gun models are in the game, PR 68 (Claude, Jaketa12)
 - **Merged since the last entry:** PR 67 (gadgets step 1), so main is at 961bdbc.

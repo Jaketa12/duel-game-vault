@@ -4,7 +4,7 @@ Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 "(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation. "→ decided 2026-11-30 (skins clarification)" means the designer's 2026-11-30 clarification of what a skin is settled the item.
 
-## 2026-12-09 — Only the sniper kills with one headshot (`jake/headshots`)
+## 2026-12-09 — Only the sniper kills with one headshot ([PR 69](https://github.com/Jaketa12/duel-game/pull/69), `jake/headshots`)
 Jaketa12, after a test with cafinnell: "let's scrap headshot one shots for every single gun. That should only be for sniper." This replaces "every weapon kills with one headshot" (2026-11-30 below). Decided by Jaketa12; the numbers are Claude's picks.
 - **Every other gun:** a head hit does the gun's `HeadDamage`, about 1.5× its body damage, and no gun kills from full health in one shot, head or body. A startup self-check in `Weapons/Guns` asserts it.
 - **Numbers:** AR 30 (4 head hits kill), SMG 23 (5), LMG 27 (4), Pistol 38 (3), Revolver 68 (2, or a head and a body), Machine Pistol 17 (6).
@@ -12,12 +12,12 @@ Jaketa12, after a test with cafinnell: "let's scrap headshot one shots for every
 - **The knife** still kills with one headshot: it isn't a gun. Say if it should change too.
 - **The headshot label** (kill feed "HEADSHOT", HeadshotKill marker and sound, headshot XP) still means "the killing hit was a headshot".
 
-## 2026-12-09 — The Sawed-Off is held in one hand, in both views (`jake/gun-holds`)
+## 2026-12-09 — The Sawed-Off is held in one hand, in both views ([PR 71](https://github.com/Jaketa12/duel-game/pull/71), `jake/gun-holds`)
 Jaketa12: "the sawed off needs to be one hand too". This reverses the Sawed-Off part of answer 11 (2026-12-08 night below), which gave it the two-handed rifle hold. Decided by Jaketa12.
 - **How:** a `OneHanded` config field. First person ignores the model's GripL, and third person poses only the right arm, so the left keeps its walk and idle animation.
 - **The pistols** stay two-handed in first person for now. cafinnell's one-handed third-person pistol hold (Tasks) can set `OneHanded` on them too.
 
-## 2026-12-09 — Others see a gun where its holder does (`jake/gun-holds`)
+## 2026-12-09 — Others see a gun where its holder does ([PR 71](https://github.com/Jaketa12/duel-game/pull/71), `jake/gun-holds`)
 Jaketa12 compared their view of cafinnell holding the Shotgun and SMG with cafinnell's own view: "they need to be the same". The third-person rifle hold now puts the grip where first person holds it, about half a stud further forward and lower than before. First person didn't move. Decided by Jaketa12.
 
 ## 2026-12-09 — Gadgets: every Gadgets-Plan pick is Decided ("All OK")
