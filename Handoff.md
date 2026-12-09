@@ -2,7 +2,25 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-09, evening):** main is at 429d5ce, with PRs 58-66 merged. Open and READY TO MERGE: PR 67 (gadgets step 1). Earlier status: PRs 58-66 were open and READY TO MERGE. **Merge order: 58, 59, 63, 60, 61, 62, 64, 65, 66** (only 59 before 63 and 62 before 64 matter). All nine were test-merged in that order with no conflicts, and the merged code type-checks with no new errors against main. PRs 63 and 64 now target `main` (they targeted 59's and 62's branches, and the repo doesn't delete merged branches, so merging them would have gone into a dead branch). After a pull that deletes a synced folder, restart `rojo serve` and click Connect (Rojo 7.7.1 crash).
+**Merge status (2026-12-09, late):** main is at 961bdbc, with PRs 58-67 merged. Open and READY TO MERGE: PR 68 (gun models). Earlier status: PRs 58-66 were open and READY TO MERGE. **Merge order: 58, 59, 63, 60, 61, 62, 64, 65, 66** (only 59 before 63 and 62 before 64 matter). All nine were test-merged in that order with no conflicts, and the merged code type-checks with no new errors against main. PRs 63 and 64 now target `main` (they targeted 59's and 62's branches, and the repo doesn't delete merged branches, so merging them would have gone into a dead branch). After a pull that deletes a synced folder, restart `rojo serve` and click Connect (Rojo 7.7.1 crash).
+
+## 2026-12-09 (late): the eight gun models are in the game, PR 68 (Claude, Jaketa12)
+- **Merged since the last entry:** PR 67 (gadgets step 1), so main is at 961bdbc.
+- **[PR 68](https://github.com/Jaketa12/duel-game/pull/68) `jake/gun-models`, READY TO MERGE:** the Assault Rifle, Shotgun, LMG, SMG, Pistol, Revolver, Machine Pistol and Sawed-Off now use their PR 65 meshes and textures, not grey blocks.
+  - **The import:** Jaketa12 imported the FBX files into sap-test (Creator = Soft Sky Studio).
+  - **The build:** a Studio script built each `<Gun>Model.rbxm` with the same parts, sizes and attachments. Seven imported turned 180°, so they use the sniper's turned-Root scheme, and no code changed. [[Base-Models]] has the details.
+  - **Tested:**
+    - every gun in third person (lobby) and first person (a match against the dummy)
+    - a real Machine Pistol burst that the server accepted
+    - the type check
+  - **Review:** two agents, no Studio, found nothing wrong. The one comment they flagged is fixed.
+  - **Not verified:** another player's view of the gun.
+- **sap-test, not saved by me:**
+  - Your eight imports moved from Workspace to `ServerStorage.GunImports`.
+  - My build copies are deleted.
+  - Save it if you want that kept.
+- **Next:** gadgets step 2 (Frag) when Jaketa12 says. No scheduled runs (see Daily below).
+- **Usage:** weekly all-models was 25% at the start of this session.
 
 ## 2026-12-09 (evening): gadgets step 1 built, PR 67 (Claude, Jaketa12 on Remote Control)
 - **PRs 58-66 are merged** (Jaketa12), so main is at 429d5ce.

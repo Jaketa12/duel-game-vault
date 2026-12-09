@@ -129,7 +129,7 @@ overnight, asked for by Jaketa12): the three from PR 28 and the five from PR 60.
 knife and sniper: built by script, each mesh's bounding box exactly its greybox `Size`, each origin
 exactly its greybox centre, part names unchanged, one shared UV sheet and texture set per gun,
 watertight with outward normals. Same weapon space as the sniper: `Root` (the grip) at the origin,
-`+Y` up, the muzzle along `-Z`. Not imported into Roblox yet; nothing in `src/` changed.
+`+Y` up, the muzzle along `-Z`. **In the game since `jake/gun-models` (2026-12-09).** See "The eight guns in the game" under Swapping.
 
 The machinery lives once in `assets/models/gunkit.py` (lifted from `build_sniper.py`: sweep helpers,
 booleans, the bake, the check table, previews, export). Each `build_<gun>.py` holds only its greybox
@@ -237,7 +237,7 @@ Per weapon, once:
    `0.18 x 1.53 x 0.42` for the knife and `0.60 x 4.50 x 0.72` for the sniper.
 3. **File Transform → World Forward = Back, World Up = Top.** Not Front: these FBX files have their
    front at `+Z`, and Front turned both weapons 180° about Y in the first import (see Swapping). Back
-   should import them unturned, but it hasn't been tried yet, so check that the knife's edge is at
+   imports them unturned (confirmed on the Assault Rifle, 2026-12-09), but check that the knife's edge is at
    `-Z` and the muzzle points along `-Z` after importing.
 4. **Merge Meshes OFF.** The parts must stay separate: the services find them by name, and `Bolt` and
    `Magazine` are meant to move later.
@@ -323,6 +323,14 @@ turned 180° about Y (see Swapping), so each attachment's local position is `(-x
 turned the same way. That puts each attachment in the same place in the world as the greybox.
 
 ### Swapping the greybox for the mesh
+
+**The eight guns in the game** (`jake/gun-models`, 2026-12-09):
+- **The import:** Jaketa12 imported the eight FBX files into sap-test with Creator = Soft Sky Studio. The imports are kept there in `ServerStorage.GunImports`.
+- **Facing:** the Assault Rifle came in facing forward (World Forward = Back). The other seven came in turned 180°, so they use the sniper's scheme below: each part is turned back at its greybox position, and `Root.PivotOffset` is the half turn. The code already handled this through the pivot, so no code changed.
+- **The build:** a Studio script built each `<Gun>Model.rbxm` from the imports. It remade each part with `CreateMeshPartAsync` (CollisionFidelity Box), set the greybox Size and CFrame, copied one SurfaceAppearance (the importer left a second, empty one on some parts) and the greybox attachments, then exported with `SerializationService`. The mesh and texture ids live in the `.rbxm` files.
+- **Checks:** every part Size matches its greybox, and every attachment sits within 0.00001 studs of its greybox place in Root-pivot space.
+- **Play-tested in sap-test:** all eight in third person (lobby) and in first person (a match against the dummy), plus a real Machine Pistol burst that the server accepted.
+
 
 **Done in PR 26** (`friend/weapon-models`, 2026-12-06):
 https://github.com/Jaketa12/duel-game/pull/26. `src/shared/Weapons/KnifeModel.rbxm` and
@@ -455,7 +463,4 @@ Other traps worth remembering, all caught by the check table rather than by eye:
 - The skin guide's template table has no `ScopeFront`, and the sniper greybox has no `MagazineAttach`
   on `Magazine` even though the guide puts one there. Both are included here; the guide should catch
   up.
-- **The eight gun models are not in Roblox yet.** Import each FBX as above (the importer steps and
-  property list are the same), then swap it in for its `<Gun>Model.model.json` as a `.rbxm` of the same
-  name, with the same part and attachment names, uploaded to the group. The five PR 60 guns need PR 60
-  merged first. Renders of these models could later replace the `Theme.Images.Weapon*` pictures.
+- Renders of the eight gun models could later replace the `Theme.Images.Weapon*` pictures.
