@@ -33,6 +33,7 @@ Update at the end of every session. Newest entry on top.
   - Claude's worktrees are in the session scratchpad: `wt-sensitivity-range`, `wt-loadout-labels`, `wt-more-guns`, `wt-first-join-hints` and `wt-test`. They're safe to delete.
 
 ### Picked for you, veto anything
+**Jaketa12 OK'd all of these on 2026-12-08 ("All OK").** That covers PR 60's weapon list and numbers and PR 61's three toast lines.
 - **5. Weapons:**
   - **Primaries:** Sniper, Assault Rifle, Shotgun, plus an **SMG** and an **LMG**.
   - **Secondaries:** Pistol, plus a **Revolver**, a **Machine Pistol** and a **Sawed-Off**.
