@@ -22,6 +22,7 @@ Update at the end of every session. Newest entry on top.
     - a client could keep unlimited catch-up waits going; now one check runs at a time per thrower
   - **Review:** a three-lens review workflow confirmed both, and found nothing else.
 - **Next:** step 2, Frag (damage, falloff, line of sight, credit).
+- **Daily runs Dec 10-14:** Jaketa12 asked for one run a day to keep going down the build order. The scheduled task `duel-gadgets-daily` starts at 9:00 Eastern and stops after about 12 points of the weekly all-models meter. Each step gets its own branch and PR, stacked on the previous one until it merges. The type-check tools are in `C:/Users/keife/.claude/duel-tools`.
 - **Jake, needed for later steps:**
   - silhouettes for the four gadgets
   - a cooldown sweep frame for the `UseUtility` row
