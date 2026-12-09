@@ -4,6 +4,58 @@ Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 "(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation. "→ decided 2026-11-30 (skins clarification)" means the designer's 2026-11-30 clarification of what a skin is settled the item.
 
+## 2026-12-08 (night) — Jaketa12's answers to design questions 1-14, and Claude's picks for 5, 6 and 11
+The questions are in [[Handoff]] (2026-12-07). Jaketa12 answered 1-4, 7-10 and 12-14, and asked Claude to pick 5, 6 and 11 from its recommendations. **The picks are marked "picked"; Jaketa12 can veto any of them** ([[Handoff]] → "Picked for you").
+- **1. More than one match per server:** reserved match servers. A lobby server holds about 30 players.
+- **2. Launch maps:** about 10 maps. A 1v1 match is given a map; there's no vote for 1v1s. reading: the server picks a random map from the 1v1 pool for each match.
+- **3. Platforms:** PC, phones and consoles at launch. Phones get auto-shoot with aim assist; controllers get aim assist.
+- **4. Gadgets:** a cooldown, different for each gadget. Still open: the key, and quick-throw or cook ([[Roadmap]] → Gadgets).
+- **5. Weapon list (picked):** five primaries and four secondaries, one for each base weapon the [[Skin-Design-Guide]]'s concepts 8-15 already name.
+  - **Primaries (Gun1):** Sniper, Assault Rifle, Shotgun, **SMG**, **LMG**.
+  - **Secondaries (Gun2):** Pistol, **Revolver**, **Machine Pistol**, **Sawed-Off**. The Sawed-Off has no skin concept yet; it gives a sniper roll close-range backup.
+  - **New guns' starting numbers** (play-test values, in `src/shared/Weapons`). Body TTK is with every shot landing:
+
+    | Gun | Fire | Body hit | Body TTK | Magazine | Reload | Range | Role |
+    |---|---|---|---|---|---|---|---|
+    | SMG | auto, 800/min | 15 | 0.45 s | 32 | 1.9 s | 250 | beats the rifle up close, wide spread past 30 studs |
+    | LMG | auto, 600/min | 18 | 0.5 s | 75 | 4.0 s | 600 | the rifle's TTK and a huge magazine; slow to draw and reload |
+    | Revolver | semi, 0.55 s | 45 | 1.1 s | 6 | 2.4 s | 600 | three body hits; exact if you wait between shots |
+    | Machine Pistol | auto, 860/min | 11 | 0.63 s | 18 | 1.6 s | 200 | a spray for close fights |
+    | Sawed-Off | 2 barrels, 0.3 s | 8 pellets × 10 | 0.3 s up close | 2 | 2.0 s | 35 | two quick blasts, then a reload |
+
+  - **Guns-Plan Q1-Q12 (picked):** the plan's recommendations, as PR 28 built them. Q1 is replaced by the list above. The new guns follow the same rules: hip-fire, no ADS (Q4), server-picked bloom for the automatics and a fixed pattern for the Sawed-Off (Q5), no movement spread (Q6), no falloff (Q7), whole-magazine reloads (Q8), the sniper's arm clips (Q9) and late tracers (Q10).
+  - **Pairing rules (picked):** none. Each slot rolls on its own. Revisit after two-player play-tests.
+  - **Art:** greybox models, stand-in hotbar silhouettes (the closest of today's) and the other guns' stand-in sounds until OpenCode's models, Jaketa12's silhouettes and the listening pass.
+- **6. Robux (picked):** the [[Economy]] recommendations.
+  - **Q1 (pay-to-win):** a) no roll-pool weapons and no better odds for money. b) In ranked, everyone gets 1 free reroll a round (already Decided 2026-12-06), plus at most 1 more a round from VIP or a paid reroll. Casual stays unlimited.
+  - **Q32:** keep the five tiers (Common, Rare, Epic, Legendary, Mythic) and their colours.
+  - **Q2, Q3, Q4 (crates):** Common, Rare and Epic wraps only, at 60 / 30 / 10%, equal within a tier. 79 Robux or 1,000 coins. A season's crate wraps are also sold directly for coins that season (400 / 1,000 / 2,500). Duplicates give coins: 100 / 250 / 600.
+  - **Q5, Q7:** no skins for coins. Knife skins one step dearer than gun skins.
+  - **Q8 (Robux list prices):**
+    - reroll token 15 Robux, or 5 for 69;
+    - crate 79;
+    - gun skins 199 / 399 / 699 (Epic / Legendary / Mythic), knife skins 299 / 599 / 999;
+    - starter pack, once per account, 199;
+    - season pass paid track 499;
+    - VIP 399, VIP Lite 249, VIP upgrade 149.
+    - The game shows the price Roblox returns, never a hard-coded number.
+  - **Q9 (coin packs):** 99 / 249 / 499 / 999 Robux for 1,000 / 2,750 / 6,000 / 13,000 coins.
+  - **Q14 (VIP):** +25% match coins and XP and one free reroll per round. VIP Lite: +25%, no rerolls, shown only to restricted players. A 149-Robux upgrade for Lite owners who stop being restricted.
+  - **Q33:** Robux rerolls are tokens bought in the lobby shop. In a match, REROLL spends a token (or 400 coins) in one tap. No Roblox purchase prompt opens in the roll window.
+- **7. Sounds:** not answered yet (Jaketa12 couldn't listen). Still open.
+- **8. Wraps:** equipped per weapon. Each weapon starts in its default look. A good number of wraps launch. reading: "default wraps" means every weapon's plain look is its default, and "NO WRAP" stays a choice in the Loadout.
+- **9. Settings defaults:** FOV 80, white crosshair, mouse 1.0×. These were the interim defaults (2026-12-07), so they're now final. A toggle scope ends on a shot, a reload, a vault or a menu. A held scope ends when right click is let go. reading: the crosshair stays a dot (the dot-or-plus part got no answer).
+- **10. The shop's fake offers:** hidden. Already done: PR 50's Shop shows only the real daily offers.
+- **11. Smaller calls (picked):**
+  - **"Unranked"** shows on the rank chip and the Play panel until a player's first ranked match in that mode.
+  - **The rank chip** shows the mode picked in the Play panel, as built.
+  - **The pistol is held one-handed** in third person. The Revolver and Machine Pistol use the same hold, and the Sawed-Off uses the two-handed rifle hold.
+  - **First join:** no tutorial level and no forced flow. A new player spawns on Skydeck like everyone else. The first time each of three moments happens, one toast says one line: joining, your first roll, and your first match end. Each shows once per account.
+- **12. Reduced motion:** turns off every first-person camera effect: head bob, idle sway, strafe roll, slide lean, landing dip, and the sprint and slide FOV kick. They're off, not calmed. Recoil kick wasn't in the question, so it stays.
+- **13. Mouse sensitivity:** stays a multiplier on the player's Roblox sensitivity. The slider runs 0.1 to 3.0.
+- **14. Skin or wrap:** both words are used, by what the item is. A skin replaces the whole model, and a wrap changes its surface. The Loadout's knife row header says "KNIFE", and each card says SKIN or WRAP.
+- Decided by: Jaketa12 (1-4, 7-10, 12-14); picked by Claude in Jaketa12's session from the vault's recommendations (5, 6, 11), waiting for Jaketa12's veto
+
 ## 2026-12-08 (later) — Three answers on the real-UI PRs: tint kept, one Settings colour, phones later
 - **Weapon pictures keep the skin's colour tint** (the Loadout card's `fade` takes the skin's colour).
 - **Settings description text is lighter:** desc1's dark navy was unreadable, so it takes the light grey (220, 220, 220) of `Window_Prompt`'s own description. It's the one visual change to the old UI that's approved, and PR 51 lists it.

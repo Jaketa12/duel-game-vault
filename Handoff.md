@@ -2,7 +2,35 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-08, latest):** main is at 6cafec1, with PRs 54, 55 and 56 merged (54 landed 48-53). Open and READY TO MERGE: PR 57 (phone buttons). After a pull that deletes a synced folder, restart `rojo serve` and click Connect (Rojo 7.7.1 crash).
+**Merge status (2026-12-08, latest):** main is at cc082ed, with PRs 54-57 merged (54 landed 48-53). After a pull that deletes a synced folder, restart `rojo serve` and click Connect (Rojo 7.7.1 crash).
+
+## 2026-12-08 (night): design answers 1-14 recorded; roadmap items they unblock (Jaketa12, with Claude)
+- **Recorded:** all 14 answers are in [[Decisions]] (2026-12-08 night). Jaketa12 answered 1-4, 7-10 and 12-14. Claude picked 5, 6 and 11 from the vault's recommendations.
+- **[[Roadmap]]:** a new section, "Unblocked by the 2026-12-08 answers", lists every item the answers unblock, with who has it.
+
+### Picked for you, veto anything
+- **5. Weapons:**
+  - **Primaries:** Sniper, Assault Rifle, Shotgun, plus an **SMG** and an **LMG**.
+  - **Secondaries:** Pistol, plus a **Revolver**, a **Machine Pistol** and a **Sawed-Off**.
+  - Starting numbers are in [[Decisions]]. Guns-Plan Q1-Q12 take the plan's recommendations, as PR 28 built them. No pairing rules.
+- **6. Robux:** Economy's recommendations.
+  - No paid weapons or better odds. Ranked caps paid and VIP rerolls at 1 a round, on top of the free one.
+  - Crates: wraps only, 60/30/10%, 79 Robux or 1,000 coins. Duplicates give coins.
+  - Reroll tokens: 15 Robux, or 5 for 69, bought in the lobby shop. No purchase prompt in the roll window.
+  - Coin packs: 99 / 249 / 499 / 999 Robux for 1,000 / 2,750 / 6,000 / 13,000 coins.
+  - VIP 399 (+25% coins and XP, 1 free reroll a round), VIP Lite 249, upgrade 149.
+  - Skins: 199 / 399 / 699 for guns, 299 / 599 / 999 for knives. Starter pack 199, pass 499.
+  - The five rarity tiers stay.
+- **11. Smaller calls:**
+  - "Unranked" until your first ranked match in a mode.
+  - The rank chip shows the picked mode, as built.
+  - The pistol is held one-handed in third person.
+  - First join: no tutorial. One toast the first time you join, the first time you roll, and at your first match end.
+- **Readings of your answers** (say if wrong):
+  - 2: the server picks a random map for each 1v1.
+  - 8: "default wraps" means each weapon's plain look is its default.
+  - 9: the crosshair stays a dot.
+  - 12: recoil kick isn't a camera effect, so it stays.
 
 ## 2026-12-08 (evening): PR 54 lands the UI on main; follow-ups PRs 55-57 (Jaketa12, with Claude)
 - **Found:** PRs 48-53 were merged into their stacked bases (`jake/ui-real`, `jake/ui-real-match`) after those bases had already merged, so main has only PR 47's templates. [PR 54](https://github.com/Jaketa12/duel-game/pull/54) `jake/ui-real-landing` merges both bases onto main.

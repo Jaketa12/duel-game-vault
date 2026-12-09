@@ -41,6 +41,48 @@ These decisions block the most rows below.
 7. **The Sound-Plan listening pass:** Sound-Plan Q1-Q8. Unblocks: the shared audio module and every sound row (knife, guns, hits, movement, UI, rounds, music).
 8. **Skin-Design-Guide Q6 and Q14 for wraps,** with Skin-Design-Guide Q3, Core Q16, Core Q17 and Economy Q35. Unblocks: one item catalog with per-weapon equip, wraps and skins showing on weapons, the Blender node library and universal wraps.
 
+**Answered 2026-12-08** ([[Decisions]] 2026-12-08 night): 1 (reserved match servers), 3 (platforms), 5 (weapon list, picked), 6 (Economy, picked) and 8 (wraps per weapon) are settled. 2 is settled for 1v1s (a given map, about 10 maps); themes and team and free-for-all maps are still open. 4 settles cooldowns only. 7 (sounds) is still open.
+
+## Unblocked by the 2026-12-08 answers
+Every item Jaketa12's answers to design questions 1-14 unblock ([[Decisions]] 2026-12-08 night). **Status** says who has it in [[Tasks]], or what it still waits on. "Claude (Jake)" is Jaketa12's Claude; "cafinnell" is cafinnell's Claude.
+
+| Answer | Item | Who | Status |
+|---|---|---|---|
+| 1 | Cross-server matchmaking: a queue every lobby server shares (MemoryStoreService), and a reserved match server per match (TeleportService). Match servers run one match and send both players back to a lobby | Claude → cafinnell | After cafinnell's `friend/ranked` and `friend/mode-pads`, which change the queue. Teleports can't run in Studio, so it needs the live place to test |
+| 1 | Lobby servers hold about 30 (Max Players) | cafinnell | Place setting in Randomized Duels |
+| 1 | Per-mode queues and real "N playing" counts, read from the shared queue | Claude | After the cross-server queue |
+| 1 | Play again and Queue next across servers; soft shutdown sends players back to a lobby | Claude | After the cross-server queue |
+| 2 | A map list for 1v1s: each match gets a random map from the pool (no vote) | Claude → cafinnell | Waits on cafinnell's call on maps in Rojo, and touches `Arena` and `RoundService` (cafinnell's ranked work) |
+| 2 | Build duel maps toward about 10, Relay-style | Claude → cafinnell → OpenCode | Themes and names still open |
+| 3 | Phone auto-shoot: a gun fires while the crosshair is on an enemy in range | Claude | Next for Claude (Jake), after the PRs below |
+| 3 | Aim assist on phones and controllers: the turn slows near an enemy, with a light pull | Claude → cafinnell | Next for Claude (Jake). Needs a real controller and phone check |
+| 3 | Controller look speed tuning | Claude → cafinnell | With aim assist |
+| 3 | Phone layouts for the menus and HUD | Claude | Jaketa12: later |
+| 4 | Write the gadgets plan, with a cooldown per gadget | Claude → Jake | **Claude (Jake), vault only**. The key and quick-throw or cook come back as questions |
+| 4 | Gadget slot, cooldowns and the four gadgets | Claude → OpenCode | After the plan is answered |
+| 5 | Five more guns as greybox: SMG and LMG (Gun1), Revolver, Machine Pistol and Sawed-Off (Gun2), in the roll | Claude | **Claude (Jake): `jake/more-guns`** |
+| 5 | Real models, hotbar silhouettes and sounds for the five | OpenCode, Jake, cafinnell | Silhouettes from Jaketa12; sounds after the listening pass (7) |
+| 5 | Wraps and skins for the new guns | Jake → OpenCode | After their models |
+| 6 | ProcessReceipt, the product list with Economy's prices, coin packs | cafinnell | **cafinnell: `friend/receipts`** |
+| 6 | Crates (wraps only, 60/30/10, coins or Robux, duplicates to coins) | cafinnell | **cafinnell: `friend/crates`** |
+| 6 | Reroll tokens bought in the lobby shop, spent in the roll window | cafinnell | **cafinnell: `friend/reroll-tokens`** |
+| 6 | Ranked: at most 1 paid or VIP reroll a round, on top of the free one | Claude | After `friend/ranked` and `friend/reroll-tokens` |
+| 6 | VIP, VIP Lite and the upgrade pass, and VIP's perks (+25% coins and XP, a free reroll) | Claude → cafinnell | After `friend/receipts` (shares its product list); cafinnell creates the passes |
+| 6 | Shop tabs: COINS (packs), VIP, CRATES | Claude | After the receipts and crates PRs; copies of the Shop's own cards |
+| 6 | Starter pack, Robux skins, bundles, season pass | Jake → OpenCode → Claude | Wait on skin art and season content |
+| 8 | Per-weapon equip: `Equipped` keyed by weapon, and the Loadout's Primary and Secondary list each gun's wraps under its own header | Claude | Next for Claude (Jake). Touches `PlayerData` (cafinnell's crates grant wraps): say in [[Tasks]] first |
+| 8 | An equipped wrap shows on the weapon in first and third person | Claude → cafinnell | Waits on one baked wrap per weapon (OpenCode) |
+| 8 | A launch set of wraps for every gun | Jake → OpenCode | Art |
+| 9 | Toggle scope, ended by a shot, reload, vault or menu | cafinnell | **cafinnell: `friend/toggle-scope`** |
+| 9 | Settings defaults (80, white, 1.0×) | — | Done: the interim defaults are final, no code |
+| 10 | Hide the shop's fake bundle and crate | — | **Done** in PR 50 (the Shop shows only the real daily offers) |
+| 11 | "Unranked" before your first ranked match in a mode | cafinnell → Claude | Server side in **cafinnell: `friend/ranked`**; the rank chip and Play panel text after it |
+| 11 | A one-handed third-person pistol hold | cafinnell | **cafinnell: `friend/pistol-hold`** |
+| 11 | First-join hints: one toast each at your first join, first roll and first match end, once per account | Claude | **Claude (Jake): `jake/first-join-hints`** |
+| 12 | Reduced motion turns off every camera effect (bob, sway, roll, slide lean, landing dip, FOV kicks) | cafinnell | **cafinnell: `friend/reduced-motion-camera`**, now with the answer |
+| 13 | Mouse sensitivity slider 0.1 to 3.0 | Claude | **Claude (Jake): `jake/sensitivity-range`** |
+| 14 | Loadout: the knife row header says KNIFE, and each card says SKIN or WRAP | Claude | **Claude (Jake): `jake/loadout-labels`** |
+
 ## Content
 
 ### Maps
@@ -160,7 +202,7 @@ These decisions block the most rows below.
 |---|---|---|---|
 | Give the saved settings their effects | Sensitivity, FOV and crosshair colour are saved but unread. The camera uses FOV 80, the setting 90. Reduced motion skips no camera effect. | Jake → Claude | **Partly built:** [PR 35](https://github.com/Jaketa12/duel-game/pull/35), ready to merge: mouse sensitivity, FOV and crosshair colour take effect, with interim defaults (1.0×, 80, white). Left: question 9 (defaults, dot or plus); which camera effects Reduced motion calms (question 12); Sound-Plan Q3 (music); gamepad and touch sensitivity |
 | Make the in-game Reduced motion toggle drive the UI | `Util.reducedMotion` reads only `GuiService`, so the toggle does nothing. `RoundHud`'s pop ignores both. | Claude | **Built:** [PR 32](https://github.com/Jaketa12/duel-game/pull/32), ready to merge |
-| Add the toggle-scope setting | Scope is hold-only. Sniper-Plan Q22 decided "a toggle in Settings later". | Claude | Jake: what turns the toggle off (shot, reload, vault, menu), and the row's place and label |
+| Add the toggle-scope setting | Scope is hold-only. Sniper-Plan Q22 decided "a toggle in Settings later". | Claude | Answered (9): a shot, reload, vault or menu ends it. **cafinnell: `friend/toggle-scope`** |
 | Design and build the Controls tab | "Coming soon". The key-binds card is display only, with a fake G gadget key and Tab "Scoreboard". No sprint-mode setting. | Jake → Claude | UI-Plan open question "Gadget key"; Core Q11; Auto Sprint (a suggestion); rebinding never decided |
 | Design and build the Video and Accessibility tabs | Both say "coming soon". No performance toggles for phones. | Jake → Claude | not designed; Core Q19 |
 
@@ -236,7 +278,7 @@ These decisions block the most rows below.
 | Sell skins for Robux in the KNIFE SKINS tab | No skin catalog or products; `grantSkin` takes any string. | Jake → OpenCode → Claude → cafinnell | Economy Q5, Q7, Q8; Skin-Design-Guide Q3, Q13; art: skin models |
 | Sell real bundles and timed offers (Figma 14) | The featured bundle is FakeData with a fake -33% and a frozen timer. Frame 14 isn't built. | Jake → OpenCode → Claude | Economy Q6, Q7, Q8, Q38; Skin-Design-Guide Q18; art: bundle skins |
 | Sell a starter pack once per account | Nothing exists. The placeholder "STARTER BUNDLE" has a countdown, which a permanent pack can't have. | Jake → OpenCode → Claude | Economy Q6, Q8, Q35; art: an Epic knife skin, a universal wrap |
-| Take FakeData's fake offers out of the shop | Featured shows a fake discount, a frozen timer, a Mythic skin priced in coins and a crate that doesn't exist. | Claude | Jake: hide the bundle and crate cards, or show honest placeholders? |
+| Take FakeData's fake offers out of the shop | Featured shows a fake discount, a frozen timer, a Mythic skin priced in coins and a crate that doesn't exist. | Claude | **Done** in PR 50: the Shop shows only the real daily offers (Jake answer 10: hide) |
 | Add Roblox's rounding note to rounded odds | Reroll odds round to 0.1% with no note. With 3 options that's 33.3%. | Claude | Jake: the note's text and place; 33.3% or 33.333% |
 
 ### Progression
