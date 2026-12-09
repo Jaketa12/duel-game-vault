@@ -1,7 +1,7 @@
 # Base models
 
-The base knife and base sniper rifle, modelled to replace the greybox Parts with real meshes. Both
-are built by script in Blender, not by hand, so they can be rebuilt from a number change. Nothing
+The base knife, the base sniper rifle and (since 2026-12-09) base models for the other eight guns,
+modelled to replace the greybox Parts with real meshes (the guns: see Guns). All are built by script in Blender, not by hand, so they can be rebuilt from a number change. Nothing
 in `src/` was touched: the meshes are sized and named so they drop into the same `CFrame`s the
 greybox uses, which is the "no code change" rule from [[Knife-Plan]] → Knife model and
 [[Sniper-Plan]] → Sniper model. The swap in PR 26 still needed a few small code changes, because the
@@ -33,6 +33,11 @@ assets/models/knife/
 assets/models/sniper/
   build_sniper.py, sniper.blend, sniper.fbx, sniper_{Color,Normal,Roughness,Metalness}.png
   preview_1..6_*.png, preview_7_uv_layout.png
+assets/models/gunkit.py              shared build machinery for the eight guns below
+assets/models/<gun>/                 assault_rifle, shotgun, pistol, smg, revolver, lmg,
+                                     machine_pistol, sawed_off; each holds
+  build_<gun>.py, <gun>.blend, <gun>.fbx, <gun>_{Color,Normal,Roughness,Metalness}.png
+  preview_1_side_right, 2_side_left, 3_top, 4_hero, 5_*/6_* close-ups, 7_uv_layout
 ```
 
 Rebuild either one with:
@@ -116,6 +121,78 @@ ninth part, so the names and part count are unchanged.
 
 The muzzle plane is the front face of the barrel, and `Muzzle` sits flush with it. Skins must keep to
 that: nothing in front of it (skin guide rule on the base muzzle plane).
+
+## Guns
+
+Every gun that was still greybox now has a base model too (PR on `jake/base-gun-models`, 2026-12-09
+overnight, asked for by Jaketa12): the three from PR 28 and the five from PR 60. Same rules as the
+knife and sniper: built by script, each mesh's bounding box exactly its greybox `Size`, each origin
+exactly its greybox centre, part names unchanged, one shared UV sheet and texture set per gun,
+watertight with outward normals. Same weapon space as the sniper: `Root` (the grip) at the origin,
+`+Y` up, the muzzle along `-Z`. Not imported into Roblox yet; nothing in `src/` changed.
+
+The machinery lives once in `assets/models/gunkit.py` (lifted from `build_sniper.py`: sweep helpers,
+booleans, the bake, the check table, previews, export). Each `build_<gun>.py` holds only its greybox
+table, materials and shapes, about 150 to 200 lines. The knife and sniper scripts were left alone.
+`gunkit` adds `prof()` (sweep a section through rings given as absolute weapon-space boxes), `grip()`
+(the sniper's raked three-groove grip, scaled to any greybox) and `trigger_blade()`.
+
+Shared look, so the set reads as one family: flat-sided slabs with one narrow chamfer on every hard
+edge, dark gunmetal bodies, tan polymer furniture where the greybox had tan, walnut-brown wood where it
+had brown, brushed steel barrels, and one bright accent metal for triggers, muzzle devices, sight tops
+and hammers. Every receiver has a trigger window open on both sides with its bottom skin left as the
+guard strap, as on the sniper.
+
+| Gun | Parts | Triangles | File dimensions (studs) |
+|---|---|---|---|
+| Assault Rifle | Root, Receiver, Stock, Handguard, Barrel, Magazine, RearSight, FrontSight | 2,760 | 0.26 x 3.20 x 0.98 |
+| Shotgun | Root, Receiver, Stock, Barrel, Tube, Pump, Bead | 3,232 | 0.28 x 3.60 x 0.89 |
+| Pistol | Root, Frame, Slide, TriggerGuard, Magazine | 2,038 | 0.20 x 0.85 x 0.83 |
+| SMG | Root, Receiver, Stock, Handguard, Barrel, Magazine, RearSight, FrontSight | 2,606 | 0.24 x 1.92 x 0.99 |
+| Revolver | Root, Frame, Barrel, TriggerGuard, Cylinder | 2,124 | 0.26 x 1.00 x 0.79 |
+| LMG | Root, Receiver, Stock, Handguard, Barrel, Magazine, RearSight, FrontSight | 2,880 | 0.36 x 3.88 x 1.02 |
+| Machine Pistol | Root, Frame, Slide, TriggerGuard, Magazine, Stub | 2,522 | 0.20 x 0.86 x 1.14 |
+| Sawed-Off | Root, Receiver, Stock, Barrel, Forend, Barrel2 | 2,048 | 0.28 x 1.69 x 0.80 |
+
+All well under the skin guide's 8,000 primary cap. Attachments (`GripR`, `GripL`, `Muzzle`) are
+empties in each `.blend` at the greybox positions; add them in Studio as for the sniper.
+
+- **Assault Rifle.** Fixed stock with a lightening hole and a dark butt pad, receiver with ejection port
+  and magazine well, three vents a side in the handguard, curved magazine, peep rear sight, post front
+  sight, flash hider with a recessed bore.
+- **Shotgun.** Pump action: sporting stock with a recoil pad, wooden pump with six ribs, magazine tube with
+  a cap nut, loading port under the receiver, bead on a banded muzzle.
+- **Pistol.** Slide with the sight posts cut from its top (a notched rear sight, a narrow front post with
+  accent tops), five rear serrations a side, ejection port, two rail slots under the dust cover, trigger
+  inside a hollow guard loop.
+- **SMG.** Skeleton stock, short vented handguard, long stick magazine, charging-handle slot on the left,
+  compensator.
+- **Revolver.** Six-flute cylinder (round bands at both ends hold the box), frame with a cradle for the
+  cylinder and a hammer spur, tapered barrel with a forcing-cone collar and a front blade, wooden grip.
+- **LMG.** Receiver with a raised feed cover, ventilated shroud, heavy barrel with a two-waist flash hider,
+  belt box (the `Magazine`) with a lid line and a bright latch, leaf rear sight.
+- **Machine Pistol.** The pistol's frame and guard with a deeper slide, an extended magazine and the `Stub`
+  as a ported compensator.
+- **Sawed-Off.** Side-by-side break action: twin hammers, cut-down butt, wooden beavertail forend, two
+  barrels with recessed bores.
+
+Greybox quirks kept as they are, because the meshes must fill the same boxes:
+- Revolver: `TriggerGuard` sits 0.05 below `Frame` (guard top y 0.17, frame bottom 0.22), so the guard
+  and trigger float a little under the frame.
+- Machine Pistol: `Muzzle` is on the slide's front face and the `Stub` compensator sits in front of it,
+  against the skin guide's base muzzle plane rule. Moving `Muzzle` to the stub's front (z -0.66) is a
+  one-line greybox change if wanted.
+- Sawed-Off: `Muzzle` is on `Barrel` at x +0.07, which is between the two barrels.
+
+Traps found building these (the check table caught all three):
+- **Pack margin has to be a fraction.** `pack_islands` scales its margin by default, which left about 2 px
+  between some islands, so the pump's wood colour bled onto the shotgun's tube. `margin_method="FRACTION"`
+  gives a real 8 px gap; coverage drops from about 62% to 50-59%.
+- **A row of holes in one face opens the mesh.** The EXACT boolean stores the holes as one keyhole ngon
+  whose bridge edges run along the row, and triangulating it left 22 open edges on the pistol's slide.
+  Run such cuts out through an edge so the face becomes a comb (the serrations and the LMG's vents do).
+- **"Changed nothing" can't go by face count alone.** Hollowing the trigger guard happened to keep 10
+  faces; the check now compares volume as well.
 
 ## UVs and the texture set
 
@@ -378,9 +455,7 @@ Other traps worth remembering, all caught by the check table rather than by eye:
 - The skin guide's template table has no `ScopeFront`, and the sniper greybox has no `MagazineAttach`
   on `Magazine` even though the guide puts one there. Both are included here; the guide should catch
   up.
-- **Three greybox guns wait for models** ([[Guns-Plan]], `friend/guns`): `PistolModel`, `AssaultRifleModel`
-  and `ShotgunModel` `.model.json` in `src/shared/Weapons`. Same frame as the sniper: `Root` is the grip at
-  the origin, +Y up, -Z the muzzle, with `GripR` on `Root`, `GripL` (the left hand) and `Muzzle`. The rifle and
-  shotgun keep `GripL` at the sniper's `(0, 0.29, -0.95)`, so the sniper's arm clips still fit. OpenCode's
-  models replace them as `.rbxm` files of the same names, with the same part and attachment names, uploaded
-  to the group.
+- **The eight gun models are not in Roblox yet.** Import each FBX as above (the importer steps and
+  property list are the same), then swap it in for its `<Gun>Model.model.json` as a `.rbxm` of the same
+  name, with the same part and attachment names, uploaded to the group. The five PR 60 guns need PR 60
+  merged first. Renders of these models could later replace the `Theme.Images.Weapon*` pictures.
