@@ -60,7 +60,7 @@ Every item Jaketa12's answers to design questions 1-14 unblock ([[Decisions]] 20
 | 3 | Phone layouts for the menus and HUD | Claude | Jaketa12: later |
 | 4 | Write the gadgets plan, with a cooldown per gadget | Claude → Jake | **Claude (Jake), vault only**. The key and quick-throw or cook come back as questions |
 | 4 | Gadget slot, cooldowns and the four gadgets | Claude → OpenCode | After the plan is answered |
-| 5 | Five more guns as greybox: SMG and LMG (Gun1), Revolver, Machine Pistol and Sawed-Off (Gun2), in the roll | Claude | **Claude (Jake): `jake/more-guns`** |
+| 5 | Five more guns as greybox: SMG and LMG (Gun1), Revolver, Machine Pistol and Sawed-Off (Gun2), in the roll | Claude | **In review: [PR 60](https://github.com/Jaketa12/duel-game/pull/60)** (`jake/more-guns`) |
 | 5 | Real models, hotbar silhouettes and sounds for the five | OpenCode, Jake, cafinnell | Silhouettes from Jaketa12; sounds after the listening pass (7) |
 | 5 | Wraps and skins for the new guns | Jake → OpenCode | After their models |
 | 6 | ProcessReceipt, the product list with Economy's prices, coin packs | cafinnell | **cafinnell: `friend/receipts`** |
@@ -78,10 +78,10 @@ Every item Jaketa12's answers to design questions 1-14 unblock ([[Decisions]] 20
 | 10 | Hide the shop's fake bundle and crate | — | **Done** in PR 50 (the Shop shows only the real daily offers) |
 | 11 | "Unranked" before your first ranked match in a mode | cafinnell → Claude | Server side in **cafinnell: `friend/ranked`**; the rank chip and Play panel text after it |
 | 11 | A one-handed third-person pistol hold | cafinnell | **cafinnell: `friend/pistol-hold`** |
-| 11 | First-join hints: one toast each at your first join, first roll and first match end, once per account | Claude | **Claude (Jake): `jake/first-join-hints`** |
+| 11 | First-join hints: one toast each at your first join, first roll and first match end, once per account | Claude | **In review: [PR 61](https://github.com/Jaketa12/duel-game/pull/61)** (`jake/first-join-hints`) |
 | 12 | Reduced motion turns off every camera effect (bob, sway, roll, slide lean, landing dip, FOV kicks) | cafinnell | **cafinnell: `friend/reduced-motion-camera`**, now with the answer |
-| 13 | Mouse sensitivity slider 0.1 to 3.0 | Claude | **Claude (Jake): `jake/sensitivity-range`** |
-| 14 | Loadout: the knife row header says KNIFE, and each card says SKIN or WRAP | Claude | **Claude (Jake): `jake/loadout-labels`** |
+| 13 | Mouse sensitivity slider 0.1 to 3.0 | Claude | **In review: [PR 58](https://github.com/Jaketa12/duel-game/pull/58)** (`jake/sensitivity-range`) |
+| 14 | Loadout: the knife row header says KNIFE, and each card says SKIN or WRAP | Claude | **In review: [PR 59](https://github.com/Jaketa12/duel-game/pull/59)** (`jake/loadout-labels`) |
 
 ## Content
 
@@ -279,7 +279,7 @@ Every item Jaketa12's answers to design questions 1-14 unblock ([[Decisions]] 20
 | Sell real bundles and timed offers (Figma 14) | The featured bundle is FakeData with a fake -33% and a frozen timer. Frame 14 isn't built. | Jake → OpenCode → Claude | Economy Q6, Q7, Q8, Q38; Skin-Design-Guide Q18; art: bundle skins |
 | Sell a starter pack once per account | Nothing exists. The placeholder "STARTER BUNDLE" has a countdown, which a permanent pack can't have. | Jake → OpenCode → Claude | Economy Q6, Q8, Q35; art: an Epic knife skin, a universal wrap |
 | Take FakeData's fake offers out of the shop | Featured shows a fake discount, a frozen timer, a Mythic skin priced in coins and a crate that doesn't exist. | Claude | **Done** in PR 50: the Shop shows only the real daily offers (Jake answer 10: hide) |
-| Add Roblox's rounding note to rounded odds | Reroll odds round to 0.1% with no note. With 3 options that's 33.3%. | Claude | Jake: the note's text and place; 33.3% or 33.333% |
+| Add Roblox's rounding note to rounded odds | Reroll odds round to 0.1% with no note. With 3 options that's 33.3%, which every Gun2 roll shows once PR 60 merges (4 secondaries). | Claude | Jake: the note's text and place; 33.3% or 33.333% |
 
 ### Progression
 | Item | Missing on main | Who | Waits on |

@@ -249,3 +249,4 @@ Our code sets these when the screen opens: PRs #48 to #53, stacked on #47. The o
 | #52 match | `DeathScreen` profile...mask.spray | `84877840351662` (#64) | the killer's Roblox avatar |
 | #52 match | `HUD` crosshair (no image saved) | none | engine texture `rbxasset://textures/MouseLockedCursor.png`: **stand-in, needs our own crosshair** |
 | #53 end | `PostmatchEnd` user_scoreboard...mask.icon | avatar of user 5649499 | each fighter's Roblox avatar |
+| #60 guns | `HUD` hotbar, roll reels, kill feed for the five new guns | none | **Stand-ins, need Jaketa12's silhouettes:** SMG and LMG use WeaponRifle; Revolver and Machine Pistol use WeaponPistol; Sawed-Off uses WeaponShotgun (`MatchHud.WEAPON_IMAGES`) |

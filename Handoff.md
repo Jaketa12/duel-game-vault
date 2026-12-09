@@ -2,11 +2,35 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-08, latest):** main is at cc082ed, with PRs 54-57 merged (54 landed 48-53). After a pull that deletes a synced folder, restart `rojo serve` and click Connect (Rojo 7.7.1 crash).
+**Merge status (2026-12-08, latest):** main is at cc082ed, with PRs 54-57 merged (54 landed 48-53). Open and READY TO MERGE: PRs 58-61 (below). After a pull that deletes a synced folder, restart `rojo serve` and click Connect (Rojo 7.7.1 crash).
 
 ## 2026-12-08 (night): design answers 1-14 recorded; roadmap items they unblock (Jaketa12, with Claude)
 - **Recorded:** all 14 answers are in [[Decisions]] (2026-12-08 night). Jaketa12 answered 1-4, 7-10 and 12-14. Claude picked 5, 6 and 11 from the vault's recommendations.
 - **[[Roadmap]]:** a new section, "Unblocked by the 2026-12-08 answers", lists every item the answers unblock, with who has it.
+- **Built: four PRs**, each from main at cc082ed and READY TO MERGE. They share no files except `PlayerDataSchema.luau`, where 58 and 61 touch different lines. All four were merged together locally and play-tested in sap-test with no conflicts and no script errors.
+  - [PR 58](https://github.com/Jaketa12/duel-game/pull/58) `jake/sensitivity-range`: the Mouse sensitivity slider runs 0.1-3.0, and the server accepts up to 3.0 (answer 13).
+  - [PR 59](https://github.com/Jaketa12/duel-game/pull/59) `jake/loadout-labels`: the Loadout grid header says SKINS & WRAPS, the row header says KNIFE (or PRIMARY or SECONDARY), and cards say EPIC WRAP and so on (answer 14).
+    - **Jake, look at:** the size of COMMON WRAP.
+    - Also click the grid's close X once by hand. A synthetic click didn't close it, but Backspace did, and it's the same on main.
+  - [PR 60](https://github.com/Jaketa12/duel-game/pull/60) `jake/more-guns`: SMG, LMG, Revolver, Machine Pistol and Sawed-Off are in the roll, as greybox models with config modules (answer 5, picked).
+    - **Tested:** each gun's body damage on a dummy. One Sawed-Off blast killed at 8 studs, and the startup self-check covers the Sawed-Off head rule.
+    - **Stand-ins:** pictures ([[Image-Swap-List]] → Swapped at runtime), sounds and arm clips.
+    - **Needs Jake's OK** on the list and numbers.
+  - [PR 61](https://github.com/Jaketa12/duel-game/pull/61) `jake/first-join-hints`: three one-time toasts.
+    - The three: "Press QUEUE to find a duel" (join), "Guns are random each round. One reroll is free" (first roll) and "Coins you win buy wraps in the Shop" (back in the lobby after your first match).
+    - **How it's saved:** as setting flags. **Needs Jake's OK** on the three lines.
+- **Notes for cafinnell:**
+  - **Pistol hold:** `friend/pistol-hold` should also cover the Revolver and Machine Pistol (one-handed, answer 11). The Sawed-Off stays two-handed.
+  - **Toggle scope:** `friend/toggle-scope` adds a setting next to PR 61's `HintJoin`, `HintRoll` and `HintLobby` in `PlayerDataSchema.Settings`. Expect at most a one-line merge.
+  - **Receipts:** PR 61 adds no data field after all. The hints are settings, so `friend/receipts` won't collide with it.
+  - **Reduced motion:** answer 12 is in your task: turn the effects off, not calmed, and recoil stays.
+- **Still open from tonight:**
+  - The roll screen shows 33.3% for Gun2. That's a rounded odd, so it needs Roblox's rounding note. It's a [[Roadmap]] row, and Jake picks the text.
+  - The Primary grid still doesn't list sniper wraps. That's question 8's "per weapon" follow-up, and it's on the Roadmap.
+- **Local state:**
+  - sap-test is in Edit mode, unsaved. It was connected to Claude's test Rojo on **port 34880**, which is now stopped. **Jake: reconnect sap-test to 34872.**
+  - The shared checkout and Rojo on 34872 were never touched.
+  - Claude's worktrees are in the session scratchpad: `wt-sensitivity-range`, `wt-loadout-labels`, `wt-more-guns`, `wt-first-join-hints` and `wt-test`. They're safe to delete.
 
 ### Picked for you, veto anything
 - **5. Weapons:**

@@ -128,6 +128,23 @@ Built with every recommended answer above; the questions stay open for Jaketa12.
   - Third person: the rifle held at the shoulder. No script errors.
 - **Not covered:** two players and lag, the sounds by ear, the shotgun and pistol in third person by eye (the pistol in the rifle pose looks odd, as expected).
 
+## Five more guns (2026-12-08 night, `jake/more-guns`, PR 60: https://github.com/Jaketa12/duel-game/pull/60)
+- **The weapon list** is Claude's pick for answer 5 ([[Decisions]] 2026-12-08 night). Jake can veto it.
+  - **Primaries:** Sniper, Assault Rifle, Shotgun, SMG and LMG.
+  - **Secondaries:** Pistol, Revolver, Machine Pistol and Sawed-Off.
+- **Same system:** each new gun is one config in `src/shared/Weapons` and a greybox `...Model.model.json`. The same `GunService` and `GunController` run them, with no new code paths. The numbers are in each config and in PR 60's table.
+- **Sawed-Off:**
+  - 8 pellets in a fixed pattern (2.5 and 5.5 degree rings), 10 damage each, range 35.
+  - It uses the shotgun's head rule: 3 or more pellets in the head kill.
+  - `GunService`'s startup self-check asserts a head kill from 10 studs and none from 25.
+- **Stand-ins:**
+  - The sniper's arm clips, other guns' sounds, and the nearest gun's hold offsets.
+  - The rifle, pistol and shotgun pictures ([[Image-Swap-List]] → Swapped at runtime).
+- **Play-tested in sap-test:**
+  - **Per body hit:** SMG 15, Revolver 45, LMG 18, Machine Pistol 11.
+  - One Sawed-Off blast killed the Practice Dummy at 8 studs, and it counted as a headshot.
+  - **Not covered:** a real opponent, balance, most first-person holds, and the sounds by ear.
+
 ## Not in this version
 Aim-down-sights, shell-by-shell shotgun reloads, gun arm clips of their own, damage numbers, a spread crosshair, skins and wraps for the new guns (the shop's catalog has knife and sniper wraps only), the lobby try-out range with every gun.
 
