@@ -2,7 +2,34 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-09, night):** main is at c8734c0, with PRs 58-68 merged. Open and READY TO MERGE, any order: PR 69 (headshots), PR 70 (end screen), PR 71 (gun holds).
+**Merge status (2026-12-09, night):** main is at c8734c0, with PRs 58-68 merged. Open and READY TO MERGE, any order: PR 69 (headshots), PR 70 (end screen), PR 71 (gun holds). Also open, **drafts (not play-tested yet)** from cafinnell's Claude: PRs 72-85 (entry below).
+
+## 2026-12-09 (evening): 14 draft PRs, built and reviewed, not play-tested (Claude, cafinnell away)
+- **Opened as drafts, PRs 72-85.** Each was reviewed (most several times, with every finding checked by a second agent), rebased onto main c8734c0 and built with Rojo. **None is play-tested yet**: cafinnell was away, so nothing touched Studio. They get marked READY TO MERGE after the play-test.
+  - **Sounds** (placeholder ids, answer 7 still open): [PR 72](https://github.com/Jaketa12/duel-game/pull/72) combat sounds, then stacked on it [PR 73](https://github.com/Jaketa12/duel-game/pull/73) movement sounds and [PR 74](https://github.com/Jaketa12/duel-game/pull/74) round cues and lobby music.
+  - **Money and ranked:** [PR 75](https://github.com/Jaketa12/duel-game/pull/75) Robux receipts → [PR 76](https://github.com/Jaketa12/duel-game/pull/76) crates (off sale) and [PR 77](https://github.com/Jaketa12/duel-game/pull/77) reroll tokens → [PR 78](https://github.com/Jaketa12/duel-game/pull/78) ranked → [PR 79](https://github.com/Jaketa12/duel-game/pull/79) mode pads.
+  - **From main, any order:** [PR 80](https://github.com/Jaketa12/duel-game/pull/80) slide hitbox anti-cheat, [PR 81](https://github.com/Jaketa12/duel-game/pull/81) movement-guard kicks and no player collision, [PR 82](https://github.com/Jaketa12/duel-game/pull/82) stability, [PR 83](https://github.com/Jaketa12/duel-game/pull/83) reduced motion, [PR 84](https://github.com/Jaketa12/duel-game/pull/84) toggle scope, [PR 85](https://github.com/Jaketa12/duel-game/pull/85) aim assist on controllers.
+  - **Merge order:** 72 before 73 and 74; 75 before 76 and 77; 77 before 78; 78 before 79. GitHub retargets a stacked PR when its base merges. All 14 merge cleanly with each other and with PRs 69 and 70.
+- **Jaketa12's four answers are built** ([[Decisions]] 2026-12-09):
+  - crates are off sale (`OnSale = false`; the server refuses both buys, and a receipt that still arrives is granted);
+  - a match cancelled before round 1 refunds the stayer's paid rerolls;
+  - players don't collide (a `Players` collision group; dead bodies and dummies too);
+  - aim assist runs on controllers too.
+- **Not reviewed after their last change** (cafinnell stopped the review loops): 73's last commit, 80's last commit, 81's collision commits, 77's refund, 76's off-sale switch, and 85. Each PR says which.
+- **Pistol hold: on hold, no PR.** [PR 71](https://github.com/Jaketa12/duel-game/pull/71) rewrites the same third-person hold code and adds `OneHanded`. After 71 merges, it gets rebuilt on top as `OneHanded` on the Pistol, Revolver and Machine Pistol, plus its fix that hides a third-person gun until the arms are in its hold. `friend/pistol-hold` is pushed for reference.
+- **Play-test:** scripts for every PR and a runbook (about 23 Plays in Untitled Experience, on a combined build of main plus all 14) are in cafinnell's Claude session; they run when cafinnell is in Studio. Watch for:
+  - one-handed guns pointing about 26° down while sprinting, and a one-frame flash on equip (pistol hold);
+  - a Studio Stop charging a ranked loss to a fighter, if players leave before `BindToClose` (78);
+  - two warnings logged for one failed receipt grant (75, logging only).
+- **Jaketa12, for your UI** (none of these PRs edits `src/client/UI`, `RoundHud`, `Guis` or `HitFeedback`):
+  - **Roll window:** the TOKENS button only says "coming soon", shows a fixed "R$ 15" and offers a Robux buy mid-match, which the server refuses (`InMatch`). Q33: tokens are bought in the lobby, and REROLL spends one in a tap: send `RerollRequest("Token")`, show `TokenBalance`, price from `PurchaseRequest.fetchPrice("Token1")`.
+  - **After the ranked paid reroll** (78), the roll title keeps "PRESS AGAIN TO REROLL FOR 400 COINS" for up to 3 s, then says "NO FREE REROLLS LEFT". Clear the note on `Policy.onChanged`. `Policy.hidden()` is also true while `RerollsPaid` is 0, a workaround until the HUD reads `RerollsPaid` itself.
+  - **Play panel:** `Router.play` still says "Ranked isn't open yet". Call `QueueRequest.joinMode(id, ranked)` and show its reason. Name the queue (`MatchQueue`), and show "Unranked" and the Elo change (78 sends both).
+  - **Shop:** hide the crate shop while `Crates` `OnSale` is false (`CrateRequest.forSale`). `FakeData.shop.crate` still holds the old Figma crate.
+  - **Settings:** add the Toggle scope row (saved as `ToggleScope`, 84). The Aim assist helper still says "On phones" (85). The `SettingsStore` header says MusicVolume isn't used, but 72's audio uses it.
+  - **End screen:** a cancelled match could say "paid rerolls refunded" (77).
+- **Question 15 (open):** Q33 says a coin reroll is "one tap", but `RoundHud` asks for a second press to confirm 400 coins. Keep the confirm, or make it one tap?
+- **Local state:** each branch has its own worktree next to the repo (`duel-game-<name>`), plus `duel-game-combined4` (main plus all 14, the play-test build). The shared checkout and Studio weren't touched.
 
 ## 2026-12-09 (night): fixes from the test with cafinnell, PRs 69-71 (Claude, Jaketa12)
 - **Merged since the last entry:** PR 68 (gun models), so main is at c8734c0.
