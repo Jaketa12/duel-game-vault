@@ -43,6 +43,7 @@ Update at the end of every session. Newest entry on top.
   - **Headshots:** a Pistol headshot did 38 (100 to 62), a body shot 25, and a finishing headshot won the round as a HEADSHOT kill.
   - **End screen:** the panels sit at the top with the design's gaps, inside the right edge.
   - **Holds:** first and third person land within 0.04 stud for the Shotgun and Assault Rifle, and 0.15 for the Sawed-Off. The Sawed-Off's left hand is off the gun in both views.
+  - **Then, on Jaketa12's OK:** the Sawed-Off's free left arm drops out of view in first person (`Viewmodel.setLeftOffset`, `Guns.OneHandedLeftOffset`). Play-tested: off screen with the Sawed-Off, back on the Shotgun's grip after a switch. It's in PR 71.
   - **Testing tips:**
     - The dummy walks up and knifes you, so anchor its root from the server to test shots.
     - At round start it stands behind a shutter beam that blocks head shots.
@@ -50,7 +51,6 @@ Update at the end of every session. Newest entry on top.
 - **Still open:**
   - **Third-person pitch:** the gun stays level when its holder looks up or down; nothing sends look pitch to others.
   - **Third-person left hand:** it can't reach a forend that far out on the blocky body.
-  - **First person, Sawed-Off:** the left arm rests at the knife guard, a big block at the lower left of the screen.
   - **The pistols** are still two-handed in first person. cafinnell's one-handed pistol task can use `OneHanded`.
 - **Usage:** weekly all-models was 27% near the end of this session.
 
