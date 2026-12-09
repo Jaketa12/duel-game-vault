@@ -2,7 +2,21 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-09, latest):** main is at cc082ed, with PRs 54-57 merged (54 landed 48-53). Open and READY TO MERGE: PRs 58-61. Open, built but NOT play-tested: PRs 62-64 (Overnight, below). Open and READY TO MERGE: PR 65, base gun models (assets only, no code). Merge order: 59 before 63, 62 before 64. After a pull that deletes a synced folder, restart `rojo serve` and click Connect (Rojo 7.7.1 crash).
+**Merge status (2026-12-09, morning):** main is at cc082ed, with PRs 54-57 merged (54 landed 48-53). Open and READY TO MERGE: PRs 58-65. 62-64 were fixed and play-tested this morning (below), and 65 is the base gun models (assets only). Merge order: 59 before 63, 62 before 64. After a pull that deletes a synced folder, restart `rojo serve` and click Connect (Rojo 7.7.1 crash).
+
+## 2026-12-09 (morning): PRs 62-64 reviewed, fixed and play-tested (Claude, with Jaketa12)
+- **A code review found five real bugs** (each confirmed by a second agent). All are fixed on their branches and pushed:
+  - **PR 62** (b82bfc6): auto-shoot fired at arms and hats, which the server's fixed hitbox never counts, so phones emptied magazines into misses. It now runs the server's own `HitTest` against each target's hitbox, with the server's wall check. **`HitTest.luau` moved from `src/server/Weapons` to `src/shared/Weapons`** so the client can use it; the four server requires point at the new place, and the server still decides every hit.
+  - **PR 64** (c9dfb5b, merges the fixed 62): aim assist ignored Studio's practice dummy in fights (it only looked at players), the lobby range's booth glass blocked it, and it kept dragging the crosshair off a headshot onto the body. It now uses 62's `targets()`, skips shot-passable parts, and lets go while the crosshair is on a hitbox.
+  - **PR 63** (d547a0f): during a rolling update an old server can still save a sniper wrap into Primary next to a newer `Equipped_Sniper`; the load kept whichever came last. The weapon's own entry now wins. Play-testing also found that the SNIPER section's cards drew the assault rifle, so they now draw each gun's own picture from `Theme.Images` (60beb02).
+- **Play-tested in sap-test** on the local `jake/overnight-test` branch (main + 58-64, fixes merged in). Studio's phone emulator wasn't used: the computer-use card timed out. Instead, temporary local switches (never committed, reverted) turned on `TouchButtons.active()` and gave 5,000 test coins.
+  - **62:** in the lobby the pistol fired on a dummy and all 4 hits counted. No shots looking away, with the setting off, or on desktop. In a match: no shots during Roll or Countdown; in the Fight, every shotgun hit counted (100 → 64 → 28 → 0).
+  - **64:** the pull turned the view about 9° at ~30°/s and stopped on the hitbox. No pull when already on target, through a wall, or with the setting off. In a fight it pulled onto the practice dummy.
+  - **63:** bought Concrete (sniper wrap) in the Shop. Loadout → PRIMARY shows a SNIPER header; clicking equips (`Equipped_Sniper`), EQUIPPED and the slot bar follow, NO SKIN takes it off, and the knife slot is unchanged. The save conversion was checked through `reconcile` in Studio.
+- **Found, not fixed (existed before these PRs):** pressed into the arena's `EntranceBarrier`, the server refused every shot, manual clicks included. That's probably `GunShot.check`'s origin check (client and server disagree on where a squeezed character is). Worth a look if players report shots not registering against walls.
+- **Not checked:** a real phone or the emulator's touch input, dragging away from aim assist by touch, "2 WRAPS" on the slot bar, and auto-shoot near other lobby players.
+- **Jake, check:** the Settings helper wording for Auto-shoot and Aim assist (in 62 and 64).
+- **Local state:** the shared checkout is back on `main`, and Rojo on 34872 serves it. sap-test is in Edit mode and hasn't been saved. `jake/overnight-test` (local only) now also has the fixes.
 
 ## 2026-12-09 (overnight): auto-shoot, per-weapon wraps, aim assist, base gun models (Claude, solo, Jaketa12 asleep)
 - **Round-1 free reroll bug: not reproduced, no PR.** I ran 16 roll windows over 3 back-to-back matches in sap-test, including round 1 straight after a match whose last round spent its free reroll. All 16 opened with "FREE REROLL (F)", and the server agreed (`RerollsFree` = 1).
