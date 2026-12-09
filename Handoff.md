@@ -2,9 +2,9 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-09, latest):** main is at cc082ed, with PRs 54-57 merged (54 landed 48-53). Open and READY TO MERGE: PRs 58-61. Open, built but NOT play-tested: PRs 62-64 (Overnight, below). Merge order: 59 before 63, 62 before 64. After a pull that deletes a synced folder, restart `rojo serve` and click Connect (Rojo 7.7.1 crash).
+**Merge status (2026-12-09, latest):** main is at cc082ed, with PRs 54-57 merged (54 landed 48-53). Open and READY TO MERGE: PRs 58-61. Open, built but NOT play-tested: PRs 62-64 (Overnight, below). Open and READY TO MERGE: PR 65, base gun models (assets only, no code). Merge order: 59 before 63, 62 before 64. After a pull that deletes a synced folder, restart `rojo serve` and click Connect (Rojo 7.7.1 crash).
 
-## 2026-12-09 (overnight): auto-shoot, per-weapon wraps, aim assist (Claude, solo, Jaketa12 asleep)
+## 2026-12-09 (overnight): auto-shoot, per-weapon wraps, aim assist, base gun models (Claude, solo, Jaketa12 asleep)
 - **Round-1 free reroll bug: not reproduced, no PR.** I ran 16 roll windows over 3 back-to-back matches in sap-test, including round 1 straight after a match whose last round spent its free reroll. All 16 opened with "FREE REROLL (F)", and the server agreed (`RerollsFree` = 1).
   - **Code:** only `RollService` writes `RerollsFree`. It's reset to 1 in every `roll()` and only drops on a Free request (F, ButtonY or the roll button). `RoundHud` re-reads it every frame.
   - **Likely cause:** the PR 52 test pressed F before its first screenshot. If you see it again, note what you pressed.
@@ -24,6 +24,10 @@ Update at the end of every session. Newest entry on top.
   - **62:** aim at a lobby dummy with a gun out → it fires; look away → it stops. No firing at lobby players. In a match it fires only during the fight. Setting off → it stops. On desktop nothing changes.
   - **64:** look just past a dummy → the view drifts onto it, and you can drag away. No pull through walls. Setting off → it stops.
   - **63:** buy a sniper wrap → PRIMARY shows a SNIPER header with it. Equip it and check EQUIPPED. The knife slot is unchanged.
+- **Base 3D models for all eight greybox guns: [PR 65](https://github.com/Jaketa12/duel-game/pull/65) `jake/base-gun-models` (from main), READY TO MERGE.** Assault Rifle, Shotgun, Pistol, SMG, Revolver, LMG, Machine Pistol, Sawed-Off, each built by a Blender script like the knife and sniper (2,038 to 3,232 triangles). Every mesh fills its greybox box, every FBX passed `verify_fbx.py`, and I checked each gun's previews. Assets only: nothing in `src/`, nothing run in Studio. Notes and the per-gun list are in [[Base-Models]] → Guns.
+  - **Your step:** import each FBX and swap it in for its `<Gun>Model.model.json` (steps in the PR). The five PR 60 guns wait for PR 60.
+  - **Picked for you, veto anything:** snake_case folders (`assets/models/assault_rifle/`); colours follow each greybox plus one bright accent metal for triggers, muzzle devices, sight tops and hammers; the Revolver's and Sawed-Off's grips are wood, not the greybox's near-black; one shared `assets/models/gunkit.py` holds the build machinery, so each gun's script holds only its shapes.
+  - **Greybox quirks kept:** the Revolver's trigger guard sits 0.05 below its frame; the Machine Pistol's `Muzzle` is behind its `Stub` compensator; the Sawed-Off's `Muzzle` is between the barrels.
 - **Local state:**
   - The shared checkout is back on `main`.
   - My test branch `jake/overnight-test` (local only, never pushed) is main plus PRs 58-64 merged, all clean. To test everything at once: `git checkout jake/overnight-test`. It only adds files to main, no folders, so it's safe for Rojo either way.
