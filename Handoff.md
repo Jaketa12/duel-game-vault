@@ -2,7 +2,19 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-09, morning):** main is at cc082ed, with PRs 54-57 merged (54 landed 48-53). Open and READY TO MERGE: PRs 58-65. 62-64 were fixed and play-tested this morning (below), and 65 is the base gun models (assets only). Merge order: 59 before 63, 62 before 64. After a pull that deletes a synced folder, restart `rojo serve` and click Connect (Rojo 7.7.1 crash).
+**Merge status (2026-12-09, morning):** main is at cc082ed, with PRs 54-57 merged (54 landed 48-53). Open and READY TO MERGE: PRs 58-66. 62-64 were fixed and play-tested this morning, 65 is the base gun models (assets only), and 66 fixes shots refused against a wall at your back (below). Merge order: 59 before 63, 62 before 64. After a pull that deletes a synced folder, restart `rojo serve` and click Connect (Rojo 7.7.1 crash).
+
+## 2026-12-09 (late morning): wall-shot fix (PR 66) and the gadgets plan (Claude, solo, Jaketa12 away)
+- **[PR 66](https://github.com/Jaketa12/duel-game/pull/66) `jake/shot-origin`, READY TO MERGE:** shots fired with your back against a wall never counted.
+  - **Cause:** Roblox's first-person camera sits 0.5 studs behind your head. Guns and the sniper sent the camera as the shot origin, so with your back to a wall it was inside the wall, and `GunShot.check`'s eye-to-origin ray hit the wall. Measured at `Relay.EntranceBarrier`: camera z 309.575, the barrier face at 309.6.
+  - **Fix:** `CameraController.getShotOrigin()`, the point on the same view line nearest your head. The aim is unchanged, and the origin now matches the server's eye within hundredths of a stud instead of 0.5. The knife already sent the eye.
+  - **Tested in sap-test:** with my back to the barrier, all 3 shotgun shots were accepted (counted from the server's Shot messages). The server is unchanged.
+  - **Not tested:** the sniper in a match (the roll didn't give one); it's the same one-line change.
+- **[[Gadgets-Plan]] written (vault only):** the gadget slot, the roll, quick-throw, the server check for a throw, and numbers for frag, smoke, flashbang and impulse.
+  - **Jake, answer its 11 questions** (bottom of the plan; "all OK" takes every pick). The two answer 4 left open are Q1 (the key: G?) and Q2 (quick-throw or cook).
+  - Once answered, it's built in 5 PRs (the build order is in the plan).
+- **Usage:** weekly stayed under the 25% cap, so no big multi-agent workflows were run.
+- **Local state:** the shared checkout is on `main`, and sap-test is in Edit mode, not saved.
 
 ## 2026-12-09 (morning): PRs 62-64 reviewed, fixed and play-tested (Claude, with Jaketa12)
 - **A code review found five real bugs** (each confirmed by a second agent). All are fixed on their branches and pushed:
@@ -13,7 +25,7 @@ Update at the end of every session. Newest entry on top.
   - **62:** in the lobby the pistol fired on a dummy and all 4 hits counted. No shots looking away, with the setting off, or on desktop. In a match: no shots during Roll or Countdown; in the Fight, every shotgun hit counted (100 → 64 → 28 → 0).
   - **64:** the pull turned the view about 9° at ~30°/s and stopped on the hitbox. No pull when already on target, through a wall, or with the setting off. In a fight it pulled onto the practice dummy.
   - **63:** bought Concrete (sniper wrap) in the Shop. Loadout → PRIMARY shows a SNIPER header; clicking equips (`Equipped_Sniper`), EQUIPPED and the slot bar follow, NO SKIN takes it off, and the knife slot is unchanged. The save conversion was checked through `reconcile` in Studio.
-- **Found, not fixed (existed before these PRs):** pressed into the arena's `EntranceBarrier`, the server refused every shot, manual clicks included. That's probably `GunShot.check`'s origin check (client and server disagree on where a squeezed character is). Worth a look if players report shots not registering against walls.
+- **Found (existed before these PRs), fixed later in PR 66:** pressed into the arena's `EntranceBarrier`, the server refused every shot, manual clicks included. That's probably `GunShot.check`'s origin check (client and server disagree on where a squeezed character is). Worth a look if players report shots not registering against walls.
 - **Not checked:** a real phone or the emulator's touch input, dragging away from aim assist by touch, "2 WRAPS" on the slot bar, and auto-shoot near other lobby players.
 - **Jake, check:** the Settings helper wording for Auto-shoot and Aim assist (in 62 and 64).
 - **Local state:** the shared checkout is back on `main`, and Rojo on 34872 serves it. sap-test is in Edit mode and hasn't been saved. `jake/overnight-test` (local only) now also has the fixes.
