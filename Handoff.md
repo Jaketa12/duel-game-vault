@@ -2,7 +2,33 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-08, latest):** main is at cc082ed, with PRs 54-57 merged (54 landed 48-53). Open and READY TO MERGE: PRs 58-61 (below). After a pull that deletes a synced folder, restart `rojo serve` and click Connect (Rojo 7.7.1 crash).
+**Merge status (2026-12-09, latest):** main is at cc082ed, with PRs 54-57 merged (54 landed 48-53). Open and READY TO MERGE: PRs 58-61. Open, built but NOT play-tested: PRs 62-64 (Overnight, below). Merge order: 59 before 63, 62 before 64. After a pull that deletes a synced folder, restart `rojo serve` and click Connect (Rojo 7.7.1 crash).
+
+## 2026-12-09 (overnight): auto-shoot, per-weapon wraps, aim assist (Claude, solo, Jaketa12 asleep)
+- **Round-1 free reroll bug: not reproduced, no PR.** I ran 16 roll windows over 3 back-to-back matches in sap-test, including round 1 straight after a match whose last round spent its free reroll. All 16 opened with "FREE REROLL (F)", and the server agreed (`RerollsFree` = 1).
+  - **Code:** only `RollService` writes `RerollsFree`. It's reset to 1 in every `roll()` and only drops on a Free request (F, ButtonY or the roll button). `RoundHud` re-reads it every frame.
+  - **Likely cause:** the PR 52 test pressed F before its first screenshot. If you see it again, note what you pressed.
+- **Built: three PRs, all type-checked (no new luau-lsp errors), NONE play-tested.** sap-test stayed on the old 34880 build all night: its Hints source still said "Press PLAY" and it never synced to 34872. So none of them is READY TO MERGE.
+  - [PR 62](https://github.com/Jaketa12/duel-game/pull/62) `jake/auto-shoot` (from main): **phone auto-shoot** (answer 3). On a touch screen with no keyboard, a gun that's out fires at its own fire rate while the crosshair is on an enemy in range: the other fighter during the fight, or a lobby dummy. The server checks every shot as before.
+  - [PR 63](https://github.com/Jaketa12/duel-game/pull/63) `jake/weapon-wraps` (**stacked on PR 59**): **per-weapon wraps** (answer 8).
+    - A sniper wrap is saved as `Equipped_Sniper`, and old saves with it in Primary move over on load.
+    - The Loadout's PRIMARY and SECONDARY list each gun's owned wraps under a header copied from `Header_Pistols`.
+  - [PR 64](https://github.com/Jaketa12/duel-game/pull/64) `jake/aim-assist` (**stacked on PR 62**): **phone aim assist** (answer 3). With a gun out, the view turns at up to 30°/s toward an enemy within 8° of the crosshair, in range and in sight.
+- **Picked for you, veto anything:**
+  - Auto-shoot and aim assist are **on by default on phones**, each with its own Settings row under AIM: "Auto-shoot" and "Aim assist". **Check the helper wording** on both.
+  - The **sniper doesn't auto-shoot**, but aim assist works with every gun.
+  - Auto-shoot has **no reaction delay**.
+  - Aim assist pulls toward the **body (HumanoidRootPart), never the head**. Cone 8° and speed 30°/s, in `Guns.AimAssist`.
+  - **Wraps:** only guns you own a wrap for get a section. The slot bar shows "2 WRAPS" when several guns in a slot have one.
+- **To test (sap-test, Studio's phone emulator), then mark them READY:**
+  - **62:** aim at a lobby dummy with a gun out → it fires; look away → it stops. No firing at lobby players. In a match it fires only during the fight. Setting off → it stops. On desktop nothing changes.
+  - **64:** look just past a dummy → the view drifts onto it, and you can drag away. No pull through walls. Setting off → it stops.
+  - **63:** buy a sniper wrap → PRIMARY shows a SNIPER header with it. Equip it and check EQUIPPED. The knife slot is unchanged.
+- **Local state:**
+  - The shared checkout is back on `main`.
+  - My test branch `jake/overnight-test` (local only, never pushed) is main plus PRs 58-64 merged, all clean. To test everything at once: `git checkout jake/overnight-test`. It only adds files to main, no folders, so it's safe for Rojo either way.
+  - Worktrees for each branch are in Claude's scratchpad (temporary).
+- **Budget:** weekly usage stayed at 19%.
 
 ## 2026-12-08 (night): design answers 1-14 recorded; roadmap items they unblock (Jaketa12, with Claude)
 - **Recorded:** all 14 answers are in [[Decisions]] (2026-12-08 night). Jaketa12 answered 1-4, 7-10 and 12-14. Claude picked 5, 6 and 11 from the vault's recommendations.
