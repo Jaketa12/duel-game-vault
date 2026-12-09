@@ -4,6 +4,17 @@ Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 "(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation. "→ decided 2026-11-30 (skins clarification)" means the designer's 2026-11-30 clarification of what a skin is settled the item.
 
+## 2026-12-09 — Gadgets: every Gadgets-Plan pick is Decided ("All OK")
+Jaketa12 answered the 11 questions in [[Gadgets-Plan]] with "All OK", taking every recommendation and number. Decided by Jaketa12.
+- **Key:** G on keyboard, D-pad down on controller, a touch button next to Attack.
+- **Quick-throw:** press to throw at once with a fixed fuse; nothing is held and there's no cooking. One throw strength.
+- **Smoke:** shots go through it; phone auto-shoot and aim assist treat it as a wall.
+- **Frag:** no self-damage, 85 at most so it never kills from full.
+- **Impulse:** hits everyone in range, with no damage.
+- **Cooldowns:** ready at every round start, roll and reroll. No gadgets in the lobby at launch.
+- **Numbers:** the plan's table (cooldowns 20 / 25 / 18 / 10 s, radii, fuses, the throw) as starting points.
+- **Flashbang with Reduced motion:** a dark grey-out, same timing.
+
 ## 2026-12-08 (night) — Jaketa12's answers to design questions 1-14, and Claude's picks for 5, 6 and 11
 The questions are in [[Handoff]] (2026-12-07). Jaketa12 answered 1-4, 7-10 and 12-14, and asked Claude to pick 5, 6 and 11 from its recommendations. The picks were marked "picked" for Jaketa12 to veto ([[Handoff]] → "Picked for you"). **Jaketa12 OK'd all of them on 2026-12-08 ("All OK"), including the readings of 2, 8, 9 and 12.**
 - **1. More than one match per server:** reserved match servers. A lobby server holds about 30 players.

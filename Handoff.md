@@ -2,7 +2,12 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-09, morning):** main is at cc082ed, with PRs 54-57 merged (54 landed 48-53). Open and READY TO MERGE: PRs 58-66. 62-64 were fixed and play-tested this morning, 65 is the base gun models (assets only), and 66 fixes shots refused against a wall at your back (below). Merge order: 59 before 63, 62 before 64. After a pull that deletes a synced folder, restart `rojo serve` and click Connect (Rojo 7.7.1 crash).
+**Merge status (2026-12-09, afternoon):** main is at cc082ed, with PRs 54-57 merged (54 landed 48-53). Open and READY TO MERGE: PRs 58-66. **Merge order: 58, 59, 63, 60, 61, 62, 64, 65, 66** (only 59 before 63 and 62 before 64 matter). All nine were test-merged in that order with no conflicts, and the merged code type-checks with no new errors against main. PRs 63 and 64 now target `main` (they targeted 59's and 62's branches, and the repo doesn't delete merged branches, so merging them would have gone into a dead branch). After a pull that deletes a synced folder, restart `rojo serve` and click Connect (Rojo 7.7.1 crash).
+
+## 2026-12-09 (afternoon): gadgets plan OK'd, merge order checked (Claude, Jaketa12 on Remote Control)
+- **Jaketa12 answered "All OK" to [[Gadgets-Plan]]:** every pick and number is Decided ([[Decisions]] 2026-12-09). Key G, quick-throw, the plan's numbers.
+- **Not built yet:** build order step 1 touches `Roll.luau`, which PR 60 changes, so it starts from main once 58-66 are merged. The weekly all-models meter was also at 23% of the 25% cap.
+- **Merge order** (the status line above): test-merged and type-checked. 63 and 64 retargeted to `main`.
 
 ## 2026-12-09 (late morning): wall-shot fix (PR 66) and the gadgets plan (Claude, solo, Jaketa12 away)
 - **[PR 66](https://github.com/Jaketa12/duel-game/pull/66) `jake/shot-origin`, READY TO MERGE:** shots fired with your back against a wall never counted.

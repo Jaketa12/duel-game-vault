@@ -2,7 +2,7 @@
 
 The fourth loadout slot. Written 2026-12-09 by Jaketa12's Claude, before building, vault only. Sources: [[Core]] (the slot, the four launch gadgets, Q13), [[Decisions]] 2026-12-08 night answer 4, [[Roll-Plan]], [[Guns-Plan]], [[Sniper-Plan]], [[Skin-Design-Guide]] (Q8, Q15, Q20, Q21), [[UI-Plan]] ("Gadget key"), [[Roadmap]] → Gadgets, and the code on `main` (cc082ed).
 
-**Marks:** **Decided** means a [[Decisions]] or [[Core]] line. **Recommended** means this plan's pick, waiting for Jaketa12's OK (the open questions at the bottom; "all OK" takes every recommendation). Every number is a config value, a starting point to tune in play-tests.
+**Marks:** **Decided** means a [[Decisions]] or [[Core]] line. **Recommended** means this plan's pick, waiting for Jaketa12's OK (the open questions at the bottom; "all OK" takes every recommendation). **Jaketa12 answered "All OK" on 2026-12-09, so every Recommended pick and number here is now Decided ([[Decisions]] 2026-12-09).** Every number is a config value, a starting point to tune in play-tests.
 
 ## What's decided
 - **The slot:** knife, primary, secondary and gadget/utility. Gadgets are rolled like the guns (Decided, Core).
@@ -10,7 +10,7 @@ The fourth loadout slot. Written 2026-12-09 by Jaketa12's Claude, before buildin
 - **About 4 gadgets** in the pool (Decided, Core: about 5 primaries, 4 secondaries, 4 gadgets).
 - **Cooldowns, a different one for each gadget** (Decided 2026-12-08, answer 4). This answers Core Q13 b: a cooldown shown on the slot, in every mode.
 - **Controller:** D-pad down stays free for the gadget slot (Decided, Sniper-Plan Q16).
-- **Still open (answer 4):** the key, and quick-throw or cook. They're Q1 and Q2 below.
+- **The key and quick-throw (answer 4's open part):** G and quick-throw, Decided 2026-12-09 (Q1, Q2 below).
 
 ## How it plays (Recommended)
 - **Quick-throw:** press the gadget key and it's thrown at once, from whatever you're holding. There's no equip, no held grenade and no switch back. Your gun or knife stays out, and its cycle and reload keep running. (Q2)
@@ -100,6 +100,7 @@ Each step is one PR, play-tested in sap-test against the practice dummy.
 Med-stim; cooking; an underhand throw; gadget skins and wraps; friendly fire and team modes; free-for-all's minute reroll (whether a reroll mid-cooldown gives a ready gadget there); gadgets in the lobby.
 
 ## Open questions (with recommendations)
+All answered 2026-12-09: "All OK", every recommendation below taken.
 1. **The key:** **G** on keyboard (the mockups and the Controls card already show G), D-pad down on controller (Decided), and a touch button next to Attack. Or another key?
 2. **Quick-throw or cook:** **quick-throw** (press to throw at once, a fixed fuse, nothing held). The alternatives: hold to cook and release to throw (the fuse runs while held), or equip the grenade like a weapon and click to throw.
 3. **One throw strength,** with no underhand or short throw at launch? **Yes.**

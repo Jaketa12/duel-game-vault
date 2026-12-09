@@ -58,7 +58,7 @@ Every item Jaketa12's answers to design questions 1-14 unblock ([[Decisions]] 20
 | 3 | Aim assist on phones and controllers: the turn slows near an enemy, with a light pull | Claude → cafinnell | Next for Claude (Jake). Needs a real controller and phone check |
 | 3 | Controller look speed tuning | Claude → cafinnell | With aim assist |
 | 3 | Phone layouts for the menus and HUD | Claude | Jaketa12: later |
-| 4 | Write the gadgets plan, with a cooldown per gadget | Claude → Jake | **Written: [[Gadgets-Plan]]** (2026-12-09). Waits on Jaketa12's answers to its 11 questions ("all OK" takes every pick) |
+| 4 | Write the gadgets plan, with a cooldown per gadget | Claude → Jake | **Written and OK'd: [[Gadgets-Plan]]** (2026-12-09, "All OK"). Next: its build order, step 1 first |
 | 4 | Gadget slot, cooldowns and the four gadgets | Claude → OpenCode | After the plan is answered |
 | 5 | Five more guns as greybox: SMG and LMG (Gun1), Revolver, Machine Pistol and Sawed-Off (Gun2), in the roll | Claude | **In review: [PR 60](https://github.com/Jaketa12/duel-game/pull/60)** (`jake/more-guns`) |
 | 5 | Real models, hotbar silhouettes and sounds for the five | OpenCode, Jake, cafinnell | Silhouettes from Jaketa12; sounds after the listening pass (7) |
@@ -118,7 +118,7 @@ Every item Jaketa12's answers to design questions 1-14 unblock ([[Decisions]] 20
 ### Gadgets
 | Item | Missing on main | Who | Waits on |
 |---|---|---|---|
-| Write the gadgets plan and get it answered | **Written: [[Gadgets-Plan]]** (2026-12-09), with numbers for the four and the server check for a throw. Waits on Jaketa12's answers. | Claude → Jake | Core Q13; UI-Plan open question "Gadget key"; Skin-Design-Guide Q20, Q21 |
+| Write the gadgets plan and get it answered | **Written and OK'd: [[Gadgets-Plan]]** (2026-12-09, "All OK"), with numbers for the four and the server check for a throw. | Claude → Jake | Core Q13; UI-Plan open question "Gadget key"; Skin-Design-Guide Q20, Q21 |
 | Add the gadget slot, roll pool and throw system | `Loadout.GunSlots` holds Gun1 and Gun2 only. No gadget pool, key, hotbar slot, throw, charges or cooldown. | Jake → Claude | gadgets plan; Core Q13; "Gadget key"; art: gadget hotbar slot and silhouettes |
 | Build the frag grenade | Not built. Area damage needs `RoundService.canDamage` extended: it refuses self-damage and covers only the 1v1 pair. | Jake → Claude → OpenCode | gadgets plan; Core Q13; art: model, explosion VFX, sounds, kill-feed icon |
 | Build the smoke grenade | Not built. Server shots stop only on CanCollide parts, so smoke would block no shot today. | Jake → Claude → OpenCode | gadgets plan (does smoke stop hitscan?); Core Q13; art: model, cloud VFX, sounds |
