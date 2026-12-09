@@ -39,11 +39,18 @@ Update at the end of every session. Newest entry on top.
     - The "cut off" right edge looks like the screenshot's crop: the layout says the game view was about 30 px wider than the image. A full-screen capture would settle it.
   - **[PR 71](https://github.com/Jaketa12/duel-game/pull/71) `jake/gun-holds`:** third person holds the gun where first person does (new `RIFLE_HOLD` right arm, every `WorldGripOffset` re-measured on the R15 rig). The Sawed-Off is one-handed in both views (`OneHanded`).
 - **Checks:** the type check (no new warnings), and one review per PR with a check of each finding, no Studio. The review found a left-arm snap and two stale comments; all three are fixed.
-- **Not tested in play:** Rojo is stopped, so none of the three has been seen in Studio. The new hold angles come from a solve on the live rig in sap-test.
+- **Play-tested in sap-test** (all three merged on a local branch, `jake/test-69-71`, not pushed), in a match against the practice dummy:
+  - **Headshots:** a Pistol headshot did 38 (100 to 62), a body shot 25, and a finishing headshot won the round as a HEADSHOT kill.
+  - **End screen:** the panels sit at the top with the design's gaps, inside the right edge.
+  - **Holds:** first and third person land within 0.04 stud for the Shotgun and Assault Rifle, and 0.15 for the Sawed-Off. The Sawed-Off's left hand is off the gun in both views.
+  - **Testing tips:**
+    - The dummy walks up and knifes you, so anchor its root from the server to test shots.
+    - At round start it stands behind a shutter beam that blocks head shots.
+    - MovementGuard puts back client teleports.
 - **Still open:**
   - **Third-person pitch:** the gun stays level when its holder looks up or down; nothing sends look pitch to others.
   - **Third-person left hand:** it can't reach a forend that far out on the blocky body.
-  - **First person, Sawed-Off:** the left fist rests at the knife guard, low left.
+  - **First person, Sawed-Off:** the left arm rests at the knife guard, a big block at the lower left of the screen.
   - **The pistols** are still two-handed in first person. cafinnell's one-handed pistol task can use `OneHanded`.
 - **Usage:** weekly all-models was 27% near the end of this session.
 
