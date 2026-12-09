@@ -2,7 +2,35 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-08, latest):** main is at 52b6b0d, with PRs 31, 32 and 34-38 merged. Open and READY TO MERGE: PRs 29, 30 and 33, the UI backup PR 39, and the real-UI stack PRs 47-53 (below). PRs 40-46 are closed.
+**Merge status (2026-12-08, latest):** main is at 620c91b, with PRs 29, 30, 33, 39 and 47 merged. PRs 48-53 show as merged but never reached main (below). Open and READY TO MERGE: PR 54 first, then PRs 55, 56 and 57 in any order.
+
+## 2026-12-08 (evening): PR 54 lands the UI on main; follow-ups PRs 55-57 (Jaketa12, with Claude)
+- **Found:** PRs 48-53 were merged into their stacked bases (`jake/ui-real`, `jake/ui-real-match`) after those bases had already merged, so main has only PR 47's templates. [PR 54](https://github.com/Jaketa12/duel-game/pull/54) `jake/ui-real-landing` merges both bases onto main.
+  - **Conflicts with #29, resolved:**
+    - RoundHud's queue banner and `Router.leaveQueue` go through `QueueRequest`.
+    - PlayPanel takes the `Window_Mode` version.
+    - `Router.play` keeps #29's "Casual 1v1 only" toast.
+  - **Re-tested in sap-test:** QUEUE and CANCEL, J, a round with the roll countdown, ROUND WON and its recap.
+- **Follow-ups, each on its own branch off PR 54, targeting main:**
+  - [PR 55](https://github.com/Jaketa12/duel-game/pull/55) `jake/match-health-bar`: Roblox's health bar is hidden while you're fighting and comes back in the lobby.
+  - [PR 56](https://github.com/Jaketa12/duel-game/pull/56) `jake/ui-kit-cleanup`: removes the Figma kit code (Components, Preview, the kit's Util helpers and Theme styles), about 2,700 lines. `Theme.Images` and `MatchHud` (F4) stay. Every screen was opened in sap-test from the branch.
+  - [PR 57](https://github.com/Jaketa12/duel-game/pull/57) `jake/mobile-buttons`: Jaketa12's `MobileButtons` gui is now the phone controls (new `Movement/TouchButtons`). It turns off Roblox's own touch thumbstick and draws one layer above the HUD, so the buttons stay visible over the scope.
+    - **Tested** on Studio's phone emulator in sap-test.
+    - **Not tested:** a real phone, the stick feel (`STICK_RADIUS`), or two thumbs at once.
+- **Merge order:** 54 first. Then 55, 56 and 57 in any order: they share no files.
+- **Notes:**
+  - **Rojo 7.7.1 crashes** (`change_processor.rs:179`) when a synced folder is deleted mid-serve. After pulling PR 56, restart `rojo serve` and click Connect again.
+  - **Studio's phone emulator** sends mouse clicks as touches. The MCP click tool's x is off by the phone's safe-area margin (47 px on the phone used), so aim by coordinates.
+  - **cafinnell:** PR 57 adds a touch-only scope toggle (`touchScope`) in `SniperController`. Your `friend/toggle-scope` changes the same file, so expect a small merge.
+  - **Still open:**
+    - Phone layouts. On a phone the HUD hotbar shows key hints (1, 2, Q, SPACE, C) and the menus use their desktop layout. Jaketa12: phones are for later.
+    - FakeData still feeds the mode list, What's New and the Primary and Secondary skins.
+    - The stand-in images ([[Image-Swap-List]]).
+- **Local state:**
+  - Rojo on port 34872 serves the shared checkout's main again, and Jaketa12 reconnected sap-test.
+  - sap-test is in Edit mode and hasn't been saved.
+  - Studio's device emulator was set to a phone for the test. Set it back to Desktop.
+
 
 ## 2026-12-08 (later): Jaketa12's real ScreenGuis wired up, PRs 47-53 (Jaketa12, with Claude)
 - **What:** the game now runs on Jaketa12's own ScreenGuis ([[Decisions]] 2026-12-08 "real ScreenGuis"). Our code-built screens for each area are deleted. Code changes only text, visibility and images, and each PR lists every element it added or changed.
