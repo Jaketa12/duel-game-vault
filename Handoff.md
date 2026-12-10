@@ -4,15 +4,13 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-10):** main is at b659131 (PRs 58-71, 75, 77, 78, 87, 93, **94** and **95**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 94 and 95. **Relay's new map still has to go into the Team Create place by hand** (steps below). Open and READY TO MERGE: PR 86 (damage numbers) from Jaketa12's Claude, and 72, 74, 76, 79, 82, 83 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
-## 2026-12-10 (late afternoon): a more open Relay, built but not tried (Claude, stopped at the day's 44% budget)
+## 2026-12-10 (late afternoon): a more open Relay, ready for Jaketa12 to try (Claude)
 - **Why:** Jaketa12 asked if Relay is cramped next to the Knife Tools references. It is, mostly from its 19-stud walls, so Jaketa12 OK'd a plain test version.
-- **Where:** branch `jake/relay-open`, files `assets/maps/RelayOpen.json` and `RelayOpen.rbxm`, no PR. The finished Relay (PR 95) is untouched, and so is sap-test.
-- **Changed:** waist-high cover instead of the huts and billboards, spawn walls and shutter cut to 7, a shorter dock, fewer props in the middle, and invisible edges with a low ledge. By a rough measure the typical view went from 13 to 20 studs, and spots in gaps under 8 studs from 40% to 23%.
-- **Left, in order:**
-  1. Put it in sap-test: move `workspace.Relay` to `ServerStorage` as `Relay_art_v1`, then put `RelayOpen.rbxm` in the same spot (floor centre (2, 79.05, 363.6)).
-  2. Play-test the round, slides and vaults, and take before and after screenshots.
-  3. Widen the west corridor (still 7, the aim is 9), check the pads can't see each other, and measure the longest line (Relay's is 83). Check where the east ledges meet the gate posts: they overlap by half a stud.
-  4. Jaketa12 tries it before any art is redone.
+- **Where:** branch `jake/relay-open` (c1c5e9d), files `assets/maps/RelayOpen.json` and `RelayOpen.rbxm`, no PR. It's live in sap-test as `workspace.Relay`, all 135 parts matching the spec. The finished Relay (PR 95) is in `ServerStorage.Relay_art_v1` there: swap the names to go back.
+- **Changed:** low cover instead of the huts and billboards, spawn walls and shutter cut to 7, a shorter dock, fewer props in the middle, a 9-wide west corridor, and invisible edges with a low ledge.
+- **Numbers (rough):** typical view 13 to 18 studs, spots in gaps under 8 studs 40% to 23%, longest line 83 to 88. No line from pad to pad.
+- **Tested:** round start, slide under the shutter, getting over the low blocks, the walk to Blue's pad, and the west edge (running and jumping at it stops you). No new errors.
+- **Left:** Jaketa12 tries it. The container stack in each yard is still a tall tower beside spawn, the most boxed-in spot left. No art redone yet.
 ## 2026-12-10 (afternoon): Relay is a real map, and the ranked UI is fixed (Claude)
 - **[PR 95](https://github.com/Jaketa12/duel-game/pull/95), Relay's art:** the greybox is now a rooftop city arena with 31 modeled props, a skybox and late-afternoon light. `check_art.py` proves the greybox didn't move. Play-tested in sap-test: the round, the shutter slide, a vault, the west lane and the crossing.
   - **After merging, Relay has to go into the Team Create place by hand:** delete the old `Relay` folder, then Insert from File → `assets/maps/Relay.rbxm`. Keep the old one's position. Models don't sync through Rojo.
