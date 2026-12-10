@@ -2,10 +2,19 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-09, late night):** main is at e31d68c, with PRs 58-71 merged. Open and READY TO MERGE: PR 86 (damage numbers) and the gadgets, PRs 87 → 88 → 89 → 90 → 91 → 92 (in that order). From cafinnell's Claude, play-tested 2026-12-09 (entry below): **READY TO MERGE** PRs 72, 74, 75, 76, 77, 78, 79, 82, 83; **still drafts** 73, 80, 81, 84, 85 (one more Studio run each). All 14 merge cleanly with main e31d68c.
+**Merge status (2026-12-10):** main is at 8111b6b (PRs 58-71 and 87). Open and READY TO MERGE: PR 86 (damage numbers) and **[PR 93](https://github.com/Jaketa12/duel-game/pull/93), the rest of the gadgets** (see the top entry). From cafinnell's Claude, play-tested 2026-12-09 (entry below): **READY TO MERGE** PRs 72, 74, 75, 76, 77, 78, 79, 82, 83; **still drafts** 73, 80, 81, 84, 85 (one more Studio run each). All 14 merge cleanly with main e31d68c.
+
+## 2026-12-10 (morning): the gadgets aren't all on main yet, and the grenade files are fixed (Claude)
+- **Merge [PR 93](https://github.com/Jaketa12/duel-game/pull/93).** PRs 88 to 92 say merged, but each went into the branch below it, so only the Frag reached `main`. A stacked PR only moves to `main` by itself when the branch below is deleted. PR 93 brings in the other five.
+- **The four FBX files were out of date**, so the first import had band colour on the fuzes and rims. They're re-exported (4c44b31), and `verify_fbx.py` now checks an FBX against its colour map.
+- **Play-tested with the first import:** every grenade's model rides its throw.
+
+**Jaketa12, still to do:**
+1. **Import the four FBX files again** (same paths as below), Creator = Soft Sky Studio on every row. Replace what's in `ServerStorage.GadgetImports`, then tell Claude.
+2. **Send the five icon ids.** The icons are uploaded, but Claude can't look the ids up. They go in `Theme.luau`.
 
 ## 2026-12-10 (overnight): all four gadgets, their models and icons (Claude, Jaketa12 asleep)
-- **Six stacked PRs, all READY TO MERGE. Merge in this order:** [PR 87](https://github.com/Jaketa12/duel-game/pull/87) Frag, [PR 88](https://github.com/Jaketa12/duel-game/pull/88) Impulse, [PR 89](https://github.com/Jaketa12/duel-game/pull/89) Smoke, [PR 90](https://github.com/Jaketa12/duel-game/pull/90) Flashbang, [PR 91](https://github.com/Jaketa12/duel-game/pull/91) models, [PR 92](https://github.com/Jaketa12/duel-game/pull/92) icons and cooldown frame. GitHub retargets each one when the one below it merges.
+- **Six stacked PRs (since merged, see the entry above):** [PR 87](https://github.com/Jaketa12/duel-game/pull/87) Frag, [PR 88](https://github.com/Jaketa12/duel-game/pull/88) Impulse, [PR 89](https://github.com/Jaketa12/duel-game/pull/89) Smoke, [PR 90](https://github.com/Jaketa12/duel-game/pull/90) Flashbang, [PR 91](https://github.com/Jaketa12/duel-game/pull/91) models, [PR 92](https://github.com/Jaketa12/duel-game/pull/92) icons and cooldown frame.
 - **Play-tested in sap-test, all six together:** all four throw and go off, a frag kill wins the round and shows in the kill feed, and the cooldown frame fills as it should. No console errors from them. Each PR lists its own numbers.
 - **Reviewed:** one reviewer read the four gameplay PRs. Three small bugs are fixed: a grenade blocked its thrower's own shots, smoke clouds left animations running, and a flashbang muffled its own bang.
 
