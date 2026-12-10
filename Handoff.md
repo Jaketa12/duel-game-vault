@@ -2,7 +2,24 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-09, late night):** main is at e31d68c, with PRs 58-71 merged. Open and READY TO MERGE: PR 86 (damage numbers). Also open, **drafts (not play-tested yet)** from cafinnell's Claude: PRs 72-85 (entry below).
+**Merge status (2026-12-09, late night):** main is at e31d68c, with PRs 58-71 merged. Open and READY TO MERGE: PR 86 (damage numbers). From cafinnell's Claude, play-tested 2026-12-09 (entry below): **READY TO MERGE** PRs 72, 74, 75, 76, 77, 78, 79, 82, 83; **still drafts** 73, 80, 81, 84, 85 (one more Studio run each). All 14 merge cleanly with main e31d68c.
+
+## 2026-12-09 (late night): PRs 72-85 play-tested, 9 READY TO MERGE, 3 fixes (Claude, cafinnell away, Studio MCP only)
+- **How:** the runbook ran in Untitled Experience on `duel-game-combined4` (main c8734c0 plus all 14), only through the Studio MCP (nothing moved the mouse or keyboard). Every section left the Edit copy as it found it. Nothing was saved or published.
+- **READY TO MERGE (PASS):** [75](https://github.com/Jaketa12/duel-game/pull/75) receipts, [76](https://github.com/Jaketa12/duel-game/pull/76) crates, [82](https://github.com/Jaketa12/duel-game/pull/82) stability, [79](https://github.com/Jaketa12/duel-game/pull/79) mode pads, [77](https://github.com/Jaketa12/duel-game/pull/77) reroll tokens (incl. the cancelled-match refund), [83](https://github.com/Jaketa12/duel-game/pull/83) reduced motion, [72](https://github.com/Jaketa12/duel-game/pull/72) combat sounds, [74](https://github.com/Jaketa12/duel-game/pull/74) round cues, and [78](https://github.com/Jaketa12/duel-game/pull/78) ranked after one fix. The merge order above still holds.
+- **Fixed after the play-test (each checked live in Studio):**
+  - **78 ranked (ecb02d6):** a Studio Stop mid-ranked-match was charged as a leave (976 → 946). Stop fires PlayerRemoving about 1 ms before BindToClose, in the same frame (measured). PlayerData now waits one step before running its leaving callbacks. The same commit stops the client reading `game.PrivateServerOwnerId` (Roblox warned on every queue check); the server publishes it on the RoundState folder. Merged into 79 (ee315e5).
+  - **73 movement sounds (65b0a01):** Roblox's own character sounds still played. With the newer PlayerScripts, Roblox's RbxCharacterSounds replaces our empty one as you join ([DevForum](https://devforum.roblox.com/t/rbxcharactersounds-overwrites-itself-in-starterplayerscripts/4871930)). MovementSounds now removes it and the sounds it made.
+  - **81 movement guard (8d7c42f):** no teleport was ever counted, so nobody could be kicked. Each replication gap earned stall credit, and the guard decides as soon as the excess passes 12 studs, before the server has seen the whole teleport. Now only a root still at least `StallMin` (0.25 s) earns credit, and at most `StallExcuses` (2) stalls a minute are excused. Live: the third teleport after standing still counted, and a teleport while walking counted.
+- **Still drafts, one more run each:** 73, 80, 81 and 85 share Play 14; 84 needs Plays 23 and 24.
+  - Most of their misses came from Studio dropping to about 15 fps partway through: it wasn't the front window. **Bring Studio to the front for these runs.**
+  - 84: Play 23 was stopped from outside the run after S5 (cause unknown). Until its cleanup runs, `ToggleScope` is probably saved true in the Studio store.
+  - 85 also needs M1 with a real controller (about 2 minutes). Stability B2 and B5 still need a person too.
+- **Found, not from these PRs:**
+  - **The Studio dummy can't reach you in your Relay spawn.** It walks up and stops 18.6 studs away, at `Shutter_R` (z −430). Its clear-way ray passes under the shutter, and its body doesn't fit. To fight it, walk out of your spawn. A fix would cast that ray at body height too.
+  - Every Play logs `ContentId: rbxassetid://203785492 failed due to: Asset type does not match requested type` three times at start.
+- **Pistol hold:** PR 71 is merged, so this is unblocked. It isn't rebuilt yet: it needs `OneHanded` on the Pistol, Revolver and Machine Pistol, and the hide-until-in-hold fix ported into 71's new CharacterPoser, then a look in Studio.
+- **Local state:** `duel-game-combined4` now also has the three fixes (Rojo serves it on 34875 while this session runs). Play-test results: cafinnell's Claude session notes, `playtest-2026-12-09`.
 
 ## 2026-12-09 (evening): 14 draft PRs, built and reviewed, not play-tested (Claude, cafinnell away)
 - **Opened as drafts, PRs 72-85.** Each was reviewed (most several times, with every finding checked by a second agent), rebased onto main c8734c0 and built with Rojo. **None is play-tested yet**: cafinnell was away, so nothing touched Studio. They get marked READY TO MERGE after the play-test.
