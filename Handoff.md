@@ -2,8 +2,15 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-10):** main is at 8111b6b (PRs 58-71 and 87). Open and READY TO MERGE: PR 86 (damage numbers) and **[PR 93](https://github.com/Jaketa12/duel-game/pull/93), the rest of the gadgets** (see the top entry). From cafinnell's Claude, play-tested 2026-12-09 (entry below): **READY TO MERGE** PRs 72, 74, 75, 76, 77, 78, 79, 82, 83; **still drafts** 73, 80, 81, 84, 85 (one more Studio run each). All 14 merge cleanly with main e31d68c.
+**Merge status (2026-12-10):** main is at 21325e6 (PRs 58-71, 87 and 93, so all the gadgets). Open and READY TO MERGE from Jaketa12's Claude: PR 86 (damage numbers), **[PR 95](https://github.com/Jaketa12/duel-game/pull/95) (Relay's art)** and **[PR 94](https://github.com/Jaketa12/duel-game/pull/94) (ranked UI, after 75, 77 and 78)**. From cafinnell's Claude, play-tested 2026-12-09 (entry below): **READY TO MERGE** PRs 72, 74, 75, 76, 77, 78, 79, 82, 83; **still drafts** 73, 80, 81, 84, 85 (one more Studio run each).
 
+## 2026-12-10 (afternoon): Relay is a real map, and the ranked UI is fixed (Claude)
+- **[PR 95](https://github.com/Jaketa12/duel-game/pull/95), Relay's art:** the greybox is now a rooftop city arena with 31 modeled props, a skybox and late-afternoon light. `check_art.py` proves the greybox didn't move. Play-tested in sap-test: the round, the shutter slide, a vault, the west lane and the crossing.
+  - **After merging, Relay has to go into the Team Create place by hand:** delete the old `Relay` folder, then Insert from File → `assets/maps/Relay.rbxm`. Keep the old one's position. Models don't sync through Rojo.
+  - **The sky and light are in `MapLighting.server.luau`,** which clears the place's own sky, atmosphere and post effects at server start. Edit the numbers there, not in Studio. Roblox shows a sky's Left image on the +X side, so those two ids are swapped on purpose.
+  - **All its art is no-collide, no-query and no-touch.** Change the map in `assets/maps/Relay.json`, then run `mapgen.py`.
+  - **Not tested:** two players, phones, a weak device, and the map at its file position (sap-test's is moved). No sign text, neon or lamps yet, and the brick's mortar lines are a little busy up close.
+- **[PR 94](https://github.com/Jaketa12/duel-game/pull/94), ranked UI:** the QUEUE button joins Ranked, "Unranked" and the Elo change show, and "PRESS AGAIN TO REROLL" clears. It's built on cafinnell's ranked branch, so merge 75, 77 and 78 first. Not tested: the level-10 toast, a ranked paid reroll that goes through, and two players.
 ## 2026-12-10 (midday): the gadgets are finished, PR 93 is READY TO MERGE (Claude)
 - **[PR 93](https://github.com/Jaketa12/duel-game/pull/93) has everything left:** Impulse, Smoke, Flashbang, the four grenade models, the icons and the cooldown frame. PRs 88 to 92 say merged, but each went into the branch below it, so only the Frag (PR 87) reached `main`.
 - **Models:** the first import's FBX files were out of date (band colour on the fuzes). Claude re-exported and re-imported all four to Soft Sky Studio. `verify_fbx.py` now checks an FBX against its colour map.
