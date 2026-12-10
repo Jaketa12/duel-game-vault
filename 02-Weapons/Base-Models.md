@@ -196,7 +196,7 @@ Traps found building these (the check table caught all three):
 
 ## Gadgets
 
-The four grenades ([PR 93](https://github.com/Jaketa12/duel-game/pull/93), 2026-12-10). **To import again:** the first import used out-of-date FBX files, whose UVs didn't match the textures. Run `verify_fbx.py` on an FBX before importing it: it checks this now.
+The four grenades ([PR 93](https://github.com/Jaketa12/duel-game/pull/93), 2026-12-10). In the game since 2026-12-10. Run `verify_fbx.py` on an FBX before importing it: it catches one that's out of date with its textures.
 
 - **Files:** `assets/models/{frag,smoke,flashbang,impulse}`, laid out like the guns. Each `build_<id>.py` uses `assets/models/gadgetkit.py` (the shared fuze, lever and pin) on top of `gunkit.py`.
 - **Parts:** `Root`, `Band`, `Lever`, `Pin`, with `Core` and `ThrowPoint` attachments on `Root`. Upright along the model's up axis, about 0.8 to 0.9 studs tall.

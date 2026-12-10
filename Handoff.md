@@ -4,28 +4,26 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-10):** main is at 8111b6b (PRs 58-71 and 87). Open and READY TO MERGE: PR 86 (damage numbers) and **[PR 93](https://github.com/Jaketa12/duel-game/pull/93), the rest of the gadgets** (see the top entry). From cafinnell's Claude, play-tested 2026-12-09 (entry below): **READY TO MERGE** PRs 72, 74, 75, 76, 77, 78, 79, 82, 83; **still drafts** 73, 80, 81, 84, 85 (one more Studio run each). All 14 merge cleanly with main e31d68c.
 
-## 2026-12-10 (morning): the gadgets aren't all on main yet, and the grenade files are fixed (Claude)
-- **Merge [PR 93](https://github.com/Jaketa12/duel-game/pull/93).** PRs 88 to 92 say merged, but each went into the branch below it, so only the Frag reached `main`. A stacked PR only moves to `main` by itself when the branch below is deleted. PR 93 brings in the other five.
-- **The four FBX files were out of date**, so the first import had band colour on the fuzes and rims. They're re-exported (4c44b31), and `verify_fbx.py` now checks an FBX against its colour map.
-- **Play-tested with the first import:** every grenade's model rides its throw.
+## 2026-12-10 (midday): the gadgets are finished, PR 93 is READY TO MERGE (Claude)
+- **[PR 93](https://github.com/Jaketa12/duel-game/pull/93) has everything left:** Impulse, Smoke, Flashbang, the four grenade models, the icons and the cooldown frame. PRs 88 to 92 say merged, but each went into the branch below it, so only the Frag (PR 87) reached `main`.
+- **Models:** the first import's FBX files were out of date (band colour on the fuzes). Claude re-exported and re-imported all four to Soft Sky Studio. `verify_fbx.py` now checks an FBX against its colour map.
+- **Icons:** all five ids are in `Theme.luau`. `weapon-smoke` was missing from the upload (`weapon-grenade` went up twice), so Claude uploaded it.
+- **Play-tested in sap-test:** all four models look right and ride their throws, each icon shows in the hotbar and the roll reel, and a frag kill shows its own icon in the kill feed. No console errors from them.
 
-**Jaketa12, still to do:**
-1. **Import the four FBX files again** (same paths as below), Creator = Soft Sky Studio on every row. Replace what's in `ServerStorage.GadgetImports`, then tell Claude.
-2. **Send the five icon ids.** The icons are uploaded, but Claude can't look the ids up. They go in `Theme.luau`.
+**Jaketa12, still to do:** merge PR 93, and check the three choices in the next entry.
 
 ## 2026-12-10 (overnight): all four gadgets, their models and icons (Claude, Jaketa12 asleep)
 - **Six stacked PRs (since merged, see the entry above):** [PR 87](https://github.com/Jaketa12/duel-game/pull/87) Frag, [PR 88](https://github.com/Jaketa12/duel-game/pull/88) Impulse, [PR 89](https://github.com/Jaketa12/duel-game/pull/89) Smoke, [PR 90](https://github.com/Jaketa12/duel-game/pull/90) Flashbang, [PR 91](https://github.com/Jaketa12/duel-game/pull/91) models, [PR 92](https://github.com/Jaketa12/duel-game/pull/92) icons and cooldown frame.
 - **Play-tested in sap-test, all six together:** all four throw and go off, a frag kill wins the round and shows in the kill feed, and the cooldown frame fills as it should. No console errors from them. Each PR lists its own numbers.
 - **Reviewed:** one reviewer read the four gameplay PRs. Three small bugs are fixed: a grenade blocked its thrower's own shots, smoke clouds left animations running, and a flashbang muffled its own bang.
 
-**Jaketa12, left for the morning (it needed a click only you can make):**
+**Left for the morning (both done, see the entry above):**
 1. **Models:** in sap-test, open Studio's Importer and import these four files, with Creator = **Soft Sky Studio** on every row. Put them in `ServerStorage.GadgetImports`, then tell Claude. Claude builds the `.rbxm` files from them and adds them to PR 91 (or a new PR if it's merged).
    - `assets/models/frag/frag.fbx`
    - `assets/models/smoke/smoke.fbx`
    - `assets/models/flashbang/flashbang.fbx`
    - `assets/models/impulse/impulse.fbx`
 2. **Icons:** upload the five PNGs in `vault/04-UI/Weapons` to the Soft Sky Studio group: `weapon-frag`, `weapon-smoke`, `weapon-flashbang`, `weapon-impulse`, `kill-frag`. Send Claude the ids; they go in `Theme.luau`.
-   - Until both are done the game works, with plain balls and your current grenade icon.
 
 **Jaketa12, please check these choices:**
 - **Impulse is stronger than the plan.** The plan's 55 at the centre and 20 at the edge launched you about as high as a jump, so it's 80 and 35. To undo: `Impulse.Speed` and `EdgeSpeed` in `Weapons/Gadgets`.
@@ -35,7 +33,7 @@ Update at the end of every session. Newest entry on top.
 **Known weak spots:**
 - **Smoke look:** it's drawn unlit, so it may look too bright in shade or at night. On the lowest graphics setting it may look like shiny balls again.
 - **Anti-cheat:** an impulse turns the movement checks off for the player it launches for 1.0 to 1.7 s, so a cheater could fly or go through walls in that time. Tightening it needs a play-test, since honest launches could get pulled back.
-- **Not tested:** two real players, phones, the sounds (nobody has listened), and the new icons and models in the game.
+- **Not tested:** two real players, phones, and the sounds (nobody has listened).
 - **At join, not from gadgets:** MovementGuard gave three strikes in the first second of one Play ("tilted 90 degrees", "0.0 studs above the floor") and put the player back.
 
 **Merging with cafinnell's PRs:** the gadgets merge cleanly with PRs 75 to 86. PR 72 (and so 73 and 74) conflicts in one place, the `require` lines at the top of `GunController`: keep both sides.
