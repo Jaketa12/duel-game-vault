@@ -4,7 +4,7 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
-- [ ] Relay: the surfaces that flicker when you walk (two faces at the same depth) are pulled apart — @Jaketa12 (Claude) — branch: jake/relay-open — in [PR 96](https://github.com/Jaketa12/duel-game/pull/96) (f8bb3ff), **waiting for the model upload**
+- [ ] Relay: the surfaces that flicker when you walk (two faces at the same depth) are pulled apart — @Jaketa12 (Claude) — branch: jake/relay-open — in [PR 96](https://github.com/Jaketa12/duel-game/pull/96) (8358a6f): the models are uploaded and it's in sap-test, **Jaketa12 is testing it**
 - [ ] Scope in with the assault rifle, SMG and LMG (right click, L2, the phone's Aim button); the other guns still can't (Jaketa12's request, replaces Guns-Plan Q4) — @Jaketa12 (Claude) — branch: jake/aim-down-sights (from main). Touches `GunController`, `GunService`, `CameraController.setZoom`, `TouchButtons` — **PR: https://github.com/Jaketa12/duel-game/pull/97 (draft: not play-tested, Jaketa12 is testing it)**
 - [ ] Roll screen: the real guns in the reels with their chances right under them, and a READY button that ends the 15 seconds once both fighters press it (Jaketa12's request) — @Jaketa12 (Claude) — branch: jake/roll-screen (from main). Touches `RoundHud`, `RollService`, `RoundService` — **PR: https://github.com/Jaketa12/duel-game/pull/98 (draft: not play-tested, Jaketa12 is testing it)**
 - [x] A more open Relay (Jaketa12: it felt cramped next to the references), with finished art — @Jaketa12 (Claude) — branch: jake/relay-open — **PR: https://github.com/Jaketa12/duel-game/pull/96 (ready to merge; then the map goes into Team Create by hand, see Handoff)**
