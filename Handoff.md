@@ -6,11 +6,11 @@ Update at the end of every session. Newest entry on top.
 
 ## 2026-12-10 (late afternoon): a more open Relay, ready for Jaketa12 to try (Claude)
 - **Why:** Jaketa12 asked if Relay is cramped next to the Knife Tools references. It is, mostly from its 19-stud walls, so Jaketa12 OK'd a plain test version.
-- **Where:** branch `jake/relay-open` (c1c5e9d), files `assets/maps/RelayOpen.json` and `RelayOpen.rbxm`, no PR. It's live in sap-test as `workspace.Relay`, all 135 parts matching the spec. The finished Relay (PR 95) is in `ServerStorage.Relay_art_v1` there: swap the names to go back.
-- **Changed:** low cover instead of the huts and billboards, spawn walls and shutter cut to 7, a shorter dock, fewer props in the middle, a 9-wide west corridor, and invisible edges with a low ledge.
-- **Numbers (rough):** typical view 13 to 18 studs, spots in gaps under 8 studs 40% to 23%, longest line 83 to 88. No line from pad to pad.
-- **Tested:** round start, slide under the shutter, getting over the low blocks, the walk to Blue's pad, and the west edge (running and jumping at it stops you). No new errors.
-- **Left:** Jaketa12 tries it. The container stack in each yard is still a tall tower beside spawn, the most boxed-in spot left. No art redone yet.
+- **Where:** branch `jake/relay-open` (5cce983), files `assets/maps/RelayOpen.json` and `RelayOpen.rbxm`, no PR. It's live in sap-test as `workspace.Relay`, all 138 parts matching the spec. The finished Relay (PR 95) is in `ServerStorage.Relay_art_v1` there: swap the names to go back.
+- **Changed:** low cover instead of the huts and billboards, spawn walls and shutter cut to 7, a shorter dock, fewer props in the middle, a 9-wide west corridor, and invisible edges with a low ledge. Then Jaketa12 asked to cut the container towers: they are 7 tall now (were 19), and players can't stand on the ledge (from up there the view was 121 studs).
+- **Numbers (rough):** typical view 13 to 18 studs, spots in gaps under 8 studs 40% to 23%, longest line from the floor 83 to 88, and 98 from on top of a spawn wall. No line from pad to pad.
+- **Tested:** round start, slide under the shutter, getting over the low blocks, the walk to Blue's pad, the west edge (running and jumping at it stops you), climbing the container, and that the east ledge can't be stood on. No new errors.
+- **Left:** Jaketa12 tries it. No art redone yet.
 ## 2026-12-10 (afternoon): Relay is a real map, and the ranked UI is fixed (Claude)
 - **[PR 95](https://github.com/Jaketa12/duel-game/pull/95), Relay's art:** the greybox is now a rooftop city arena with 31 modeled props, a skybox and late-afternoon light. `check_art.py` proves the greybox didn't move. Play-tested in sap-test: the round, the shutter slide, a vault, the west lane and the crossing.
   - **After merging, Relay has to go into the Team Create place by hand:** delete the old `Relay` folder, then Insert from File → `assets/maps/Relay.rbxm`. Keep the old one's position. Models don't sync through Rojo.
