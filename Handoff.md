@@ -11,6 +11,12 @@ Update at the end of every session. Newest entry on top.
   - **All its art is no-collide, no-query and no-touch.** Change the map in `assets/maps/Relay.json`, then run `mapgen.py`.
   - **Not tested:** two players, phones, a weak device, and the map at its file position (sap-test's is moved). No sign text, neon or lamps yet, and the brick's mortar lines are a little busy up close.
 - **[PR 94](https://github.com/Jaketa12/duel-game/pull/94), ranked UI:** the QUEUE button joins Ranked, "Unranked" and the Elo change show, and "PRESS AGAIN TO REROLL" clears. It's built on cafinnell's ranked branch, so merge 75, 77 and 78 first. Not tested: the level-10 toast, a ranked paid reroll that goes through, and two players.
+- **Skydeck's art, started, no PR yet:** branch `jake/skydeck-art` (on top of PR 95) puts Relay's towers over the lobby's plain skyline boxes, plus two cranes. **Nobody has looked at it in Studio.** Claude stopped here for the day's budget. Left, in order:
+  1. Compare sap-test's `workspace.Skydeck` (302 descendants, moved) with `assets/maps/Skydeck.json` (190 parts) before replacing anything. If the live one has extras, add only the `Art` folder.
+  2. Look at it in Play and take screenshots. The windows on the wide towers are stretched.
+  3. The street, the deck's walls and floors (the white floors are very bright in the new sun), then props at the edges.
+
+**Local state:** the main checkout is on `jake/relay-art`, and Rojo serves it to sap-test. sap-test's `workspace.Relay` is the new map.
 ## 2026-12-10 (midday): the gadgets are finished, PR 93 is READY TO MERGE (Claude)
 - **[PR 93](https://github.com/Jaketa12/duel-game/pull/93) has everything left:** Impulse, Smoke, Flashbang, the four grenade models, the icons and the cooldown frame. PRs 88 to 92 say merged, but each went into the branch below it, so only the Frag (PR 87) reached `main`.
 - **Models:** the first import's FBX files were out of date (band colour on the fuzes). Claude re-exported and re-imported all four to Soft Sky Studio. `verify_fbx.py` now checks an FBX against its colour map.
