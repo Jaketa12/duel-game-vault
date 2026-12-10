@@ -194,6 +194,15 @@ Traps found building these (the check table caught all three):
 - **"Changed nothing" can't go by face count alone.** Hollowing the trigger guard happened to keep 10
   faces; the check now compares volume as well.
 
+## Gadgets
+
+The four grenades ([PR 91](https://github.com/Jaketa12/duel-game/pull/91), 2026-12-10). **Not imported yet.**
+
+- **Files:** `assets/models/{frag,smoke,flashbang,impulse}`, laid out like the guns. Each `build_<id>.py` uses `assets/models/gadgetkit.py` (the shared fuze, lever and pin) on top of `gunkit.py`.
+- **Parts:** `Root`, `Band`, `Lever`, `Pin`, with `Core` and `ThrowPoint` attachments on `Root`. Upright along the model's up axis, about 0.8 to 0.9 studs tall.
+- **Band colour:** yellow frag, lime smoke, white flashbang, magenta impulse ([[Skin-Design-Guide]] rule 14).
+- **In the game:** `GadgetService` looks for `ReplicatedStorage.Weapons.<Id>Model` (`FragModel`, `SmokeModel`, `FlashbangModel`, `ImpulseModel`), so each goes in `src/shared/Weapons/<Id>Model.rbxm`. It's welded, centred, to an invisible ball that does the bouncing. Without the model, the plain ball shows. Which way the import faces doesn't matter.
+
 ## UVs and the texture set
 
 Both weapons follow the skin guide's "Base model and UV rules", because every future wrap and skin is
