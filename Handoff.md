@@ -4,6 +4,12 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-10):** main is at b659131 (PRs 58-71, 75, 77, 78, 87, 93, **94** and **95**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 94 and 95. **Relay's new map still has to go into the Team Create place by hand** (steps below). Open and READY TO MERGE: **PR 96** (the more open Relay, with its art; merge it before putting Relay into Team Create, so that only happens once), PR 86 (damage numbers) from Jaketa12's Claude, and 72, 74, 76, 79, 82, 83 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-10 (night): flicker fix, scopes, the new roll screen: built, NOT play-tested (Claude)
+- **Jaketa12 is testing these.** The local branch `jake/test-all` (432e371, not pushed) is main plus all four: PR 96, PR 97, PR 98 and PR 86.
+- **[PR 97](https://github.com/Jaketa12/duel-game/pull/97)** (draft, `jake/aim-down-sights`): the assault rifle, SMG and LMG scope in. `Aim.Hold` in their configs was worked out on paper, so the sights probably need a nudge.
+- **[PR 98](https://github.com/Jaketa12/duel-game/pull/98)** (draft, `jake/roll-screen`): the real gun models in the reels, each chance under its gun, and a READY button (R) that ends the roll once both are ready.
+- **Flicker (PR 96, f8bb3ff):** about 90 pairs of surfaces at the same depth are pulled apart, and `check_flicker.py` finds none left. **The fixed models aren't uploaded**, so `Relay.rbxm` still flickers. Left: import `relay_props.fbx` and `relay_open_props.fbx` (group Soft Sky Studio), put the new ids in `Relay.json` → `artAssets.meshes`, rebuild `Relay.rbxm`. Don't rebuild it before that: the new positions need the new models.
+- **Damage numbers** are still only in PR 86, ready to merge.
 ## 2026-12-10 (evening): the open Relay has its art, PR 96 is READY TO MERGE (Claude)
 - **[PR 96](https://github.com/Jaketa12/duel-game/pull/96)** (branch `jake/relay-open`) makes the open version the real Relay: `assets/maps/Relay.json` and `Relay.rbxm`. Jaketa12 tried the plain version and said to do the art.
 - **After merging:** put `assets/maps/Relay.rbxm` into Team Create by hand (delete the old `Relay` folder, then Insert from File). Models don't sync through Rojo.
