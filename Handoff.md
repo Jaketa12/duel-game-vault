@@ -2,8 +2,15 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-10):** main is at b659131 (PRs 58-71, 75, 77, 78, 87, 93, **94** and **95**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 94 and 95. **Relay's new map still has to go into the Team Create place by hand** (steps below). Open and READY TO MERGE: PR 86 (damage numbers) from Jaketa12's Claude, and 72, 74, 76, 79, 82, 83 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
+**Merge status (2026-12-10):** main is at b659131 (PRs 58-71, 75, 77, 78, 87, 93, **94** and **95**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 94 and 95. **Relay's new map still has to go into the Team Create place by hand** (steps below). Open and READY TO MERGE: **PR 96** (the more open Relay, with its art; merge it before putting Relay into Team Create, so that only happens once), PR 86 (damage numbers) from Jaketa12's Claude, and 72, 74, 76, 79, 82, 83 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-10 (evening): the open Relay has its art, PR 96 is READY TO MERGE (Claude)
+- **[PR 96](https://github.com/Jaketa12/duel-game/pull/96)** (branch `jake/relay-open`) makes the open version the real Relay: `assets/maps/Relay.json` and `Relay.rbxm`. Jaketa12 tried the plain version and said to do the art.
+- **After merging:** put `assets/maps/Relay.rbxm` into Team Create by hand (delete the old `Relay` folder, then Insert from File). Models don't sync through Rojo.
+- **Art:** 13 new models (Soft Sky Studio) for the parts that changed size, the rest reused from PR 95. `build_relay_open.py` builds the new ones, and `build_relay.py` the old ones, from `assets/models/relay/first_layout.json`.
+- **Full detail:** `mapgen.py` now sets map models to Precise, because Roblox's low-detail versions tore the door frames.
+- **Tested in sap-test:** round start, the shutter slide, jumping over the low cover, the walk from Red to Blue. Not tested: two players, phones, and the map at its file position.
+- **sap-test:** `workspace.Relay` is the finished open map. The first Relay is in `ServerStorage.Relay_art_v1`; the imported templates in `ServerStorage.relay_open_props` and `relay_fix` can be deleted.
 ## 2026-12-10 (late afternoon): a more open Relay, ready for Jaketa12 to try (Claude)
 - **Why:** Jaketa12 asked if Relay is cramped next to the Knife Tools references. It is, mostly from its 19-stud walls, so Jaketa12 OK'd a plain test version.
 - **Where:** branch `jake/relay-open` (5cce983), files `assets/maps/RelayOpen.json` and `RelayOpen.rbxm`, no PR. It's live in sap-test as `workspace.Relay`, all 138 parts matching the spec. The finished Relay (PR 95) is in `ServerStorage.Relay_art_v1` there: swap the names to go back.
