@@ -2,7 +2,7 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-10):** main is at 21325e6 (PRs 58-71, 87 and 93, so all the gadgets). Open and READY TO MERGE from Jaketa12's Claude: PR 86 (damage numbers), **[PR 95](https://github.com/Jaketa12/duel-game/pull/95) (Relay's art)** and **[PR 94](https://github.com/Jaketa12/duel-game/pull/94) (ranked UI, after 75, 77 and 78)**. From cafinnell's Claude, play-tested 2026-12-09 (entry below): **READY TO MERGE** PRs 72, 74, 75, 76, 77, 78, 79, 82, 83; **still drafts** 73, 80, 81, 84, 85 (one more Studio run each).
+**Merge status (2026-12-10):** main is at ee70bdf (PRs 58-71, 75, 87 and 93). **PRs 77 and 78 say merged but are NOT on main:** they went into each other's branches. PR 94 contains both, so merging 94 brings them in. Open and READY TO MERGE from Jaketa12's Claude: PR 86 (damage numbers), **[PR 95](https://github.com/Jaketa12/duel-game/pull/95) (Relay's art)** and **[PR 94](https://github.com/Jaketa12/duel-game/pull/94) (ranked UI plus 77 and 78, conflicts resolved and re-tested)**. From cafinnell's Claude, play-tested 2026-12-09 (entry below): **READY TO MERGE** PRs 72, 74, 76, 79, 82, 83; **still drafts** 73, 80, 81, 84, 85 (one more Studio run each).
 
 ## 2026-12-10 (afternoon): Relay is a real map, and the ranked UI is fixed (Claude)
 - **[PR 95](https://github.com/Jaketa12/duel-game/pull/95), Relay's art:** the greybox is now a rooftop city arena with 31 modeled props, a skybox and late-afternoon light. `check_art.py` proves the greybox didn't move. Play-tested in sap-test: the round, the shutter slide, a vault, the west lane and the crossing.
@@ -10,7 +10,7 @@ Update at the end of every session. Newest entry on top.
   - **The sky and light are in `MapLighting.server.luau`,** which clears the place's own sky, atmosphere and post effects at server start. Edit the numbers there, not in Studio. Roblox shows a sky's Left image on the +X side, so those two ids are swapped on purpose.
   - **All its art is no-collide, no-query and no-touch.** Change the map in `assets/maps/Relay.json`, then run `mapgen.py`.
   - **Not tested:** two players, phones, a weak device, and the map at its file position (sap-test's is moved). No sign text, neon or lamps yet, and the brick's mortar lines are a little busy up close.
-- **[PR 94](https://github.com/Jaketa12/duel-game/pull/94), ranked UI:** the QUEUE button joins Ranked, "Unranked" and the Elo change show, and "PRESS AGAIN TO REROLL" clears. It's built on cafinnell's ranked branch, so merge 75, 77 and 78 first. Not tested: the level-10 toast, a ranked paid reroll that goes through, and two players.
+- **[PR 94](https://github.com/Jaketa12/duel-game/pull/94), ranked UI:** the QUEUE button joins Ranked, "Unranked" and the Elo change show, and "PRESS AGAIN TO REROLL" clears. Main is merged in and ranked is re-tested, including a paid reroll and the level-10 toast. Not tested: two players.
 - **Skydeck's art, started, no PR yet:** branch `jake/skydeck-art` (on top of PR 95) puts Relay's towers over the lobby's plain skyline boxes, plus two cranes. **Nobody has looked at it in Studio.** Claude stopped here for the day's budget. Left, in order:
   1. Compare sap-test's `workspace.Skydeck` (302 descendants, moved) with `assets/maps/Skydeck.json` (190 parts) before replacing anything. If the live one has extras, add only the `Art` folder.
   2. Look at it in Play and take screenshots. The windows on the wide towers are stretched.
