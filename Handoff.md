@@ -2,7 +2,7 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-10):** main is at ee70bdf (PRs 58-71, 75, 87 and 93). **PRs 77 and 78 say merged but are NOT on main:** they went into each other's branches. PR 94 contains both, so merging 94 brings them in. Open and READY TO MERGE from Jaketa12's Claude: PR 86 (damage numbers), **[PR 95](https://github.com/Jaketa12/duel-game/pull/95) (Relay's art)** and **[PR 94](https://github.com/Jaketa12/duel-game/pull/94) (ranked UI plus 77 and 78, conflicts resolved and re-tested)**. From cafinnell's Claude, play-tested 2026-12-09 (entry below): **READY TO MERGE** PRs 72, 74, 76, 79, 82, 83; **still drafts** 73, 80, 81, 84, 85 (one more Studio run each).
+**Merge status (2026-12-10):** main is at b659131 (PRs 58-71, 75, 77, 78, 87, 93, **94** and **95**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 94 and 95. **Relay's new map still has to go into the Team Create place by hand** (steps below). Open and READY TO MERGE: PR 86 (damage numbers) from Jaketa12's Claude, and 72, 74, 76, 79, 82, 83 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
 ## 2026-12-10 (afternoon): Relay is a real map, and the ranked UI is fixed (Claude)
 - **[PR 95](https://github.com/Jaketa12/duel-game/pull/95), Relay's art:** the greybox is now a rooftop city arena with 31 modeled props, a skybox and late-afternoon light. `check_art.py` proves the greybox didn't move. Play-tested in sap-test: the round, the shutter slide, a vault, the west lane and the crossing.
