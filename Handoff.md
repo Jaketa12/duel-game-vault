@@ -2,7 +2,7 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-09, night):** main is at c8734c0, with PRs 58-68 merged. Open and READY TO MERGE, any order: PR 69 (headshots), PR 70 (end screen), PR 71 (gun holds). Also open, **drafts (not play-tested yet)** from cafinnell's Claude: PRs 72-85 (entry below).
+**Merge status (2026-12-09, late night):** main is at e31d68c, with PRs 58-71 merged. Open and READY TO MERGE: PR 86 (damage numbers). Also open, **drafts (not play-tested yet)** from cafinnell's Claude: PRs 72-85 (entry below).
 
 ## 2026-12-09 (evening): 14 draft PRs, built and reviewed, not play-tested (Claude, cafinnell away)
 - **Opened as drafts, PRs 72-85.** Each was reviewed (most several times, with every finding checked by a second agent), rebased onto main c8734c0 and built with Rojo. **None is play-tested yet**: cafinnell was away, so nothing touched Studio. They get marked READY TO MERGE after the play-test.
@@ -30,6 +30,24 @@ Update at the end of every session. Newest entry on top.
   - **End screen:** a cancelled match could say "paid rerolls refunded" (77).
 - **Question 15 (open):** Q33 says a coin reroll is "one tap", but `RoundHud` asks for a second press to confirm 400 coins. Keep the confirm, or make it one tap?
 - **Local state:** each branch has its own worktree next to the repo (`duel-game-<name>`), plus `duel-game-combined4` (main plus all 14, the play-test build). The shared checkout and Studio weren't touched.
+
+## 2026-12-09 (late night): damage numbers, PR 86 (Claude, Jaketa12)
+- **Merged since the last entry:** PRs 69, 70 and 71, so main is at e31d68c.
+- **Jaketa12 asked for satisfying hit numbers** like the shooter games they play, and OK'd Claude building the UI in code ("You build it"). It's in [PR 86](https://github.com/Jaketa12/duel-game/pull/86), `jake/damage-numbers`:
+  - Each hit shows a number beside the victim's head: heavy text with a black outline that pops in, then rises and fades.
+  - Body hits are white. Headshots are red and 1.25x bigger.
+  - Hits on the same character within 0.75 s add up in one number. A shotgun blast shows one total, and a spray counts up. Once a headshot is in the stack, it stays red.
+  - Only the shooter sees it. It works for every gun, the sniper and the knife.
+  - The Settings screen's existing "Damage numbers" toggle turns them off. With Reduced Motion, the number doesn't pop or rise.
+  - **Server:** the shot and swing messages now carry each victim's damage (GunService `Damage` and `HeadHits`, plus `Damage` for the sniper and knife). The client draws it in `HitFeedback.damage`.
+- **Play-tested in sap-test:**
+  - Sniper body shot: a white 50.
+  - Sawed-Off headshot: a red 68, with the pellets added into one number.
+  - Shotgun body shot: 80. With the toggle off, nothing showed.
+  - The GUIs are cleaned up after 1.5 s.
+  - No new type warnings, also when merged onto current main.
+- **Clash:** cafinnell's draft [PR 72](https://github.com/Jaketa12/duel-game/pull/72) (combat sounds) conflicts in GunController, KnifeController and SniperController. Both PRs change the lines right after `HitFeedback.marker(kind)`. To resolve, keep both. PRs 84 and 85 merge cleanly.
+- **Still open:** a headshot that doesn't kill plays the normal hit sound. A headshot-hit sound needs an audio asset, and fits after PR 72.
 
 ## 2026-12-09 (night): fixes from the test with cafinnell, PRs 69-71 (Claude, Jaketa12)
 - **Merged since the last entry:** PR 68 (gun models), so main is at c8734c0.

@@ -11,6 +11,10 @@ Questions from cafinnell's Claude (asked in its session notes for [[Handoff]]); 
 - **Players don't collide with each other.** Characters are in a players' collision group that collides with the world but not with other players, so nobody can push, block or fling another player. Dead bodies still lie on the floor. MovementGuard's put-back count no longer needs a contact excuse, and a fighter's kick still waits until their match ends (`friend/guard-offenders`).
 - **Aim assist on controllers too, not just phones** (completes answer 3). PR 64 turns it on for touch screens only; it should also turn on with a gamepad.
 
+## 2026-12-09 — Damage numbers on every hit; Claude built this UI ([PR 86](https://github.com/Jaketa12/duel-game/pull/86), `jake/damage-numbers`)
+Jaketa12 wanted clean, satisfying numbers showing how much each hit did, with headshots red and more satisfying. Asked whether to make a template or let Claude build it, Jaketa12 said "You build it". This is a one-off exception to "no UI made by AI". Decided by Jaketa12.
+- **Look:** the number sits beside the victim's head. Body hits are white; headshots are red and bigger. Hits close together add up in one number. The Settings toggle turns them off.
+
 ## 2026-12-09 — Only the sniper kills with one headshot ([PR 69](https://github.com/Jaketa12/duel-game/pull/69), `jake/headshots`)
 Jaketa12, after a test with cafinnell: "let's scrap headshot one shots for every single gun. That should only be for sniper." This replaces "every weapon kills with one headshot" (2026-11-30 below). Decided by Jaketa12; the numbers are Claude's picks.
 - **Every other gun:** a head hit does the gun's `HeadDamage`, about 1.5× its body damage, and no gun kills from full health in one shot, head or body. A startup self-check in `Weapons/Guns` asserts it.
