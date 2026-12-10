@@ -2,13 +2,16 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-10):** main is at b659131 (PRs 58-71, 75, 77, 78, 87, 93, **94** and **95**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 94 and 95. **Relay's new map still has to go into the Team Create place by hand** (steps below). Open and READY TO MERGE: **PR 96** (the more open Relay, with its art; merge it before putting Relay into Team Create, so that only happens once), PR 86 (damage numbers) from Jaketa12's Claude, and 72, 74, 76, 79, 82, 83 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
+**Merge status (2026-12-10):** main is at b659131 (PRs 58-71, 75, 77, 78, 87, 93, **94** and **95**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 94 and 95. **Relay's new map still has to go into the Team Create place by hand** (steps below). Open and READY TO MERGE: **PR 99** (the finished Skydeck lobby; its map also goes into Team Create by hand), **PR 96** (the more open Relay, with its art; merge it before putting Relay into Team Create, so that only happens once), PR 86 (damage numbers) from Jaketa12's Claude, and 72, 74, 76, 79, 82, 83 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
-## 2026-12-10 (evening): Skydeck's art is built, waiting for one Studio import (Claude, cafinnell)
-- **Where:** branch `friend/skydeck-lobby` (31ad203, pushed, no PR yet). It includes `jake/skydeck-art`. 64 new models, one 2048 texture, neon, lamps, signs, a city skyline, and a client script that moves things (`src/client/Lobby/SkydeckAmbience.client.luau`).
-- **Seen so far:** a local preview of all the models in CAF-TEST with the real sky and light looks right. `check_art.py` says the greybox didn't change and all 1,575 sniper sightlines are still open.
-- **Blocked on:** the import. Roblox still refuses group uploads from the MCP (403), so `skydeck_props.fbx` and the three `skydeck_*.png` in `assets/models/skydeck/` have to go through Studio's Importer with Creator = Soft Sky Studio. Nothing is uploaded yet.
-- **Left, in order:** 1. import. 2. Put the ids in `Skydeck.json` (`artAssets.meshes`, and `atlases.skydeck` color/roughness/metalness). 3. Run `merge_art.py`, `check_art.py`, `mapgen.py` and `rojo build` (`assets/maps/README.md` has the commands). 4. Play-test in CAF-TEST: spawns, pads, range, dummies, movement. 5. PR.
+## 2026-12-10 (night): Skydeck is finished, PR 99 is READY TO MERGE (Claude, cafinnell)
+- **[PR 99](https://github.com/Jaketa12/duel-game/pull/99)** (branch `friend/skydeck-lobby`, includes `jake/skydeck-art`): the lobby has its finished art. 64 new models and one texture, all uploaded to Soft Sky Studio, plus a client script that moves the pads' glow, signs, flags, beacons, blimp, drones, cars and birds. Details: [[Skydeck]] → Art.
+- **After merging, by hand:** put `assets/maps/Skydeck.rbxm` into the Team Create place (delete an old `Skydeck` folder first, then Insert from File). Models don't sync through Rojo.
+- **Unchanged:** all 190 greybox parts keep their place, size, collision and name, so PR 79 (pads) and PR 82 (spawns) still fit.
+- **Play-tested in CAF-TEST:** spawns, all 17 dummies, the casual pads, hurdles, mantles, the slide lane, pistol, sniper and knife hits. No errors from the lobby script. One review pass, findings fixed.
+- **Not tested:** phones, two players, the gap run, and a real 60 fps reading (Studio was in the background).
+- **May conflict:** PR 96 and PR 99 both add lines to `.gitignore`. Keep both.
+- **CAF-TEST:** nothing is saved. Its Rojo plugin was stuck on "Connecting to server...", so Claude copied the branch's scripts in through the Studio tools, which our rules say not to do. Its `SkydeckAmbience` is also from before the last fixes. Close CAF-TEST without saving.
 ## 2026-12-10 (night): flicker fix, scopes, the new roll screen: built, NOT play-tested (Claude)
 - **Jaketa12 is testing these.** The local branch `jake/test-all` (432e371, not pushed) is main plus all four: PR 96, PR 97, PR 98 and PR 86.
 - **[PR 97](https://github.com/Jaketa12/duel-game/pull/97)** (draft, `jake/aim-down-sights`): the assault rifle, SMG and LMG scope in. `Aim.Hold` in their configs was worked out on paper, so the sights probably need a nudge.

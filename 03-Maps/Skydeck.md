@@ -3,9 +3,17 @@
 
 The lobby: where players spawn before matches and come back to after them. It is the roof of the tallest tower in Relay's city, a concrete terrace 120 studs above the street with a glass rail all round. You spawn at the back and look down a runway of mode pads at the skyline, with the Mast (a white tower with orange bands and a red beacon) left of your character. On the left are five sniper booths shooting across the street at dummies on the next roofs, and a knife yard. On the right, two ramps drop 10 studs to a lower roof, the Test Track, for slides, vaults, mantles and gap jumps. Greybox only: parts, no scripts.
 
-- **Status:** greybox, 190 parts. Built and play-tested in CAF-TEST on 2026-12-03. In review: [PR 17](https://github.com/Jaketa12/duel-game/pull/17), branch `friend/lobby`. Not in any place yet: insert the rbxm (see [[#Follow-ups]] → Place setup).
+- **Status:** finished art on the greybox from PR 17 (its 190 parts, spawns, pads and markers are unchanged). Built and play-tested in CAF-TEST on 2026-12-10, [PR 99](https://github.com/Jaketa12/duel-game/pull/99), branch `friend/skydeck-lobby`. See [[#Art]]. It goes into a place by hand (see [[#Follow-ups]] → Place setup).
 - **Files:** `assets/maps/Skydeck.rbxm` (the model), `assets/maps/Skydeck.json` (the spec) and `assets/maps/mapgen.py` (builds the model; the PR adds lobby support). See [[#Editing and rebuilding]].
 - **Based on:** [[vision|Vision]], [[Core]], [[UI-Plan]] (the lobby HUD keeps the middle of the screen clear), [[Decisions]] 2026-12-02 "Lobby camera" (third person), [[Movement]], [[Knife-Plan]], [[Sniper-Plan]], [[Relay]].
+
+![[Skydeck-art-spawn.jpg]]
+*The finished lobby from a spawn (CAF-TEST, play mode, 2026-12-10).*
+
+![[Skydeck-art-overview.jpg]]
+*The whole deck and its city.*
+
+The greybox it was built on:
 
 ![[Skydeck-spawn.jpg]]
 *From LobbySpawn6 with the real lobby HUD (CAF-TEST, play mode). The Mast, the TEST TRACK sign and the pads sit in the clear middle.*
@@ -24,6 +32,15 @@ The lobby: where players spawn before matches and come back to after them. It is
 - **Test Track:** a slide ramp into two slide-under gates, a vault lane (2, 3, 3 thick, 4, 4.4), mantle blocks (4, 6, 7.4), and a gap run (12 level, then 16 with a 4 rise that needs the boosted slide-jump).
 - **Landmarks:** the Mast (at the 300 target), a second tower with an orange crown (F2), and about 28 plain backdrop towers.
 - **Build:** 178 Parts, 10 SpawnLocations, 2 WedgeParts, anchored, in one Workspace folder, `Skydeck`. 56 surface labels.
+
+## Art
+Added 2026-12-10, in Relay's style: 64 models made in Blender, used 145 times, with one 2048 texture (its top-left quarter is Relay's).
+- **What's there:** stone paving with a compass at spawn, framed mode pads with projector signs, sniper booths with a weapon rack and lamps, a dojo-style knife yard with a tatami floor and red gates, hazard-striped hurdles and containers on the Test Track, the lift tower with a big SKYDECK sign, string lights, planters, bleachers, and a full city with streets, the target roofs and a far skyline.
+- **What moves** (`src/client/Lobby/SkydeckAmbience.client.luau`, on each client only): pad glows pulse, signs bob, flags sway, tower beacons blink, steam rises, and a blimp, drones, cars and birds go round. It stops when the camera is more than 250 studs from the decks, and the Reduced Motion setting freezes it.
+- **What it can't touch:** all art is no-collide, no-query and no-touch. `check_art.py` fails if a greybox part changes in anything but its colour, material, transparency or label look, if art sticks into walkable space, if a wall is hidden, or if art blocks a line from a booth to a target.
+- **Light:** a few lamps carry small lights, but the sky and sun come from `MapLighting.server.luau`, as on Relay; the floors are mid-grey so they don't glare.
+- **Cost:** about 172,000 triangles and 191 draw calls from a spawn with 17 dummies in view, 4.6 ms of render CPU on cafinnell's PC. Not measured on a phone.
+- **To change it:** placement and colours are in `assets/models/skydeck/deck_art.json` and `city_art.json`, models in `deck_meshes.py` and `city_meshes.py`. `assets/maps/README.md` has the commands. A changed model needs a new import to Soft Sky Studio and its new id in `Skydeck.json`.
 
 ## Why this layout
 I drew three designs from different angles and had each one judged by two independent reviewers who re-ran the numbers:
