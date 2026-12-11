@@ -10,6 +10,7 @@ Update at the end of every session. Newest entry on top.
 - **Unchanged:** all 190 greybox parts keep their place, size, collision and name, so PR 79 (pads) and PR 82 (spawns) still fit.
 - **Play-tested in CAF-TEST:** spawns, all 17 dummies, the casual pads, hurdles, mantles, the slide lane, pistol, sniper and knife hits. No errors from the lobby script. One review pass, findings fixed.
 - **Not tested:** phones, two players, the gap run, and a real 60 fps reading (Studio was in the background).
+- **In sap-test too (not saved yet, not played):** `workspace.Skydeck` is the new lobby, in the same spot; the old one is `ServerStorage.Skydeck_greybox_v1`. `jake/test-all` (2d041b9) has main merged in.
 - **PR 96 has main merged in** (665bc41), so the `.gitignore` clash is gone.
 - **CAF-TEST:** nothing is saved. Its Rojo plugin was stuck on "Connecting to server...", so Claude copied the branch's scripts in through the Studio tools, which our rules say not to do. Its `SkydeckAmbience` is also from before the last fixes. Close CAF-TEST without saving.
 ## 2026-12-10 (night): flicker fix, scopes, the new roll screen: built, NOT play-tested (Claude)
