@@ -48,7 +48,7 @@ Every item Jaketa12's answers to design questions 1-14 unblock ([[Decisions]] 20
 
 | Answer | Item | Who | Status |
 |---|---|---|---|
-| 1 | Cross-server matchmaking: a queue every lobby server shares (MemoryStoreService), and a reserved match server per match (TeleportService). Match servers run one match and send both players back to a lobby | Claude → cafinnell | After cafinnell's `friend/ranked` and `friend/mode-pads`, which change the queue. Teleports can't run in Studio, so it needs the live place to test |
+| 1 | Cross-server matchmaking: a queue every lobby server shares (MemoryStoreService), and a reserved match server per match (TeleportService). Match servers run one match and send both players back to a lobby | Claude → cafinnell | **Built, off: [PR 102](https://github.com/Jaketa12/duel-game/pull/102)** (`jake/match-servers`). Turn on `Config/Rounds` → `MatchServers.Enabled` in the published game to try it; teleports can't run in Studio |
 | 1 | Lobby servers hold about 30 (Max Players) | cafinnell | Place setting in Randomized Duels |
 | 1 | Per-mode queues and real "N playing" counts, read from the shared queue | Claude | After the cross-server queue |
 | 1 | Play again and Queue next across servers; soft shutdown sends players back to a lobby | Claude | After the cross-server queue |
