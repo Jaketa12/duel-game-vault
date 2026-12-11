@@ -9,7 +9,7 @@ Update at the end of every session. Newest entry on top.
 - **Settings:** key binds change (`client/UI/ApplySettings` writes them into the weapon and movement configs), lobby music, Video (FOV moved here, brightness, shadows, glow, moving scenery) and Accessibility (reduced motion, crosshair size, toggle sprint, toggle scope).
 - **For cafinnell:** it includes your PR 84. It plays PR 74's lobby track from `ApplySettings`; drop that part when 74 merges.
 - **Merged 2026-12-11** (main bae1489), on Jaketa12's word, with PR 84 inside it. Claude played it in sap-test: everything on the list worked, the settings included. Not tried on a phone or with a controller.
-- **[PR 105](https://github.com/Jaketa12/duel-game/pull/105)** (`jake/scope-hides-lobby`): the lobby buttons hide while you're scoped in. Type checked, not played.
+- **[PR 105](https://github.com/Jaketa12/duel-game/pull/105)** (`jake/scope-hides-lobby`): the lobby buttons hide while you're scoped in. Merged 2026-12-11, checked in sap-test.
 
 ## 2026-12-10 (night): the lobby UI works, PR 103, MERGED 2026-12-11 (Claude)
 - **[PR 103](https://github.com/Jaketa12/duel-game/pull/103)** (`jake/ui-works`): an equipped wrap tints the knife or sniper for everyone (until wraps have textures); PRACTICE moves you to a sniper booth; RANKING opens a top-25 Elo leaderboard across all servers; modes that aren't open say COMING SOON; real NEWS text.
