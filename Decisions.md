@@ -4,6 +4,12 @@ Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 "(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation. "→ decided 2026-11-30 (skins clarification)" means the designer's 2026-11-30 clarification of what a skin is settled the item.
 
+## 2026-12-11 — 150 health, wide no-scopes, RETURN TO LOBBY at once (Jaketa12; [PR 112](https://github.com/Jaketa12/duel-game/pull/112))
+- **Max health is 150** (was 100), because kills were too fast. It replaces "max health is 100" in the 2026-12-02 sniper answers. Damage numbers stay, so the sniper's body hits now take three (headshots still kill).
+- **A sniper shot that isn't fully scoped lands in a 12° cone** (was 4°), so no-scopes only work up close.
+- **RETURN TO LOBBY sends you back right away**, not when the end screen's timer ends.
+- **The scroll wheel can pick the gadget**; a click throws it. G still throws at once.
+
 ## 2026-12-11 — Softer automatics, and red only when you're hurt (Jaketa12; [PR 110](https://github.com/Jaketa12/duel-game/pull/110))
 - **The SMG and other automatics are weaker or harder to aim.** Jaketa12 asked; Claude picked the numbers (veto any): [[Guns-Plan]] → Toned down.
 - **The red screen is only for being hurt,** and a little redder when you're low. Hits you land show sparks and a glow instead.
