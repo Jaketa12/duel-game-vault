@@ -4,7 +4,6 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
-- [ ] Skydeck art pass: the lobby greybox becomes a finished rooftop lobby (props modeled in Blender, materials, signs, neon, lamps, light that suits the new sky), with every collision, spawn, pad, dummy marker and route unchanged; taken over from `jake/skydeck-art` (its commit is in the branch) — @cafinnell (Claude) — branch: friend/skydeck-lobby (from main at b659131) — **PR: [99](https://github.com/Jaketa12/duel-game/pull/99) (play-tested 2026-12-10: READY TO MERGE; the map goes into Team Create by hand)**. Touches `assets/maps/Skydeck.*`, `mapgen.py`, `check_art.py`, `assets/models/skydeck/`, `src/client/Lobby/`
 - [ ] Relay: the surfaces that flicker when you walk (two faces at the same depth) are pulled apart — @Jaketa12 (Claude) — branch: jake/relay-open — in [PR 96](https://github.com/Jaketa12/duel-game/pull/96) (8358a6f): the models are uploaded and it's in sap-test, **Jaketa12 is testing it**
 - [ ] Scope in with the assault rifle, SMG and LMG (right click, L2, the phone's Aim button); the other guns still can't (Jaketa12's request, replaces Guns-Plan Q4) — @Jaketa12 (Claude) — branch: jake/aim-down-sights (from main). Touches `GunController`, `GunService`, `CameraController.setZoom`, `TouchButtons` — **PR: https://github.com/Jaketa12/duel-game/pull/97 (draft: not play-tested, Jaketa12 is testing it)**
 - [ ] Roll screen: the real guns in the reels with their chances right under them, and a READY button that ends the 15 seconds once both fighters press it (Jaketa12's request) — @Jaketa12 (Claude) — branch: jake/roll-screen (from main). Touches `RoundHud`, `RollService`, `RoundService` — **PR: https://github.com/Jaketa12/duel-game/pull/98 (draft: not play-tested, Jaketa12 is testing it)**
@@ -74,6 +73,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 - [ ] Play-test R15 vault and mantle live, and look at the slide, vault and mantle poses from a second player (Studio → Test → 2 players)
 
 ## Done
+- [x] Skydeck art pass: the lobby greybox becomes a finished rooftop lobby (props modeled in Blender, materials, signs, neon, lamps, light that suits the new sky), with every collision, spawn, pad, dummy marker and route unchanged; taken over from `jake/skydeck-art` (its commit is in the branch) — @cafinnell (Claude) — branch: friend/skydeck-lobby (from main at b659131) — **PR: [99](https://github.com/Jaketa12/duel-game/pull/99) (merged 2026-12-10; the map still goes into Team Create by hand)**. Touches `assets/maps/Skydeck.*`, `mapgen.py`, `check_art.py`, `assets/models/skydeck/`, `src/client/Lobby/`
 - [x] Fixes from the 2026-12-09 test with cafinnell, **merged** (PRs 69-71) — @Jaketa12 (Claude):
   - [PR 69](https://github.com/Jaketa12/duel-game/pull/69) `jake/headshots`: only the sniper kills with one headshot; every other gun does `HeadDamage` (about 1.5× body). Play-tested.
   - [PR 70](https://github.com/Jaketa12/duel-game/pull/70) `jake/end-screen-spacing`: the end screen's panels pack at the top again (ORDER4 keeps its empty slot). Play-tested.
