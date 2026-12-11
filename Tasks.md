@@ -4,7 +4,6 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
-- [ ] Hide Roblox's cursor while aiming — @Jaketa12 (Claude) — branch: jake/scope-cursor — **PR: https://github.com/Jaketa12/duel-game/pull/106**
 - [ ] Kills in matches: fighters ragdoll the way the shot pushed them, a calm death camera, and bullet hits that match the surface — @Jaketa12 (Claude) — branch: jake/ragdoll-deaths. Touches `CharacterSpawner`, `TrainingDummy`, `StudioDummy`, `CameraController`, `ShotEffects`
 - [x] Ranked UI fixes: the lobby QUEUE button joins Ranked, "Unranked" and the Elo change show after ranked matches, and the stale "PRESS AGAIN TO REROLL" note clears after a ranked paid reroll — @Jaketa12 (Claude) — branch: jake/ranked-ui (on top of friend/ranked, PR 78) — **PR: https://github.com/Jaketa12/duel-game/pull/94 (merged; it also brought PRs 77 and 78 into main)**
 - [x] Relay art pass: the greybox becomes a finished rooftop city arena (props, materials, lighting, skybox), with every collision size, sightline and route unchanged — @Jaketa12 (Claude) — branch: jake/relay-art — **PR: https://github.com/Jaketa12/duel-game/pull/95 (merged; the map still goes into Team Create by hand)** (play-tested in sap-test). Skydeck's art pass is started on jake/skydeck-art
@@ -67,6 +66,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 - [ ] Play-test R15 vault and mantle live, and look at the slide, vault and mantle poses from a second player (Studio → Test → 2 players)
 
 ## Done
+- [x] Hide Roblox's cursor while aiming — @Jaketa12 (Claude) — branch: jake/scope-cursor — **PR: https://github.com/Jaketa12/duel-game/pull/106** — merged 2026-12-11
 - [x] Hide the lobby buttons while scoped in — @Jaketa12 (Claude) — branch: jake/scope-hides-lobby — **PR: https://github.com/Jaketa12/duel-game/pull/105** — merged 2026-12-11
 - [x] Jaketa12's list after playing PR 103: pads unqueue you, the scope is preloaded, dummies go limp, the rank row clears the buttons, every setting works, and the lift goes to the roof — @Jaketa12 (Claude) — branch: jake/lobby-polish — **PR: https://github.com/Jaketa12/duel-game/pull/104** — merged 2026-12-11
 - [x] Make the lobby UI work: wraps show on weapons (as a tint), PRACTICE goes to the sniper range, a ranked leaderboard, real news, closed modes say so — @Jaketa12 (Claude) — branch: jake/ui-works. Touches `LobbyHud`, `PlayPanel`, `RoundService`, `Erasure`; new `Data/Leaderboard`, `Weapons/Wraps` — **merged: https://github.com/Jaketa12/duel-game/pull/103**
