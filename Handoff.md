@@ -2,7 +2,7 @@
 
 Update at the end of every session. Newest entry on top.
 
-**Merge status (2026-12-10):** main is at 8b6d61f (PRs 58-71, 75, 77, 78, 87, 93, 94, 95 and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 94, 95 and 99. **The new Skydeck and Relay maps still have to go into the Team Create place by hand** (steps below). Open and READY TO MERGE: **PR 96** (the more open Relay, with its art; merge it before putting Relay into Team Create, so that only happens once), PR 86 (damage numbers) from Jaketa12's Claude, and 72, 74, 76, 79, 82, 83 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
+**Merge status (2026-12-10):** main is at 239afb7 (PRs 58-71, 75, 77, 78, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps still have to go into the Team Create place by hand** (steps below). Open and READY TO MERGE: 72, 74, 76, 79, 82, 83 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
 ## 2026-12-10 (night): Skydeck is finished, PR 99 is MERGED (Claude, cafinnell)
 - **[PR 99](https://github.com/Jaketa12/duel-game/pull/99)** (branch `friend/skydeck-lobby`, includes `jake/skydeck-art`): the lobby has its finished art. 64 new models and one texture, all uploaded to Soft Sky Studio, plus a client script that moves the pads' glow, signs, flags, beacons, blimp, drones, cars and birds. Details: [[Skydeck]] → Art.
@@ -14,12 +14,12 @@ Update at the end of every session. Newest entry on top.
 - **PR 96 has main merged in** (665bc41), so the `.gitignore` clash is gone.
 - **CAF-TEST:** nothing is saved. Its Rojo plugin was stuck on "Connecting to server...", so Claude copied the branch's scripts in through the Studio tools, which our rules say not to do. Its `SkydeckAmbience` is also from before the last fixes. Close CAF-TEST without saving.
 ## 2026-12-10 (night): flicker fix, scopes, the new roll screen: play-tested by Jaketa12 (Claude)
-- **Jaketa12 played the roll screen, scopes, damage numbers and new lobby in sap-test: all good.** PRs 86, 96, 97 and 98 wait for Jaketa12's OK to merge. The local branch `jake/test-all` (432e371, not pushed) is main plus all four: PR 96, PR 97, PR 98 and PR 86.
+- **Jaketa12 played the roll screen, scopes, damage numbers and new lobby in sap-test: all good.** PRs 86, 96, 97 and 98 are merged. The local branch `jake/test-all` (432e371, not pushed) is main plus all four: PR 96, PR 97, PR 98 and PR 86.
 - **[PR 97](https://github.com/Jaketa12/duel-game/pull/97)** (draft, `jake/aim-down-sights`): the assault rifle, SMG and LMG scope in. `Aim.Hold` in their configs was worked out on paper, so the sights probably need a nudge.
 - **[PR 98](https://github.com/Jaketa12/duel-game/pull/98)** (draft, `jake/roll-screen`): the real gun models in the reels, each chance under its gun, and a READY button (R) that ends the roll once both are ready.
 - **Flicker (PR 96, 8358a6f):** about 90 pairs of surfaces at the same depth are pulled apart, and `check_flicker.py` finds none left. The fixed models are uploaded, `Relay.rbxm` is rebuilt, and sap-test's map has them (Jaketa12 still has to save the place). Not walked yet.
 - **Damage numbers** are still only in PR 86, ready to merge.
-## 2026-12-10 (evening): the open Relay has its art, PR 96 is READY TO MERGE (Claude)
+## 2026-12-10 (evening): the open Relay has its art, PR 96 is MERGED (Claude)
 - **[PR 96](https://github.com/Jaketa12/duel-game/pull/96)** (branch `jake/relay-open`) makes the open version the real Relay: `assets/maps/Relay.json` and `Relay.rbxm`. Jaketa12 tried the plain version and said to do the art.
 - **After merging:** put `assets/maps/Relay.rbxm` into Team Create by hand (delete the old `Relay` folder, then Insert from File). Models don't sync through Rojo.
 - **Art:** 13 new models (Soft Sky Studio) for the parts that changed size, the rest reused from PR 95. `build_relay_open.py` builds the new ones, and `build_relay.py` the old ones, from `assets/models/relay/first_layout.json`.
