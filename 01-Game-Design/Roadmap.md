@@ -27,7 +27,7 @@ An arrow chain like "Jake → OpenCode → Claude" means the order people act. W
 - **No Robux.** There's no `MarketplaceService` code. Every Robux button is a "coming soon" toast.
 - **No gadgets.** No gadget slot, code or model.
 - **Phones can't move.** Movement turns off Roblox's touch controls and reads only keyboard and gamepad.
-- **Wraps change nothing.** Weapons always clone the base model, so a bought wrap shows only in menus.
+- **Wraps change nothing.** Weapons always clone the base model, so a bought wrap shows only in menus. (Fixed as a colour tint in [PR 103](https://github.com/Jaketa12/duel-game/pull/103); the baked textures are still to come.)
 - **Elo never moves.** `PlayerData.setElo` has no callers, so everyone shows Silver III.
 
 ## Biggest blockers
