@@ -145,6 +145,11 @@ Built with every recommended answer above; the questions stay open for Jaketa12.
   - One Sawed-Off blast killed the Practice Dummy at 8 studs, and it counted as a headshot.
   - **Not covered:** a real opponent, balance, most first-person holds, and the sounds by ear.
 
+## Toned down (2026-12-11, `jake/better-feel`, [PR 110](https://github.com/Jaketa12/duel-game/pull/110))
+- **SMG:** 13 a body hit (was 15), 19 a head hit (was 23), 750 shots a minute (was 800), spread 2.4 to 7 (was 2 to 6). About 0.56 s to kill (was 0.45).
+- **Wider spread:** assault rifle 1.35 to 5 (was 1.25 to 4.5), LMG 1.8 to 4 (was 1.6 to 3.5), machine pistol 2.5 to 7 (was 2.2 to 6.5).
+- **Reloads:** each gun has its own now (`client/Weapons/Reloads`), not the sniper's clip.
+
 ## Not in this version
 Aim-down-sights, shell-by-shell shotgun reloads, gun arm clips of their own, damage numbers, a spread crosshair, skins and wraps for the new guns (the shop's catalog has knife and sniper wraps only), the lobby try-out range with every gun.
 
