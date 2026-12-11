@@ -8,7 +8,7 @@ Update at the end of every session. Newest entry on top.
 - **[PR 104](https://github.com/Jaketa12/duel-game/pull/104)** (`jake/lobby-polish`), Jaketa12's list: stepping off a pad leaves the queue; the scope picture loads at start; a killed lobby dummy goes limp and respawns after 4 s; a gap keeps the rank row off the buttons; the LIFT door takes you to the tower's roof; every Settings tab works.
 - **Settings:** key binds change (`client/UI/ApplySettings` writes them into the weapon and movement configs), lobby music, Video (FOV moved here, brightness, shadows, glow, moving scenery) and Accessibility (reduced motion, crosshair size, toggle sprint, toggle scope).
 - **For cafinnell:** it includes your PR 84. It plays PR 74's lobby track from `ApplySettings`; drop that part when 74 merges.
-- **Not tested.** Type checked only.
+- **Tested in pieces** (Claude, in a running sap-test session, 2026-12-11): pads, dummies, lift, rank row, scope picture, key binds, music, brightness, shadows, glow and toggle sprint all worked. Not tried: the branch as a whole, toggle scope, crosshair size, moving scenery, footstep volume.
 
 ## 2026-12-10 (night): the lobby UI works, PR 103, MERGED 2026-12-11 (Claude)
 - **[PR 103](https://github.com/Jaketa12/duel-game/pull/103)** (`jake/ui-works`): an equipped wrap tints the knife or sniper for everyone (until wraps have textures); PRACTICE moves you to a sniper booth; RANKING opens a top-25 Elo leaderboard across all servers; modes that aren't open say COMING SOON; real NEWS text.
