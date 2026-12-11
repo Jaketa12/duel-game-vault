@@ -10,11 +10,11 @@ Update at the end of every session. Newest entry on top.
 - **Unchanged:** all 190 greybox parts keep their place, size, collision and name, so PR 79 (pads) and PR 82 (spawns) still fit.
 - **Play-tested in CAF-TEST:** spawns, all 17 dummies, the casual pads, hurdles, mantles, the slide lane, pistol, sniper and knife hits. No errors from the lobby script. One review pass, findings fixed.
 - **Not tested:** phones, two players, the gap run, and a real 60 fps reading (Studio was in the background).
-- **In sap-test too (not saved yet, not played):** `workspace.Skydeck` is the new lobby, in the same spot; the old one is `ServerStorage.Skydeck_greybox_v1`. `jake/test-all` (2d041b9) has main merged in.
+- **In sap-test too, and Jaketa12 played it there: good.** `workspace.Skydeck` is the new lobby, in the same spot; the old one is `ServerStorage.Skydeck_greybox_v1`. `jake/test-all` (2d041b9) has main merged in.
 - **PR 96 has main merged in** (665bc41), so the `.gitignore` clash is gone.
 - **CAF-TEST:** nothing is saved. Its Rojo plugin was stuck on "Connecting to server...", so Claude copied the branch's scripts in through the Studio tools, which our rules say not to do. Its `SkydeckAmbience` is also from before the last fixes. Close CAF-TEST without saving.
-## 2026-12-10 (night): flicker fix, scopes, the new roll screen: built, NOT play-tested (Claude)
-- **Jaketa12 is testing these.** The local branch `jake/test-all` (432e371, not pushed) is main plus all four: PR 96, PR 97, PR 98 and PR 86.
+## 2026-12-10 (night): flicker fix, scopes, the new roll screen: play-tested by Jaketa12 (Claude)
+- **Jaketa12 played the roll screen, scopes, damage numbers and new lobby in sap-test: all good.** PRs 86, 96, 97 and 98 wait for Jaketa12's OK to merge. The local branch `jake/test-all` (432e371, not pushed) is main plus all four: PR 96, PR 97, PR 98 and PR 86.
 - **[PR 97](https://github.com/Jaketa12/duel-game/pull/97)** (draft, `jake/aim-down-sights`): the assault rifle, SMG and LMG scope in. `Aim.Hold` in their configs was worked out on paper, so the sights probably need a nudge.
 - **[PR 98](https://github.com/Jaketa12/duel-game/pull/98)** (draft, `jake/roll-screen`): the real gun models in the reels, each chance under its gun, and a READY button (R) that ends the roll once both are ready.
 - **Flicker (PR 96, 8358a6f):** about 90 pairs of surfaces at the same depth are pulled apart, and `check_flicker.py` finds none left. The fixed models are uploaded, `Relay.rbxm` is rebuilt, and sap-test's map has them (Jaketa12 still has to save the place). Not walked yet.
