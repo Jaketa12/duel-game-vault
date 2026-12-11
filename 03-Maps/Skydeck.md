@@ -26,7 +26,7 @@ The greybox it was built on:
 - **Where:** world origin (0, 120, -900), clear of Relay, PrototypeMap and the Baseplate (mapgen checks these keep-out boxes). Lobby-local coordinates below are world minus (0, 120, -900).
 - **Two decks:** Deck A, the terrace (96 x 112, floor at y 0), and Deck B, the Test Track (80 x 104, floor at y -10, on the right as you spawn).
 - **Spawns:** 10 SpawnLocations in two rows at the back of the plaza, each turned to frame the view.
-- **Mode pads:** 10 pads along a runway, casual on the left (teal) and ranked on the right (gold): 1v1, 2v2, 3v3, 4v4, FFA. They are paint and signs only; nothing reads them yet.
+- **Mode pads:** 10 pads along a runway, casual on the left (teal) and ranked on the right (gold): 1v1, 2v2, 3v3, 4v4, FFA. Standing on a 1v1 pad queues you (PR 79); the others say their mode isn't open yet.
 - **Sniper range:** 5 booths behind a glass panel, targets at 25, 50, 75, 100, 117, 150, 200 and 300, a hidden dummy behind a wall, and a 20-stud spread board.
 - **Knife yard:** 6 dummies on pads, plus a vault-in wall. Two more knife dummies are on the Test Track: one at the end of the slide lane, one you drop onto from Deck A.
 - **Test Track:** a slide ramp into two slide-under gates, a vault lane (2, 3, 3 thick, 4, 4.4), mantle blocks (4, 6, 7.4), and a gap run (12 level, then 16 with a 4 rise that needs the boosted slide-jump).
@@ -90,7 +90,7 @@ Taken from the other two designs: the hidden dummy that must never be hit, the v
 ### Mode pads and runway
 - Casual pads at x 11, ranked at x 29, rows at z 8 (1v1), -4 (2v2), -16 (3v3), -28 (4v4), -40 (FFA). 8 x 8 pads on 10 x 10 neon rings, with floating signs above them and CASUAL / RANKED painted at the head of each column.
 - The runway between them (x 16..24, 68 long) is long enough to build the slide boost (1.6 s) and slide to the front.
-- Nothing reads the pads yet. Today you join with J (`RoundHud`).
+- `server/Rounds/ModePads` reads the pads (PR 79). J and QUEUE also join.
 
 ### Sniper range
 - **Booths:** 5 stands at x -43, -35, -27, -19, -11, z -50, split by see-through dividers (no collision). The front glass there is a separate part, **RangeGlass** (x -48..-6), so the sniper's world ray can leave it out.
@@ -160,7 +160,7 @@ None of these change the map; all are game code or place setup.
 - **Sniper: leave RangeGlass out of the world ray** (and its back-check) in the sniper's server code, by name or a `ShotPassable` tag. Until then every booth shot stops at the glass. Movement and the camera keep seeing it.
 - **Third-person sniping in the lobby:** PR 16 has no scoping in the third-person lobby ([[Decisions]] "The sniper is built"), and the shot origin must be within 3 of the eye. Decide whether the booths switch to first person or a shoulder camera.
 - **Dummies from the markers:** code that puts a training dummy on every `Dummy*` marker. Until then, point `Knife.TrainingDummy` at DummyKnife1: world (-36, 123.2, -914), yaw 270. PR 13's dummy is Studio-only, so the live lobby has none yet.
-- **Mode pads:** standing on a pad could join that queue. Not wired.
+- **Mode pads:** wired in PR 79.
 - **Lobby fall respawn:** respawn a lobby player whose root drops below about world y 90 (Deck B floor - 20), in case a 2-player stack gets over the 13-stud front glass. Or raise the front and side glass to about 14.5 (more frame in the view).
 - **Place setup:** insert `Skydeck.rbxm` into Workspace, and disable or delete the default SpawnLocation (and any PrototypeMap spawns), or players can spawn there too.
 - **Re-run the movement tests at 60 fps** with Studio in front, mainly the 12 gap.
