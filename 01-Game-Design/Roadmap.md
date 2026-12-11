@@ -103,7 +103,7 @@ Every item Jaketa12's answers to design questions 1-14 unblock ([[Decisions]] 20
 |---|---|---|---|
 | Dress Skydeck: art pass on the lobby greybox | A plain-box skyline, neon-ring pads, painted LEADERBOARD and LIFT, and no booth or yard props. | Jake → OpenCode → Claude → cafinnell | the lobby look (never specified); the sky row; art: pad models, facades, props, signs |
 | Respawn lobby players who fall off Skydeck | A fall over the front glass drops to the -500 void: about 7 s. Fighters must be skipped (Relay's floor is y 0). | Claude → cafinnell | **Built:** [PR 30](https://github.com/Jaketa12/duel-game/pull/30), ready to merge |
-| Build a weapon try-out range | `Loadout.DevGuns` is Studio-only, so live lobby players hold only the knife and the booths do nothing. The rack strip is paint. | Jake → Claude → OpenCode | a Core suggestion only; Tasks: the booth camera; art: racks |
+| Build a weapon try-out range | The sniper and pistol are built in PR 100 (every lobby player gets them). The rest of the pool isn't, and the rack strip is paint. | Jake → Claude → OpenCode | a Core suggestion only; Tasks: the booth camera; art: racks |
 | Fix Skydeck's minor framing and label issues | LobbySpawn1 misses the HUD's clear band by up to 3.5°. Your avatar covers the TEST TRACK sign. Pad-top labels are hard to read. | Claude → cafinnell | cafinnell: which fixes, if any |
 
 ### More guns

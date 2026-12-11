@@ -18,7 +18,7 @@ The 15-second loadout roll before each round: the knife always, plus a random gu
 - **Before PR 28, every roll was knife + sniper.** The reroll system was built and tested then with a test-only second gun.
 - **Ammo:** the magazine is full after every roll and reroll (Decided, Sniper-Plan Q5).
 - **The Studio dummy** keeps the knife only. It can't use a gun.
-- **`Loadout.DevGuns`** stays a lobby-only Studio aid. In a match, the roll sets the guns.
+- **`Loadout.LobbyGuns`** (was `DevGuns`, Studio only) gives every player the sniper and pistol in the lobby. In a match, the roll sets the guns.
 
 ## Rerolls
 - **What a reroll does:** it changes every rolled slot (Decided). It never gives a slot back the gun it had while the pool has another (Decided 2026-12-06, Q12).
