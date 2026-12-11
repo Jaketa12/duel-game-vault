@@ -4,7 +4,6 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
-- [ ] Feel pass: a reload animation per gun, smoother walk and sprint, reloads / recoil / aiming seen by everyone, cleaner hit and headshot sounds with effects, the red screen only when you're hurt, and the SMG and other autos toned down — @Jaketa12 (Claude) — branch: jake/better-feel — **PR: https://github.com/Jaketa12/duel-game/pull/110 (merged 2026-12-11); its load-error fix: https://github.com/Jaketa12/duel-game/pull/111 (branch jake/fix-reloads, open)**
 - [ ] Spectating: when you die you watch your opponent (a teammate in team modes, then the enemy with the last kill) until the next round — @Jaketa12 (Claude) — branch: jake/spectate — **PR: https://github.com/Jaketa12/duel-game/pull/108**
 - [x] Ranked UI fixes: the lobby QUEUE button joins Ranked, "Unranked" and the Elo change show after ranked matches, and the stale "PRESS AGAIN TO REROLL" note clears after a ranked paid reroll — @Jaketa12 (Claude) — branch: jake/ranked-ui (on top of friend/ranked, PR 78) — **PR: https://github.com/Jaketa12/duel-game/pull/94 (merged; it also brought PRs 77 and 78 into main)**
 - [x] Relay art pass: the greybox becomes a finished rooftop city arena (props, materials, lighting, skybox), with every collision size, sightline and route unchanged — @Jaketa12 (Claude) — branch: jake/relay-art — **PR: https://github.com/Jaketa12/duel-game/pull/95 (merged; the map still goes into Team Create by hand)** (play-tested in sap-test). Skydeck's art pass is started on jake/skydeck-art
@@ -67,6 +66,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 - [ ] Play-test R15 vault and mantle live, and look at the slide, vault and mantle poses from a second player (Studio → Test → 2 players)
 
 ## Done
+- [x] Feel pass: a reload animation per gun, smoother walk and sprint, reloads / recoil / aiming seen by everyone, cleaner hit and headshot sounds with effects, the red screen only when you're hurt, and the SMG and other autos toned down — @Jaketa12 (Claude) — branch: jake/better-feel — **PR: https://github.com/Jaketa12/duel-game/pull/110 (merged 2026-12-11); its load-error fix: https://github.com/Jaketa12/duel-game/pull/111 (branch jake/fix-reloads, merged 2026-12-11, main 1b5ee68; sap-test loads with no errors)**
 - [x] A hotbar at the bottom left (copies of the loadout slot cards), scrolling weapons with the wheel, and a cleaner, smoother ROUND WON / ROUND LOST — @Jaketa12 (Claude) — branch: jake/hotbar — **PR: https://github.com/Jaketa12/duel-game/pull/109** (merged 2026-12-11)
 - [x] Kills in matches: fighters ragdoll the way the shot pushed them, a calm death camera, and bullet hits that match the surface — @Jaketa12 (Claude) — branch: jake/ragdoll-deaths — **PR: https://github.com/Jaketa12/duel-game/pull/107**. Touches `CharacterSpawner`, `TrainingDummy`, `StudioDummy`, `CameraController`, `ShotEffects` — merged 2026-12-11
 - [x] Hide Roblox's cursor while aiming — @Jaketa12 (Claude) — branch: jake/scope-cursor — **PR: https://github.com/Jaketa12/duel-game/pull/106** — merged 2026-12-11
