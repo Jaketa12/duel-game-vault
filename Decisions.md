@@ -6,6 +6,7 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 
 ## 2026-12-10 — Jaketa12: everyone gets a sniper and pistol in the lobby
 - **Every player spawns in the lobby with the sniper and pistol,** in the real game too, so the range works. They can only hurt the target dummies, never other players. In a match, guns still only come from the roll. (PR 100)
+- **You can scope in at the sniper booths.** Claude picked how: the booths go first person while you stand in them (veto it).
 
 ## 2026-12-10 — Jaketa12: guns you'd scope in with can scope in; a ready button ends the roll
 - **Aiming down the sights is in, for the assault rifle, SMG and LMG.** This replaces [[Guns-Plan]] Q4 (no aim-down-sights). The shotgun, Sawed-Off, Pistol, Revolver and Machine Pistol still can't. Claude picked the numbers (zoom, walk speed, tighter spread): veto any.

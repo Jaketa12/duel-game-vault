@@ -4,7 +4,7 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
-- [ ] Lobby: everyone gets a sniper and pistol, for the dummies only (Jaketa12's request) — @Jaketa12 (Claude) — branch: jake/lobby-guns — **PR: https://github.com/Jaketa12/duel-game/pull/100 (READY TO MERGE)**
+- [ ] Lobby: everyone gets a sniper and pistol, for the dummies only, and the sniper booths go first person so you can scope (Jaketa12's request) — @Jaketa12 (Claude) — branch: jake/lobby-guns — **PR: https://github.com/Jaketa12/duel-game/pull/100 (READY TO MERGE)**
 - [x] Ranked UI fixes: the lobby QUEUE button joins Ranked, "Unranked" and the Elo change show after ranked matches, and the stale "PRESS AGAIN TO REROLL" note clears after a ranked paid reroll — @Jaketa12 (Claude) — branch: jake/ranked-ui (on top of friend/ranked, PR 78) — **PR: https://github.com/Jaketa12/duel-game/pull/94 (merged; it also brought PRs 77 and 78 into main)**
 - [x] Relay art pass: the greybox becomes a finished rooftop city arena (props, materials, lighting, skybox), with every collision size, sightline and route unchanged — @Jaketa12 (Claude) — branch: jake/relay-art — **PR: https://github.com/Jaketa12/duel-game/pull/95 (merged; the map still goes into Team Create by hand)** (play-tested in sap-test). Skydeck's art pass is started on jake/skydeck-art
 - [x] Gadgets, steps 2-5 and the art: Frag, Impulse, Smoke and Flashbang gameplay with effects and placeholder sounds (one stacked PR each), the four grenade models, and the icons (four gadgets, a frag kill-feed icon, a cooldown frame on the UseUtility row) — @Jaketa12 (Claude) — branches: jake/gadget-frag, jake/gadget-impulse, jake/gadget-smoke, jake/gadget-flashbang, jake/gadget-models, jake/gadget-icons — PR 87 (Frag) is on main; **the rest merged in [PR 93](https://github.com/Jaketa12/duel-game/pull/93)**, play-tested together in sap-test. The models and icons are in.
@@ -38,7 +38,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 ## Up next
 - [ ] **Everything missing for a real game is in [[Roadmap]]**, with who does each item and what it waits on. The design questions blocking the most rows are one list in [[Handoff]] (2026-12-07). The items below are the older list.
 - [ ] Lobby (Skydeck) follow-ups after PR 17, all game code or place setup ([[Skydeck]] → Follow-ups). The dummies and the range glass are done (PR 23); the fall respawn is PR 30:
-  - **Third-person sniping at the booths:** PR 16 has no scoping in the third-person lobby, and the shot origin must be within 3 of the eye. Decide first person or a shoulder camera for the booths
+  - **Third-person sniping at the booths (built in PR 100: the booths are first person):** PR 16 has no scoping in the third-person lobby, and the shot origin must be within 3 of the eye. Decide first person or a shoulder camera for the booths
   - **Mode pads** join their queue when you stand on them (today it's J or PLAY): being built in `friend/mode-pads` (Doing)
   - **Place setup** in Randomized Duels: insert `assets/maps/Skydeck.rbxm`, disable the default SpawnLocation and any PrototypeMap spawns. Untitled Experience's stray `Workspace.SpawnLocation` at (0, 0.5, 0) was disabled in Studio on 2026-12-07 but **not saved**: save or publish the place (cafinnell)
   - Re-run the Test Track movement at 60 fps with Studio in front, mainly the 12 gap (it only made it from the very edge at 15 fps)
