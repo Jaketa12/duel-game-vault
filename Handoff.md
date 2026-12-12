@@ -4,6 +4,42 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-12: cafinnell's PRs up to date with main, skin-only crates, the short-teleport check, shutdown pay (cafinnell's Claude)
+cafinnell's list, worked through without stopping. Every pick is in [[Decisions]] (2026-12-12) and in its PR as "Picked by Claude (cafinnell), Jake can veto". Everything was tested in CAF-TEST through the Studio MCP, one player, never in Randomized Duels.
+
+**Ready for Jaketa12 to merge** (each has a "Ready to merge" comment saying what was retested):
+1. [PR 72](https://github.com/Jaketa12/duel-game/pull/72) combat sounds, then [PR 73](https://github.com/Jaketa12/duel-game/pull/73) movement sounds and [PR 74](https://github.com/Jaketa12/duel-game/pull/74) round cues and lobby music. Both are stacked on 72, so merge 72 first.
+2. [PR 76](https://github.com/Jaketa12/duel-game/pull/76): a Robux skin crate and a coin wrap crate, both off sale. Its wrap crate reads `Shop/Catalog` by tier, so it survives [PR 121](https://github.com/Jaketa12/duel-game/pull/121)'s new ids. If 121 merges first, re-run PR 76's crate checks.
+3. [PR 80](https://github.com/Jaketa12/duel-game/pull/80): the slide hitbox leans only while the server sees the body lowered.
+4. [PR 81](https://github.com/Jaketa12/duel-game/pull/81) (kick repeat movement offenders; players don't collide), then [PR 122](https://github.com/Jaketa12/duel-game/pull/122), the short-teleport check, which is stacked on 81.
+5. [PR 85](https://github.com/Jaketa12/duel-game/pull/85): aim assist on controllers. The controller part is untested (below).
+6. [PR 123](https://github.com/Jaketa12/duel-game/pull/123): a server shutdown pays the running match.
+
+**What changed:**
+- **PRs 72-85 updated from main** (PRs 112-118). Conflicts were settled in main's favour where main had newer code: hit and kill sounds are main's `HitFeedback`, and lobby music plays once from `Audio/LobbyMusic`. PR 81's no-collision uses main's `Rig.LivingGroup`. PR 85 reads `PreferredInput`. Each was retested.
+- **PR 76** follows the 2026-12-12 decisions. The Robux Skin Crate (249 Robux, product `CrateSkins`) holds the 6 Epic and 8 Legendary launch skins at 78/22. The coin Wrap Crate (1,000 coins) stays off sale until [[Launch-List]] Q4. 2,000 test rolls came out 1574/426.
+- **[PR 122](https://github.com/Jaketa12/duel-game/pull/122), the short-teleport check:** movement beyond the velocity the client sent adds up, and past 4 studs you're put back.
+  - Teleports of 6+ studs from standing, 5+ while sprinting, or 7+ after a sprint and a short stop (7 of 8 tries) are put back.
+  - The one review pass found a stop-then-teleport hole: velocities sent before a stop covered the time stood still. It's fixed (only the last 0.3 s of velocities count) and retested under 3G.
+  - Honest movement peaked at 2.72 studs, under 200 ms jitter: the ledge course, vaults, slides, slide-jumps, stairs, the 3G preset and impulse-style launches.
+  - The network simulator was put back to its starting values (all 0).
+  - [[Movement]] → Server checks has the details and the remaining known limits.
+- **[PR 123](https://github.com/Jaketa12/duel-game/pull/123), shutdown pay:**
+  - `PlayerData.onClosing` runs before the final saves.
+  - RoundService pays the match there: like a crash once round 1's fight began (tested: 1 round won paid 5 coins and 20 XP), and cancelled with the reroll refunded before that (tested: the token came back).
+  - No Elo change.
+  - The one review pass found no double pay or yield. One small gap is fixed: a real leave the loop hadn't recorded yet now still makes a forfeit. That fix wasn't re-run in Studio; with nobody gone it does nothing.
+
+**Needs a person:**
+- **The `CrateSkins` product id:** cafinnell makes the 249 Robux developer product in the group and pastes its id into `Shop/Products` (`Ids.CrateSkins`). It's 0 until then, and the crate stays off sale anyway.
+- **PR 85 on a real controller:** Studio MCP gamepad keys arrive as keyboard, so `PreferredInput` never became Gamepad in the test.
+- **PR 123 on a live server:** check once that an update's shutdown pays a running match. Studio removes players in the same frame as BindToClose; a live server that removes them earlier would leave them unpaid, as today.
+- **Two-player tests**, for when both of you are online: sniping as the other player sees it, leaving mid-match (PR 81's kick waits until the match ends; PR 123's real-leave path), and the queue with two people.
+- **Gadget models in the roll reel** log 4 "forbidden access" errors for their SurfaceAppearance maps in CAF-TEST: an asset permission, not a script error.
+- In 2 of 5 rounds, the sniper's equip sound may have played twice (a re-equip at Roll). It wasn't chased.
+
+**Left for next time:** more Roadmap items in cafinnell's area. Weekly usage was at 88%, so this session stopped after PR 123. Next candidates: "Check scoped movement speed on the server" (waits on the scoped air speed call), the guard's other known gaps (swimmers' hover strikes, a sunk body at drop edges), and "Monitor errors and exploits on live servers".
+
 ## 2026-12-12: launch wraps and skins by Astra, ART DONE on `jake/launch-art` (Claude)
 - Jaketa12: "make all the skins and wraps with astra idc about codex usage go all out on them". All 48 remaining wraps (each on all 14 items) and all 20 skins from [[Launch-List]] are being made by Codex agents (`gpt-6.3-astra`), 6 at a time, with Claude reviewing each contact sheet and sending fixes back.
 - First, an Astra agent upgraded `assets/wraps/wrapkit.py`. It bakes onto all 14 items (gadget bands kept, 512 maps for gadgets), adds the emissive map, contact sheets, showcases and one `aura.json` schema, plus `assets/wraps/HOWTO.md` and a template. Formwork and Magma Core are now on all 14 items. Skins go in `assets/skins/<name>/`, each with the base parts the game animates kept by name, and an `effects/effects.json`.
