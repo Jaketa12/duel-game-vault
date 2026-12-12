@@ -4,6 +4,24 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-12: every wrap on every item, and win drops, ready in PR 121 (Jaketa12's Claude)
+Built Jaketa12's two wrap decisions of 2026-12-12 ([[Decisions]]; numbers in [[Launch-List]]). **[PR 121](https://github.com/Jaketa12/duel-game/pull/121) is ready to merge**; it doesn't overlap PR 120.
+
+**What changed:**
+- **One wrap, any item.** Wraps are `Wrap_<Name>` and fit all 14 items; each item keeps its own `Equipped_<item>`. Formwork is baked for the assault rifle and Magma Core for the sniper (`WrapLooks/<Look>/<item>/`); every other item gets the wrap's Tint. A gadget's `Band` is never painted. Gadgets wear their wrap in hand and when thrown.
+- **Save data version 2.** `Catalog.OldIds` maps the 12 old per-weapon ids; never reuse an old id. Owning both Frosts refunds one at shop price; an old wrap in `Primary` moves onto its weapon.
+- **Loadout** has a GADGET slot (the hidden KILLSTREAK frame) and lists every owned wrap on every item.
+- **Win drops** (`Config/Rewards.WrapDrop`): 1 in 3 per paying win, pity after 5, Common 60 / Rare 28 / Epic 10 / Legendary 2 (no Legendary wraps yet, so the others share its 2%), a duplicate pays half its price. All on the server (`Data/DropService`, `Shop/Drops`); a drop is saved unopened and opened only in the lobby.
+- **The DROPS screen** is Jaketa12's templates only: the lobby's INVENTORY button is now DROPS (with a NEW! count), `Window_Chance` lists the odds, OPEN is a copy of `Window_Case`'s SKIP, and the result shows in `Window_NewItem`.
+
+**Tested in sap-test** (drop chance set to 100% locally for the test, not committed): 3 wins against the Practice Dummy each dropped; opened Copper (equipped), Circuit, then a duplicate Copper for +125 coins; the server refuses with no drop, too fast, or mid-match; Copper on sniper, knife and frag separately; first-person knife in Copper; no errors.
+
+**For Jaketa12:**
+- The Drops list keeps the `COPYCHANCE` row as built (3 cards a row, tall rows), so it looks sparse. Change the template row if you want it denser.
+- `Window_NewItem` is see-through, so cards show faintly behind a reveal (in the Shop too).
+- Not built: a reel spin when opening (`Window_Case`'s reel could do it), and bakes for the other items.
+- [PR 76](https://github.com/Jaketa12/duel-game/pull/76)'s wrap crate reads `Shop/Catalog` by tier: if 121 merges first, re-run its crate checks (cafinnell's note above).
+
 ## 2026-12-12: cafinnell's PRs up to date with main, skin-only crates, the short-teleport check, shutdown pay (cafinnell's Claude)
 cafinnell's list, worked through without stopping. Every pick is in [[Decisions]] (2026-12-12) and in its PR as "Picked by Claude (cafinnell), Jake can veto". Everything was tested in CAF-TEST through the Studio MCP, one player, never in Randomized Duels.
 
