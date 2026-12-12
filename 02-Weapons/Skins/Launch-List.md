@@ -49,7 +49,7 @@ The other way to do it is to make Secret a hidden tag on any tier instead of a t
 - The 12 wraps marked with one weapon were designed for that weapon's shape (linework, a motif on its stock). Each still goes on all 14: the motif is placed per item.
 - About 700 bakes. They're scripted, but someone still has to look at each one. Formwork and Magma Core exist on one gun each so far.
 
-### Win drops (Recommendation, pending Jaketa12's OK)
+### Win drops (Decided 2026-12-12: Jaketa12 OK'd these numbers)
 Jaketa12: winning a match can give a drop you open for a random wrap.
 - **When:** a match win that pays `WinCoins`, with a 1 in 3 chance. No drop for a forfeit before `ForfeitMinRound`, the rule that already stops win farming. One drop per match at most.
 - **Pity:** if 5 wins in a row give nothing, the 6th gives a drop, so a bad run never goes long.
