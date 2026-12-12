@@ -4,7 +4,6 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
-- [ ] Gun sights line up with the crosshair when aiming (assault rifle, SMG, LMG aim holds) — @Jaketa12 (Claude) — branch: jake/aim-sights — **PR: https://github.com/Jaketa12/duel-game/pull/118 (open)**
 - [ ] Spectating: when you die you watch your opponent (a teammate in team modes, then the enemy with the last kill) until the next round — @Jaketa12 (Claude) — branch: jake/spectate — **PR: https://github.com/Jaketa12/duel-game/pull/108**
 - [x] Ranked UI fixes: the lobby QUEUE button joins Ranked, "Unranked" and the Elo change show after ranked matches, and the stale "PRESS AGAIN TO REROLL" note clears after a ranked paid reroll — @Jaketa12 (Claude) — branch: jake/ranked-ui (on top of friend/ranked, PR 78) — **PR: https://github.com/Jaketa12/duel-game/pull/94 (merged; it also brought PRs 77 and 78 into main)**
 - [x] Relay art pass: the greybox becomes a finished rooftop city arena (props, materials, lighting, skybox), with every collision size, sightline and route unchanged — @Jaketa12 (Claude) — branch: jake/relay-art — **PR: https://github.com/Jaketa12/duel-game/pull/95 (merged; the map still goes into Team Create by hand)** (play-tested in sap-test). Skydeck's art pass is started on jake/skydeck-art
@@ -67,6 +66,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 - [ ] Play-test R15 vault and mantle live, and look at the slide, vault and mantle poses from a second player (Studio → Test → 2 players)
 
 ## Done
+- [x] Gun sights line up with the crosshair when aiming (assault rifle, SMG, LMG aim holds) — @Jaketa12 (Claude) — branch: jake/aim-sights — **PR: https://github.com/Jaketa12/duel-game/pull/118 (merged 2026-12-12, main 51db973)** (Jaketa12 tries the real aim)
 - [x] Crosshair preview fix (it was drawn under the header picture) and Shape as one dropdown row — @Jaketa12 (Claude) — branch: jake/crosshair-shape-dropdown — **PR: https://github.com/Jaketa12/duel-game/pull/117 (merged 2026-12-11, main 52a7d5d)** (Jaketa12 play-tests it)
 - [x] A Crosshair tab in Settings: styles (plus, dot, circle and more), length, thickness, gap, outline, opacity, centre dot, colour and size, with a live true-to-scale preview and a good default — @Jaketa12 (Claude) — branch: jake/crosshair-settings — **PR: https://github.com/Jaketa12/duel-game/pull/116 (merged 2026-12-11, main 3827ab9)** (Jaketa12 play-tests it)
 - [x] The in-game crosshair is the one Settings shows (the plus with a centre dot, in your colour and size), not Roblox's mouse-lock dot, in matches and on the lobby mats — @Jaketa12 (Claude) — branch: jake/custom-crosshair — **PR: https://github.com/Jaketa12/duel-game/pull/115 (merged 2026-12-11, main a834af7; played in sap-test)**
