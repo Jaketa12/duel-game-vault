@@ -1,5 +1,5 @@
 # Aura wrap references (Jaketa12, 2026-12-12)
-Six frames from a video someone posted of a Roblox game's sniper wrap screen, sent by Jaketa12 as the look he wants for **higher-end wraps: a bold themed design plus an aura around the gun**. They're photos of a screen, so they're blurry. They're another game's work: we take the ideas, never the designs or names.
+Six frames from a video someone posted of a Roblox game's sniper wrap screen, sent by Jaketa12 as the look they want for **higher-end wraps: a bold themed design plus an aura around the gun**. They're photos of a screen, so they're blurry. They're another game's work: we take the ideas, never the designs or names.
 
 | | Picture | Theme | Design on the gun | Aura around it |
 |---|---|---|---|---|
