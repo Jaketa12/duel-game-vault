@@ -4,6 +4,7 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
+- [ ] Lobby knife polish: target dummies hold nothing, the knife mats are first person like the booths, and the custom crosshair shows on the lobby weapon mats (it only showed in fights) — @Jaketa12 (Claude) — branch: jake/lobby-knife-polish
 - [ ] Spectating: when you die you watch your opponent (a teammate in team modes, then the enemy with the last kill) until the next round — @Jaketa12 (Claude) — branch: jake/spectate — **PR: https://github.com/Jaketa12/duel-game/pull/108**
 - [x] Ranked UI fixes: the lobby QUEUE button joins Ranked, "Unranked" and the Elo change show after ranked matches, and the stale "PRESS AGAIN TO REROLL" note clears after a ranked paid reroll — @Jaketa12 (Claude) — branch: jake/ranked-ui (on top of friend/ranked, PR 78) — **PR: https://github.com/Jaketa12/duel-game/pull/94 (merged; it also brought PRs 77 and 78 into main)**
 - [x] Relay art pass: the greybox becomes a finished rooftop city arena (props, materials, lighting, skybox), with every collision size, sightline and route unchanged — @Jaketa12 (Claude) — branch: jake/relay-art — **PR: https://github.com/Jaketa12/duel-game/pull/95 (merged; the map still goes into Team Create by hand)** (play-tested in sap-test). Skydeck's art pass is started on jake/skydeck-art
