@@ -6,6 +6,8 @@ Everything here is a Recommendation (pending Jaketa12's OK) unless it says Decid
 
 **Counts:** 50 wraps (14 Common, 12 Rare, 10 Epic, 8 Legendary, 4 Mythic, 2 Secret) and 20 skins (6 Epic, 8 Legendary, 4 Mythic, 2 Secret).
 
+**Decided 2026-12-12 (Jaketa12):** every wrap goes on every item (9 guns, the knife, 4 gadgets), and winning a match can drop a random wrap ([[Decisions]]). So the "Kind" column below only names the item a wrap is designed on first: its motif then goes on all 14. That's 50 x 14 = 700 texture sets.
+
 ## Read first: where this clashes with the notes
 1. **Crates.** Decided before: crates hold Common, Rare and Epic wraps and never skins (Decisions round 2 answers 16-18; 2026-12-08 night answer 6, Economy Q2-Q4; guide rule 12). Jaketa12 said today that "Robux crates only give you skins", which reverses that rule. It isn't in [[Decisions]] yet. PR 76's Launch crate (wraps, 79 Robux or 1,000 coins) and `Shop/Crates` still follow the old rule. The 79 Robux price was set for about 790 coins of wraps, so a crate of skins (199 to 999 Robux each) needs a new price.
 2. **Mythic skins were "never random".** Economy's Robux table and the guide's section 3 sell Mythic skins only on their own or in a bundle. Putting them in a Robux crate changes that (Q4).
@@ -42,10 +44,19 @@ The other way to do it is to make Secret a hidden tag on any tier instead of a t
 - **Card art:** a Blender render of the gun at a 3/4 angle with its aura, on a dark card, like the reference pictures.
 - **How it's built:** procedural Blender shader nodes, with at most one image-generated decal. Bake to Color, Normal, Roughness and Metalness, plus the emissive mask. No photo textures. The aura sprites are rendered in Blender too, as Magma Core's are.
 
-### Universal or one weapon
-- **Universal (U):** one node group in object space, baked onto all 9 guns and the knife, so 10 texture sets per wrap. Gadgets wait on Q3.
-- **One weapon:** the design follows that weapon's shape, for example linework or a motif placed on its stock. The weapon named is the launch one; others can come later.
-- This list has 38 universal and 12 one-weapon wraps, about 392 bakes. The bakes are scripted, but someone still has to look at each one.
+### Every wrap on every item (Decided 2026-12-12)
+- One node group per wrap, in object space, baked onto all 14 items: the 9 guns, the knife and the 4 gadgets. On a gadget the wrap leaves its type band alone, and it avoids the other gadgets' band colours.
+- The 12 wraps marked with one weapon were designed for that weapon's shape (linework, a motif on its stock). Each still goes on all 14: the motif is placed per item.
+- About 700 bakes. They're scripted, but someone still has to look at each one. Formwork and Magma Core exist on one gun each so far.
+
+### Win drops (Recommendation, pending Jaketa12's OK)
+Jaketa12: winning a match can give a drop you open for a random wrap.
+- **When:** a match win that pays `WinCoins`, with a 1 in 3 chance. No drop for a forfeit before `ForfeitMinRound`, the rule that already stops win farming. One drop per match at most.
+- **Pity:** if 5 wins in a row give nothing, the 6th gives a drop, so a bad run never goes long.
+- **Odds** (shown on the drop before you open it): Common 60%, Rare 28%, Epic 10%, Legendary 2%. Mythic and Secret wraps never drop.
+- **Duplicates:** a wrap you already own turns into coins, at half its shop price (PR 76's crate already pays duplicate coins).
+- **Opening:** the drop waits in your inventory until you open it in the lobby. The opening screen has to be built from Jaketa12's UI templates.
+- It's earned, never bought, so it isn't a paid random item. Restricted players can still get drops.
 
 ## 2. Wraps (50)
 - **Ids:** W1 to W15 are the guide's, with their full specs still in section 5 there. W16 is Magma Core (in progress; its id is new). W17 to W50 are new.
@@ -211,13 +222,13 @@ Together these put something in every wrap tier, and give the skin crate an Epic
 
 ## 5. Open questions for Jaketa12
 Only the ones that change this list:
-1. **Are wraps sold for one weapon or for all weapons?** If one buy dresses every weapon (Economy Q35 a, at about 5 times the price), the shop has 50 wraps. If a universal wrap is bought weapon by weapon, it's up to 392 shop items. Economy recommends a).
+1. ~~Are wraps sold for one weapon or for all weapons?~~ **Answered:** every wrap goes on every item. Claude's reading: you own it once and choose it for each item.
 2. **What does Secret mean?**
    - a) The top tier: hidden, and unlocked only by challenges (this list).
    - b) The rarest drop in a crate.
    - c) A hidden tag on any tier.
-3. **Do universal wraps go on the 4 gadgets** (guide Q11, Core Q17)? Yes adds 4 bakes per universal wrap (152 more). Each of those wraps would also have to avoid the other gadgets' band colours.
-4. **Crates.** Which skins go in the Robux crate: Epic and Legendary only, or Mythic too? Is there still a coin crate for wraps? Coins are sold for Robux, so a coin crate is still a paid random item, with odds shown and none for restricted players.
+3. ~~Do wraps go on the 4 gadgets?~~ **Answered:** yes, every item.
+4. **Crates.** Which skins go in the Robux crate: Epic and Legendary only, or Mythic too? Wraps now come from win drops; is a coin crate for wraps still wanted on top? Coins are sold for Robux, so a coin crate is still a paid random item, with odds shown and none for restricted players.
 5. **Gun skins: everyday objects** (hair dryer, telephone) **or reshaped default guns with a themed design** (like the tiger's claw stock)? This list has both: S8 to S15 are objects; S18 and S20 are reshapes.
 6. **Magma Core: Epic or Legendary?** Its ring of fire and orbiting shards are Legendary-sized on this ladder.
 
@@ -226,7 +237,8 @@ Only the ones that change this list:
 - [[Skin-Design-Guide]]: sections 2, 3 and 5, and rules 12 and 17.
 - [[Economy]]: the tier table, the crate section, and coin prices for Legendary and Mythic wraps.
 - Code:
-  - `Shop/Catalog`: its `Tier` type, and the 10 stand-in wraps. Nothing is published, so the stand-ins can go, but never reuse their ids.
+  - `Shop/Catalog`: its `Tier` type, and the 10 stand-in wraps. Nothing is published, so the stand-ins can go, but never reuse their ids. Wraps become one item each that fits every weapon and gadget (today an id is `Wrap_<Weapon>_<Name>`), and each item gets its own equipped wrap.
+  - Win drops: the server roll after a win (`Rounds/MatchRewards`), saved unopened drops, and the opening screen from Jaketa12's templates.
   - `Theme.luau` and the Figma tier frame: a Secret colour.
 
 Tags: #wrap #skin #launch #rarity
