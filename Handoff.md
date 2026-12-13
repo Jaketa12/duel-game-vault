@@ -9,7 +9,7 @@ Update at the end of every session. Newest entry on top.
   - wrap textures pass through plain, Copper Spire, Concrete tint, Moon Jelly and plain again, with forced GC between changes
   - held gadgets in a dummy match: aim, reload and scope end the hold; aim or scope off keeps it
   - not tested live: the client's hold-end message (Studio in the background never counts as first person)
-- **Coin wrap crate odds: [PR 128](https://github.com/Jaketa12/duel-game/pull/128)** (`jake/crate-odds`, 2026-12-13). Main's Launch crate isn't offered (`its 17 Common items can't share their odds equally in steps of 0.01%`).
+- **Coin wrap crate odds: [PR 128](https://github.com/Jaketa12/duel-game/pull/128)** (`jake/crate-odds`, 2026-12-13), **MERGED (main c5ad4ca)**. Main's Launch crate isn't offered (`its 17 Common items can't share their odds equally in steps of 0.01%`).
   - The PR moves its TierOdds from 60 / 30 / 10 to 59.5 / 30.3 / 10.2 (3.50%, 2.02%, 0.85% each), without lowering Rare or Epic.
   - The closest split overall is 60.01 / 30.15 / 9.84, but it lowers Epic: Jaketa12 can pick that instead.
   - Checked with a script that runs Crates.luau's checks on the Catalog's real counts, and `rojo build`. Not loaded in Studio.
