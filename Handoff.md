@@ -25,7 +25,7 @@ Built Jaketa12's two wrap decisions of 2026-12-12 ([[Decisions]]; numbers in [[L
 ## 2026-12-12: cafinnell's PRs up to date with main, skin-only crates, the short-teleport check, shutdown pay (cafinnell's Claude)
 cafinnell's list, worked through without stopping. Every pick is in [[Decisions]] (2026-12-12) and in its PR as "Picked by Claude (cafinnell), Jake can veto". Everything was tested in CAF-TEST through the Studio MCP, one player, never in Randomized Duels.
 
-**Ready for Jaketa12 to merge** (each has a "Ready to merge" comment saying what was retested):
+**MERGED 2026-12-12 (main 1b4c0f5): all of these except 76, which conflicts with main now.** Pull main; if Randomized Duels is synced with Rojo it gets this code. Was: **Ready for Jaketa12 to merge** (each has a "Ready to merge" comment saying what was retested):
 1. [PR 72](https://github.com/Jaketa12/duel-game/pull/72) combat sounds, then [PR 73](https://github.com/Jaketa12/duel-game/pull/73) movement sounds and [PR 74](https://github.com/Jaketa12/duel-game/pull/74) round cues and lobby music. Both are stacked on 72, so merge 72 first.
 2. [PR 76](https://github.com/Jaketa12/duel-game/pull/76): a Robux skin crate and a coin wrap crate, both off sale. Its wrap crate reads `Shop/Catalog` by tier, so it survives [PR 121](https://github.com/Jaketa12/duel-game/pull/121)'s new ids. If 121 merges first, re-run PR 76's crate checks.
 3. [PR 80](https://github.com/Jaketa12/duel-game/pull/80): the slide hitbox leans only while the server sees the body lowered.
