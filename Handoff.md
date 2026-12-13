@@ -4,6 +4,14 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-13: Crate UI polish, [PR 131](https://github.com/Jaketa12/duel-game/pull/131) open (Jaketa12's Claude + Astra)
+- Built by Codex (gpt-6.3-astra) from Claude's brief. A second Astra agent reviewed it and fixed 14 bugs.
+- What changed: the shop card animates, the odds window has tier and weapon filter chips, the spin and reveal are richer, and OPEN AGAIN shows its price. New file: `CrateFx.luau`.
+- Kept honest: odds always visible, filler drawn at the real odds, price always on the button, no timers or auto-buy.
+- Play-tested in random duels sap test: 4 opens each landed centred on the server's prize, and the Shop's daily-offer reveal still looks the same afterwards. No script errors.
+- Not checked: hover turning, touch, controller, reduced motion, small screens, sound levels, and the Robux skin crate.
+- Testing tip: `user_mouse_input` x,y are GUI coordinates; screenshots sit about 58px lower.
+
 ## 2026-12-13: Crate screen, [PR 130](https://github.com/Jaketa12/duel-game/pull/130) MERGED (main 356aabf) (Jaketa12's Claude)
 - Jaketa12 said merge 130. Next: Astra polishes the crate UI on jake/crate-polish.
 - **What it is:** the shop's CRATES row (one card per crate on sale) opens a crate's odds window (`Screens/Crate.luau`, a copy of `Window_Chance`). BUY spins the result in on the crate's own copy of `Window_Case`, then shows it in `Window_NewItem` (Equip, or the coins for one you owned). Templates only, no new art.
