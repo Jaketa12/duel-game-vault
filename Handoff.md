@@ -4,6 +4,20 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-13: Crate screen, [PR 130](https://github.com/Jaketa12/duel-game/pull/130) open (Jaketa12's Claude)
+- **What it is:** the shop's CRATES row (one card per crate on sale) opens a crate's odds window (`Screens/Crate.luau`, a copy of `Window_Chance`). BUY spins the result in on the crate's own copy of `Window_Case`, then shows it in `Window_NewItem` (Equip, or the coins for one you owned). Templates only, no new art.
+- **Play-tested in random duels sap test** (place 96150330123006, Rojo on jake/crate-screen): real clicks from the shop card to the reveal. Three wrap crates opened:
+  - 2 new wraps, one equipped.
+  - 1 duplicate, which paid +100.
+  - Coins came out right, and the winner landed under the arrow every time.
+- **Fixed in the test:**
+  - The lone crate card stretched across the whole shop row.
+  - `MENU.Window_Case` is the round HUD's roll machine (`Rounds/RoundHud`), so the crate needs its own copy. Don't reuse MENU's.
+- **Not checked:**
+  - **Weapon pictures in the odds list and the reveal:** with Studio in the background, new 3D views didn't draw at all, even a copy of a shop picture. The drop screen's list (PR 121) looks the same, so check both with Studio in front.
+  - **The skin crate:** hidden in the test place, whose product ids are 0.
+- **Testing tip:** a temporary LocalScript that opens a screen must stay alive. Router builds a screen inside the caller, so destroying the script disconnects every button on it.
+
 ## 2026-12-13: Launch-List answers and product ids, [PR 129](https://github.com/Jaketa12/duel-game/pull/129) MERGED (main 2c8e6bc) (Jaketa12's Claude)
 - **Robux products:** Jaketa12 made the 7 developer products in Randomized Duels: 4 coin packs, 2 reroll-token packs and the skin crate. Their ids are in PR 129.
   - Not made yet: the test place's products, and the 3 VIP passes (VIP isn't built, so they'd sell nothing).
