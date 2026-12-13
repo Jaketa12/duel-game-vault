@@ -4,6 +4,19 @@ Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 "(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation. "→ decided 2026-11-30 (skins clarification)" means the designer's 2026-11-30 clarification of what a skin is settled the item.
 
+## 2026-12-13 — Launch-List answers: Secret, crates, gun skins, Magma Core (Jaketa12; the odds are Claude's picks, Jake can veto; [PR 129](https://github.com/Jaketa12/duel-game/pull/129))
+Jaketa12's answers to [[Launch-List]] Q2 and Q4-Q6:
+- **Secret is the rarest drop in a crate** (Q2, answer b). Claude's reading: each crate holds its Secret items, the skin crate its 2 Secret skins and the wrap crate its 2 Secret wraps. Secret items are still never sold on their own.
+- **The Robux skin crate holds Epic and every tier above** (Q4): all 20 launch skins. This replaces 2026-12-12's Epic-and-Legendary-only crate below.
+  - Odds: Epic 72%, Legendary 22%, Mythic 5%, Secret 1% (12%, 2.75%, 1.25% and 0.5% each).
+  - Mythic and Secret duplicates give 2,800 coins.
+  - Still 249 Robux, under its average value of about 293 Robux.
+- **The coin wrap crate stays** (Q4): Common 58.48%, Rare 30.9%, Epic 10.12%, Secret 0.5% (0.25% each; a duplicate gives 3,200 coins).
+- **Both crates are on sale.**
+- **A daily shop sells wraps and skins for coins** (Q4). This replaces Economy's "skins are never sold for coins". Not built yet.
+- **Gun skins can be either kind** (Q5): everyday objects or reshaped default guns with a themed design.
+- **Magma Core is Legendary** (Q6).
+
 ## 2026-12-12 — A server shutdown pays the running match (Picked by Claude (cafinnell), Jake can veto; [PR 123](https://github.com/Jaketa12/duel-game/pull/123))
 From [[Roadmap]] → Live game, "Add a soft shutdown for a running match": the pay part only. Moving players to a lobby waits on the cross-server queue.
 - **A shutdown pays like a crash** (Roadmap's open "pay it like a crash?"): the rounds and kills so far, with no finish or win bonus. Before round 1's fight it's a cancel, and paid rerolls come back, as for a leave before round 1. A match already decided (the last round's banner) pays by its result.

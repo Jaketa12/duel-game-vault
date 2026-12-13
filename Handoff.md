@@ -4,6 +4,18 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-13: Launch-List answers and product ids, [PR 129](https://github.com/Jaketa12/duel-game/pull/129) (Jaketa12's Claude)
+- **Robux products:** Jaketa12 made the 7 developer products in Randomized Duels: 4 coin packs, 2 reroll-token packs and the skin crate. Their ids are in PR 129.
+  - Not made yet: the test place's products, and the 3 VIP passes (VIP isn't built, so they'd sell nothing).
+  - Roblox's "Protect your revenue" box was answered "does not allow trading or gifting". That's true today. If trading or gifting is ever built, add regional price checks (the Price Levels API).
+- **Launch-List answers** are in [[Decisions]] 2026-12-13. PR 129 puts them in code:
+  - Magma Core is Legendary.
+  - The skin crate holds all 20 skins at 72 / 22 / 5 / 1.
+  - The wrap crate adds its 2 Secret wraps at 0.5%.
+  - Both crates are on sale.
+- **Checked:** a script that runs Crates.luau's checks on the real lists, and `rojo build`. Not loaded in Studio.
+- **Still to build (in Tasks Up next):** a crate screen (nobody can open a crate in-game yet), and skins in the daily shop for coins.
+
 ## 2026-12-12: PR 127, skin and wrap follow-ups, MERGED 2026-12-13 (main 9bfdd39) (Jaketa12's Claude)
 - [PR 127](https://github.com/Jaketa12/duel-game/pull/127) on `jake/wrap-own-look`. **Play-tested 2026-12-13** (results in the PR comment):
   - wrap textures pass through plain, Copper Spire, Concrete tint, Moon Jelly and plain again, with forced GC between changes

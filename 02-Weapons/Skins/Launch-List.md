@@ -223,14 +223,18 @@ Together these put something in every wrap tier, and give the skin crate an Epic
 ## 5. Open questions for Jaketa12
 Only the ones that change this list:
 1. ~~Are wraps sold for one weapon or for all weapons?~~ **Answered:** every wrap goes on every item. Claude's reading: you own it once and choose it for each item.
-2. **What does Secret mean?**
+2. ~~What does Secret mean?~~ **Answered 2026-12-13: b), the rarest drop in a crate** (each crate holds its Secret items, [PR 129](https://github.com/Jaketa12/duel-game/pull/129)).
    - a) The top tier: hidden, and unlocked only by challenges (this list).
    - b) The rarest drop in a crate.
    - c) A hidden tag on any tier.
 3. ~~Do wraps go on the 4 gadgets?~~ **Answered:** yes, every item.
-4. **Crates.** Which skins go in the Robux crate: Epic and Legendary only, or Mythic too? Wraps now come from win drops; is a coin crate for wraps still wanted on top? Coins are sold for Robux, so a coin crate is still a paid random item, with odds shown and none for restricted players.
-5. **Gun skins: everyday objects** (hair dryer, telephone) **or reshaped default guns with a themed design** (like the tiger's claw stock)? This list has both: S8 to S15 are objects; S18 and S20 are reshapes.
-6. **Magma Core: Epic or Legendary?** Its ring of fire and orbiting shards are Legendary-sized on this ladder.
+4. **Crates.** Which skins go in the Robux crate: Epic and Legendary only, or Mythic too? Wraps now come from win drops; is a coin crate for wraps still wanted on top? Coins are sold for Robux, so a coin crate is still a paid random item, with odds shown and none for restricted players. **Answered 2026-12-13:**
+   - The Robux crate holds Epic and every tier above, Secret included.
+   - The coin wrap crate stays.
+   - A daily shop sells wraps and skins for coins.
+   - Both crates go on sale ([PR 129](https://github.com/Jaketa12/duel-game/pull/129)).
+5. **Gun skins: everyday objects** (hair dryer, telephone) **or reshaped default guns with a themed design** (like the tiger's claw stock)? This list has both: S8 to S15 are objects; S18 and S20 are reshapes. **Answered 2026-12-13:** both kinds are good.
+6. **Magma Core: Epic or Legendary?** Its ring of fire and orbiting shards are Legendary-sized on this ladder. **Answered 2026-12-13:** Legendary ([PR 129](https://github.com/Jaketa12/duel-game/pull/129)).
 
 ## Follow-ups (not done here)
 - [[Decisions]]: entries for the crate change, the Secret tier and this ladder.
