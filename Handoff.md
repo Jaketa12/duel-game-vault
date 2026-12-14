@@ -4,6 +4,17 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-14: Menu UI polish, [PR 132](https://github.com/Jaketa12/duel-game/pull/132) open (Jaketa12's Claude + Astra)
+- Jaketa12 asked for every screen to be polished like the crate screens, and the Shop filled with the Robux options.
+- Done "Astra-heavy" to save Fable: one Astra agent built it and a second reviewed it. Claude only built it and did one quick check.
+- Shop rows:
+  - COIN PACKS and REROLL TOKENS. Tokens are hidden for restricted players.
+  - VIP is display only ("SOON"). Nothing sells passes, and there are no VIP perks on the server yet.
+  - Prices come only from Roblox. With no id, the button says NOT ON SALE.
+- Every other screen got the same polish. New helpers: MenuFx, ShopPacks, WrapReveal.
+- Checked: all four menu screens open with no script errors, and the Shop rows look right. Everything else still needs a click-through (see Tasks).
+- VIP needs server perks, a pass purchase prompt and the pass ids before it can be sold.
+
 ## 2026-12-13: Crate UI polish, [PR 131](https://github.com/Jaketa12/duel-game/pull/131) MERGED (main 47b9b94) (Jaketa12's Claude + Astra)
 - Also fixed: long daily-offer names (POLAR NIGHT) wrapped onto the tier line. The name box is now short and wide, so TextScaled keeps it to one line. Don't turn TextWrapped off: that also stops TextScaled.
 - Built by Codex (gpt-6.3-astra) from Claude's brief. A second Astra agent reviewed it and fixed 14 bugs.
