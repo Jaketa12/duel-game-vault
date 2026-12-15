@@ -21,7 +21,8 @@ Update at the end of every session. Newest entry on top.
 - **Type check:** the whole set (main 035a3d1 + 145-153) has no new type errors against main. The checker is in `C:/Users/keife/.claude/duel-tools`.
 - **Merge note:** 147 and 152 both add a field to `PlayerDataSchema.luau` (`RedeemedCodes`, `Pass`). Keep both. 150 and 153 each add the same rank colours (`Ranks.Colors`, `Theme.RankColors`): fold them into one after merging.
 - **Still needs a person:** two players for the nameplates, a real controller and phone, a test purchase of the pass and VIP, and INVITE/JOIN in the published game.
-- Still building: match history on the profile (Opus, jake/match-history).
+- **154 match history** (Opus): the last 10 matches and lifetime totals on the profile. Counting starts when it ships. A leaver's kills show as a dash.
+- **155 preload fix** (Claude): 134 never preloaded any picture, because `ContentProvider:PreloadAsync` fails a plain image id without fetching it. Pass an `ImageLabel` instead. **Never preload the wrap pictures:** about 2,800 at 3.5 MB each. Roblox reports fonts as failed even though they work.
 ## 2026-12-14 night: five new PRs, play-tested and merged, main 035a3d1 (Jaketa12's Claude + Astra)
 - Astra built five features, each on its own branch and PR:
   - 140 profile screen
