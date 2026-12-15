@@ -4,7 +4,7 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
-## 2026-12-14 night: five new PRs, play-tested, not merged (Jaketa12's Claude + Astra)
+## 2026-12-14 night: five new PRs, play-tested and merged, main 035a3d1 (Jaketa12's Claude + Astra)
 - Astra built five features, each on its own branch and PR:
   - 140 profile screen
   - 141 What's New
@@ -16,7 +16,7 @@ Update at the end of every session. Newest entry on top.
   - Five forged streak claims were refused.
   - A double-click paid only once.
   - Level coins pay once per level, with no back-pay.
-- **Merging all five needs conflicts resolved:**
+- **Merged on Jaketa12's word, in the tested order (140, 141, 142, 143, 144).** main 035a3d1 is identical to the build that was played. The conflicts were resolved as below:
   - 140, 141, 143 and 144 all edit `LobbyHud.luau` (the header comment and the controller navigation).
   - 141 and 143 both edit `PlayerData.luau` and `PlayerDataSchema.luau`. Keep both new fields and both requires.
   - Neither bumps the save Version (still 3).
