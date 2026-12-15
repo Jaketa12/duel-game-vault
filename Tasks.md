@@ -6,7 +6,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 ## Doing
 - [ ] Rank-up moment: a client-only PLACED / RANK UP celebration (and a calm rank-down toast) after ranked matches, queued until back in the lobby — @Jaketa12 (Astra swarm) — branch: jake/rank-up
 - [ ] Season pass, Season 1 (2026-12-15 + 56 days, Claude's pick): 50 tiers, free and paid tracks from Economy's numbers, server-checked claims, paid track as a Robux product with id 0 until cafinnell creates it — @Jaketa12 (Claude Opus agent) — branch: jake/season-pass
-- [ ] Chat tags and lobby nameplates: level, rank, VIP (lobby only, never in the arena) — @Jaketa12 (Claude Opus agent) — branch: jake/player-tags
+- [ ] Chat tags and lobby nameplates: level, rank, VIP (lobby only, never in the arena) — @Jaketa12 (Claude Opus agent) — branch: jake/player-tags — **PR: [150](https://github.com/Jaketa12/duel-game/pull/150)** — chat tags play-tested 2026-12-14, pass; nameplates still need a 2-player test; not merged
 - [ ] Audit of tonight's merged PRs 140-144 (streak, level pay, What's New, friends teleport) for bugs and exploits — @Jaketa12 (Claude Opus agent) — branch: jake/tonight-audit
 - [ ] Recent matches and lifetime stats on the profile — @Jaketa12 (Claude Opus agent) — branch: jake/match-history
 - [ ] Skins in the daily coin shop: 2 skins a UTC day next to the wraps, never Secret. Gun skins Epic 3,500, Legendary 7,500, Mythic 15,000; knife skins one step dearer: 4,500, 9,500, 19,000 (Claude's picks, Jake can veto). Server-checked against today's offers — @Jaketa12 (Astra swarm, 2026-12-14 late) — branch: jake/daily-skins — **PR: [146](https://github.com/Jaketa12/duel-game/pull/146)** — play-tested in sap test 2026-12-14, passes, not merged

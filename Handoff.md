@@ -11,10 +11,11 @@ Update at the end of every session. Newest entry on top.
   - **147 promo codes:** `LAUNCH` = 500 coins once, typed in Settings → CODES. Unknown codes, spam and forged calls were refused.
   - **148 VIP perks:** +25% match coins and XP, a free reroll per team round, a Shop card and a Profile tag. The pass ids are 0 (NOT ON SALE) until the passes exist. Test it in Studio with the ServerStorage attribute `TestVip` = Vip. It touches `RollService` and `RoundHud`, so the reroll needs one real match.
   - **149 leaderboard wall:** a live top 10 on the Skydeck lobby board. Its empty state showed. Look at it once by eye.
+- **150 chat tags and lobby nameplates** (Opus): the chat tags passed with one player. **The nameplates need a Test > 2 Players run before merging.** Roblox drops chat prefixes in May 2027, so keep `TextChatService.PlatformIntegratedChat` off until then.
 - Two Opus agents are giving 145-149 a second, independent review and may push fixes to those branches.
 - Still building:
   - Astra: rank-up moment (jake/rank-up)
-  - Opus: season pass, chat tags and nameplates, an audit of 140-144, a Roadmap refresh, match history
+  - Opus: season pass, an audit of 140-144, a Roadmap refresh, match history
 ## 2026-12-14 night: five new PRs, play-tested and merged, main 035a3d1 (Jaketa12's Claude + Astra)
 - Astra built five features, each on its own branch and PR:
   - 140 profile screen
