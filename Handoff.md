@@ -4,6 +4,17 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-14 late night: wave 2 built and play-tested, not merged (Jaketa12's Claude + Astra + Opus)
+- Astra built five more PRs; Claude merged them locally on top of main 035a3d1 and played them in sap test. All passed. The results are in a comment on each PR. **None are merged yet.**
+  - **145 look speed:** Controller and Touch look-speed sliders in Settings → Gameplay. Not felt on real controllers or phones yet.
+  - **146 daily skins:** 2 skins a day (Epic/Legendary/Mythic) next to the 6 wraps. A double-click paid once. Forged buys were all refused: owned, yesterday's offer, off-rotation, Secret, garbage.
+  - **147 promo codes:** `LAUNCH` = 500 coins once, typed in Settings → CODES. Unknown codes, spam and forged calls were refused.
+  - **148 VIP perks:** +25% match coins and XP, a free reroll per team round, a Shop card and a Profile tag. The pass ids are 0 (NOT ON SALE) until the passes exist. Test it in Studio with the ServerStorage attribute `TestVip` = Vip. It touches `RollService` and `RoundHud`, so the reroll needs one real match.
+  - **149 leaderboard wall:** a live top 10 on the Skydeck lobby board. Its empty state showed. Look at it once by eye.
+- Two Opus agents are giving 145-149 a second, independent review and may push fixes to those branches.
+- Still building:
+  - Astra: rank-up moment (jake/rank-up)
+  - Opus: season pass, chat tags and nameplates, an audit of 140-144, a Roadmap refresh, match history
 ## 2026-12-14 night: five new PRs, play-tested and merged, main 035a3d1 (Jaketa12's Claude + Astra)
 - Astra built five features, each on its own branch and PR:
   - 140 profile screen
