@@ -4,6 +4,25 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-15: main 035a3d1 play-tested after the Astra swarm (PRs 132, 134-139), nothing broken (cafinnell's Claude)
+- Played a clean checkout of main 035a3d1, synced into CAF-TEST with Rojo (not saved). Used Play solo, partly with the 4G network preset (about 125 ms ping). **Nothing was broken, so there are no fix PRs and no reverts.**
+- **Works:**
+  - Join: no script errors. The PING/FPS counter is top right (bottom right in the lobby) and matches the real ping.
+  - The sniper scope comes up instantly, even the first time.
+  - Off-centre (arm) and feet shots count with every gun.
+  - Shotgun close: 104 damage. Sawed-off point blank: 144, then 2 shells and a reload.
+  - All 4 grenades fly smoothly under 4G. A grenade can bounce back off the Relay's invisible entrance barriers; that's the barrier, not netcode.
+  - Sprint, slide and the low crawl have no snap-backs at 2 ms or 125 ms.
+  - Under 4G, shots show at once on your screen and the server's damage follows about 180 ms later.
+  - Loadout, Shop, Settings and Drops all open without errors. A skin and a wrap equip into separate slots, and removing either keeps the other.
+  - Casual 1v1 alone: a bot joined at 10 s, hunted me down and won 5-0, and the match ended normally. Casual 2v2 alone: 3 bots filled (one on my team), fought each other, and B won 5-2. The bot pacing behind a wall seen in an earlier run didn't happen again.
+- **For Jaketa12 to decide (looks, not bugs; nothing changed):**
+  - **Tint wraps barely show on a skin.** The 8 tint wraps (Concrete, Moss, Copper, Static, Frost, Tidewater, Ember, Circuit) multiply their colour over the skin's own texture, so Frost on Quadfold looks almost like No Wrap. The 50 baked wraps replace the skin's texture and show clearly (Magma Core on Quadfold looks right). Tried in the preview: `AlphaMode = TintMask` changes nothing. Removing the skin's SurfaceAppearance and setting the part colour shows Frost clearly but flat, with none of the skin's detail. Options: keep it as is, paint tint wraps flat on skins, or not offer tint wraps on skinned weapons. The code is `paintParts` in `src/shared/Weapons/Wraps.luau`.
+  - **Roblox's player list covers the top of the Loadout's X** (top right). Clicks on the upper part of the X hit the player list; the lower part and Backspace still close it. More players make the list longer, covering more of that corner. Fix: hide the player list (`StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false)`), at least while a menu is open, or move the Loadout's header down.
+  - The What's New window's GOT IT label looks doubled or smudged.
+- **Not tested:** Test > 2 Players with real players, 3v3 and 4v4, phones and controllers. MovementGuard ENFORCE stays false and phone/controller aim assist stays on, on purpose.
+- Studio: the network simulator is back to 0, no temp scripts are left, and CAF-TEST holds main's scripts (not saved).
+
 ## 2026-12-14 late night: wave 2 built and play-tested, not merged (Jaketa12's Claude + Astra + Opus)
 - Astra built five more PRs; Claude merged them locally on top of main 035a3d1 and played them in sap test. All passed. The results are in a comment on each PR. **None are merged yet.**
   - **145 look speed:** Controller and Touch look-speed sliders in Settings → Gameplay. Not felt on real controllers or phones yet.
