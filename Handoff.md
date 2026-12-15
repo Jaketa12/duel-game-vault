@@ -23,6 +23,8 @@ Update at the end of every session. Newest entry on top.
 - **Still needs a person:** two players for the nameplates, a real controller and phone, a test purchase of the pass and VIP, and INVITE/JOIN in the published game.
 - **154 match history** (Opus): the last 10 matches and lifetime totals on the profile. Counting starts when it ships. A leaver's kills show as a dash.
 - **155 preload fix** (Claude): 134 never preloaded any picture, because `ContentProvider:PreloadAsync` fails a plain image id without fetching it. Pass an `ImageLabel` instead. **Never preload the wrap pictures:** about 2,800 at 3.5 MB each. Roblox reports fonts as failed even though they work.
+- **156 hint fix** (Claude): short messages (`Router.toast`) now sit just above the roll's round timer, which covered the first-roll hint on short screens.
+- **157 What's New: Season 1** (Claude): merge it last, and set its date to the publish day.
 ## 2026-12-14 night: five new PRs, play-tested and merged, main 035a3d1 (Jaketa12's Claude + Astra)
 - Astra built five features, each on its own branch and PR:
   - 140 profile screen
