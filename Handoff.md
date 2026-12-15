@@ -6,7 +6,8 @@ Update at the end of every session. Newest entry on top.
 
 ## 2026-12-15 evening: TestBot switch in a draft PR (Jaketa12's Claude)
 - [PR 165](https://github.com/Jaketa12/duel-game/pull/165): in Studio, the `ServerStorage` attribute `TestBot` (`Easy`, `Normal` or `Hard`) gives every bot that level, so a Hard bot no longer needs 1250 Elo or level 30. Live servers never read it. One file: `src/server/Rounds/Bot.luau`.
-- Type check: 0 new messages, and it builds. **Not played in Studio yet.**
+- **Played in sap test:** with `Hard` a level 1 player got a Hard bot; without the attribute, an Easy one. Type check: 0 new messages. Not merged. Sap test has the switch now, with `TestBot` = `Hard` set.
+- Sap test doesn't save progress (Studio API access is off), so every Play there starts at level 1 and 1000 Elo.
 
 ## 2026-12-15 late night: PRs 158-161 merged, main is at e509f3f (Jaketa12's Claude)
 - Jaketa12 said "Merge all four": [158](https://github.com/Jaketa12/duel-game/pull/158) (player list off), [159](https://github.com/Jaketa12/duel-game/pull/159) (phone lobby taps), [160](https://github.com/Jaketa12/duel-game/pull/160) (tint wraps on skins) and [161](https://github.com/Jaketa12/duel-game/pull/161) (GOT IT). No conflicts. All six changed files are identical to the ones played in sap test, and main builds with Rojo.
