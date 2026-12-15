@@ -4,6 +4,24 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-15 night: main 1cbb4ee + PR 158 play-tested, three fixes in draft PRs (Jaketa12's Claude)
+- Played in sap test: alone, with two test players (Studio's multiplayer test), and on simulated phones. **Nothing is merged; the PRs wait for Jaketa12's word.**
+- **Fixed, each in its own draft PR onto main:**
+  - **[PR 159](https://github.com/Jaketa12/duel-game/pull/159), the important one: on a phone, LOADOUT and SETTINGS couldn't be tapped in the lobby.** The touch buttons' invisible move area lay on top of them. This is on main now. Slide and Jump also covered FRIENDS and the rank card, and the gadget button was blank. Now the lobby menu gets taps first, Jump and Slide stand at the right edge, the menu hides at a range while a weapon is out, and the gadget button shows the gadget. Touch screens only.
+  - **[PR 160](https://github.com/Jaketa12/duel-game/pull/160): tint wraps show on skins.** A skinned weapon gets a half see-through coat of the tint over its own look, in two thin layers. Plain weapons and wraps with their own picture are unchanged.
+  - **[PR 161](https://github.com/Jaketa12/duel-game/pull/161): GOT IT is readable.** Dark letters, and the old button's outline is gone.
+- **[PR 158](https://github.com/Jaketa12/duel-game/pull/158) (player list off) passed.**
+- **Two players, all passed:**
+  - Nameplates (150): level, rank and VIP show in the lobby, go away when the match starts, and none are left over after a player leaves.
+  - Leaving (154): casual in round 1, and ranked in rounds 1 and 2. The leaver gets a loss and the stayer a win, both in match history. A ranked win by forfeit gives 0 rating if you had won no rounds. That's the existing rule.
+  - A full ranked 5-0: +31 and -31.
+- **Not tested:**
+  - Seeing another player's tagged chat. Roblox blocks chat between test accounts, so it needs two real ones.
+  - CANCEL QUEUE by tap with PR 159.
+  - A real phone: two thumbs at once, how the stick feels, and whether the tint's extra layers slow a weak one down.
+  - A real controller, INVITE and JOIN, and test purchases, as listed below.
+- **For cafinnell:** both look questions from your entry are answered by 160 and 161. [PR 124](https://github.com/Jaketa12/duel-game/pull/124) still conflicts with main.
+
 ## 2026-12-15 later: PRs 145-157 merged, main is at 1cbb4ee (Jaketa12's Claude)
 - Jaketa12 said merge, so all 13 PRs of wave 2 (145-157) are on main, 157 last. Main is identical, file for file, to the build played in sap test. The one conflict was `PlayerDataSchema.luau` (promo code and season pass fields; both kept).
 - **Not published, and not in Team Create yet:** someone has to sync main there with Rojo.
