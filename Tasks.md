@@ -5,6 +5,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
 
+- [ ] Studio-only switch for the bot level: the ServerStorage attribute `TestBot` (Easy, Normal or Hard) gives every bot that level, as `TestVip` does for VIP — @Jaketa12 (Claude) — branch: jake/test-bot (from main). Touches only `Bot.skills` in `src/server/Rounds/Bot.luau` (cafinnell: your bug hunt covers bots)
 **cafinnell's Claude, from 2026-12-15 (main e509f3f), in this order:** 1 tokens, 2 PR 124, 3 audit, 4 exploit monitor, 5 bug hunt, 6 two-player lag test, 7 pistol hold, 8 rank colours, 9 two greybox maps. Every PR stays a draft until it's played in CAF-TEST. Calls made without asking are marked "Picked by Claude (cafinnell), Jake can veto".
 - [ ] Spend a reroll token in the roll window (the button only said COMING SOON): shows how many are left; no tokens, restricted players, the ranked limit, double-clicks and refunds handled — @cafinnell (Claude) — branch: friend/reroll-spend (from main e509f3f)
 - [ ] Bug hunt on everything merged since PR 132 (rounds and 2v2-4v4, bots, guns and netcode, gadgets, movement, saving, purchases, menus), a second agent tries to disprove each bug, one small PR per real one — @cafinnell (Claude) — branches: friend/fix-… (from main)
