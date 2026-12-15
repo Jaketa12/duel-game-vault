@@ -15,18 +15,19 @@ Update at the end of every session. Newest entry on top.
 - **151 audit fixes** (Opus, from re-reading 140-144): on a controller, the streak pop-up selects CLAIM on the first press; a friend's JOIN waits 6 s before it can be pressed again. Neither can be seen in Studio: they need a real controller and the published game.
 - **152 season pass** (Opus): Season 1, 50 tiers, free and paid tracks. Every forged or repeated claim was refused, and CLAIM ALL double-clicked paid once. The product id is 0, so it reads NOT ON SALE. **The season's clock started 2026-12-15 00:00 UTC and runs 56 days** (`Start` in `src/shared/Shop/SeasonPass.luau`): move it if the game publishes later.
 - **153 rank-up moment** (Astra): PLACED and RANK UP show once, back in the lobby; a rank down is a small toast. Nothing shows during a match.
-- **Second reviews are done** (Opus, 145-153). 150 and 151 had nothing to fix. Fixed on the branches:
+- **Second reviews are done** (Opus, 145-154). 150 and 151 had nothing to fix. Fixed on the branches:
   - 148: VIP's +25% no longer speeds up the daily "Earn match XP" tasks, and the ownership check keeps trying if Roblox fails. Its pay was checked after a bot match: 16 XP and 5 coins, plus a VIP +25% line of 4 XP and 1 coin.
   - 152: BUY now stays off from payment until the pass unlocks, so nobody can pay twice in that gap. **Publish season 2 on its start day:** once that version is live, unclaimed season 1 rewards can't be claimed.
   - 149: the wall still appears if the board loads late.
   - 153: the window ignores keys for its first second, and the rank-down message stays its full 4 s, so walking into the lobby doesn't hide them. Left open: a quick rematch cuts the window off, and it won't show once match servers are on, because the new lobby doesn't know the old rank.
-- **Type check:** the whole set (main 035a3d1 + 145-157) adds six messages, all from 154. They're the same false alarm main already has for tables keyed by side A and B. The checker is in `C:/Users/keife/.claude/duel-tools`.
+- **Type check:** the whole set (main 035a3d1 + 145-157) adds five messages, all from 154. They're the same false alarm main already has for tables keyed by side A and B. The checker is in `C:/Users/keife/.claude/duel-tools`.
 - **Merge note:** 147 and 152 both add a field to `PlayerDataSchema.luau` (`RedeemedCodes`, `Pass`). Keep both. 150 and 153 each add the same rank colours (`Ranks.Colors`, `Theme.RankColors`): fold them into one after merging.
 - **Still needs a person:** two players for the nameplates, a real controller and phone, a test purchase of the pass and VIP, and INVITE/JOIN in the published game.
-- **154 match history** (Opus): the last 10 matches and lifetime totals on the profile. Counting starts when it ships. A leaver's kills show as a dash. Two bot matches saved correctly in sap test, one with a kill.
+- **154 match history** (Opus): the last 10 matches and lifetime totals on the profile. Counting starts when it ships. A leaver's kills show as a dash. Three bot matches saved correctly in sap test, one with a kill. Review fix: leaving in the same banner as your opponent could save a ranked win as a loss. **`RoundService` now sets `MatchWinner` and `MatchReason` when the match is decided, up to 4 s before Phase `MatchEnd`**, so client code must check the phase before showing them. Text gets small on small phones (about 7 px at 667x375).
 - **155 preload fix** (Claude): 134 never preloaded any picture, because `ContentProvider:PreloadAsync` fails a plain image id without fetching it. Pass an `ImageLabel` instead. **Never preload the wrap pictures:** about 2,800 at 3.5 MB each. Roblox reports fonts as failed even though they work.
 - **156 hint fix** (Claude): short messages (`Router.toast`) now sit just above the roll's round timer, which covered the first-roll hint on short screens.
 - **157 What's New: Season 1** (Claude): merge it last, and set its date to the publish day.
+- **For cafinnell:** PR 124 (aim speed) conflicts with main in `GunService`, `SniperService` and `Shots`. Nothing in 145-157 touches those files.
 ## 2026-12-14 night: five new PRs, play-tested and merged, main 035a3d1 (Jaketa12's Claude + Astra)
 - Astra built five features, each on its own branch and PR:
   - 140 profile screen
