@@ -9,13 +9,19 @@ Update at the end of every session. Newest entry on top.
   - **145 look speed:** Controller and Touch look-speed sliders in Settings → Gameplay. Not felt on real controllers or phones yet.
   - **146 daily skins:** 2 skins a day (Epic/Legendary/Mythic) next to the 6 wraps. A double-click paid once. Forged buys were all refused: owned, yesterday's offer, off-rotation, Secret, garbage.
   - **147 promo codes:** `LAUNCH` = 500 coins once, typed in Settings → CODES. Unknown codes, spam and forged calls were refused.
-  - **148 VIP perks:** +25% match coins and XP, a free reroll per team round, a Shop card and a Profile tag. The pass ids are 0 (NOT ON SALE) until the passes exist. Test it in Studio with the ServerStorage attribute `TestVip` = Vip. It touches `RollService` and `RoundHud`, so the reroll needs one real match.
+  - **148 VIP perks:** +25% match coins and XP, a free reroll per round, a Shop card and a Profile tag. The pass ids are 0 (NOT ON SALE) until the passes exist. Test it in Studio with the ServerStorage attribute `TestVip` = Vip. It touches `RollService` and `RoundHud`, so the reroll was also played in a real bot match: one normal free reroll, one VIP free one, then 400 coins.
   - **149 leaderboard wall:** a live top 10 on the Skydeck lobby board. Its empty state showed. Look at it once by eye.
 - **150 chat tags and lobby nameplates** (Opus): the chat tags passed with one player. **The nameplates need a Test > 2 Players run before merging.** Roblox drops chat prefixes in May 2027, so keep `TextChatService.PlatformIntegratedChat` off until then.
-- Two Opus agents are giving 145-149 a second, independent review and may push fixes to those branches.
-- Still building:
-  - Astra: rank-up moment (jake/rank-up)
-  - Opus: season pass, an audit of 140-144, a Roadmap refresh, match history
+- **151 audit fixes** (Opus, from re-reading 140-144): on a controller, the streak pop-up selects CLAIM on the first press; a friend's JOIN waits 6 s before it can be pressed again. Neither can be seen in Studio: they need a real controller and the published game.
+- **152 season pass** (Opus): Season 1, 50 tiers, free and paid tracks. Every forged or repeated claim was refused, and CLAIM ALL double-clicked paid once. The product id is 0, so it reads NOT ON SALE. **The season's clock started 2026-12-15 00:00 UTC and runs 56 days** (`Start` in `src/shared/Shop/SeasonPass.luau`): move it if the game publishes later.
+- **153 rank-up moment** (Astra): PLACED and RANK UP show once, back in the lobby; a rank down is a small toast. Nothing shows during a match.
+- **Second reviews are done** (Opus, 145-149). Bugs fixed on the branches:
+  - 148: VIP's +25% no longer speeds up the daily "Earn match XP" tasks, and the ownership check keeps trying if Roblox fails.
+  - 149: the wall still appears if the board loads late.
+- **Type check:** the whole set (main 035a3d1 + 145-153) has no new type errors against main. The checker is in `C:/Users/keife/.claude/duel-tools`.
+- **Merge note:** 147 and 152 both add a field to `PlayerDataSchema.luau` (`RedeemedCodes`, `Pass`). Keep both. 150 and 153 each add the same rank colours (`Ranks.Colors`, `Theme.RankColors`): fold them into one after merging.
+- **Still needs a person:** two players for the nameplates, a real controller and phone, a test purchase of the pass and VIP, and INVITE/JOIN in the published game.
+- Still building: match history on the profile (Opus, jake/match-history).
 ## 2026-12-14 night: five new PRs, play-tested and merged, main 035a3d1 (Jaketa12's Claude + Astra)
 - Astra built five features, each on its own branch and PR:
   - 140 profile screen
