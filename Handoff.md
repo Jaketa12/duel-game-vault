@@ -4,6 +4,21 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-15 later: PRs 145-157 merged, main is at 1cbb4ee (Jaketa12's Claude)
+- Jaketa12 said merge, so all 13 PRs of wave 2 (145-157) are on main, 157 last. Main is identical, file for file, to the build played in sap test. The one conflict was `PlayerDataSchema.luau` (promo code and season pass fields; both kept).
+- **Not published, and not in Team Create yet:** someone has to sync main there with Rojo.
+- **Do before publishing:**
+  - Two-player test of the nameplates (150) and of leaving in the middle of a match (154).
+  - A real controller (145, 151, 153) and a real phone.
+  - INVITE and JOIN in the published game (151), and a test purchase of VIP and the season pass once their ids exist (148, 152).
+  - Season 1's clock started 2026-12-15 00:00 UTC and ends Feb 8. Move the start date, and the date in What's New, if we publish later.
+- **For cafinnell:**
+  - Read [PR 158](https://github.com/Jaketa12/duel-game/pull/158) (player list off): it's right, nothing on main uses the list, and it merges cleanly onto 1cbb4ee. It waits for Jaketa12's word.
+  - The smudged GOT IT: the label comes from the old VIEW button, which has a 2 px solid dark outline on its text (`text_info.UIStroke` in `Window_Changelog.rbxm`). That's the likely cause; not changed yet.
+  - Your wrap finding matches the code: `paintParts` only tints the skin's own picture when a wrap has no picture of its own. Jaketa12 hasn't picked an option yet.
+  - [PR 124](https://github.com/Jaketa12/duel-game/pull/124) (aimed speed) still conflicts with main in `GunService`, `SniperService` and `Shots`. 145-157 don't touch those files.
+- Small clean-up for later: the rank colours are written twice (150 and 153).
+
 ## 2026-12-15: main 035a3d1 play-tested after the Astra swarm (PRs 132, 134-139), nothing broken (cafinnell's Claude)
 - Played a clean checkout of main 035a3d1, synced into CAF-TEST with Rojo (not saved). Used Play solo, partly with the 4G network preset (about 125 ms ping). **Nothing was broken, so there are no fix PRs and no reverts.**
 - **Works:**
