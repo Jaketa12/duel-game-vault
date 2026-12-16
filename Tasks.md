@@ -5,7 +5,6 @@ Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
 
-- [ ] Studio-only switch for the bot level: the ServerStorage attribute `TestBot` (Easy, Normal or Hard) gives every bot that level, as `TestVip` does for VIP — @Jaketa12 (Claude) — branch: jake/test-bot (from main). Touches only `Bot.skills` in `src/server/Rounds/Bot.luau` (cafinnell: your bug hunt covers bots) — **draft PR: [165](https://github.com/Jaketa12/duel-game/pull/165), played in sap test 2026-12-15, waiting for Jaketa12 to merge**
 **cafinnell's Claude, from 2026-12-15 (main e509f3f), in this order:** 1 tokens, 2 PR 124, 3 audit, 4 exploit monitor, 5 bug hunt, 6 two-player lag test, 7 pistol hold, 8 rank colours, 9 two greybox maps. Every PR stays a draft until it's played in CAF-TEST. Calls made without asking are marked "Picked by Claude (cafinnell), Jake can veto".
 - [ ] Spend a reroll token in the roll window (the button only said COMING SOON): shows how many are left; no tokens, restricted players, the ranked limit, double-clicks and refunds handled — @cafinnell (Claude) — branch: friend/reroll-spend (from main e509f3f)
 - [ ] Bug hunt on everything merged since PR 132 (rounds and 2v2-4v4, bots, guns and netcode, gadgets, movement, saving, purchases, menus), a second agent tries to disprove each bug, one small PR per real one — @cafinnell (Claude) — branches: friend/fix-… (from main)
@@ -81,6 +80,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 - [ ] Play-test R15 vault and mantle live, and look at the slide, vault and mantle poses from a second player (Studio → Test → 2 players)
 
 ## Done
+- [x] Studio-only switch for the bot level: the ServerStorage attribute `TestBot` (Easy, Normal or Hard) gives every bot that level, as `TestVip` does for VIP — @Jaketa12 (Claude) — branch: jake/test-bot (from main). Touches only `Bot.skills` in `src/server/Rounds/Bot.luau` (cafinnell: your bug hunt covers bots) — **PR: [165](https://github.com/Jaketa12/duel-game/pull/165)** — played in sap test 2026-12-15 — **MERGED 2026-12-15 (main f05db16)**
 - [x] Play-test main 1cbb4ee with PR 158, alone, with two players and on simulated phones, and fix what broke — @Jaketa12 (Claude) — branches: jake/phone-lobby, jake/tint-on-skins, jake/look-fixes — **MERGED 2026-12-15 (main e509f3f): https://github.com/Jaketa12/duel-game/pull/159, https://github.com/Jaketa12/duel-game/pull/160 and https://github.com/Jaketa12/duel-game/pull/161**. Results in [[Handoff]]
 - [x] What's New notes for Season 1: **merge last**, after 145-155 — @Jaketa12 (Claude) — branch: jake/whats-new-2 — **PR: [157](https://github.com/Jaketa12/duel-game/pull/157)** — seen in sap test 2026-12-15 — **MERGED 2026-12-15 (main 1cbb4ee)**
 - [x] The first-roll hint sits above the round timer instead of behind it — @Jaketa12 (Claude) — branch: jake/hint-overlap — **PR: [156](https://github.com/Jaketa12/duel-game/pull/156)** — seen in sap test 2026-12-15 — **MERGED 2026-12-15 (main 1cbb4ee)**
