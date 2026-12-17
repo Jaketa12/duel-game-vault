@@ -5,6 +5,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
 
+- [ ] Play-test [PR 177](https://github.com/Jaketa12/duel-game/pull/177) (hitbox facing rewind) in CAF-TEST on main 3691a26 + PR 173 + PR 177, and compare with main + PR 173 — @cafinnell (Claude) — local test branches only (local/test-177, local/test-177-base), started 2026-12-17
 **cafinnell's Claude, from 2026-12-15 (main e509f3f), in this order:** 1 tokens, 2 PR 124, 3 audit, 4 exploit monitor, 5 bug hunt, 6 two-player lag test, 7 pistol hold, 8 rank colours, 9 two greybox maps. Every PR stays a draft until it's played in CAF-TEST. Calls made without asking are marked "Picked by Claude (cafinnell), Jake can veto".
 - [ ] Spend a reroll token in the roll window (the button only said COMING SOON): shows how many are left; no tokens, restricted players, the ranked limit, double-clicks and refunds handled — @cafinnell (Claude) — branch: friend/reroll-spend (from main e509f3f) — **[PR 164](https://github.com/Jaketa12/duel-game/pull/164) READY FOR REVIEW** (played 2026-12-16 in CAF-TEST: the solo cases, plus with two players a token refunded on a cancel and kept once the match was played; VIP and a gamepad not tested)
 - [ ] Bug hunt on everything merged since PR 132 (rounds and 2v2-4v4, bots, guns and netcode, gadgets, movement, saving, purchases, menus), a second agent tries to disprove each bug, one small PR per real one — @cafinnell (Claude) — branches: friend/fix-… (from main)
