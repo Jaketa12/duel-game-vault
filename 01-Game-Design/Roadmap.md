@@ -29,7 +29,7 @@ Main is at 27cdde5 (2026-12-19, PR 183). The lines below were written at 035a3d1
 - **No VIP.** (Reroll tokens can be spent in the roll window since [PR 164](https://github.com/Jaketa12/duel-game/pull/164), 2026-12-19.)
 - **Not play-tested yet:** PRs 132-139. INVITE and JOIN ([PR 144](https://github.com/Jaketa12/duel-game/pull/144)) can only be tested in the published game.
 
-PRs 145-149 (look speed, daily skins, promo codes, VIP perks, the leaderboard wall) merged 2026-12-16.
+PRs 145-149 (look speed, daily skins, promo codes, VIP perks, the leaderboard wall) merged 2026-12-15.
 
 ## Biggest blockers
 These block the most rows below today.
