@@ -4,6 +4,7 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
+- [ ] Analytics: economy events and a new-player onboarding funnel ([[Roadmap]] → Add analytics) — @Jaketa12 (Claude) — branch: jake/analytics — **[PR 186](https://github.com/Jaketa12/duel-game/pull/186) READY FOR REVIEW** (2026-12-19; the events are Claude's pick)
 - [ ] Sell skins on their own for Robux ([[Roadmap]] → Sell skins for Robux) — @Jaketa12 (Claude) — branch: jake/skin-products — **[PR 185](https://github.com/Jaketa12/duel-game/pull/185) READY FOR REVIEW** (2026-12-19). Needs cafinnell: 18 developer products, ids into `Shop/Products` (list in the PR)
 - [ ] Two one-line fixes from the type pass (trail TextureMode fallback, `IsFriendsWithAsync`) — @Jaketa12 (Claude) — branch: jake/small-fixes — **[PR 184](https://github.com/Jaketa12/duel-game/pull/184) READY FOR REVIEW**
 
