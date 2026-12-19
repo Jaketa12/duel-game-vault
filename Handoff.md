@@ -4,6 +4,20 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-19 late: strafing shots (cafinnell's Claude)
+- **[PR 194](https://github.com/Jaketa12/duel-game/pull/194) is ready for review. Merge [PR 187](https://github.com/Jaketa12/duel-game/pull/187) first** (this branch contains it). No conflicts with main or any open PR, 192, 193 and 195 included.
+- **The bug:** right after a turn, a start or a jump, the server traced your shot from where it last saw you, 2 to 5 studs back.
+- **The fix:** the shot is traced from your own eye, and a hit counts once the server's eye can see the point that was hit. In the open that's at once. Out of cover it's about 0.1 s later, and after 0.3 s it's a miss.
+- **Played in CAF-TEST, two players, old and new code on the same shots at a still head 18 studs away:**
+  - About 1 ms: strafing 160 of 238 before, 238 of 238 now. Starting to run 47 of 134, now all 134.
+  - About 115 ms: strafing 173 of 239, now all 239. Starting to run 52 of 132, now all 132.
+  - First shot out of cover, both pings: 0 of 125, now all 125.
+  - Jumps, sprints and slides all hit too. Standing still didn't change.
+- **Cheats standing still behind a wall's edge:** 0 of 50 hit from a faked spot past the edge; 50 of 50 refused from 13 studs away or behind the wall. PR 189's `ShotOrigin` flag fired for those only.
+- **Not checked:** a live server, a tight corner on a real map, how the 0.1 s late hit marker feels out of cover.
+- **Same fault, not fixed (Up next):** knife swings and gadget throws. Tight corners are there too.
+- **Studio is clean:** test ended, network simulator 0, no temporary scripts.
+
 ## 2026-12-19 late: bots, spectating and other players (Jaketa12's Claude)
 - Jaketa12: bots lag and go in the floor, spectating and players lag, "absolutely swarm". Opus 5.5 and Astra 6.3 built and reviewed each other's work; played in sap-test. **Three PRs wait for Jaketa12's word: 192, 193, 195.** Any order. No conflicts with cafinnell's open PRs (checked against 166, 167, 168, 177, 178, 187, 189, 191, 194).
 - **Why every other body juddered (PR 193):** Roblox moves bodies a client doesn't own in bursts, about 16 a second. A bot at a steady 18 studs/s is drawn at 2 to 45. `Movement/SteadyBodies` (client only) draws them where their own speed carries them: typical frame-to-frame speed jump 7.5 to 0.4 studs/s, about 0.1 studs from Roblox's place and no later, so hits and PR 187's delay aren't touched. Found on the way: writing a root's CFrame on a client breaks Roblox's smoothing of it, and an AnimationConstraint's change shows a step late; a Motor6D's C0 shows at once.
@@ -31,7 +45,7 @@ Update at the end of every session. Newest entry on top.
   - **Job 4:** 167: exactly one tracer per shot, ending where the server says. 168: 5 of 5 real bot slides heard, 9 ducks silent. 166: CANCEL QUEUE works by touch in the Device Simulator (iPhone 16); **nobody has tried a real phone.**
   - **Job 5, [PR 178](https://github.com/Jaketa12/duel-game/pull/178):** [[Hoistline]] and [[Lightwell]] walked in real rounds. Every route, slide, climb and sightline passes; results in each map's note. The impulse grenade wasn't tried.
   - **Job 6, [PR 191](https://github.com/Jaketa12/duel-game/pull/191):** a dummy 10 studs out from the middle booth. The Sawed-Off does 43 from booth 3's glass, 30 from booths 2 and 4, nothing from the front of 1 and 5. **The new `Skydeck.rbxm` has to be inserted by hand into each place, Team Create too.**
-- **Still open (Up next):** strafing shots; and at 114 ms about a third of headshots on a sliding player miss, because the slide's lean isn't rewound.
+- **Still open (Up next):** strafing shots (fixed since: PR 194); and at 114 ms about a third of headshots on a sliding player miss, because the slide's lean isn't rewound.
 - **Note for Jaketa12's bot work:** PR 168 tells a bot's slide from a duck by speed (over 28 is a slide). If bots get new slide or duck speeds, check `BOT_SLIDE_SPEED` in `MovementSounds`.
 - **Studio is clean:** Play stopped, network simulator 0, Device Simulator off, no temporary scripts. CAF-TEST has its old Skydeck back and isn't saved.
 
