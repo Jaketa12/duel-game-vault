@@ -79,7 +79,7 @@ The sniper's checks, moved out of `SniperService` into a shared server module, `
 - **10, damage:** `RoundService.canDamage(attacker, victim)`, then `TakeDamage` straight after with nothing that yields in between, then `creditHit` with the gun's id and whether it was a headshot. The shotgun adds up its pellets first and deals one `TakeDamage` per victim.
 - **11, the message:** a `Shot` message to everyone within `FxRadius`, now with the gun's id (`Weapon`), so each client controller only draws its own gun's shots. The shotgun's message lists every pellet's end point.
 
-The lag numbers (`OriginSlack` 0.75, `OriginMax` 3, `OriginCatchUp` 0.3, `InterpDelay` 0.15, `RewindSlack` 0.05, `RewindMax` 0.3, 7 steps) are the sniper's, shared. They're still to be checked on a live server (Tasks → Sniper follow-ups).
+The lag numbers (`OriginSlack` 0.75, `OriginMax` 3, `OriginCatchUp` 0.3, `InterpDelay` 0.15, `RewindSlack` 0.065, `RewindMax` 0.3, `RewindSteps` 9, all in `Weapons/Shots`) are the sniper's, shared. They're still to be checked on a live server (Tasks → Sniper follow-ups).
 
 **Server state per character and gun:** the bolt schedule (`NextAt`), the magazine, the reload's end, and the spread heat. The bolt keeps counting while the gun is away, so a quick switch never skips it (as Sniper Q10).
 
