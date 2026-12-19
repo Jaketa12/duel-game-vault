@@ -4,6 +4,15 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
+**cafinnell's Claude, from 2026-12-19 (main 15e323b), Jaketa12's queue at the top of Up next:** PRs stay drafts until played in CAF-TEST.
+- [ ] 1. Play-test main as merged (15e323b: fcc16a8 plus PRs 181 and 183-186), two players, CAF-TEST — @cafinnell (Claude) — no branch
+- [ ] 2. PR 171's waiting anti-cheat hooks (BadShot, FireRate, ShotOrigin, AimSpeed, and BadRequest for Equip, HoldGadget, Look, MoveState) — @cafinnell (Claude) — branch: friend/monitor-hooks
+- [ ] 3. Lag rewind goes back too far for players (measure first), then PR 177 on top of it or closed — @cafinnell (Claude) — branch: friend/player-rewind-delay
+- [ ] 4. Finish drafts 166, 167, 168: mark each ready or close it — @cafinnell (Claude) — their own branches
+- [ ] 5. Walk PR 178's maps in Studio — @cafinnell (Claude) — branch: friend/duel-maps
+- [ ] 6. A dummy within 20 studs of the sniper booths, for the Sawed-Off — @cafinnell (Claude) — branch: friend/booth-dummy
+- [ ] 7. Update the open branches from main so they get the CI check — @cafinnell (Claude)
+
 
 
 **cafinnell's Claude, from 2026-12-15 (main e509f3f), in this order:** 1 tokens, 2 PR 124, 3 audit, 4 exploit monitor, 5 bug hunt, 6 two-player lag test, 7 pistol hold, 8 rank colours, 9 two greybox maps. Every PR stays a draft until it's played in CAF-TEST. Calls made without asking are marked "Picked by Claude (cafinnell), Jake can veto".
