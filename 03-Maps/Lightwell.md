@@ -169,13 +169,16 @@ Offline (the check's movement graph on the 1-stud grid, sprint 26), from the Red
 - **Lobby link:** the gate landings (|z| 50..52) are a no-loiter zone; a lobby walkway should end at |z| ≥ 53.
 
 ## Play-test results
-Not played in Studio yet: checks only. To do, in CAF-TEST:
-- Insert `Lightwell.rbxm`, walk every route, time pad to Well and pad to pad.
-- Slide under the shutter and both weir gates; vault the kerb, weirs, strip walls and the hall vault wall; mantle the Well box; climb the tank and the deck edges from the Well.
-- Strafe along the east Well wall (set 0.2 in) for stalls.
-- Try to reach the 19 tops from the tank and kerb with slide-jumps and air-mantles; try the impulse grenade.
-- Take an impulse launch from the tank onto the plant room and walk to the arena end: the screen on its edge must stop you.
-- A Studio sightline sample (3-stud grid, real raycasts): yard to yard, pad to pad, longest lines.
+**Played in CAF-TEST on 2026-12-19** (cafinnell's Claude, [PR 178](https://github.com/Jaketa12/duel-game/pull/178)): real casual 1v1 rounds with `Arena.Path` pointed at the map locally, two players, routes driven through the game's own movement.
+- **Pad to enemy pad:** 5.37 s through the hall (half line at 2.63 s). The Well route works end to end (under the shutter, over the kerb, down the chute, round the chicane, over the weir or under its gate, up the far chute); it has no single clean time. The checker's best is 3.84 s.
+- **Sightlines** (real raycasts, 3-stud grid, 4 body heights, both ways): yard to yard 0 of 36,992, pad to pad 0 of 9,604, red pad to blue half 0 of 49,784. Longest eye line 57.3 on a 2-stud grid (95.9% under 50).
+- **Slides** under both shutters and the weir gate. **Vaults:** kerb, weir, strip wall, hall low wall, Well wall, terrace duct, and the hall and terrace crates from the deck. **Climbs:** Well box, deck edge from the Well, tank.
+- **Strafing** along the east Well wall and past the hall crate: no stall.
+- **Never-climb tops:** 8 tries from the tank, kerb, crates and Well box; best feet height 12.7, nobody got up.
+- **Plant room roofs** (put there by script, not launched): the screens stop you at the end and at the side, jumping too.
+- **Watch for:** coming over the far kerb, a slide pressed late stops you at the shutter and you walk round its end. Not a trap.
+- **Rounds:** spawns, barriers and the next round work, no script errors.
+- **Not tested:** the impulse grenade, phone frame rate, and a real fight between people.
 
 ## Changes
 ### Design to v1

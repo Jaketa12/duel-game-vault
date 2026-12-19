@@ -156,12 +156,14 @@ Offline (the check's movement graph on the 0.5-stud grid, sprint 26), from the R
 - **Lobby link:** the gate landings (|z| 52..54) are a no-loiter zone; a lobby walkway should end at |z| ≥ 55.
 
 ## Play-test results
-Not played in Studio yet: checks only. To do, in CAF-TEST:
-- Insert `Hoistline.rbxm`, walk every route (both cellars, the ramp, landing and corridor), time pad to corridor and pad to pad.
-- Slide under the shutter; vault the three vault walls; mantle the landing from the floor, the container, tank, crates, AC units and generator.
-- Jump inside the cellars and their doors (6.5 clear) for bonks; walk through the corridor's dogleg for snags on the end walls.
-- Try to reach the 22 tops from the 7 perches with slide-jumps and air-mantles; try the impulse grenade from the landing and the container.
-- A Studio sightline sample (3-stud grid, real raycasts): yard to yard, pad to pad, and the diagonal through the corridor.
+**Played in CAF-TEST on 2026-12-19** (cafinnell's Claude, [PR 178](https://github.com/Jaketa12/duel-game/pull/178)): real casual 1v1 rounds with `Arena.Path` pointed at the map locally, two players, routes driven through the game's own movement.
+- **Pad to enemy pad:** 4.50 s by the cellar (half line at 2.32 s), 6.32 s by the corridor. The checker's 3.65 s takes corners perfectly. Nothing to snag on.
+- **Sightlines** (real raycasts, 3-stud grid, 4 body heights, both ways): yard to yard 0 of 45,000, pad to pad 0 of 9,604, red pad to blue half 0 of 42,728. Longest eye line 71.6 on a 2-stud grid (2 lines over 70, 94.6% under 50).
+- **Slides** under both shutters. **Climbs:** landing, container and tank (7), crates, AC units, generator and east stack (6). **Vaults:** all three 3.5 walls.
+- **Cellars:** a jump stops at the ceiling (feet 2.35 up) and you walk on, no stall.
+- **Never-climb tops:** about 12 tries with slide-jumps and held jumps from the 7 perches; best feet height 13.5, nobody got up. At 50 and 65 degrees to a shutter, Space only jumps.
+- **Rounds:** spawns, barriers and the next round work, no script errors.
+- **Not tested:** the impulse grenade, phone frame rate, and a real fight between people.
 
 ## Changes
 ### Design to v1
