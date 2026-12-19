@@ -29,7 +29,7 @@ Main is at 27cdde5 (2026-12-19, PR 183). The lines below were written at 035a3d1
 - **No VIP.** (Reroll tokens can be spent in the roll window since [PR 164](https://github.com/Jaketa12/duel-game/pull/164), 2026-12-19.)
 - **Not play-tested yet:** PRs 132-139. INVITE and JOIN ([PR 144](https://github.com/Jaketa12/duel-game/pull/144)) can only be tested in the published game.
 
-PRs 145-149 (look speed, daily skins, promo codes, VIP perks, the leaderboard wall) are built but not merged.
+PRs 145-149 (look speed, daily skins, promo codes, VIP perks, the leaderboard wall) merged 2026-12-16.
 
 ## Biggest blockers
 These block the most rows below today.
@@ -192,7 +192,7 @@ Every item Jaketa12's answers to design questions 1-14 unblock ([[Decisions]] 20
 | Build the What's New pop-up (13) | Nothing. | Jake → Claude | **Built:** [PR 141](https://github.com/Jaketa12/duel-game/pull/141) |
 | Finish the Shop tabs and replace FakeData.shop | VIP shows SOON, and no row sells skins on their own. | Jake → OpenCode → Claude → cafinnell | **Partly built:** [PR 130](https://github.com/Jaketa12/duel-game/pull/130), [PR 131](https://github.com/Jaketa12/duel-game/pull/131), [PR 132](https://github.com/Jaketa12/duel-game/pull/132) (coin packs, tokens, crates and the daily wraps). Left: the VIP passes; a skins row |
 | Design and build a profile and ranks screen | The 17 rank badges. | Jake → Claude | **Partly built:** [PR 140](https://github.com/Jaketa12/duel-game/pull/140) (level, coins, tokens, stats, and rank and Elo per mode) and [PR 103](https://github.com/Jaketa12/duel-game/pull/103) (leaderboards). Left: art: 17 rank badges |
-| Build the Season Pass screen (11) and a way into it | No pass screen or `PassTier` component. The lobby rail has no pass tile. | Jake → Claude | Economy Q18; Core Q15; Figma 11 follow-ups; no phone frame |
+| Build the Season Pass screen (11) and a way into it | No pass screen or `PassTier` component. The lobby rail has no pass tile. | Jake → Claude | **Built:** [PR 152](https://github.com/Jaketa12/duel-game/pull/152) (Season 1 pass, free and paid tracks). The paid track's product isn't made yet ([[Launch-Test-Plan]] P4) |
 | Turn the Loadout into a per-weapon collection screen | No weapon stats or first-person preview. | Jake → Claude | **Partly built:** [PR 63](https://github.com/Jaketa12/duel-game/pull/63) (wraps per weapon) and [PR 136](https://github.com/Jaketa12/duel-game/pull/136) (SKINS and WRAPS tabs). Left: a Core suggestion |
 | Build the team HUD and result screens for 2-4 a side | No player tiles, and no health total for your own team. | Jake → Claude | **Partly built:** [PR 137](https://github.com/Jaketa12/duel-game/pull/137) (the enemy team's health and players left, teammate names, both teams on the end screen). Left: UI-Plan open question "Draw versions" |
 | Show the killer's skin or wrap in the kill feed and hotbar | The kill feed shows only the weapon's name. | Jake → Claude | **Partly built:** [PR 136](https://github.com/Jaketa12/duel-game/pull/136) (your hotbar shows your skin and wrap). Left: Skin-Design-Guide Q7 against UI-Plan rule 1 |
@@ -256,7 +256,7 @@ Every item Jaketa12's answers to design questions 1-14 unblock ([[Decisions]] 20
 | Pair ranked players by Elo | The queue takes the first two in line. | Jake → Claude | Economy Q25; the Elo window (not in the vault) |
 | Handle ranked odd endings and leaver cooldowns | No leaver cooldowns or leave history, and no rule against farming forfeit wins off one player. | Jake → Claude | **Partly built:** [PR 94](https://github.com/Jaketa12/duel-game/pull/94) (with PR 78: forfeits, double leaves, draws, cancels and crashes) and [PR 123](https://github.com/Jaketa12/duel-game/pull/123) (a shutdown changes no Elo). Left: Economy Q30 |
 | Add Apex: a top-100 leaderboard per mode | No Apex rank, and the board holds 25 players, not 100. | Jake → Claude | **Partly built:** [PR 103](https://github.com/Jaketa12/duel-game/pull/103) (a leaderboard per mode in the lobby). Left: Core Q8; Economy Q27, Q28 |
-| Put a leaderboard wall in Skydeck | The lobby board is paint. | Jake → Claude | a Core suggestion; Apex data |
+| Put a leaderboard wall in Skydeck | The lobby board is paint. | Jake → Claude | **Built:** [PR 149](https://github.com/Jaketa12/duel-game/pull/149) (the ranked board on the Skydeck wall) |
 | Add ranked decay and seasons | No decay, reset or season rewards. | Jake → Claude | Economy Q28, Q29; art: rank banners and titles, an Epic universal wrap |
 
 ### Crates
@@ -329,7 +329,7 @@ Every item Jaketa12's answers to design questions 1-14 unblock ([[Decisions]] 20
 | Fix the movement bugs found while testing Relay | Nothing. | Claude → cafinnell | **Built:** [PR 33](https://github.com/Jaketa12/duel-game/pull/33) |
 | Play-test and tune the movement feel at 60 fps | `Config/Movement.luau` is untuned since PR 1 and PR 9. The Test Track gap and two Relay cases were seen only at 15 fps. | cafinnell → Jake → Claude | feel calls for Jake and cafinnell |
 | Decide the C-tap low hitbox and Slide.MinEntrySpeed 21 | Tapping C holds a slide-height hitbox at 23-25 studs/s, and the guard's low check can't tell. | Jake → Claude | the PR 9 open questions |
-| Decide the scoped air speed | In the air, scoping only drags speed down slowly, so a slide-jump is fully scoped at about 40 studs/s. | Jake → Claude | PR 16 review item 4 ([[Tasks]]); Sniper-Plan Q18, Q19, Q20 |
+| Decide the scoped air speed | In the air, scoping only drags speed down slowly, so a slide-jump is fully scoped at about 40 studs/s. | Jake → Claude | **Decided:** keep it ([[Decisions]] 2026-12-03); scoped and aimed speed since [PR 124](https://github.com/Jaketa12/duel-game/pull/124) |
 | Run a weapon balance pass | No test with real lag yet. | cafinnell → Jake → Claude | **Partly built:** [PR 69](https://github.com/Jaketa12/duel-game/pull/69) (only the sniper kills with one headshot), [PR 110](https://github.com/Jaketa12/duel-game/pull/110) (softer automatics), [PR 112](https://github.com/Jaketa12/duel-game/pull/112) (150 health, two knife hits, wide no-scopes) and [PR 138](https://github.com/Jaketa12/duel-game/pull/138) (easier hits, stronger shotguns). Left: a two-player and lag test |
 | Tune recoil and decide on screen shake | Recoil still kicks only up, with no yaw, and shots don't shake the screen. | cafinnell → Jake → Claude | **Partly built:** [PR 110](https://github.com/Jaketa12/duel-game/pull/110) (softer automatics, and a kick others see); explosions shake the camera since [PR 87](https://github.com/Jaketa12/duel-game/pull/87). Left: [[_Feel]] open question on recoil |
 | Decide on a spread crosshair for the bloom guns | The pistol and rifle bloom, but the crosshair stays a fixed dot. | Jake → Claude | an exception to UI-Plan rule 6 |
