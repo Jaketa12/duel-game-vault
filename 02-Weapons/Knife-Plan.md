@@ -47,7 +47,7 @@ The knife is the one standard melee weapon everyone always has ("not rolled and 
 - **Damage:** a body hit does 35, so three body hits kill. A headshot kills in one hit (Decided: every weapon kills with one headshot).
 - **Movement:** you can swing and switch in every state: walking, sprinting, sliding, in the air, vaulting and mantling. Neither slows you or ends a sprint or slide.
 - **Lobby:** you can swing, but it only hurts the target dummy (`canDamage` decides). The lobby will be third person with a free mouse ([[Decisions]] 2026-12-02), so the swing must aim and show properly there too (see the lobby camera item in [[Tasks]]).
-- **Not in this version:** backstab, throw, right-click attack, inspect, damage numbers. See "Decisions" and "Later".
+- **Not in this version:** throw, right-click attack, inspect, damage numbers. See "Decisions" and "Later". → 2026-12-11: backstab is in. Every knife hit does 75, and a backstab from within 60° of straight behind the victim kills in one ([[Decisions]] 2026-12-11).
 
 ## Slots, equipping and how guns plug in
 The knife is the first weapon on a small loadout layer that guns join later without changes to it.
@@ -186,7 +186,7 @@ The line numbers below are stale.
 - **States:** swings and switches are allowed in every movement state. If the `friend/arms` swing clashes with its vault pose in the play-test, presses during Vault and Mantle get ignored (one line). The server ignores movement state either way.
 - **Aim:** sent from `CameraController.getBaseCFrame().LookVector`, the look without bob, slide roll or vault pitch, so sliding doesn't bend your aim.
 - **Blocking:** no swing while `Frozen` (switching is fine then). No swing or switch while dead, or while `inputBlocked()` is true (menu open, text box focused, GUI selected). Use `MovementInput.blocked()` (already exported since the PR #1 fixes) instead of copying it.
-- **Hitbox:** sliding lowers the root by 1.4 studs (HipHeight), so the eye and the body line follow it. The head's lean back is handled by `SlideHeadBack`. The vault and mantle poses tilt the head a little; that isn't adjusted in this version.
+- **Hitbox:** sliding lowers the root by 1.4 studs (HipHeight), so the eye and the body line follow it. The head's lean back is handled by `SlideHeadBack`. The vault and mantle poses keep the head upright over the root (the vault only turns the body 25°, the mantle has no torso tip), so the head hitbox needs no adjustment. This matters because the server leaves a reported Vault or Mantle on `MoveState` with no time limit (PR 169).
 - **MovementGuard rules (from the PR #1 fixes, 55f610b):**
   - Any server code that moves a character must call `MovementGuard.exempt(player, seconds, at)` right after the move. That includes a lunge, knockback, putting the test dummy back, or a teleport. A launch also passes `true` as the 4th argument, otherwise its flight counts towards the 3 s average speed.
   - Call it **after** the move, never before. `at` defaults to where the root is now, so calling it first anchors the player at the old spot, and the guard puts them back there when the grace ends. A small `MovementGuard.teleport(player, cframe)` helper that moves and exempts in one call would remove this trap (PR #1 re-review).
@@ -341,6 +341,7 @@ The Studio round dummy's pace (`StudioDummy.Cooldown`) stays in Config/Rounds wi
 - **Attacker position:** range is measured from the attacker's server root. MovementGuard doesn't strike short teleports or a raised root, so a cheater could blink in, swing and blink back, or lift their eye over cover. The fix belongs in MovementGuard, not the knife.
 - **Noclipping victims:** a victim whose root sits inside a wall can't be hit until MovementGuard checks for wall clipping.
 - **Lag:** there's no lag compensation (see "Later"), so a high-ping attacker may miss fast sliders.
+- **Backstab facing:** the backstab uses the victim's root yaw, which the victim's client sets. So a modified client can keep its body turned to its attacker and never be backstabbed (it still dies in two hits). The server has no yaw of its own to check it against (PR 172).
 
 ## Later
 - **Guns:** each one registers with the loadout (config, client module, server module) and gets a gun slot. Controller buttons for gun slots are picked then, along with which slot is out on spawn once slots can be filled.

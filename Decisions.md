@@ -4,6 +4,21 @@ Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 "(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation. "→ decided 2026-11-30 (skins clarification)" means the designer's 2026-11-30 clarification of what a skin is settled the item.
 
+## 2026-12-19 — A moving shooter's origin lead is capped at OriginMax, after a short wait (Picked by Claude (cafinnell), merged on Jaketa12's word; [PR 170](https://github.com/Jaketa12/duel-game/pull/170), [PR 179](https://github.com/Jaketa12/duel-game/pull/179))
+This replaces 2026-12-04's catch-up below. PR 139 had already swapped that wait for an instant projection (`GunShot.movingEye`), which let an origin sit up to about 8 studs ahead of the server's eye, at a spot a cheat that stopped short never reached.
+- **Rule:** an origin within the usual allowance, or on the server's observed movement path (`movingEye`), is accepted at once up to `OriginMax` (3 studs). Past `OriginMax`, a gun shot, a knife swing or a gadget throw waits up to `OriginCatchUp` (0.3 s) for the server's eye to come within `OriginMax` (`GunShot.capLead`), not within `OriginSlack` as on 2026-12-04. If it doesn't, the origin is pulled back to `OriginMax` along the line from the eye, not dropped.
+- **Why a wait, not a plain cap:** a plain cap traces honest sprint and slide shots from the lagging eye, 1 to 5 studs back, so sideways slide shots miss. The wait keeps them exact. Walking shots never wait.
+- **Costs:** sprint and slide hits land on the server about 0.04 to 0.1 s later (tracers and ammo are still predicted). A shooter killed during the wait deals no damage, since `canDamage` refuses a dead attacker. The knife shares the 3-stud cap, so a knife attacker that stops short keeps up to 3 studs of extra reach.
+- **Throws (PR 179):** one check runs at a time per thrower, and the thrower, gadget and cooldown are checked again after it, so it's still one grenade per cooldown. After a wait the server ball is advanced by the wait if its arc over that stretch is clear, so an honest slide throw stays on the arc its thrower drew.
+- Picked by Claude (cafinnell). Merged by Claude on Jaketa12's word on 2026-12-19, which picks this wait over a plain cap.
+
+## 2026-12-19 — The scope glint shows at any facing past 40 studs (Picked by Claude (cafinnell), merged on Jaketa12's word; [PR 176](https://github.com/Jaketa12/duel-game/pull/176))
+This replaces Q24's "within 20° of the shooter's flat facing" (2026-12-02).
+- **Rule:** while a sniper is scoped (the server's `Scoped`), every viewer more than 40 studs away sees the glint, whichever way the shooter faces. `MinDistance` 40, the 32 px size, the colour and walls hiding it are unchanged. `Glint.MaxAngle` is gone.
+- **Why:** the facing other clients get (the root's yaw and `LookPitch`) comes from the shooter's own client, so a cheat could keep its body turned away while it aims and fire a fully scoped shot with no glint.
+- **Trade-off:** an honest sniper holding one angle also glints at opponents to its side or behind it (from behind, its own head and body mostly cover it). A cheat can still hide most of the glint behind its own back or a wall ([[Sniper-Plan]] → Known limits).
+- Merged by Claude on Jaketa12's word on 2026-12-19.
+
 ## 2026-12-13 — Launch-List answers: Secret, crates, gun skins, Magma Core (Jaketa12; the odds are Claude's picks, Jake can veto; [PR 129](https://github.com/Jaketa12/duel-game/pull/129))
 Jaketa12's answers to [[Launch-List]] Q2 and Q4-Q6:
 - **Secret is the rarest drop in a crate** (Q2, answer b). Claude's reading: each crate holds its Secret items, the skin crate its 2 Secret skins and the wrap crate its 2 Secret wraps. Secret items are still never sold on their own.
@@ -62,7 +77,7 @@ Follows Jaketa12's "Robux crates only give you skins" below. Each pick is Claude
 
 ## 2026-12-11 — 150 health, wide no-scopes, RETURN TO LOBBY at once (Jaketa12; [PR 112](https://github.com/Jaketa12/duel-game/pull/112))
 - **Max health is 150** (was 100), because kills were too fast. It replaces "max health is 100" in the 2026-12-02 sniper answers. Damage numbers stay, so the sniper's body hits now take three (headshots still kill; Jaketa12: fine).
-- **The knife kills in two hits, head or body, and a backstab kills in one** (Jaketa12). Backstab: within 60° of straight behind the victim. This replaces the knife's "a headshot always kills".
+- **The knife kills in two hits, head or body, and a backstab kills in one** (Jaketa12). Backstab: within 60° of straight behind the victim. This replaces the knife's "a headshot always kills". → 2026-12-19 (PR 172): the facing is the victim's root yaw, which the victim's client sets, so a modified client can avoid backstabs (it still dies in two hits). [[Knife-Plan]] decision 5 named this worry.
 - **A sniper shot that isn't fully scoped lands in a 12° cone** (was 4°), so no-scopes only work up close.
 - **RETURN TO LOBBY sends you back right away**, not when the end screen's timer ends.
 - **The scroll wheel can pick the gadget**; a click throws it. G still throws at once.
@@ -280,7 +295,7 @@ The questions are in [[Handoff]] (2026-12-07). Jaketa12 answered 1-4, 7-10 and 1
 - Why: answers to the three Open questions in [[Roll-Plan]]. PR 25 builds all three.
 - Decided by: cafinnell (for the team, 2026-12-06)
 
-## 2026-12-04 — A moving shooter's origin may wait for the server to catch up (refines Q7, PR 16)
+## 2026-12-04 — A moving shooter's origin may wait for the server to catch up (refines Q7, PR 16) → replaced 2026-12-19: past `OriginMax` it waits for the eye to come within `OriginMax`, then is pulled back, not dropped (PR 170, entry at the top)
 - **Rule:** if a shot's origin fails Q7's check (`OriginSlack + speed × (age + 0.05)`, capped at `OriginMax`), the server waits up to `OriginCatchUp` 0.3 s for its view of the shooter's eye to pass within `OriginSlack` 0.75 of that origin, then goes on with the shot. Otherwise the shot is dropped, as before.
 - **Why:** Jaketa12 found that no shots counted while backing away from the dummy. Roblox shows the server a moving player's character 0.155 s late at walk speed (about 0.2 s setting off; measured in sap-test), 2.6–3 studs behind the camera, past Q7's allowance of about 1.7 studs. So every shot fired while moving was dropped.
 - **Trade-off:** a moving shooter's hit lands up to 0.3 s late on the server, so others see it late. A cheat can send an origin up to 0.3 s ahead on the path it really takes, the same view the lag gives an honest player. A faked origin while standing is still dropped.
@@ -452,7 +467,7 @@ Jaketa12 asked Claude to decide [[Sniper-Plan]] questions 10 to 31 using the pla
   - Q22 Hold to scope; a toggle in Settings later.
   - Q23 Scoped mouse sensitivity is `tan(ZoomFov / 2) / tan(FOV / 2)` times PR #6's `AdsSensitivity`, and that setting's default changes from 0.8 to 1.0. The default changes in the sniper PR.
 - **Counterplay**
-  - Q24 Glint: yes, for viewers past 40 studs and within 20° of the shooter's flat facing, driven by the server's scope state.
+  - Q24 Glint: yes, for viewers past 40 studs, driven by the server's scope state. → 2026-12-19: at any facing; it was within 20° of the shooter's flat facing (entry at the top, PR 176).
   - Q25 Everyone sees the tracer, for 0.15 s.
   - Q26 The shot is heard across the map: a positional sound out to 1000 studs.
   - Q27 Scoping in makes no sound for the opponent; the glint is the warning.

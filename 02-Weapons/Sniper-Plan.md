@@ -9,7 +9,7 @@ The sniper is a scoped, bolt-action, hitscan gun. Decided: it's in the roll pool
 What keeps it fair:
 - A body hit never kills, because only headshots kill in one shot (Decided). Body damage: 50 (Decided, Q2).
 - Every shot unscopes you, and the bolt takes 1.25 s (Decided, Q3 and Q10).
-- The scope glints at the player it faces, everyone sees the tracer, and the shot is heard across the map (Recommended, Q24 to Q26).
+- The scope glints at everyone past 40 studs while scoped, everyone sees the tracer, and the shot is heard across the map (Recommended, Q24 to Q26).
 - Smoke is "an out against a long gun" (Decided, [[Core]]). A counter for every perch (a flank, a broken sightline, cover below) is a suggestion only ([[RV-Dockyard-Rooftop-Sniper-Overlook]]). Anything 9 studs or higher can't be reached (Decided 2026-12-02), so those spots are never perches.
 - The server checks every shot (Decided: the server validates every hit).
 
@@ -47,7 +47,7 @@ What keeps it fair:
   - **In play:** body hits did 50 on a standing dummy, on the walking dummy in a round (scoped and unscoped, 3–48 studs) and on a second player, with every second hit killing. Self-checks guard each case.
 - **Moving shooters: the origin check can wait** (61a9260, 2026-12-04, after Jaketa12 found that no shots counted while backing away from the dummy; [[Decisions]] 2026-12-04):
   - **Cause:** Roblox shows the server a moving player's character late: 0.155 s walking at 18, about 0.2 s setting off (measured in sap-test). The server's eye trailed the camera by 2.6–3 studs, past step 5's allowance of about 1.7 studs at walk speed, so every shot fired while moving was dropped.
-  - **Now:** a shot that fails step 5's check waits up to `OriginCatchUp` (0.3 s) for the server's eye to pass within `OriginSlack` of the origin. Each frame tests the segment from the last eye position to the new one. Only step 5 yields; the character list and the shared ray filter are set after the wait.
+  - **Now** (PR 170, [[Decisions]] 2026-12-19): an origin on the server's observed movement path (`GunShot.movingEye`) is accepted at once up to `OriginMax`. Only past `OriginMax` does a shot wait, up to `OriginCatchUp` (0.3 s), for the server's eye to come within `OriginMax` (`GunShot.capLead`). If it doesn't, the origin is pulled back to `OriginMax`. Only step 5 yields; the character list and the shared ray filter are still set after the wait.
   - **In play (sap-test, Target Dummy):** hits walking backward (resolved 0.18 s after firing), strafing at 18 and 11, sprinting at 26, backing off while jumping (one shot mid-air) and standing. An origin faked 2.5 studs to the side while standing was dropped.
   - **Trade-off:** a moving shooter's hit lands up to 0.3 s late, so others see the tracer and damage late. Not checked on a live server, where ping adds to the delay.
 - **The scoped mouse ratio** is tan(24/2)/tan(80/2) × ADS sensitivity, with the Field of view setting (default 80) in place of 80 since [PR 35](https://github.com/Jaketa12/duel-game/pull/35); before that it used `BaseFov` 80. ADS sensitivity now defaults to 1.0.
@@ -122,7 +122,7 @@ The server runs these steps in order, with no yields:
 4. **Bolt, on a schedule** (the knife's rule): drop if `now < nextAt − Tolerance`, otherwise `nextAt = max(now, nextAt) + Cycle`. A miss uses the bolt too. The magazine goes down by one. The table is weak-keyed by model.
 5. **Origin and the server's eye:**
    - The server's eye is `root.Position + Vector3.yAxis * EyeHeight`. A world-up offset, never `root.CFrame * offset`, and never the Head part.
-   - The origin must be within `OriginSlack + speed × (age + 0.05 s)` of that eye, capped at `OriginMax`: 0.75 studs standing still, 3 at most. `speed` is `MovementGuard.recentSpeed(player)`, the speed between its last two samples taken after the last grace ended. It's nil during a grace window, because the guard keeps no samples then: 2 s after a spawn, 1 s after a put-back or a `CharacterSpawner.place`. The player can move during that time, so the allowance is `OriginMax` until two real samples exist (Decided, Q7). `age` is the clamped age from "Lag rewind". A fixed 3 studs would let a player standing behind a corner shoot from 2 studs out (the body is 1.8 wide) or from 3 studs above cover.
+   - The origin must be within `OriginSlack + speed × (age + 0.05 s)` of that eye, capped at `OriginMax`: 0.75 studs standing still, 3 at most. `speed` is `MovementGuard.recentSpeed(player)`, the speed between its last two samples taken after the last grace ended. It's nil during a grace window, because the guard keeps no samples then: 2 s after a spawn, 1 s after a put-back or a `CharacterSpawner.place`. The player can move during that time, so the allowance is `OriginMax` until two real samples exist (Decided, Q7). A launch's flight is the exception: its samples are kept, so the speed is measured, and the allowance is still capped at `OriginMax` (PR 173). `age` is the clamped age from "Lag rewind". A fixed 3 studs would let a player standing behind a corner shoot from 2 studs out (the body is 1.8 wide) or from 3 studs above cover.
    - Line of sight starts at the server's own eye: root → eye and eye → origin must both be clear, so the origin can't sit through a ceiling or a wall.
 6. **Accuracy:** scoped only if the client says so and the server agrees: it has the shooter scoped, and `now − ScopedSince ≥ ScopeInTime − Tolerance`. Otherwise the server picks a spread for `aim` ("Spread" below). Then the server unscopes the shooter (every shot unscopes).
 7. **World ray:** `workspace:Raycast(origin, direction * MaxRange, params)`.
@@ -150,7 +150,7 @@ Decided (Q4). The server picks the spread, so the client never knows it in advan
 Decided (Q6). Without it, a 100 ms player shooting a target sprinting at 26 studs/s aims about 2.6 studs behind where the server has them (more with Roblox's interpolation), and 4 to 5 studs behind a slider. A 0.7-radius head is unhittable. The knife got away without rewind thanks to short range and a generous hitbox.
 - **Positions:** `MovementGuard` already keeps every player's root samples for 3.5 s, but they're private (`Track.Samples`). Add two read-only calls:
   - `MovementGuard.positionAt(player, clockTime): Vector3?`, interpolating between the two samples around that time. Nil when no two samples bracket the time: no track, a new character, or a time inside a grace window. Then the hit test uses the victim's current root. Dummies (Humanoid models with no Player) are rewound the same way, through a trail of their root that SniperService keeps every Heartbeat (`trailAt`, added 2026-12-03).
-    - The guard's Heartbeat clears the samples every frame while any grace lasts. A spawn (2 s), the guard's own put-back (1 s) and `MovementGuard.exempt` (which `CharacterSpawner.place` calls) each start one.
+    - The guard's Heartbeat clears the samples every frame while any grace lasts, except a launch's flight (exempt with `launch = true`), which keeps its samples, so `positionAt` keeps rewinding a launched player (PR 173). A spawn (2 s), the guard's own put-back (1 s) and `MovementGuard.exempt` (which `CharacterSpawner.place` calls) each start one.
     - When a grace ends, the guard puts the anchor back as a sample dated to the grace's start (except after a launch). For up to `RewindMax` afterwards, that sample and the first new one bracket the whole grace. So `positionAt` skips the seeded sample and returns nil for any time before the grace ended, instead of drawing a straight line across the grace.
   - `MovementGuard.recentSpeed(player): number?`, for the origin check (step 5). Same rule: it skips the seeded sample, and it's nil with fewer than two real samples.
 - **Which moment:** `age = workspace:GetServerTimeNow() − ShotTime`, clamped to 0 .. `RewindMax`. The shooter saw the server's state from one download plus Roblox's interpolation before `ShotTime`, and `age` only measures the upload. So `rewind = math.min(2 × age + InterpDelay, RewindMax)` (it takes the two legs as equal), and `seenAt = os.clock() − rewind`. The samples use `os.clock()`, so the server converts through the rewind.
@@ -222,8 +222,8 @@ From PR #3: `Viewmodel.play(name, speed?)`, `Viewmodel.getClipTiming(name)` and 
 - **World rifle:** `SniperService.attach(model)` puts a `SniperModel` clone on `RightHand.RightGripAttachment`, visible only while `Equipped` is `Sniper`. It re-attaches when CharacterSpawner swaps the body parts (the knife's code path).
 - **Hold pose:** a CharacterPoser layer with both arms on the rifle while it's out. The slide, vault and mantle poses leave both arms alone while it plays. If PR #3 brings third-person animations, use those.
 - **Glint (Recommended, Q24):** while a character's server `Scoped` attribute is true, other clients draw a small star at the rifle's `ScopeFront` attachment: a 32 px BillboardGui, sized in pixels, with `AlwaysOnTop` off so walls hide it.
-  - Only for viewers more than 40 studs away and within 20° of the shooter's flat facing (the shooter root's `LookVector` against the flat line to the viewer). Other clients only get the root's yaw: `MoveState` is the only replicated state and the neck pose is fixed, so pitch is ignored.
-  - It comes from the server's scope state, so a cheat that hides its glint also loses scoped accuracy.
+  - Only for viewers more than 40 studs away, whichever way the shooter faces (the facing is the shooter's own client's, so it isn't used; PR 176).
+  - It comes from the server's scope state, so a cheat can't switch it off without losing scoped accuracy, but it can still hide most of it behind its own body or a wall (see "Known limits").
 - **MovementGuard:** add any third-person sniper animation ids to its movement set, so `playingEmote` doesn't switch off the head and limb check (the knife plan's rule). The sniper moves no character, so it needs no `MovementGuard.exempt`. Any later knockback calls it right after the move.
 
 ## Movement
@@ -235,7 +235,7 @@ From PR #3: `Viewmodel.play(name, speed?)`, `Viewmodel.getClipTiming(name)` and 
   - In the air (changed 2026-12-03, Jaketa12): scoping keeps the speed you carry, which drags down only as it would unscoped. You can't build speed past 12 in the air, landing eases you down to 12, and a normal jump while scoped carries at most 12 (a slide-jump keeps the slide's speed, Q19).
   - This trades against [[_Feel]] ("must handle well while sliding, sprinting and vaulting") and the knife, which never slows you or ends a sprint or slide.
   - `MovementController` hard-codes its speed targets in three places, so it needs one hook (cafinnell's file): `MovementController.setScoped(on)`, which caps walking, blocks sprint at the sprint decision and adds `and not scoped` to the slide start.
-  - The server doesn't enforce the scoped speed: MovementGuard only caps top speed, and MoveState is cosmetic (see "Known limits").
+  - Since [PR 124](https://github.com/Jaketa12/duel-game/pull/124) (merged 2026-12-19) the server checks it: a scoped shot from a body moving faster than an honest scoped player can (`Weapons/AimSpeed`) gets the unscoped spread.
 - **Scoped accuracy in every state:** walking, sliding, in the air (Q18). Add an air spread only if play-tests show air snipes taking over.
 - **Blocking:** no fire or scope while `Frozen`, dead, `MenuOpen` or `MovementInput.blocked()`. The server refuses a scope while `Frozen` too ("Scope requests").
 - **Recoil (Recommended, Q13):** a 3° camera kick that recovers in 0.25 s, visual only. New call (cafinnell's file): `CameraController.kick(pitchDeg)`, a new spring folded into the effects offset in `applyEffects`. CameraController takes its effects off before Roblox's camera updates, so the kick never reaches `getBaseCFrame()` or the aim. Recoil is still open in [[_Feel]].
@@ -289,7 +289,7 @@ All values are starting values to tune against the dummy. All Recommended except
 | MaxScopesPerSecond | 10 | Scope requests per player per second |
 | RecoilPitch / RecoilRecover | 3° / 0.25 s | camera kick, visual only |
 | Tracer | width 0.1, 0.15 s, colour | |
-| Glint | 40 studs, 20° (flat, from the root's facing), 32 px | when and how others see it |
+| Glint | 40 studs, any facing, 32 px | when and how others see it |
 | FxRadius | 1000 studs | who gets shot effects |
 | GripOffset | tune | first-person rifle in the hand |
 | Animations | Equip, Fire, Bolt, Reload, ScopeIn | for the arms hook |
@@ -341,7 +341,7 @@ The scoped mouse scale isn't a key: it's worked out from `ZoomFov` and the curre
   - With a temporary ±0.3 s window, log how much older than the shot time the matching sample was. Set `InterpDelay` and `RewindSlack` from that.
   - Log the gap between the sent origin and the server's eye standing still, walking and sliding, and any honest shots the origin check drops while peeking corners. Set `OriginSlack` above the largest standing gap.
 - **Cheats** (a client script firing the remote): an origin 10 studs off, 2 studs out past a corner while standing still, or inside a wall; bad values (NaN, huge, a string, missing, `arg` not a table); firing faster than the bolt, with an empty magazine or while reloading: all dropped. `Scoped = true` without scoping spreads. `("Scope", true)` during the countdown is refused, so the first shot of the fight isn't scoped. A scoped shot sooner than 1.45 s after the last one spreads. A `ShotTime` far in the past never rewinds more than 0.3 s. Scope spam is capped.
-- **Two players:** the other player sees the tracer from the rifle, hears the shot from the right place, and sees the glint only when the shooter faces them (within 20°) from beyond 40 studs. The glint goes when the shooter switches to the knife. The victim gets the red flash.
+- **Two players:** the other player sees the tracer from the rifle, hears the shot from the right place, and sees the glint whichever way the shooter faces, from beyond 40 studs. The glint goes when the shooter switches to the knife. The victim gets the red flash.
 - **Round:** no damage during the countdown, after the round ends, or from a dead shooter. A full magazine every round.
 - **Feedback:** the hit marker draws over the overlay. Nothing covers the countdown, the banner or the HP bar.
 - **Clean up:** no console errors, no MovementGuard strikes in honest play, `TakeDamage` only in the two weapon services.
@@ -363,17 +363,18 @@ The scoped mouse scale isn't a key: it's worked out from `ZoomFov` and the curre
 - **Aimbots and triggerbots:** the checks stop impossible shots, not perfect ones.
 - **Grace windows:** for 2 s after a spawn and 1 s after a put-back or `CharacterSpawner.place`, the origin allowance is the full `OriginMax` (Q7).
 - **Backtracking:** a cheat picks its own shot time, so it can shoot where a target was up to `RewindMax` (0.3 s) ago. An honest victim can be hit up to about 0.3 s after reaching cover.
-- **Scoped speed** is client-side only. Later, the server could deny scoped accuracy when MovementGuard's samples show the shooter faster than `ScopedWalkSpeed`. Such a check has to allow an honest scoped shooter's extra speed: in the air (since 2026-12-03), while landing (it eases down at 50 studs/s) and in a slide (Q19).
-- **Not rewound:** victims in a MovementGuard grace window, and the head's slide offset. (Dummies are rewound since 2026-12-03.)
+- **Scoped speed** is checked on the server since [PR 124](https://github.com/Jaketa12/duel-game/pull/124) (`Weapons/AimSpeed`, merged 2026-12-19): a scoped shot from a body faster than an honest scoped player (walking, in the air, landing at 50 studs/s, in a slide) gets the unscoped spread.
+- **Not rewound:** victims in a server-move grace (spawn, put-back, `CharacterSpawner.place`), and the head's slide offset. (Dummies are rewound since 2026-12-03. A player an Impulse launches is rewound since PR 173.)
 - **Glass:** every CanCollide part stops shots, so a see-through pane still blocks. Maps avoid glass until a `ShotPassable` tag exists.
 - **Modes:** `canDamage` covers 1v1 only, so the sniper can't hurt anyone in team modes or free-for-all until it's extended.
 - **From the knife plan:** MovementGuard's short-blink and raised-root holes apply to the origin check too.
+- **Glint:** it sits on the third-person rifle, which goes where the shooter's own client's yaw and `LookPitch` put it, so a cheat can keep most of it hidden behind its own back or inside a wall while its eye sees the target (PR 176).
 
 ## Later
 - A second zoom level, toggle scope.
 - Gamepad and touch scoping and aim assist, once platforms are decided (Core Q11).
 - A damage-direction indicator, near-miss whizz, shell casings.
-- `ShotPassable` for glass, and a server check of scoped speed.
+- `ShotPassable` for glass.
 - A lobby try-out range with the whole pool (Core suggestion), so a rolled sniper is never your first time holding one.
 - Loadout pairing rules (for example, a sniper roll with a close-range secondary), once the roll exists.
 - Sniper skins (Meridian Tube, skin guide concept 11).
@@ -387,7 +388,7 @@ Jaketa12 answered these on 2026-12-02 ([[Decisions]] "Sniper plan: questions 1 t
 4. **Noscopes: spread or not?** Decided (as recommended): a 4° cone when not fully scoped, exact when fully scoped, picked by the server for each shot. No spread would make the scope optional up close, and spread the client can know in advance (its own, or from a shared seed) is easy to cancel out.
 5. **Ammo (Core Q12)?** Decided (as recommended): a 5-round magazine, unlimited reserve, a 2.5 s reload that starts by itself when empty and is cancelled by a switch, full at every spawn and every roll, because team-mode rounds are 2 minutes, in free-for-all each roll refills, and a reserve adds HUD and pickups for little gain.
 6. **Lag rewind, and how far?** Decided (as recommended): yes, `min(2 × age + 0.05, 0.3)` s, built with this PR rather than left for "Later", because without it a moving head can't be hit at range. The 0.3 s cap covers pings up to about 250 ms and caps how long after cover a victim can be hit. It adds `MovementGuard.positionAt` and `recentSpeed`.
-7. **Should the client send an origin and a shot time?** That changes the [[Rounds]] line "the client sends only a look direction". Decided (as recommended): yes for guns, both checked as above, because a long-range shot can't be fair without them. The knife keeps sending only a direction. During a MovementGuard grace window the server has no recent speed, so the origin may be up to `OriginMax` (3 studs) off for those 1 to 2 s rather than dropping an honest moving shooter's shots.
+7. **Should the client send an origin and a shot time?** That changes the [[Rounds]] line "the client sends only a look direction". Decided (as recommended): yes for guns, both checked as above, because a long-range shot can't be fair without them. The knife keeps sending only a direction. During a MovementGuard grace window the server has no recent speed, so the origin may be up to `OriginMax` (3 studs) off for those 1 to 2 s rather than dropping an honest moving shooter's shots. A launch's flight keeps its samples since PR 173, so its speed is measured, still capped at `OriginMax`.
 8. **Can the scope overlay break the "clear centre" HUD rule?** Decided (as recommended): yes, a written exception in UI-Plan for the scope only, because a scope that doesn't fill the view isn't a scope. The HP bar, timer, score, kill feed and hit marker stay visible.
 9. **What changes in the knife?** The knife plan says guns plug in with nothing else changing. Decided (as recommended): the five changes under "Changes to the knife" (shared hitbox config; shared `HitTest` and `HitFeedback`; Fire's one-table `arg`; a scope-only rate cap; no rewind for the knife yet), because two weapons then read one hitbox and one hit test, while the approved contract and equip cap stay as they are. The knife still gets rewind only after a two-device test shows misses, but through the sniper's rewind (`positionAt`) instead of the knife plan's `samplesOf` window.
 
@@ -417,7 +418,7 @@ Decided on 2026-12-02 as recommended, by Claude on Jaketa12's instruction ([[Dec
 23. **Scoped sensitivity?** Decided: the zoom ratio `tan(ZoomFov / 2) / tan(FOV / 2)` (0.25 at FOV 80, about 0.21 at PR #6's default 90) times PR #6's `AdsSensitivity`, and change that setting's default from 0.8 to 1.0, because the ratio matches the view at any FOV setting, and at 0.8 the default scoped turn would feel slower than the unscoped one.
 
 ### Counterplay
-24. **Glint?** Decided: yes, past 40 studs and within 20° of the shooter's flat facing, from the server's scope state, because it warns the target and a cheat can't hide it without losing accuracy. It's yaw only, since other clients don't get the shooter's pitch.
+24. **Glint?** Decided: yes, past 40 studs, from the server's scope state, because it warns the target and a cheat can't switch it off without losing accuracy. → 2026-12-19: at any facing; it was within 20° of the shooter's flat facing ([[Decisions]] 2026-12-19, PR 176).
 25. **Should everyone see the tracer?** Decided: yes, for 0.15 s, because it shows where the shot came from, which is the counter to a hidden sniper.
 26. **Is the shot heard across the map?** Decided: yes, a positional sound out to 1000 studs, because hearing where a sniper is lets the target take cover or flank, which a one-shot-head weapon needs.
 27. **Can the opponent hear you scope in?** Decided: no, because the glint is already the warning.
