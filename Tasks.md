@@ -5,7 +5,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
 
-- [ ] Go through main's luau-lsp warnings (87 at 1d07ccf) and fix the real ones, without changing behaviour, so the CI check's "new warnings" list stays meaningful ([[Roadmap]] → Launch checks, luau-lsp row) — @Jaketa12 (Claude) — branch: jake/type-fixes (from main 1d07ccf). Leaves alone the files cafinnell's drafts change: RoundHud, SniperController, MovementSounds, MovementGuard, GunShot, HitTest
+- [ ] Go through main's luau-lsp warnings (87 at 1d07ccf) and fix the real ones, without changing behaviour, so the CI check's "new warnings" list stays meaningful ([[Roadmap]] → Launch checks, luau-lsp row) — @Jaketa12 (Claude) — branch: jake/type-fixes (from main 1d07ccf). Leaves alone the files cafinnell's drafts change: RoundHud, SniperController, MovementSounds, MovementGuard, GunShot, HitTest — **[PR 183](https://github.com/Jaketa12/duel-game/pull/183) READY FOR REVIEW** (2026-12-19: 87 → 36 warnings, 0 new, types and casts only, no real bugs found; the 36 left are false positives listed in the PR)
 
 **cafinnell's Claude, from 2026-12-15 (main e509f3f), in this order:** 1 tokens, 2 PR 124, 3 audit, 4 exploit monitor, 5 bug hunt, 6 two-player lag test, 7 pistol hold, 8 rank colours, 9 two greybox maps. Every PR stays a draft until it's played in CAF-TEST. Calls made without asking are marked "Picked by Claude (cafinnell), Jake can veto".
 - [ ] Bug hunt on everything merged since PR 132 (rounds and 2v2-4v4, bots, guns and netcode, gadgets, movement, saving, purchases, menus), a second agent tries to disprove each bug, one small PR per real one — @cafinnell (Claude) — branches: friend/fix-… (from main)
