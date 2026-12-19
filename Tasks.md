@@ -13,6 +13,9 @@ Format: `- [ ] Task — @name — branch: name/feature`
 - [x] 6. A dummy within 20 studs of the sniper booths, for the Sawed-Off — @cafinnell (Claude) — branch: friend/booth-dummy — **done 2026-12-19: [PR 191](https://github.com/Jaketa12/duel-game/pull/191) ready; insert Skydeck.rbxm by hand after merging**
 - [x] 7. Update the open branches from main so they get the CI check — @cafinnell (Claude) — **done 2026-12-19 (main 0aff02f), all pass**
 - [x] Strafing shots are traced from the wrong place — @cafinnell (Claude) — branch: friend/strafing-shots — **done 2026-12-19: [PR 194](https://github.com/Jaketa12/duel-game/pull/194) ready, played; merge [PR 187](https://github.com/Jaketa12/duel-game/pull/187) first**
+- [ ] **Knife swings and gadget throws start from the wrong place too** (found 2026-12-19 with PR 194, after it and PR 187 merge). Same cause as the strafing shots: right after a change of direction the server uses its late eye. — @cafinnell (Claude) — claimed 2026-12-19 — branches: friend/knife-origin and friend/throw-origin (both from friend/strafing-shots, PR 194, which holds PR 187), worktrees `duel-game-knife-origin` and `duel-game-throw-origin`. Touches `KnifeService`, `GadgetService` and `GunShot`
+  - Throws, measured: the grenade starts up to 2.9 studs to one side while strafing and 5 after a jump. Its direction is right. It can't simply start from the claimed spot, or a still cheat could throw from 3 studs past a corner.
+  - Knife, read in `KnifeService.swing`, not measured: the swing is tested from the late eye, so it loses or gains up to 3 studs of reach. PR 194's sight test isn't enough there, because it would give a cheat 3 more studs of reach: the hit must also be within `Knife.Range + OriginSlack` of the server's eye. cafinnell's netcode.
 
 
 
@@ -57,9 +60,6 @@ Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Up next
 **cafinnell's queue from 2026-12-19 is done.** Jaketa12: merge the nine ready PRs (the eight plus [PR 194](https://github.com/Jaketa12/duel-game/pull/194)) in the order in [[Fix-PRs-2026-12-19]].
-- [ ] **Knife swings and gadget throws start from the wrong place too** (found 2026-12-19 with PR 194, after it and PR 187 merge). Same cause as the strafing shots: right after a change of direction the server uses its late eye.
-  - Throws, measured: the grenade starts up to 2.9 studs to one side while strafing and 5 after a jump. Its direction is right. It can't simply start from the claimed spot, or a still cheat could throw from 3 studs past a corner.
-  - Knife, read in `KnifeService.swing`, not measured: the swing is tested from the late eye, so it loses or gains up to 3 studs of reach. PR 194's sight test isn't enough there, because it would give a cheat 3 more studs of reach: the hit must also be within `Knife.Range + OriginSlack` of the server's eye. cafinnell's netcode.
 - [ ] **Shots fired while hugging a right-angle corner are refused** (worked out from the code 2026-12-19, not measured): for about 0.1 s after rounding a corner closer than about 0.8 studs, the line from the server's eye to yours cuts through the wall. Measure it on a real map first. It may also set off PR 189's `ShotOrigin` flag. cafinnell's netcode.
 - [ ] **The slide's lean isn't rewound** (found 2026-12-19 while playing PR 177): the server reads whether a player is sliding when the shot arrives, not when the shooter saw it. At 114 ms, 10 of 31 headshots on an honest slider went past the head. Rewinding the slide flag with the position would fix it ([[Sniper-Plan]] decided against it at first). cafinnell's netcode.
 - [ ] **Merge [PR 189](https://github.com/Jaketa12/duel-game/pull/189)** (PR 171's weapon hooks, played 2026-12-19). Afterwards someone has to check on a live server that flags are saved and reach Analytics.
