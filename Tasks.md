@@ -4,6 +4,7 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
+- [ ] Fix `/bot` ignoring the owner (Jaketa12 typed it in the published sap-test on 2026-12-19, nothing happened) — @Jaketa12 (Claude) — branch: jake/bot-owner-check — **[PR 190](https://github.com/Jaketa12/duel-game/pull/190) READY FOR REVIEW**, not played yet; only `Rounds/Bot`
 **cafinnell's Claude, from 2026-12-19 (main 15e323b), Jaketa12's queue at the top of Up next:** PRs stay drafts until played in CAF-TEST.
 - [x] 1. Play-test main as merged (15e323b: fcc16a8 plus PRs 181 and 183-186), two players, CAF-TEST — @cafinnell (Claude) — no branch — **done 2026-12-19, all pass; one new bug (strafing shots, in Up next); results in [[Handoff]]**
 - [ ] 2. PR 171's waiting anti-cheat hooks (BadShot, FireRate, ShotOrigin, AimSpeed, and BadRequest for Equip, HoldGadget, Look, MoveState) — @cafinnell (Claude) — branch: friend/monitor-hooks
