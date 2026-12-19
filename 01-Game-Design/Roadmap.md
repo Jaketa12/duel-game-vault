@@ -364,7 +364,7 @@ Every item Jaketa12's answers to design questions 1-14 unblock ([[Decisions]] 20
 | Do a performance pass on phones and low-end PCs | No profiling of a full lobby, a Relay match, weapon textures, Voxel shadows or network load. | cafinnell → Claude | touch controls; no frame-rate target in the vault |
 | Check the UI art and font weights in Studio | The real UI art and the Sarpanch and Titillium weights were never checked in Studio. | cafinnell → Jake | — |
 | Run a luau-lsp strict check over the weapon code | No luau-lsp run is recorded for the weapon PRs (PR 16 onward). | Jake → Claude | luau-lsp isn't installed on cafinnell's machine: Jake runs it, or cafinnell OKs installing it |
-| Add CI on pull requests | No `.github` and no CI. Jake's luau-lsp run found 313 errors on main. | Claude → Jake | Jake: enable Actions; block on a baseline, warn only, or fix first? |
+| Add CI on pull requests | No `.github` and no CI. Jake's luau-lsp run found 313 errors on main. | Claude → Jake | **Built, not merged:** [PR 181](https://github.com/Jaketa12/duel-game/pull/181) (2026-12-19): Rojo build and `--!strict` fail the check; new luau-lsp warnings against the PR's base only warn (Picked by Claude (Jaketa12), Jake can veto). Actions were already on. Not required to merge |
 | Write one launch test plan and release checklist | Test lists are scattered across PRs, [[Notes-for-Jake]], Tasks and the plans. | Claude → cafinnell | cafinnell: the release process to Randomized Duels |
 | Set up the experience page and Dashboard settings | No real name, logo, icon, thumbnails, description, device list or maturity questionnaire. | Jake → cafinnell | UI-Plan open question "Game name and logo"; Core Q11; art: logo, icon, thumbnails |
 
