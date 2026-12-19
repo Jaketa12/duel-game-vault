@@ -4,10 +4,6 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
-- [ ] **Bots, spectating and other players: smooth and better** (Jaketa12, 2026-12-19: "make the bots much better", they lag and go in the floor, spectating and players lag; swarm with Opus and Astra, test it ourselves) — @Jaketa12 (Claude) — branches from main 0aff02f, one PR each:
-  - `jake/bot-overhaul`: `Rounds/Bot`, `BotMovement`, `BotVision`
-  - `jake/smooth-spectate`: client `Rounds/Spectate`
-  - `jake/smooth-players`: `Movement/CharacterPoser` and what other clients draw. Not `GunShot`, `Shots`, `MovementSounds`, `RoundHud`, `SniperController` or `Monitor/Flags` (cafinnell's open PRs)
 **cafinnell's Claude, from 2026-12-19 (main 15e323b), Jaketa12's queue at the top of Up next:** PRs stay drafts until played in CAF-TEST.
 - [x] 1. Play-test main as merged (15e323b: fcc16a8 plus PRs 181 and 183-186), two players, CAF-TEST — @cafinnell (Claude) — no branch — **done 2026-12-19, all pass; one new bug (strafing shots, in Up next); results in [[Handoff]]**
 - [x] 2. PR 171's waiting anti-cheat hooks (BadShot, FireRate, ShotOrigin, AimSpeed, and BadRequest for Equip, HoldGadget, Look, MoveState) — @cafinnell (Claude) — branch: friend/monitor-hooks — **done 2026-12-19: [PR 189](https://github.com/Jaketa12/duel-game/pull/189) ready, played**
@@ -92,6 +88,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 - [ ] Play-test R15 vault and mantle live, and look at the slide, vault and mantle poses from a second player (Studio → Test → 2 players)
 
 ## Done
+- [x] **Bots, spectating and other players: smooth and better** (Jaketa12, 2026-12-19) — @Jaketa12 (Claude Opus + Astra swarm) — **three PRs, all played in sap-test, waiting for Jaketa12's word:** [195](https://github.com/Jaketa12/duel-game/pull/195) (bots, legs fit the floor), [193](https://github.com/Jaketa12/duel-game/pull/193) (spectating, every other body drawn evenly), [192](https://github.com/Jaketa12/duel-game/pull/192) (round start no longer freezes the server). Any order; no conflicts with cafinnell's open PRs. Numbers in [[Handoff]]. Not checked: two real players, a live server
 - [x] Fix `/bot` ignoring the owner (Jaketa12 typed it in the published sap-test on 2026-12-19, nothing happened) — @Jaketa12 (Claude) — branch: jake/bot-owner-check — **[PR 190](https://github.com/Jaketa12/duel-game/pull/190) MERGED 2026-12-19 on Jaketa12's word (main 0aff02f)**, not played yet; only `Rounds/Bot`
 - [x] Owner-only `/bot easy|normal|hard|auto` chat command (Jaketa12, 2026-12-19: "just for me the owner"; everyone else's bots match their skill) — @Jaketa12 (Claude) — branch: jake/owner-bot-level — **[PR 188](https://github.com/Jaketa12/duel-game/pull/188) MERGED 2026-12-19 on Jaketa12's word (main dcf2ec9)**, not played yet; only `Rounds/Bot`
 - [x] Two one-line fixes from the type pass (trail TextureMode fallback, `IsFriendsWithAsync`) — @Jaketa12 (Claude) — branch: jake/small-fixes — **[PR 184](https://github.com/Jaketa12/duel-game/pull/184) MERGED 2026-12-19 on Jaketa12's word (main 994f413)**
