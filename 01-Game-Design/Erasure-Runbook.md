@@ -11,7 +11,7 @@ How to handle a Roblox "Right to Erasure" request: delete everything the game sa
   - **Webhook**: Configurations → Webhooks, trigger Right to Erasure. It needs an always-on HTTPS endpoint that answers within 5 s. It only replaces watching the messages, not the deletion. Only worth it if we build a bot.
 
 ## What we store per player
-One record: DataStore `PlayerData` (live servers) or `PlayerData_Studio` (Studio play-tests), default scope, key `Player_<UserId>`. Coins, level and XP, Elo, owned and equipped skins, settings and daily tasks are all inside it. Nothing else is saved per player. Anything new that saves per-player data must be added to Erasure's TARGETS and to this note.
+One record: DataStore `PlayerData` (live servers) or `PlayerData_Studio` (Studio play-tests), default scope, key `Player_<UserId>`. Coins, level and XP, Elo, owned and equipped skins, settings and daily tasks are all inside it. Since [PR 103](https://github.com/Jaketa12/duel-game/pull/103) and [PR 171](https://github.com/Jaketa12/duel-game/pull/171) a player is also saved in the ranked boards (OrderedDataStore `Leaderboard_<mode>`, key the user id) and the anti-cheat flags (DataStore `AntiCheatFlags`, key `Player_<UserId>`, and their total in OrderedDataStore `AntiCheatTotals`), each with a `_Studio` twin. `Data/Erasure`'s TARGETS deletes all of them (checked on main 1d07ccf, 2026-12-19); RTBF templates for only `PlayerData` would miss them. Anything new that saves per-player data must be added to Erasure's TARGETS and to this note.
 
 ## Run it, once per experience in the request
 Our experiences:
