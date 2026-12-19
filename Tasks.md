@@ -4,6 +4,8 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
+- [ ] Sell skins on their own for Robux ([[Roadmap]] → Sell skins for Robux) — @Jaketa12 (Claude) — branch: jake/skin-products — **[PR 185](https://github.com/Jaketa12/duel-game/pull/185) READY FOR REVIEW** (2026-12-19). Needs cafinnell: 18 developer products, ids into `Shop/Products` (list in the PR)
+- [ ] Two one-line fixes from the type pass (trail TextureMode fallback, `IsFriendsWithAsync`) — @Jaketa12 (Claude) — branch: jake/small-fixes — **[PR 184](https://github.com/Jaketa12/duel-game/pull/184) READY FOR REVIEW**
 
 
 **cafinnell's Claude, from 2026-12-15 (main e509f3f), in this order:** 1 tokens, 2 PR 124, 3 audit, 4 exploit monitor, 5 bug hunt, 6 two-player lag test, 7 pistol hold, 8 rank colours, 9 two greybox maps. Every PR stays a draft until it's played in CAF-TEST. Calls made without asking are marked "Picked by Claude (cafinnell), Jake can veto".
