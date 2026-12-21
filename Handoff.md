@@ -29,11 +29,11 @@ Update at the end of every session. Newest entry on top.
 - **Merged on Jaketa12's word ("merge whatever if it works"), main ec60e07:** 187, 177, 194, 178, 191, 166, 167, 168, 189 (cafinnell's) and 192, 193, 195. Played first as one build in sap-test: a 4v4 against 7 Hard bots, 12 kills and 43 other hits, no errors on server or client. Main is byte-for-byte that build. 178 and 191 clashed on the map table in `assets/maps/README.md`; resolved as [[Fix-PRs-2026-12-19]] says.
 - **Still to do by hand for 191:** insert the new `Skydeck.rbxm` into each place (Team Create too), old Skydeck deleted first. Not done in any place.
 - **Vault text** for those merges is applied (Sniper-Plan, Guns-Plan, Gadgets-Plan, Decisions, Launch-Test-Plan, Roadmap, Skydeck). PR 166's only vault text was for Handoff and isn't added.
-- **[PR 198](https://github.com/Jaketa12/duel-game/pull/198), performance pass, waits for Jaketa12's word.** Six Opus auditors, a disprover each (13 findings held, 7 dropped), seven fixers and a reviewer each. Same 4v4 in sap-test: typical frame 5.6 to 4.7 ms, worst 1 % 13.0 to 11.3, longest 91 to 72, client data 22 to 13 kbps. Not tried on a phone.
+- **[PR 198](https://github.com/Jaketa12/duel-game/pull/198), performance pass, merged on Jaketa12's word (main 2c51257).** Six Opus auditors, a disprover each (13 findings held, 7 dropped), seven fixers and a reviewer each. Same 4v4 in sap-test: typical frame 5.6 to 4.7 ms, worst 1 % 13.0 to 11.3, longest 91 to 72, client data 22 to 13 kbps. Not tried on a phone.
 - **For cafinnell (in Tasks Up next):** two server costs in GunShot and MovementGuard, left out because cafinnell's Claude is working there.
 - **No leak:** the server's instance count holds steady over 4 rounds. The place is light (879 parts, streaming on).
 - **Studio:** my `open_application` call started Roblox Studio's launcher, which installed the pending update and closed sap-test (last saved 10:42 PM on 2026-12-20). Jaketa12 reopened it. Never call open_application on Roblox Studio.
-- **sap-test's Rojo folder (`.claude/worktrees/test-main`) now serves PR 198's branch.**
+- **sap-test's Rojo folder (`.claude/worktrees/test-main`) serves PR 198's commit, which is now main's code.**
 
 ## 2026-12-19 night: knife swings and throws, half done (cafinnell's Claude)
 - **Stopped when the usage limit was reached.** [PR 196](https://github.com/Jaketa12/duel-game/pull/196) (knife) and [PR 197](https://github.com/Jaketa12/duel-game/pull/197) (throws) are **drafts: built, not reviewed, not played.** Merge PR 187 and 194 first; both branches contain them.
