@@ -31,7 +31,7 @@ The greybox it was built on:
 - **Knife yard:** 6 dummies on pads, plus a vault-in wall. Two more knife dummies are on the Test Track: one at the end of the slide lane, one you drop onto from Deck A.
 - **Test Track:** a slide ramp into two slide-under gates, a vault lane (2, 3, 3 thick, 4, 4.4), mantle blocks (4, 6, 7.4), and a gap run (12 level, then 16 with a 4 rise that needs the boosted slide-jump).
 - **Landmarks:** the Mast (at the 300 target), a second tower with an orange crown (F2), and about 28 plain backdrop towers.
-- **Build:** 178 Parts, 10 SpawnLocations, 2 WedgeParts, anchored, in one Workspace folder, `Skydeck`. 56 surface labels.
+- **Build:** 181 Parts, 10 SpawnLocations, 2 WedgeParts (193 in all since PR 191), anchored, in one Workspace folder, `Skydeck`. 56 surface labels.
 
 ## Art
 Added 2026-12-10, in Relay's style: 64 models made in Blender, used 145 times, with one 2048 texture (its top-left quarter is Relay's).
@@ -94,7 +94,7 @@ Taken from the other two designs: the hidden dummy that must never be hit, the v
 
 ### Sniper range
 - **Booths:** 5 stands at x -43, -35, -27, -19, -11, z -50, split by see-through dividers (no collision). The front glass there is a separate part, **RangeGlass** (x -48..-6), so the sniper's world ray can leave it out.
-- **Targets** (markers, see [[#Markers]]): DummySniper25, 50, 75, 100, 117, 150, 200, 300, on roofs and ledges across the street. 117 shows only through the gap in the thin billboard wall (ThinWallA/B). **DummySniperHidden** stands fully behind ThinWallA: the server must never register a hit on it, so it doubles as a line-of-sight check.
+- **Targets** (markers, see [[#Markers]]): DummySniper10 on a steel post in front of booth 3 (for the Sawed-Off, [PR 191](https://github.com/Jaketa12/duel-game/pull/191)), then DummySniper25, 50, 75, 100, 117, 150, 200, 300, on roofs and ledges across the street. 117 shows only through the gap in the thin billboard wall (ThinWallA/B). **DummySniperHidden** stands fully behind ThinWallA: the server must never register a hit on it, so it doubles as a line-of-sight check.
 - **SpreadBoard20:** a board 20 studs out from booth 1, for the [[Sniper-Plan]]'s unscoped spread check. It's outside every booth-to-target line.
 - **WEAPON RACKS - RESERVED:** floor paint along the left glass behind the booths, for the try-out range idea. Anything placed there must be non-colliding or under 1.25 tall.
 
@@ -118,6 +118,7 @@ Dummy markers are invisible, non-colliding, non-query 2 x 2 x 1 parts at a dummy
 | DummyKnife1-6 | x -36 / -22, y 3.2, z -14, -6, 2, 10, 18, 26 | 270 (faces +X) | knife |
 | DummySlide | 106, -6.8, -39 | 90 | knife at the end of a slide |
 | DummyDrop | 60, -6.9, 16 | 270 | knife after a drop |
+| DummySniper10 | -27, -5, -60 | 180 | Sawed-Off, from booths 2 to 4 |
 | DummySniper25 | -20, -3, -75 | 180 | sniper |
 | DummySniper50 | -36, -5, -100 | 180 | sniper |
 | DummySniper75 | -16, -5, -125 | 180 | sniper |
