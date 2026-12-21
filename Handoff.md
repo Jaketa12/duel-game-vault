@@ -4,6 +4,56 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-21 late: launch run, server, weapons and money (cafinnell's Claude)
+**16 PRs of mine are open and ready, all from main 2c51257, CI green, 0 new type warnings. Together with every open PR of Jaketa12's they merge without conflict; that build was played in CAF-TEST with 0 errors.** The launch list with numbers is L1 to L20 at the top of [[Tasks]].
+
+**Merge order** (the rest go in any order): 196 before 210 · 199 before 214 · 211 before, or with, 221 and 227.
+
+| PR | What it fixes |
+|---|---|
+| [196](https://github.com/Jaketa12/duel-game/pull/196) | Knife swings right after a turn, start or jump |
+| [197](https://github.com/Jaketa12/duel-game/pull/197) | Throws right after a turn, start or jump leave from your hand |
+| [199](https://github.com/Jaketa12/duel-game/pull/199) | Headshots on a sliding player |
+| [200](https://github.com/Jaketa12/duel-game/pull/200) | Shots and throws right after a tight corner |
+| [201](https://github.com/Jaketa12/duel-game/pull/201) | Grenades no longer bounce off their thrower. An impulse at your feet lifts 14.4 studs, not 7.6 (Jake can veto) |
+| [202](https://github.com/Jaketa12/duel-game/pull/202) | Bot slides make their sound |
+| [210](https://github.com/Jaketa12/duel-game/pull/210) | Stabs round a tight corner, the backstab angle, lobby cheats blocking a stab |
+| [211](https://github.com/Jaketa12/duel-game/pull/211) | Blanks after a lag spike, a switch at the reload's end, or the gadget mid-reload |
+| [212](https://github.com/Jaketa12/duel-game/pull/212) | Each round starts with your rolled gun, not the lobby sniper |
+| [213](https://github.com/Jaketa12/duel-game/pull/213) | Frags play the hurt and kill sounds; match music stops in the lobby |
+| [214](https://github.com/Jaketa12/duel-game/pull/214) | A bullet costs the server half as much |
+| [215](https://github.com/Jaketa12/duel-game/pull/215) | Names on every coin and token event in analytics |
+| [219](https://github.com/Jaketa12/duel-game/pull/219) | One sound player; sounds are removed when they end |
+| [220](https://github.com/Jaketa12/duel-game/pull/220) | A lobby cheat can't soak up bullets in your match |
+| [221](https://github.com/Jaketa12/duel-game/pull/221) | Full fire rate at 20 fps |
+| [227](https://github.com/Jaketa12/duel-game/pull/227) | A reload press while firing counts |
+
+**Every weapon, two players, target strafing (hits of shots, at 6 and 113 ms): all pass.** Assault rifle 30/30, 30/30 · shotgun 4/4, 4/4 · SMG 28/32, 27/27 · LMG 27/28, 35/38 · pistol 11/11, 11/12 · revolver 6/6, 6/6 · machine pistol 22/26, 18/26 · sawed-off 3/3 at 113 · scoped sniper 5/5 at 113 · knife 90/90, 90/90 circling a still player · frag, smoke, flash and impulse 3 throws each at 113, none refused. The misses are the guns' own spread.
+
+**Also played** ([[Launch-Test-Plan]] M2, W3, W4): a whole 1v1 with three clients. A lobby player in the arena is sent out in 0.26 s, both players queue again, a leave pays the stayer, and shots hit a player in the middle of an impulse launch.
+
+**Not tested:** two real people, a live server, a phone, a controller, real purchases, anything by ear, scoping in mid-air by hand.
+
+### Questions for a person
+1. **Sawed-off (Jaketa12):** a point-blank blast with every pellet in the head does exactly 150 and kills from full health. Decisions 2026-12-09 says only the sniper may; your PR 138 allows it on purpose. Keep it (then write it in [[Decisions]]) or 148?
+2. **Phone auto-shoot (Jaketa12):** holding Attack with a pistol, revolver, shotgun or sawed-off fires once and stops auto-shoot until you let go. Should it keep auto-shooting? One line in GunController.
+3. **`ENFORCE` at launch (Jaketa12):** off, log only, or on? While it's off, a cheat can teleport and speed.
+4. **Fast 5-0 farming (both):** two accounts can lose to each other in about a minute a match for full coins, drops and Elo. My suggestion: no rule at launch, watch the dashboard. Goes with question 23 (ranked leavers).
+5. **Knife lag rewind (cafinnell, Sniper-Plan Q9):** a stab at a moving player still often misses with lag (42 of 179 at 114 ms). Is a test with two Studio clients enough to build it, and should it reach back 0.3 s or 0.2 s?
+6. **Reloads cut short (Jaketa12):** switching weapon just before a reload ends cancels it, as decided. With lag it can also cancel one your screen already finished; 211 covers 0.1 s of that. Covering 0.3 s would also save a reload you really left 0.3 s early. Keep 0.1?
+7. **Analytics shop funnel (both):** which steps should it count?
+8. Still open in [[Decisions-for-Jake-2026-12-19]]: 14, 15, 19 to 23, 29, the Elo window, and the sound picks (7 to 9).
+
+### Only a person can do
+- **Roblox site:** set the CrateSkins product to Unlisted; make SeasonPass1, Vip, VipLite, VipUpgrade and the 18 skin products, or leave them NOT ON SALE; the maturity questionnaire and the experience page.
+- **Live tests** in [[Launch-Test-Plan]]: purchases P1 to P4, saving D1 to D5, an update mid-match M4, match servers S1 to S4.
+- **Two homes on a live server:** the lag numbers in `Weapons/Shots`, and whether the `ShotOrigin` flag stays quiet for honest players.
+- **A phone and a controller:** PH1 to PH4, C1, C2. **Ears:** W8.
+- **Release:** who publishes, private servers, erasure messages, the new `Skydeck.rbxm` in each place, Max Players about 30, and the season's start and patch-note dates set to the publish day.
+
+### For Jaketa12's Claude
+In [[Tasks]] under L20: the roll window's chances add up to 133%, a sliding thumb presses buttons, a skin crate granted at join shows nothing. And one check for test C1: leave READY selected on a controller as the roll closes; you should still be able to move.
+
 ## 2026-12-21 night: swarm queue done, five PRs ready (cafinnell's Claude)
 - **Ready for Jaketa12, all from main ec60e07, no conflicts between them, CI passed on 196 and 197 (199-201 were still running):**
   - [PR 196](https://github.com/Jaketa12/duel-game/pull/196) knife: swings right after a turn, start or jump hit what you hit. Still victim, 2 ms: strafing 71 → 188 of 188, jumping 41 → 96 of 96, charging in 0 → 24 of 24; the same at 114 ms. Peeking past a wall edge 1 → 25 of 25. Cheats 0 hits, old and new.
