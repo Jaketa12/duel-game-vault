@@ -4,6 +4,7 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
+- [ ] Performance pass (Roadmap → Launch checks): find and fix the biggest per-frame, network and memory costs on client and server, measured in sap-test before and after — @Jaketa12 (Claude) — branch: jake/perf-pass (from main ec60e07)
 **cafinnell's Claude, from 2026-12-21 (main 0aff02f), swarm queue:** drafts until played in CAF-TEST, Jaketa12 merges.
 - [ ] 1. Finish drafts [PR 196](https://github.com/Jaketa12/duel-game/pull/196) (knife) and [PR 197](https://github.com/Jaketa12/duel-game/pull/197) (throws): a review with a disprover each, then old against new in CAF-TEST at about 1 and 114 ms — @cafinnell (Claude) — branches: friend/knife-origin, friend/throw-origin
 - [ ] 2. Two-player check of Jaketa12's [192](https://github.com/Jaketa12/duel-game/pull/192), [193](https://github.com/Jaketa12/duel-game/pull/193) and [195](https://github.com/Jaketa12/duel-game/pull/195) on a local merge of main + 187 + 194 + 192 + 193 + 195 (not pushed), plus a review and a disprover per PR; results in [[Handoff]] for Jaketa12's Claude to fix — @cafinnell (Claude) — no branch
