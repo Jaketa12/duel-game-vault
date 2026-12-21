@@ -21,7 +21,7 @@ Update at the end of every session. Newest entry on top.
   - SteadyBodies `MOST` 0.75 is more than the head radius 0.7, so on a stall the drawn head can sit off its hitbox and a precise headshot scores body. Try `local MOST = 0.45`.
   - Spectate's `HOLD_TIME` counts in every phase: dead with nobody to follow for 5 s mid-match, the view snaps to your own body. Around Spectate.luau line 150: `heldFor = if mine then 0 else heldFor + dt`.
   - A bot's own slide adds no aim error (Bot.luau ~560): take the bot's own velocity off when it's over 27 studs/s, as in the review text.
-- **Ours, not done:** bot slides are silent on main (`BOT_SLIDE_SPEED` in MovementSounds now only filters real slides); knife follow-ups (corner line, no lag rewind for a moving victim, catch-up bump). Both in Up next.
+- **Ours, not done:** bot slides are silent on main (`BOT_SLIDE_SPEED` in MovementSounds now only filters real slides): the fix is draft [PR 202](https://github.com/Jaketa12/duel-game/pull/202), not played; knife follow-ups (corner line, no lag rewind for a moving victim, catch-up bump). Both in Up next.
 - **Vault text to update after merges:** Knife-Plan (the second look), Sniper-Plan "not rewound" (199), Guns-Plan step 5 (200's wait).
 - **Studio is clean:** tests ended, network simulator 0, no ZZ_ scripts in CAF-TEST Edit, the place was never saved. Test scripts and every number are in the side-session notes folder, `knife-throw-origin` (`job2_results.txt`, `origin_results.txt`, `harness-job2/`).
 
