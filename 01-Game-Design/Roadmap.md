@@ -359,8 +359,8 @@ Every item Jaketa12's answers to design questions 1-14 unblock ([[Decisions]] 20
 ### Launch checks
 | Item | Missing on main | Who | Waits on |
 |---|---|---|---|
-| Play-test rounds with two real players | Never done: real leaves, the bystander sweep, the two-person queue, Play again from both sides, late bodies, forfeit pay. | cafinnell → Claude | — |
-| Test every weapon with two players and lag | Guns were tested only against the dummy. The lag numbers in `Weapons/Shots` were never checked live. | cafinnell → Claude | Sniper-Plan Q6 (`RewindMax`), Q9 (knife rewind) |
+| Play-test rounds with two real players | **Done in Studio with test clients 2026-12-21:** a leave, the bystander sweep, Play again from both sides, late bodies, forfeit pay ([[Launch-Test-Plan]] M2). Left: two real people on a live server. | cafinnell → Claude | — |
+| Test every weapon with two players and lag | **Done in Studio at 6 and 113 ms 2026-12-21:** all 9 guns, the knife and the 4 gadgets ([[Handoff]]). Left: the lag numbers in `Weapons/Shots` on a live server between two homes. | cafinnell → Claude | Sniper-Plan Q6 (`RewindMax`), Q9 (knife rewind) |
 | Test every purchase live | No purchase path yet. Needed: two accounts, a restricted account, a re-fired receipt, a buy while data loads. | cafinnell → Claude | ProcessReceipt, the policy module and the products |
 | Do a performance pass on phones and low-end PCs | First pass done on PC ([PR 198](https://github.com/Jaketa12/duel-game/pull/198), 2026-12-21): typical frame 5.6 to 4.7 ms, client data 22 to 13 kbps in a 4v4 with bots. Not yet tried on a phone or a live server; two server costs left for cafinnell (see [[Tasks]]). | cafinnell → Claude | touch controls; no frame-rate target in the vault |
 | Check the UI art and font weights in Studio | The real UI art and the Sarpanch and Titillium weights were never checked in Studio. | cafinnell → Jake | — |
