@@ -5,7 +5,7 @@ Update at the end of every session. Newest entry on top.
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
 ## 2026-12-21 late: launch run, server, weapons and money (cafinnell's Claude)
-**16 PRs of mine are open and ready, all from main 2c51257, CI green, 0 new type warnings. Together with every open PR of Jaketa12's they merge without conflict; that build was played in CAF-TEST with 0 errors.** The launch list with numbers is L1 to L20 at the top of [[Tasks]].
+**17 PRs of mine are open and ready, all from main 2c51257, CI green, 0 new type warnings. Together with every open PR of Jaketa12's they merge without conflict; that build was played in CAF-TEST with 0 errors.** The launch list with numbers is L1 to L21 at the top of [[Tasks]].
 
 **Merge order** (the rest go in any order): 196 before 210 · 199 before 214 · 211 before, or with, 221 and 227.
 
@@ -27,6 +27,7 @@ Update at the end of every session. Newest entry on top.
 | [220](https://github.com/Jaketa12/duel-game/pull/220) | A lobby cheat can't soak up bullets in your match |
 | [221](https://github.com/Jaketa12/duel-game/pull/221) | Full fire rate at 20 fps |
 | [227](https://github.com/Jaketa12/duel-game/pull/227) | A reload press while firing counts |
+| [236](https://github.com/Jaketa12/duel-game/pull/236) | A held right click aims the gun you take out next |
 
 **Every weapon, two players, target strafing (hits of shots, at 6 and 113 ms): all pass.** Assault rifle 30/30, 30/30 · shotgun 4/4, 4/4 · SMG 28/32, 27/27 · LMG 27/28, 35/38 · pistol 11/11, 11/12 · revolver 6/6, 6/6 · machine pistol 22/26, 18/26 · sawed-off 3/3 at 113 · scoped sniper 5/5 at 113 · knife 90/90, 90/90 circling a still player · frag, smoke, flash and impulse 3 throws each at 113, none refused. The misses are the guns' own spread.
 
@@ -42,17 +43,25 @@ Update at the end of every session. Newest entry on top.
 5. **Knife lag rewind (cafinnell, Sniper-Plan Q9):** a stab at a moving player still often misses with lag (42 of 179 at 114 ms). Is a test with two Studio clients enough to build it, and should it reach back 0.3 s or 0.2 s?
 6. **Reloads cut short (Jaketa12):** switching weapon just before a reload ends cancels it, as decided. With lag it can also cancel one your screen already finished; 211 covers 0.1 s of that. Covering 0.3 s would also save a reload you really left 0.3 s early. Keep 0.1?
 7. **Analytics shop funnel (both):** which steps should it count?
-8. Still open in [[Decisions-for-Jake-2026-12-19]]: 14, 15, 19 to 23, 29, the Elo window, and the sound picks (7 to 9).
+8. **Early clicks (Jaketa12):** a click made before a pistol, revolver, shotgun, sawed-off or the knife is ready is thrown away, so clicking in rhythm is slower than the config says: pistol 0.36 s a shot against 0.25, shotgun 1.26 against 0.85, knife 0.74 against 0.5 (worked out from the code, not played). Keeping a click for up to 0.15 s would give 0.26, 0.93 and 0.53. Jumps and slides already do this (0.1 and 0.2 s). It makes those weapons stronger in practice, so it's your call. My pick: yes, 0.15 s.
+9. **Max Players (Jaketa12):** the checklist says about 30, decided together with match servers. With match servers off, a server runs one match at a time, so about 28 people would wait. My pick: 8 until match servers are on.
+10. Still open in [[Decisions-for-Jake-2026-12-19]]: 14, 15, 19 to 23, 29, the Elo window, and the sound picks (7 to 9).
 
 ### Only a person can do
 - **Roblox site:** set the CrateSkins product to Unlisted; make SeasonPass1, Vip, VipLite, VipUpgrade and the 18 skin products, or leave them NOT ON SALE; the maturity questionnaire and the experience page.
 - **Live tests** in [[Launch-Test-Plan]]: purchases P1 to P4, saving D1 to D5, an update mid-match M4, match servers S1 to S4.
 - **Two homes on a live server:** the lag numbers in `Weapons/Shots`, and whether the `ShotOrigin` flag stays quiet for honest players.
 - **A phone and a controller:** PH1 to PH4, C1, C2. **Ears:** W8.
-- **Release:** who publishes, private servers, erasure messages, the new `Skydeck.rbxm` in each place, Max Players about 30, and the season's start and patch-note dates set to the publish day.
+- **Release:** who publishes, private servers, erasure messages, the new `Skydeck.rbxm` in each place, Max Players (question 9), and the season's start and patch-note dates set to the publish day.
 
 ### For Jaketa12's Claude
 In [[Tasks]] under L20: the roll window's chances add up to 133%, a sliding thumb presses buttons, a skin crate granted at join shows nothing. And one check for test C1: leave READY selected on a controller as the roll closes; you should still be able to move.
+
+From audit 6, none of them a launch blocker (read from the code, not played):
+- The damage number follows the victim's head through walls and smoke for about 1 s after a hit (`HitFeedback.luau:247` and `:274`).
+- Only time-out draws count toward `DrawLimit`, so two cheaters who both die every round can hold the server's one arena for as long as they like (`RoundService.luau:842`).
+- A click in the last moment of the countdown with a grenade in hand puts it away instead of throwing it (`LoadoutController.luau:277`).
+- The eight gun models' meshes and textures belong to a personal account, not the group, so the import line in [[Base-Models]] is wrong. They should load anywhere; fix the note, and re-import after launch if at all.
 
 ## 2026-12-21 night: swarm queue done, five PRs ready (cafinnell's Claude)
 - **Ready for Jaketa12, all from main ec60e07, no conflicts between them, CI passed on 196 and 197 (199-201 were still running):**

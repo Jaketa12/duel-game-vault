@@ -169,7 +169,7 @@ Randomized Duels' scripts are older than main, and they only change through this
 - [ ] Save, so Team Create keeps it.
 
 ### 7. Creator Dashboard (cafinnell, with Jaketa12's text and art)
-- [ ] Max Players: a lobby server holds about 30 ([[Decisions]] 2026-12-08, answer 1). The vault doesn't record it as set. Match servers are reserved servers of the same place.
+- [ ] Max Players: a lobby server holds about 30 ([[Decisions]] 2026-12-08, answer 1). That was decided with match servers; while they're off, one server runs one match at a time (question 9 in [[Handoff]]). The vault doesn't record it as set. Match servers are reserved servers of the same place.
 - [ ] The maturity questionnaire declares paid random items: `Token1`, `Token5` and `CrateSkins` are `Random` in `Shop/Products`. The vault doesn't say it's done.
 - [ ] The experience page: name, logo, icon, thumbnails, description, and devices PC, phones and consoles ([[Decisions]] 2026-12-08, answer 3). None of it exists yet ([[Roadmap]] → Launch checks).
 - [ ] "Protect your revenue" says "does not allow trading or gifting" (Handoff 2026-12-13). Still true.
