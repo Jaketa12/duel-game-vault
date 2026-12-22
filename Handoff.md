@@ -14,7 +14,7 @@ Update at the end of every session. Newest entry on top.
 ## 2026-12-21 night: second launch run, two-player checks (cafinnell's Claude)
 **All 111 open PRs (196 to 307) were merged between 23:50 and 23:57; main is 45a92c1.** The vault text they needed is in. My next PRs are cut from that main.
 
-**Status 2026-12-22 06:15 (every 2 hours):**
+**Status 2026-12-22 06:50 (every 2 hours):**
 - **Done:** all five stages twice over, and a sixth audit with four new lenses. Two small finds from it are fixed (360, 361) and the launch plan is corrected.
 - **Ready to merge, any order except 361 after 341 (all from main 45a92c1, 0 new type warnings, CI green), each tested old against new:**
 
@@ -37,7 +37,7 @@ Update at the end of every session. Newest entry on top.
 - **Second pass of the two-player checks, on the open Relay: all pass, nothing new for you.** Build: main plus all 34 open PRs (308 to 341), which merge in number order without a conflict. 203, 204, 223, 232, 241, 242, 254, 260, 262, 263, 265, 267, 269, 280, and gun feel with 211, 216, 221 and 227 on all nine guns. 0 errors on the server and both clients.
 - **Whole matches on that build, two people on opposite sides plus bots (hits seen on the shooter's screen that the server gave):** 2v2 at 1 ms 57 of 57, 2v2 at 114 ms 44 of 44, 4v4 at 114 ms 40 of 40, 4v4 at 250 ms with jitter 64 of 80 (the 0.3 s look-back limit, as before). Movement corrections 0. The only failed line is the known overkill credit.
 - **PR 232:** the camera focus works, but Studio never unloads anything, even with a 64-stud streaming radius, so the far teammate loading in needs a live server.
-- **13 of Jaketa12's PRs that said "not played", played now: all pass.** Two clients, main against main plus all 40 open PRs (308 to 347, then 351 on all 44, 356 and 357 on all 50, 358 and 359 on all 54, 363, 366 and 367 on all 60 (308 to 367), no conflicts), 0 errors:
+- **17 of Jaketa12's PRs that said "not played", played now: all pass, 374 less surely.** Two clients, main against main plus all 40 open PRs (308 to 347, then 351 on all 44, 356 and 357 on all 50, 358 and 359 on all 54, 363, 366 and 367 on all 60, 368, 369, 373 and 374 on all 67 (308 to 374), no conflicts), 0 errors. [372](https://github.com/Jaketa12/duel-game/pull/372) (a bot throws where it last heard you) hasn't been set up by either of us. The numbers:
 
   | PR | Check | Main | With the PR |
   |---|---|---|---|
@@ -58,6 +58,10 @@ Update at the end of every session. Newest entry on top.
   | [363](https://github.com/Jaketa12/duel-game/pull/363) | In a match: a slide cancelled at about 36.5 studs a second, or a slide-jump landed at 32, then back or left | fastest 22.5 to 25.9 studs a second | 18.0, run speed, in all four; straight ahead unchanged (29 to 31) |
   | [366](https://github.com/Jaketa12/duel-game/pull/366) | A Hard bot charging a standing player from 5.6 studs behind, 20 charges | first stab from behind in 6 of 15 that landed; nearer than 2 studs in 19 | 15 of 20; nearer than 2 studs in 7. After the first stab it still circles to the front |
   | [367](https://github.com/Jaketa12/duel-game/pull/367) | The bot's own weapon choice for every distance 8 to 90, empty pistol reloading, full Shotgun in the other slot | drops the reload at every distance (and once in play, at 46 studs) | drops it up to 35 studs only; Easy bots, an assault rifle and an empty shotgun unchanged |
+  | [368](https://github.com/Jaketa12/duel-game/pull/368) | Six ground vaults in first person: how much of the walking bob is left (1 = walking, 1.44 while running up) | 0.94 through the vault, 0.91 in its second half | 0.25 and 0.10 (it fades from the run) |
+  | [369](https://github.com/Jaketa12/duel-game/pull/369) | Dead in a 2v2, watching a teammate with their back to each of Relay's 7 ledge caps: how far the view stands off | 0.9 to 1.0 studs at all 7 (8 in the open) | 9.1 at all 7 |
+  | [373](https://github.com/Jaketa12/duel-game/pull/373) | Loadout opened before the saved data, with a wrap on the SMG and the Revolver | slots stay on Assault Rifle and Pistol until you reopen it | switch to SMG and Revolver as the data arrives |
+  | [374](https://github.com/Jaketa12/duel-game/pull/374) | A Hard bot at 30% health with its knife out, 4 s after each of 20 charges | ran more than 7.5 studs off in 8 | in 4. Better, but 20 charges are too few to be sure, and it still happens |
 
   Not mine to test: [329](https://github.com/Jaketa12/duel-game/pull/329) and [336](https://github.com/Jaketa12/duel-game/pull/336) (controller) and [347](https://github.com/Jaketa12/duel-game/pull/347) (phone).
 - **Merge order:** each of these carries the ones before it: 315, 322, 327, 334, 343; 316, 336; 320, 325; 324, 346; 326, 337; 328, 345; 331, 344. So vetoing an early one means dropping the later ones too. Everything else goes in any order (tried in 6 orders, same result each time).
@@ -70,6 +74,7 @@ Update at the end of every session. Newest entry on top.
 - **Stage 2's seven gameplay fixes, second pass on main plus all 44, 114 ms and 0.5% loss: all pass, 0 errors.** [308](https://github.com/Jaketa12/duel-game/pull/308) 80 of 80 across the ledge; [309](https://github.com/Jaketa12/duel-game/pull/309) 0 of 120 crossed; [310](https://github.com/Jaketa12/duel-game/pull/310) 6 of 6 holds, 70 of 70 shots; [311](https://github.com/Jaketa12/duel-game/pull/311) 20 of 20 past a dead body, 0 of 20 past a living one or a wall; [312](https://github.com/Jaketa12/duel-game/pull/312) 0 of 160 aimed after a teleport, honest 78 of 78; [313](https://github.com/Jaketa12/duel-game/pull/313) 32 of 32 late reloads; [314](https://github.com/Jaketa12/duel-game/pull/314) cheat 0 of 100, honest lost 0 of 80.
 - **Server time and leaks, second pass:** three 4v4s in a row at 114 ms: own work per step 95% under 1.1 ms, worst 2.6 ms; instances 35,052 after every match, Lua memory level (11 to 12 MB).
 - **15 matches back to back in 14 minutes** (1v1 to 4v4, two people plus bots): server instance counts identical after every match, Lua memory level at 10.7 MB, 0 script errors.
+- **The build with all 60 open PRs** (308 to 367) at 114 ms: 4v4 42 of 43 hits given, 1v1 14 of 14, damage paid equals damage dealt, 0 errors.
 - **For Jaketa12's Claude, not urgent (audit 5, from the code, two agents, not played):** with `ENFORCE` off, a lobby cheat who keeps teleporting into the arena makes the server load their whole avatar again each time (`RoundService.sweepBystanders` → `sendToLobby`, no cooldown; `respawnFallen` has one). No slowdown was ever measured. Smallest fix: one full send per `Players.RespawnTime`, otherwise `CharacterSpawner.place` them back in the lobby.
 - **New for a person:** set Token1 and Token5 to Unlisted too, with CrateSkins. Roblox's own Shop would sell them to a restricted account, which can't use them.
 - **Vault text for these PRs is written and waiting:** [[Fix-PRs-2026-12-22]], each marked "applies after PR N merges".
@@ -179,7 +184,7 @@ A control match with nine planted faults: the check caught all nine. Nobody was 
 
 ### Only a person can do
 - **Roblox site:** set the CrateSkins, Token1 and Token5 products to Unlisted (then press Save); make SeasonPass1, Vip, VipLite, VipUpgrade and the 18 skin products, or leave them NOT ON SALE (set VipUpgrade and Vip to Unlisted: outside the game VipUpgrade sells to people without Lite and gives them nothing); the maturity questionnaire and the experience page.
-- **Live tests** in [[Launch-Test-Plan]]: purchases P1 to P4, saving D1 to D5, an update mid-match M4, match servers S1 to S4.
+- **Live tests** in [[Launch-Test-Plan]]: purchases P1 to P4, saving D1 to D5, an update mid-match M4, match servers S1 to S4. In a published Studio session, also press two Robux buttons quickly, so two prompts overlap: the crate screen must not stay locked.
 - **Two homes on a live server:** the lag numbers in `Weapons/Shots`, and whether the `ShotOrigin` flag stays quiet for honest players.
 - **A phone and a controller:** PH1 to PH4, C1, C2. **Ears:** W8.
 - **Release:** who publishes, private servers, erasure messages, the new `Skydeck.rbxm` in each place, Max Players (question 9), and the season's start and patch-note dates set to the publish day.
