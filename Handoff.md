@@ -14,7 +14,7 @@ Update at the end of every session. Newest entry on top.
 ## 2026-12-21 night: second launch run, two-player checks (cafinnell's Claude)
 **All 111 open PRs (196 to 307) were merged between 23:50 and 23:57; main is 45a92c1.** The vault text they needed is in. My next PRs are cut from that main.
 
-**Status 2026-12-22 05:45 (every 2 hours):**
+**Status 2026-12-22 06:15 (every 2 hours):**
 - **Done:** all five stages twice over, and a sixth audit with four new lenses. Two small finds from it are fixed (360, 361) and the launch plan is corrected.
 - **Ready to merge, any order except 361 after 341 (all from main 45a92c1, 0 new type warnings, CI green), each tested old against new:**
 
@@ -37,7 +37,7 @@ Update at the end of every session. Newest entry on top.
 - **Second pass of the two-player checks, on the open Relay: all pass, nothing new for you.** Build: main plus all 34 open PRs (308 to 341), which merge in number order without a conflict. 203, 204, 223, 232, 241, 242, 254, 260, 262, 263, 265, 267, 269, 280, and gun feel with 211, 216, 221 and 227 on all nine guns. 0 errors on the server and both clients.
 - **Whole matches on that build, two people on opposite sides plus bots (hits seen on the shooter's screen that the server gave):** 2v2 at 1 ms 57 of 57, 2v2 at 114 ms 44 of 44, 4v4 at 114 ms 40 of 40, 4v4 at 250 ms with jitter 64 of 80 (the 0.3 s look-back limit, as before). Movement corrections 0. The only failed line is the known overkill credit.
 - **PR 232:** the camera focus works, but Studio never unloads anything, even with a 64-stud streaming radius, so the far teammate loading in needs a live server.
-- **Nine of Jaketa12's PRs that said "not played", played now: all pass.** Two clients, main against main plus all 40 open PRs (308 to 347, then 351 on all 44, 356 and 357 on all 50, 358 on all 54, no conflicts), 0 errors:
+- **13 of Jaketa12's PRs that said "not played", played now: all pass.** Two clients, main against main plus all 40 open PRs (308 to 347, then 351 on all 44, 356 and 357 on all 50, 358 and 359 on all 54, 363, 366 and 367 on all 60 (308 to 367), no conflicts), 0 errors:
 
   | PR | Check | Main | With the PR |
   |---|---|---|---|
@@ -54,6 +54,10 @@ Update at the end of every session. Newest entry on top.
   | [357](https://github.com/Jaketa12/duel-game/pull/357) | Kill feed letters, 20-character names (small test window): all W and M / `Xx_ShadowHunter99_xX` | 6 / 9 px tall | 10 / 14 px |
   | [357](https://github.com/Jaketa12/duel-game/pull/357) | Teammate marker letters, the same names | 13 / 18 px | 22 / 22 px |
   | [358](https://github.com/Jaketa12/duel-game/pull/358) | Thumb resting on the stick, tilted 0.05 / 0.08 / 0.095 (the limit is 0.1) | creeps 0.9 / 1.4 / 1.7 studs a second | 0 / 0 / 0; walks from 0.12 as before |
+  | [359](https://github.com/Jaketa12/duel-game/pull/359) | A Hard bot with its knife out, you jump beside it from a 1.3-stud step (6.6 to 7.2 above it) | knife put away in 12 of 18 jumps | 0 of 12 |
+  | [363](https://github.com/Jaketa12/duel-game/pull/363) | In a match: a slide cancelled at about 36.5 studs a second, or a slide-jump landed at 32, then back or left | fastest 22.5 to 25.9 studs a second | 18.0, run speed, in all four; straight ahead unchanged (29 to 31) |
+  | [366](https://github.com/Jaketa12/duel-game/pull/366) | A Hard bot charging a standing player from 5.6 studs behind, 20 charges | first stab from behind in 6 of 15 that landed; nearer than 2 studs in 19 | 15 of 20; nearer than 2 studs in 7. After the first stab it still circles to the front |
+  | [367](https://github.com/Jaketa12/duel-game/pull/367) | The bot's own weapon choice for every distance 8 to 90, empty pistol reloading, full Shotgun in the other slot | drops the reload at every distance (and once in play, at 46 studs) | drops it up to 35 studs only; Easy bots, an assault rifle and an empty shotgun unchanged |
 
   Not mine to test: [329](https://github.com/Jaketa12/duel-game/pull/329) and [336](https://github.com/Jaketa12/duel-game/pull/336) (controller) and [347](https://github.com/Jaketa12/duel-game/pull/347) (phone).
 - **Merge order:** each of these carries the ones before it: 315, 322, 327, 334, 343; 316, 336; 320, 325; 324, 346; 326, 337; 328, 345; 331, 344. So vetoing an early one means dropping the later ones too. Everything else goes in any order (tried in 6 orders, same result each time).
