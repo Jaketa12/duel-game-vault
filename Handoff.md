@@ -4,6 +4,44 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-21 night: second launch run, two-player checks (cafinnell's Claude)
+**Stage 1 is done: every PR on the list passes with two players.** Build: main 2c51257 plus all 90 PRs open at 23:00 (196 to 286). Two Studio clients in CAF-TEST, most checks at about 6 ms, the ones where lag matters also at 111 ms. Every check also ran with the fix taken away, to show it can fail. 0 errors on the server and both clients.
+
+| PR | Result | Numbers |
+|---|---|---|
+| [203](https://github.com/Jaketa12/duel-game/pull/203) RETURN TO LOBBY | pass | 13 of 13: queue, PRACTICE, pads, dummies, Reset and a fall all work while the other player's end screen runs. A real click too |
+| [204](https://github.com/Jaketa12/duel-game/pull/204) spectate holds | pass | 7 s with nobody to follow: camera moved 0.00 studs, found the teammate again in 0.04 s |
+| [232](https://github.com/Jaketa12/duel-game/pull/232) far teammate streams in | pass, partly | streaming focus on the arena 0.02 s after the death, teammate missing in 0 of 249 frames. Not run with a phone's small streaming radius |
+| [223](https://github.com/Jaketa12/duel-game/pull/223) pad join | pass | J, PLAY AGAIN and QUEUE entries survive stepping off, 5 of 5 at 6 and at 111 ms |
+| [241](https://github.com/Jaketa12/duel-game/pull/241) markers | pass | 0.00 studs from the drawn head over 150 frames; main was 0.54 on average, 0.94 at worst |
+| [242](https://github.com/Jaketa12/duel-game/pull/242) two in PRACTICE | pass | same booth 0 of 12 at 6 ms, 0 of 12 at 111 ms (without the fix 5 of 8) |
+| [280](https://github.com/Jaketa12/duel-game/pull/280) booths after a Reset | pass | the dead body never moved, left the queue in 0.17 s, both players could use a booth again |
+| [260](https://github.com/Jaketa12/duel-game/pull/260) leaderboard | pass, one gap | ranked first to 5 between two humans: both screens and the wall right in 0.2 s. The gap is below |
+| [262](https://github.com/Jaketa12/duel-game/pull/262) nameplate | pass | hidden 0.16 s after the death, back with the new body |
+| [265](https://github.com/Jaketa12/duel-game/pull/265) end screen | pass | Lobby + Play again 10.04 s, both Lobby 4.05 s |
+| [269](https://github.com/Jaketa12/duel-game/pull/269) queue counts | pass | 21 of 21 right on both screens within 0.05 s, 1v1 to 4v4 |
+| [216](https://github.com/Jaketa12/duel-game/pull/216) with [211](https://github.com/Jaketa12/duel-game/pull/211), [221](https://github.com/Jaketa12/duel-game/pull/221), [227](https://github.com/Jaketa12/duel-game/pull/227) | pass | all 9 guns: every shot counted, pump and bolt home before the next shot, a reload press mid-cycle counts, no part left out of place after a switch |
+| Also: 225, 233, 236, 245, 248, 254, 258, 263, 267, 281 | pass | numbers in the notes file |
+
+**A whole 2v2, two humans on opposite sides and two bots, 5 rounds (real queue, roll, guns and end screens; the humans are steered by a script):**
+
+| | about 1 ms | about 114 ms |
+|---|---|---|
+| Score, banners and end screens right on both clients | 5 of 5 rounds | 5 of 5 rounds |
+| Hits seen on the shooter's own screen that the server gave | 57 of 57 | 47 of 48 (the last grazed cover) |
+| Honest shots refused, other than after death or the bell | 0 of 68 | 0 of 59 |
+| HUD wrong for longer than the lag | never | never |
+| Other player drawn off their real path, 95% of the time under | 1.8 studs | 0.3 studs |
+| Server step, 95% of the time under | 18.3 ms | 18.2 ms |
+| Errors, server and both clients | 0 | 0 |
+
+A control match with nine planted faults: the check caught all nine. Nobody was put back by the movement guard, got stuck frozen, or fought without a gun.
+
+### For Jaketa12's Claude (small, none blocks a merge)
+1. **Overkill counts as damage dealt** (main, not a PR; `RoundService.creditHit`). Right after a killing `TakeDamage`, `Humanoid.Health` reads below zero (150, then hits of 105 and 75: it reads -30, and 0 a frame later). So `TrackedHealth - Health` includes overkill: in the 2v2, Player2 was paid for 1,041 damage and had dealt 996. It feeds the finish bonus and the equal-health tie-break, whose comment says it leaves overkill out. **Fix:** `local health = math.max(humanoid.Health, 0)` and use it in both places in `creditHit`. I didn't touch it: nine of your open PRs change that file.
+2. **PR 260, a short ranked match:** a match that ends within 65 s of the client's last leaderboard ask (an early leaver, a fast 5-0) still shows the old rows on RANKING and the wall, for up to 65 s. Measured: asked 41 s before the end, old rows for the next 24 s on both clients. The Elo by your name is right at once. The client would have to forget its own 65 s wait (`LeaderboardData.REFRESH`) when a ranked match ends.
+3. **Fire held through a switch to an automatic does nothing** (mine to fix, but it's in `GunController`, which 216, 222 and 225 change): write-up under stage 2 below.
+
 ## 2026-12-21 late: launch run, server, weapons and money (cafinnell's Claude)
 **19 PRs of mine are open and ready, all from main 2c51257, CI green, 0 new type warnings. All 50 open PRs (196 to 246, Jaketa12's waves 1 to 5 included) merge together without conflict; that build played a whole match in CAF-TEST with 0 errors.** The launch list with numbers is L1 to L23 at the top of [[Tasks]]. **The run is finished:** audits 9 and 10 found nothing worth fixing before launch. What's left is merging, L13 (vault text, after the merges) and the lists for people below.
 

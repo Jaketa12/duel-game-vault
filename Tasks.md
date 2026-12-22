@@ -5,7 +5,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
 - [ ] **Second launch run, cafinnell's Claude (started 2026-12-21 23:10, about 10 hours):** — @cafinnell (Claude)
-  - [ ] S1. Two-player checks of Jaketa12's open PRs on main + all 90 open PRs (196 to 286, merged in number order, no conflicts; local branch, never pushed), then a 2v2 with two humans and two bots at about 1 and 114 ms. **Done when** the table in [[Handoff]] has a pass or fail with numbers for each. In progress
+  - [x] S1. Two-player checks of Jaketa12's open PRs on main + all 90 open PRs (196 to 286, merged in number order, no conflicts; local branch, never pushed), then a 2v2 with two humans and two bots at about 1 and 114 ms. **Done when** the table in [[Handoff]] has a pass or fail with numbers for each. In progress — **done 2026-12-22: every PR on the list passes, table in [[Handoff]]; one small bug in `RoundService.creditHit` and one gap in PR 260 written up there for Jaketa12's Claude**
   - [ ] S2. The after-launch list below, one friend/ branch and PR each, old against new
   - [x] S3. L13, written ahead of the merges — **done 2026-12-21:** 73 edits wait in [[Pending-Text-2026-12-21]], each marked with the PRs it applies after; `node 00-Inbox/pending-text.js 196 197 ...` applies the merged ones (tested on a copy: all 73 land). 7 lines that were already wrong on main are fixed
   - [ ] S4. Load and abuse tests: 4v4 at 114 and 250 ms with packet loss, a hostile client on every remote, server frame time
