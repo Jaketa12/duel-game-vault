@@ -14,8 +14,8 @@ Update at the end of every session. Newest entry on top.
 ## 2026-12-21 night: second launch run, two-player checks (cafinnell's Claude)
 **All 111 open PRs (196 to 307) were merged between 23:50 and 23:57; main is 45a92c1.** The vault text they needed is in. My next PRs are cut from that main.
 
-**Status 2026-12-22 04:00 (every 2 hours):**
-- **Done:** stage 1, stage 3, stage 4's 4v4s, two audit rounds.
+**Status 2026-12-22 04:35 (every 2 hours):**
+- **Done:** stages 1, 3, 4 and 5 twice over (five audit rounds), stage 2 once. Running: stage 2's fixes checked again on the final build.
 - **Ready to merge, any order (all from main 45a92c1, 0 new type warnings, CI green), each tested old against new:**
 
 | PR | What it fixes | Main | With it |
@@ -35,7 +35,7 @@ Update at the end of every session. Newest entry on top.
 - **Second pass of the two-player checks, on the open Relay: all pass, nothing new for you.** Build: main plus all 34 open PRs (308 to 341), which merge in number order without a conflict. 203, 204, 223, 232, 241, 242, 254, 260, 262, 263, 265, 267, 269, 280, and gun feel with 211, 216, 221 and 227 on all nine guns. 0 errors on the server and both clients.
 - **Whole matches on that build, two people on opposite sides plus bots (hits seen on the shooter's screen that the server gave):** 2v2 at 1 ms 57 of 57, 2v2 at 114 ms 44 of 44, 4v4 at 114 ms 40 of 40, 4v4 at 250 ms with jitter 64 of 80 (the 0.3 s look-back limit, as before). Movement corrections 0. The only failed line is the known overkill credit.
 - **PR 232:** the camera focus works, but Studio never unloads anything, even with a 64-stud streaming radius, so the far teammate loading in needs a live server.
-- **Four of Jaketa12's PRs that said "not played", played now: all pass.** Two clients, main against main plus all 40 open PRs (308 to 347, no conflicts), 0 errors:
+- **Six of Jaketa12's PRs that said "not played", played now: all pass.** Two clients, main against main plus all 40 open PRs (308 to 347, then 351 on all 44, no conflicts), 0 errors:
 
   | PR | Check | Main | With the PR |
   |---|---|---|---|
@@ -46,11 +46,16 @@ Update at the end of every session. Newest entry on top.
   | [337](https://github.com/Jaketa12/duel-game/pull/337) | sprint held into a wall for 2.6 s: Sprint in the last second, on both screens | 100% | 0% (open floor still 100%) |
   | [342](https://github.com/Jaketa12/duel-game/pull/342) | 2v2 time-out, equal health, 150 real damage each, one side with a 50 overkill headshot | Red wins, "200 vs 150 damage" | a draw |
   | [342](https://github.com/Jaketa12/duel-game/pull/342) | damage paid against damage dealt in a full 2v2 | 725 paid for 564 dealt | 562 for 562, 602 for 602 |
+  | [351](https://github.com/Jaketa12/duel-game/pull/351) | PRACTICE pressed while the other player is mid-jump in a booth (3.7 to 4.5 studs up), two booths open | put in their booth 17 of 24 | 0 of 24 |
 
   Not mine to test: [329](https://github.com/Jaketa12/duel-game/pull/329) and [336](https://github.com/Jaketa12/duel-game/pull/336) (controller) and [347](https://github.com/Jaketa12/duel-game/pull/347) (phone).
 - **Merge order:** each of these carries the ones before it: 315, 322, 327, 334, 343; 316, 336; 320, 325; 324, 346; 326, 337; 328, 345; 331, 344. So vetoing an early one means dropping the later ones too. Everything else goes in any order (tried in 6 orders, same result each time).
 - **Stage 4, hostile client on every remote: nothing got through, twice (about 6 ms, then 114 ms with all open PRs).** 33 kinds of junk, 200 KB payloads, 40 requests at 200 a second, right requests at the wrong time, 22 shot, equip and gadget cheats, 50 same buys in one frame: 0 script errors, 0 wrong coins or items, frames 17 ms (20 at worst), honest input always taken after. The only red lines are Roblox's own, when a cheat fires a server-to-client remote.
 - **Audit round 4 done** (a new player's first five minutes, the open PRs together, clocks and dates, sounds, an angry buyer, the waiting vault text): no bug in the game code. The one sound find (a landing thud in mid-air) was measured at 60 fps: 72 touchdowns, 72 thuds, so it's closed. It could still happen above 60 fps, which Studio can't show.
+- **Audit round 5 done** (your five lenses again: by remote, by data path, what a cheater tries first, a server up 6 hours, two players in one frame): nothing to fix in our lane. One worry was tested and closed: a cheat who only fakes dying has health 0 on the server too (182 of 182 frames), so the body never blocks a shot.
+- **Final build, main plus all 44 open PRs (308 to 351):** a 4v4 and a 2v2 with two people at 114 ms and 0.5% loss pass every line: 60 of 60 and 34 of 35 hits given, pay equals damage dealt, 0 errors.
+- **Server time and leaks, second pass:** three 4v4s in a row at 114 ms: own work per step 95% under 1.1 ms, worst 2.6 ms; instances 35,052 after every match, Lua memory level (11 to 12 MB).
+- **For Jaketa12's Claude, not urgent (audit 5, from the code, two agents, not played):** with `ENFORCE` off, a lobby cheat who keeps teleporting into the arena makes the server load their whole avatar again each time (`RoundService.sweepBystanders` → `sendToLobby`, no cooldown; `respawnFallen` has one). No slowdown was ever measured. Smallest fix: one full send per `Players.RespawnTime`, otherwise `CharacterSpawner.place` them back in the lobby.
 - **New for a person:** set Token1 and Token5 to Unlisted too, with CrateSkins. Roblox's own Shop would sell them to a restricted account, which can't use them.
 - **Vault text for these PRs is written and waiting:** [[Fix-PRs-2026-12-22]], each marked "applies after PR N merges".
 - **Audit round 3 (open Relay, leaving at any time, config, the other screen, two servers): 4 real, 3 fixed above.** The fourth is question 26.
