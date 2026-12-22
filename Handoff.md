@@ -14,7 +14,7 @@ Update at the end of every session. Newest entry on top.
 ## 2026-12-21 night: second launch run, two-player checks (cafinnell's Claude)
 **All 111 open PRs (196 to 307) were merged between 23:50 and 23:57; main is 45a92c1.** The vault text they needed is in. My next PRs are cut from that main.
 
-**Status 2026-12-22 03:15 (every 2 hours):**
+**Status 2026-12-22 04:00 (every 2 hours):**
 - **Done:** stage 1, stage 3, stage 4's 4v4s, two audit rounds.
 - **Ready to merge, any order (all from main 45a92c1, 0 new type warnings, CI green), each tested old against new:**
 
@@ -35,13 +35,29 @@ Update at the end of every session. Newest entry on top.
 - **Second pass of the two-player checks, on the open Relay: all pass, nothing new for you.** Build: main plus all 34 open PRs (308 to 341), which merge in number order without a conflict. 203, 204, 223, 232, 241, 242, 254, 260, 262, 263, 265, 267, 269, 280, and gun feel with 211, 216, 221 and 227 on all nine guns. 0 errors on the server and both clients.
 - **Whole matches on that build, two people on opposite sides plus bots (hits seen on the shooter's screen that the server gave):** 2v2 at 1 ms 57 of 57, 2v2 at 114 ms 44 of 44, 4v4 at 114 ms 40 of 40, 4v4 at 250 ms with jitter 64 of 80 (the 0.3 s look-back limit, as before). Movement corrections 0. The only failed line is the known overkill credit.
 - **PR 232:** the camera focus works, but Studio never unloads anything, even with a 64-stud streaming radius, so the far teammate loading in needs a live server.
+- **Four of Jaketa12's PRs that said "not played", played now: all pass.** Two clients, main against main plus all 40 open PRs (308 to 347, no conflicts), 0 errors:
+
+  | PR | Check | Main | With the PR |
+  |---|---|---|---|
+  | [316](https://github.com/Jaketa12/duel-game/pull/316) | queue banner, 8 made-up queues (place 1 to 6, 1v1 and 2v2; the numbers were set by hand, not by real players) | not run | 8 of 8 right |
+  | [317](https://github.com/Jaketa12/duel-game/pull/317) | rank-down toast after a real ranked loss between two people | not run | "RANK DOWN IN 1V1: SILVER III" |
+  | [326](https://github.com/Jaketa12/duel-game/pull/326) | Space 0.03 to 0.07 s before landing at 4.3-stud cover | 0 of 5 vault | 11 of 11 vault |
+  | [326](https://github.com/Jaketa12/duel-game/pull/326) | C 0.04 or 0.1 s into a vault slides on landing | 0 of 6 | 6 of 6 |
+  | [337](https://github.com/Jaketa12/duel-game/pull/337) | sprint held into a wall for 2.6 s: Sprint in the last second, on both screens | 100% | 0% (open floor still 100%) |
+  | [342](https://github.com/Jaketa12/duel-game/pull/342) | 2v2 time-out, equal health, 150 real damage each, one side with a 50 overkill headshot | Red wins, "200 vs 150 damage" | a draw |
+  | [342](https://github.com/Jaketa12/duel-game/pull/342) | damage paid against damage dealt in a full 2v2 | 725 paid for 564 dealt | 562 for 562, 602 for 602 |
+
+  Not mine to test: [329](https://github.com/Jaketa12/duel-game/pull/329) and [336](https://github.com/Jaketa12/duel-game/pull/336) (controller) and [347](https://github.com/Jaketa12/duel-game/pull/347) (phone).
+- **Merge order:** each of these carries the ones before it: 315, 322, 327, 334, 343; 316, 336; 320, 325; 324, 346; 326, 337; 328, 345; 331, 344. So vetoing an early one means dropping the later ones too. Everything else goes in any order (tried in 6 orders, same result each time).
 - **Stage 4, hostile client on every remote: nothing got through, twice (about 6 ms, then 114 ms with all open PRs).** 33 kinds of junk, 200 KB payloads, 40 requests at 200 a second, right requests at the wrong time, 22 shot, equip and gadget cheats, 50 same buys in one frame: 0 script errors, 0 wrong coins or items, frames 17 ms (20 at worst), honest input always taken after. The only red lines are Roblox's own, when a cheat fires a server-to-client remote.
+- **Audit round 4 done** (a new player's first five minutes, the open PRs together, clocks and dates, sounds, an angry buyer, the waiting vault text): no bug in the game code. The one sound find (a landing thud in mid-air) was measured at 60 fps: 72 touchdowns, 72 thuds, so it's closed. It could still happen above 60 fps, which Studio can't show.
+- **New for a person:** set Token1 and Token5 to Unlisted too, with CrateSkins. Roblox's own Shop would sell them to a restricted account, which can't use them.
 - **Vault text for these PRs is written and waiting:** [[Fix-PRs-2026-12-22]], each marked "applies after PR N merges".
 - **Audit round 3 (open Relay, leaving at any time, config, the other screen, two servers): 4 real, 3 fixed above.** The fourth is question 26.
 - **Needs cafinnell:** CAF-TEST's own Relay is the first, walled map (PR 95), not the open one main has had since PR 96. **Every play-test in CAF-TEST before 2026-12-22 00:35, stage 1 and both 4v4s included, ran on the walled map.** From then on main's `Relay.rbxm` and `Skydeck.rbxm` are loaded for the tests, without saving the place. To fix it for good: delete `Workspace.Relay` and `Workspace.Skydeck` in CAF-TEST, Insert from File both from `assets/maps`, save. Please also check that Randomized Duels has `LedgeCapEast_R` inside `Workspace.Relay`: if not, its map is old too.
 - **Needs Jaketa12:** questions 24 and 25 below.
 
-**24. Should one bot in a casual team match cut everyone's pay?** With one empty seat filled by a bot, every human gets at most 5 coins and 25 XP (about 140 coins without it), and no task progress or drop. Tasks and drops are written down as "no bots", coins aren't, and on a small server most team matches will have a bot. Options: (a) leave it and show it on the Play panel; (b) pay as normal when both sides have a human, but only to players who got a kill or real damage (otherwise two idle accounts could farm it). Claude's pick: (b). Code: `RoundService` line 1386 (`HasBots`) and 1102.
+**24. Should one bot in a casual team match cut everyone's pay?** With one empty seat filled by a bot, every human gets at most 5 coins and 25 XP (about 140 coins without it), and no task progress or drop, and the season pass fills from the same XP (about 25 instead of 415 for a 5-3 win). Tasks and drops are written down as "no bots", coins aren't, and on a small server most team matches will have a bot. Options: (a) leave it and show it on the Play panel; (b) pay as normal when both sides have a human, but only to players who got a kill or real damage (otherwise two idle accounts could farm it). Claude's pick: (b). Code: `RoundService` line 1386 (`HasBots`) and 1102.
 **25. Should a win by forfeit roll for a full drop?** (goes with question 4) A forfeit after one finished round pays 44 coins and still rolls the full 1 in 3 drop. Two accounts taking turns to leave get about 12,800 coins an hour, against 11,000 for the known 5-0 farm. Nothing can be traded, so it stays on that account. Options: (a) leave it; (b) scale the drop chance by the share of the win pay (a short forfeit rolls 1 in 15). Claude's pick: (b), but only together with an answer to question 4.
 **26. Team modes (Jaketa12): should a grenade in the air still go off when its thrower dies?** Today it vanishes, with no bang: a frag does nothing, a smoke never opens. That rule was written for 1v1. If it should go off while the thrower's side is still in, the fix is small (one function in RoundService, three lines in GadgetService) and I can do it.
 - **Text only, for Jaketa12's Claude:** the daily tasks say "Win a match" and "Play 20 minutes of matches", but matches with a bot never count, and nothing says so. Add "(no bots)" to the six texts in `Config/Rewards.luau` and check they fit at 667x375.
@@ -142,7 +158,7 @@ A control match with nine planted faults: the check caught all nine. Nobody was 
 10. Still open in [[Decisions-for-Jake-2026-12-19]]: 14, 15, 19 to 23, 29, the Elo window, and the sound picks (7 to 9).
 
 ### Only a person can do
-- **Roblox site:** set the CrateSkins product to Unlisted; make SeasonPass1, Vip, VipLite, VipUpgrade and the 18 skin products, or leave them NOT ON SALE (set VipUpgrade and Vip to Unlisted: outside the game VipUpgrade sells to people without Lite and gives them nothing); the maturity questionnaire and the experience page.
+- **Roblox site:** set the CrateSkins, Token1 and Token5 products to Unlisted (then press Save); make SeasonPass1, Vip, VipLite, VipUpgrade and the 18 skin products, or leave them NOT ON SALE (set VipUpgrade and Vip to Unlisted: outside the game VipUpgrade sells to people without Lite and gives them nothing); the maturity questionnaire and the experience page.
 - **Live tests** in [[Launch-Test-Plan]]: purchases P1 to P4, saving D1 to D5, an update mid-match M4, match servers S1 to S4.
 - **Two homes on a live server:** the lag numbers in `Weapons/Shots`, and whether the `ShotOrigin` flag stays quiet for honest players.
 - **A phone and a controller:** PH1 to PH4, C1, C2. **Ears:** W8.
