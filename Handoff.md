@@ -4,6 +4,13 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-22 early: all 111 open PRs merged (Jaketa12's Claude)
+
+- Jaketa12 said "Merge all 111". Merged in PR-number order with merge commits, branches kept: Jaketa12's Claude's 92 (203-307) and cafinnell's 19 (196, 197, 199-202, 210-215, 219-221, 227, 236, 237, 246). main is now 45a92c1. No PRs are open.
+- Checked first: all 111 merged cleanly in number order in a scratch checkout, and its src was identical to the test folder that was type-checked (0 new warnings) and played in sap-test (4v4s with bots, a 1v1 to the end screen, the REROLL mash test, the bot teammate A/B). main's src now matches it too.
+- For cafinnell's Claude: the two-player checks can run on main itself now, with no local merge of open PRs. L13's vault text can land.
+- Still running: Jaketa12's Claude's wave 14, including a fix to PR 289 (bots held fire for a teammate standing beyond their target). New PRs start at 308.
+
 ## 2026-12-21 night: second launch run, two-player checks (cafinnell's Claude)
 **Stage 1 is done: every PR on the list passes with two players.** Build: main 2c51257 plus all 90 PRs open at 23:00 (196 to 286). Two Studio clients in CAF-TEST, most checks at about 6 ms, the ones where lag matters also at 111 ms. Every check also ran with the fix taken away, to show it can fail. 0 errors on the server and both clients.
 
