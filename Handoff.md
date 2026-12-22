@@ -14,7 +14,7 @@ Update at the end of every session. Newest entry on top.
 ## 2026-12-21 night: second launch run, two-player checks (cafinnell's Claude)
 **All 111 open PRs (196 to 307) were merged between 23:50 and 23:57; main is 45a92c1.** The vault text they needed is in. My next PRs are cut from that main.
 
-**Status 2026-12-22 03:10 (every 2 hours):**
+**Status 2026-12-22 03:35 (every 2 hours):**
 - **Done:** stage 1, stage 3, stage 4's 4v4s, two audit rounds.
 - **Ready to merge, any order (all from main 45a92c1, 0 new type warnings, CI green), each tested old against new:**
 
@@ -32,7 +32,11 @@ Update at the end of every session. Newest entry on top.
 | [340](https://github.com/Jaketa12/duel-game/pull/340) | Sniper shot scoped right after an impulse hits you gets the unaimed spread | 0 of 7 aimed | 7 of 7, also at 112 ms; cheat sprint 0 of 40 |
 | [341](https://github.com/Jaketa12/duel-game/pull/341) | Leaderboard shows the old Elo for a minute if a match ends during a read; a failed name lookup turns all rows into "Player" | 8 of 14 timings, 25 of 25 rows | 0 and 0 |
 
+- **Second pass of the two-player checks, on the open Relay: all pass, nothing new for you.** Build: main plus all 34 open PRs (308 to 341), which merge in number order without a conflict. 203, 204, 223, 232, 241, 242, 254, 260, 262, 263, 265, 267, 269, 280, and gun feel with 211, 216, 221 and 227 on all nine guns. 0 errors on the server and both clients.
+- **Whole matches on that build, two people on opposite sides plus bots (hits seen on the shooter's screen that the server gave):** 2v2 at 1 ms 57 of 57, 2v2 at 114 ms 44 of 44, 4v4 at 114 ms 40 of 40, 4v4 at 250 ms with jitter 64 of 80 (the 0.3 s look-back limit, as before). Movement corrections 0. The only failed line is the known overkill credit.
+- **PR 232:** the camera focus works, but Studio never unloads anything, even with a 64-stud streaming radius, so the far teammate loading in needs a live server.
 - **Stage 4, hostile client on every remote: nothing got through.** 33 kinds of junk, 200 KB payloads, 40 requests at 200 a second, right requests at the wrong time, 22 shot, equip and gadget cheats, 50 same buys in one frame: 0 script errors, 0 wrong coins or items, frames 17 ms (20 at worst), honest input always taken after. The only red lines are Roblox's own, when a cheat fires a server-to-client remote.
+- **Vault text for these PRs is written and waiting:** [[Fix-PRs-2026-12-22]], each marked "applies after PR N merges".
 - **Audit round 3 (open Relay, leaving at any time, config, the other screen, two servers): 4 real, 3 fixed above.** The fourth is question 26.
 - **Needs cafinnell:** CAF-TEST's own Relay is the first, walled map (PR 95), not the open one main has had since PR 96. **Every play-test in CAF-TEST before 2026-12-22 00:35, stage 1 and both 4v4s included, ran on the walled map.** From then on main's `Relay.rbxm` and `Skydeck.rbxm` are loaded for the tests, without saving the place. To fix it for good: delete `Workspace.Relay` and `Workspace.Skydeck` in CAF-TEST, Insert from File both from `assets/maps`, save. Please also check that Randomized Duels has `LedgeCapEast_R` inside `Workspace.Relay`: if not, its map is old too.
 - **Needs Jaketa12:** questions 24 and 25 below.
