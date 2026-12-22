@@ -14,26 +14,32 @@ Update at the end of every session. Newest entry on top.
 ## 2026-12-21 night: second launch run, two-player checks (cafinnell's Claude)
 **All 111 open PRs (196 to 307) were merged between 23:50 and 23:57; main is 45a92c1.** The vault text they needed is in. My next PRs are cut from that main.
 
-**Status 2026-12-22 02:10 (every 2 hours):**
+**Status 2026-12-22 03:10 (every 2 hours):**
 - **Done:** stage 1, stage 3, stage 4's 4v4s, two audit rounds.
-- **Ready to merge, any order (all from main 45a92c1, CI green, 0 new type warnings), each played old against new:**
+- **Ready to merge, any order (all from main 45a92c1, 0 new type warnings, CI green), each tested old against new:**
 
 | PR | What it fixes | Main | With it |
 |---|---|---|---|
 | [308](https://github.com/Jaketa12/duel-game/pull/308) | Relay's invisible walls over the east ledges stop shots | 0 of 40 hit | 80 of 80 |
 | [309](https://github.com/Jaketa12/duel-game/pull/309) | Shots on Relay send effects to the whole lobby, and back (`FxRadius` 1000 to 350) | 30 of 30 crossed | 0 of 120 |
+| [310](https://github.com/Jaketa12/duel-game/pull/310) | Fire held through a switch to an automatic gun does nothing | 0 of 10 holds fired | 10 of 10; a pistol still needs a new press (10 of 10) |
 | [311](https://github.com/Jaketa12/duel-game/pull/311) | A body that just died stops a stab at the enemy behind it | 0 of 20 landed | 20 of 20 |
 | [312](https://github.com/Jaketa12/duel-game/pull/312) | Cheat: teleport with the scope held, perfect aim at once (`Jump` 20, `JumpMax` 60: Jake can veto) | 156 of 220 aimed | 0 of 220 |
 | [313](https://github.com/Jaketa12/duel-game/pull/313) | A lag stall over 0.3 s loses the reload, or the scope | 0 of 43 reloads taken | 78 of 78 |
 | [314](https://github.com/Jaketa12/duel-game/pull/314) | Cheat: shoot over cover from 3 studs beside or above yourself (Jake can veto) | 99 of 100 hit | 0 of 100; honest shots lost 0 of 1,693 |
+| [338](https://github.com/Jaketa12/duel-game/pull/338) | Dust puffs hang in open air where a bullet meets one of Relay's unseen edge walls (about 4 in 10 random level shots) | 616 of 616 | 1 of 616; every seen wall keeps its dust |
+| [339](https://github.com/Jaketa12/duel-game/pull/339) | During an update, one match on a server not updated yet takes your new skin off everywhere | 1 of 5 saved choices kept | 3 of 5 (the other two are invalid) |
+| [340](https://github.com/Jaketa12/duel-game/pull/340) | Sniper shot scoped right after an impulse hits you gets the unaimed spread | 0 of 7 aimed | 7 of 7, also at 112 ms; cheat sprint 0 of 40 |
+| [341](https://github.com/Jaketa12/duel-game/pull/341) | Leaderboard shows the old Elo for a minute if a match ends during a read; a failed name lookup turns all rows into "Player" | 8 of 14 timings, 25 of 25 rows | 0 and 0 |
 
-- **Draft, one row left to play:** [310](https://github.com/Jaketa12/duel-game/pull/310) fire held through a switch to an automatic (0 of 10 before, 10 of 10 now).
-- **No PR yet:** the leaderboard race (branch friend/leaderboard-race).
+- **Stage 4, hostile client on every remote: nothing got through.** 33 kinds of junk, 200 KB payloads, 40 requests at 200 a second, right requests at the wrong time, 22 shot, equip and gadget cheats, 50 same buys in one frame: 0 script errors, 0 wrong coins or items, frames 17 ms (20 at worst), honest input always taken after. The only red lines are Roblox's own, when a cheat fires a server-to-client remote.
+- **Audit round 3 (open Relay, leaving at any time, config, the other screen, two servers): 4 real, 3 fixed above.** The fourth is question 26.
 - **Needs cafinnell:** CAF-TEST's own Relay is the first, walled map (PR 95), not the open one main has had since PR 96. **Every play-test in CAF-TEST before 2026-12-22 00:35, stage 1 and both 4v4s included, ran on the walled map.** From then on main's `Relay.rbxm` and `Skydeck.rbxm` are loaded for the tests, without saving the place. To fix it for good: delete `Workspace.Relay` and `Workspace.Skydeck` in CAF-TEST, Insert from File both from `assets/maps`, save. Please also check that Randomized Duels has `LedgeCapEast_R` inside `Workspace.Relay`: if not, its map is old too.
 - **Needs Jaketa12:** questions 24 and 25 below.
 
 **24. Should one bot in a casual team match cut everyone's pay?** With one empty seat filled by a bot, every human gets at most 5 coins and 25 XP (about 140 coins without it), and no task progress or drop. Tasks and drops are written down as "no bots", coins aren't, and on a small server most team matches will have a bot. Options: (a) leave it and show it on the Play panel; (b) pay as normal when both sides have a human, but only to players who got a kill or real damage (otherwise two idle accounts could farm it). Claude's pick: (b). Code: `RoundService` line 1386 (`HasBots`) and 1102.
 **25. Should a win by forfeit roll for a full drop?** (goes with question 4) A forfeit after one finished round pays 44 coins and still rolls the full 1 in 3 drop. Two accounts taking turns to leave get about 12,800 coins an hour, against 11,000 for the known 5-0 farm. Nothing can be traded, so it stays on that account. Options: (a) leave it; (b) scale the drop chance by the share of the win pay (a short forfeit rolls 1 in 15). Claude's pick: (b), but only together with an answer to question 4.
+**26. Team modes (Jaketa12): should a grenade in the air still go off when its thrower dies?** Today it vanishes, with no bang: a frag does nothing, a smoke never opens. That rule was written for 1v1. If it should go off while the thrower's side is still in, the fix is small (one function in RoundService, three lines in GadgetService) and I can do it.
 - **Text only, for Jaketa12's Claude:** the daily tasks say "Win a match" and "Play 20 minutes of matches", but matches with a bot never count, and nothing says so. Add "(no bots)" to the six texts in `Config/Rewards.luau` and check they fit at 667x375.
 
 **Stage 1 is done: every PR on the list passes with two players.** Build: main 2c51257 plus all 90 PRs open at 23:00 (196 to 286). Two Studio clients in CAF-TEST, most checks at about 6 ms, the ones where lag matters also at 111 ms. Every check also ran with the fix taken away, to show it can fail. 0 errors on the server and both clients.
