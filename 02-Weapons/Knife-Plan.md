@@ -71,7 +71,7 @@ The knife is the first weapon on a small loadout layer that guns join later with
   - **Client:** a module with `equip()` and `unequip()`. It listens for its own attack input only while it's out.
   - **Server:** a module with `attach(model)` (world model) and `onAction(character, action, arg)`.
   - **Adding a gun:** add its config, client module and server module, and register it in both loadout modules' weapon tables. Nothing else changes. → 2026-12-02: the sniper also moves the knife's hitbox config, hit test and hit feedback into shared `Hitbox`, `HitTest` and `HitFeedback` modules, and a later knife rewind uses the sniper's `positionAt`; the `onAction` contract and the equip cap don't change ([[Sniper-Plan]] Q9 and "Changes to the knife", Jaketa12).
-- **Remote:** one RemoteEvent, `Weapon`. Client → server sends `("Equip", slotId)` or `("Swing", direction)`; guns add their own actions. Server → client sends the swing and hit messages below. It's added to the shared `Remotes` module (one name, one typed field), whose folder is renamed from `MovementRemotes` to `Remotes`. The remote has a real server listener, so it doesn't hit the empty-listener problem the PR #2 review found on `RoundEvent`.
+- **Remote:** one RemoteEvent, `Weapon`. Client → server sends `("Equip", slotId)` or `("Swing", { Aim, Origin })`; guns add their own actions. Server → client sends the swing and hit messages below. It's added to the shared `Remotes` module (one name, one typed field), whose folder is renamed from `MovementRemotes` to `Remotes`. The remote has a real server listener, so it doesn't hit the empty-listener problem the PR #2 review found on `RoundEvent`.
 
 ## canDamage gates every hit
 - **Startup:** `Main.server` calls `Loadout.start()` and `KnifeService.start(RoundService.canDamage, RoundService.creditHit)` between `RoundService.start()` and `CharacterSpawner.start()`.
@@ -91,7 +91,7 @@ The client sends only its look direction. It never sends a target, a position, a
 
 0. **Attacker:** the sender's `player.Character` (never a model from the client), with a living Humanoid and a HumanoidRootPart. Otherwise the swing is dropped.
 1. **Knife out:** `Loadout.isOut(attacker, "Knife")`. The knife is the slot that's out, and its equip delay has passed. Otherwise the swing is dropped, without using the cooldown.
-2. **Direction:** a Vector3, finite, length 0.9 to 1.1, then normalised (moved over from `PlaceholderAttack.readDirection`).
+2. **Direction and origin:** the direction is a Vector3, finite, length 0.9 to 1.1, then normalised (`HitTest.readDirection`). The origin is a finite Vector3 (`HitTest.readPosition`). A bad one drops the swing without using the cooldown.
 3. **Cooldown, on a schedule:**
    - The rule: reject if `now < nextAt - Tolerance`; otherwise `nextAt = max(now, nextAt) + Cooldown`.
    - A miss uses up the cooldown too.
@@ -115,7 +115,7 @@ The client sends only its look direction. It never sends a target, a position, a
    - hit point → eye catches an eye or target hidden inside a wall, since a ray that starts inside a part doesn't detect it.
 8. **Damage:**
    - head: `Humanoid.MaxHealth`
-   - body: `BodyDamage`
+   - any other hit, head or body: `BodyDamage`, so two kill (PR 112)
    
    Damage only ever comes from config and is never negative, since a negative TakeDamage heals.
 9. **Tell nearby clients.** On every accepted swing (hit or miss), the server sends `{ Type = "Swing", Attacker, Victim?, Head?, Killed? }` on the `Weapon` remote to each player within `FxRadius` of the attacker. Every field is set by the server. Each client then acts on it:
@@ -241,8 +241,8 @@ All values are starting values to tune against the dummy. → 2026-12-02: `HeadH
 | EquipKey / EquipButton | Q / DPadUp | switch to the knife |
 | EquipTime | 0.4 s | delay after a switch before you can swing; matches the equip move |
 | MouseButtons / Keys | MouseButton1 / ButtonR2 | swing (two lists, since they're different enum types) |
-| BodyDamage | 35 | three body hits kill |
-| Head damage | MaxHealth | Decided: every weapon one-shots on a headshot (not a setting) |
+| BodyDamage | 75 | any hit, head or body, so two kill (35 before PR 112) |
+| BackstabAngle | 60° | a stab from within this angle of straight behind the victim does MaxHealth (step 8). It replaced the one-hit headshot (PR 112) |
 | Range / MaxAngle | 7 studs / 70° | reach from the eye, angle check |
 | BodyRadius / TorsoRadius / BodyDown | 1.5 / 1.0 / 2.5 | body hitbox (near miss / head-vs-body order / feet) |
 | HeadHeight / HeadRadius / SlideHeadBack / SlideHeadDown | 1.5 / 0.7 / 1.35 / 0.4 | fixed head hitbox (measured 2026-12-03: head centre 1.56 above the root; sliding, 1.35 back and 1.12 up) |

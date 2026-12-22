@@ -1,0 +1,672 @@
+[
+ {
+  "file": "02-Weapons/Knife-Plan.md",
+  "after_pr": [
+   196
+  ],
+  "old": "4. **Eye:** `root.Position + Vector3.yAxis * EyeHeight`.",
+  "new": "4. **Eye:** the server's own eye is `root.Position + Vector3.yAxis * EyeHeight`.\n   - A player's sent origin is used instead if it's within `Knife.OriginSlack` (0.75) of that eye, or on the server's observed movement path (`GunShot.movingEye`).\n   - On that path but past `Shots.OriginMax` (3), the swing first waits up to `OriginCatchUp` for the server's eye to come within `OriginMax` (`GunShot.capLead`), then 0 and 1 are checked again. If the eye is still too far, the origin is pulled back to `OriginMax` (PR 170).\n   - Any other origin from a player isn't used here, but gets the second look in step 7 (PR 196). A bot's origin is used only within `OriginSlack` and gets no second look. A dummy sends no origin.",
+  "proof": "src/server/Weapons/KnifeService.luau:259-281, src/server/Weapons/GunShot.luau:455-467"
+ },
+ {
+  "file": "02-Weapons/Knife-Plan.md",
+  "after_pr": [
+   196
+  ],
+  "old": "- **Attacker position:** range is measured from the attacker's server root.",
+  "new": "- **Attacker position:** range is measured from the server's eye, or from the sent origin once steps 4 and 7 accept it. An attacker that stops short keeps up to 3 studs of extra reach (PR 170).",
+  "proof": "src/server/Weapons/KnifeService.luau:267-279, 283-302"
+ },
+ {
+  "file": "02-Weapons/Knife-Plan.md",
+  "after_pr": [
+   196
+  ],
+  "old": "- **Lag:** there's no lag compensation (see \"Later\"), so a high-ping attacker may miss fast sliders.",
+  "new": "- **Lag:** the attacker's own lag is covered (steps 4 and 7), but the victim isn't rewound (see \"Later\"), so stabs at a moving player often miss. Of the ones that hit on a strafing attacker's screen, 132 of 202 counted at 2 ms and 42 of 179 at 114 ms (PR 196).",
+  "proof": "src/server/Weapons/KnifeService.luau:169-185 (no rewind), 284-302; numbers in PR 196's body"
+ },
+ {
+  "file": "02-Weapons/Knife-Plan.md",
+  "after_pr": [
+   196
+  ],
+  "old": "if it's needed, it uses the sniper's rewind (`MovementGuard.positionAt`) instead of `samplesOf` ([[Sniper-Plan]] Q9, Jaketa12).",
+  "new": "if it's needed, it uses the sniper's rewind (`MovementGuard.positionAt`) instead of `samplesOf` ([[Sniper-Plan]] Q9, Jaketa12). → 2026-12-21: a test with two Studio clients shows misses on a moving player (Known limits → Lag). Whether that's enough to build it, and how far back it should reach, is an open question for cafinnell ([[Handoff]]).",
+  "proof": "src/server/Weapons/KnifeService.luau:169-172 (still no rewind); numbers in PR 196's body; the question is Handoff 2026-12-21 late, question 5"
+ },
+ {
+  "file": "02-Weapons/Gadgets-Plan.md",
+  "after_pr": [
+   197
+  ],
+  "old": "PR 194 doesn't change throws: off the path they still leave at once from the server's eye.",
+  "new": "Past the allowance and off the path, as right after a turn, a start or a jump, the throw is checked again every 0.05 s for up to 0.2 s (`LOOK_AGAIN` in `GadgetService`), until the spot is within the allowance or on the path. If it never is, the throw leaves from the server's eye as it is then, with a whole fuse. An impulse that would hit something within that 0.2 s doesn't wait: it leaves at once from the server's eye ([PR 197](https://github.com/Jaketa12/duel-game/pull/197)).",
+  "proof": "src/server/Weapons/GadgetService.luau:118-119 and 433-447; src/server/Weapons/GunShot.luau:501-504"
+ },
+ {
+  "file": "02-Weapons/Gadgets-Plan.md",
+  "after_pr": [
+   197
+  ],
+  "old": "After a wait the server ball starts where it would be had it left when the throw arrived, if its arc over that stretch is clear.",
+  "new": "After a wait the server ball starts where it would be had it left when the throw arrived, or just short of the first thing in its way (the thrower doesn't count). A throw that leaves from the server's eye starts at its spawn point (step 4), not further on.",
+  "proof": "src/server/Weapons/GadgetService.luau:391-406 (fly), 446 and 465"
+ },
+ {
+  "file": "Decisions.md",
+  "after_pr": [
+   197
+  ],
+  "old": "so an honest slide throw stays on the arc its thrower drew.",
+  "new": "so an honest slide throw stays on the arc its thrower drew. → 2026-12-21 ([PR 197](https://github.com/Jaketa12/duel-game/pull/197)): a throw right after a turn, a start or a jump is also checked again for up to 0.2 s, until the server's eye explains its spot. If it never does, the throw leaves from the server's eye, as before. After a wait that worked, the ball starts where it would be had it left on time, or just short of the first thing in its way. This changes what Jaketa12 had merged. Picked by Claude (cafinnell), Jake can veto.",
+  "proof": "src/server/Weapons/GadgetService.luau:118, :391-406, :433-443, :465"
+ },
+ {
+  "file": "02-Weapons/Guns-Plan.md",
+  "after_pr": [
+   199
+  ],
+  "old": "`MovementGuard.positionAt` for players, the dummy trail for dummies",
+  "new": "`MovementGuard.positionAt` for players (their slide too when a player shoots them, PR 199), the dummy trail for dummies",
+  "proof": "src/server/Weapons/GunShot.luau:684"
+ },
+ {
+  "file": "02-Weapons/Sniper-Plan.md",
+  "after_pr": [
+   199
+  ],
+  "old": "A player's facing is rewound with the position (PR 177); the slide lean still isn't.",
+  "new": "A player's facing is rewound with the position (PR 177), and so is their slide lean when another player shoots them (PR 199).",
+  "proof": "src/server/Weapons/GunShot.luau:684"
+ },
+ {
+  "file": "02-Weapons/Sniper-Plan.md",
+  "after_pr": [
+   199
+  ],
+  "old": "`MovementGuard.positionAt(player, clockTime): (Vector3?, Vector3?)`, the position and the flat facing (PR 177), interpolating between the two samples around that time.",
+  "new": "`MovementGuard.positionAt(player, clockTime): (Vector3?, Vector3?, boolean?)`, the position, the flat facing (PR 177) and whether they were sliding (PR 199), from the two samples around that time.",
+  "proof": "src/server/Movement/MovementGuard.luau:1301"
+ },
+ {
+  "file": "02-Weapons/Sniper-Plan.md",
+  "after_pr": [
+   199
+  ],
+  "old": "- **Not rewound:** the head's `SlideHeadBack` uses the victim's MoveState now. A step",
+  "new": "- **The slide:** when a player shoots a player, the lean (`SlideHeadBack`, `SlideHeadDown` and `SlideChestBack`) follows whether the victim was sliding at that step (PR 199). When a bot shoots, or a bot or dummy is shot, it uses the victim's MoveState now. A step",
+  "proof": "src/server/Weapons/GunShot.luau:684 (bots and dummies 687)"
+ },
+ {
+  "file": "02-Weapons/Sniper-Plan.md",
+  "after_pr": [
+   199
+  ],
+  "old": "and the head's slide offset. (Dummies",
+  "new": "and the slide lean when a bot shoots or a bot or dummy is shot. A player shot by a player has it rewound since PR 199. (Dummies",
+  "proof": "src/server/Weapons/GunShot.luau:684"
+ },
+ {
+  "file": "02-Weapons/Gadgets-Plan.md",
+  "after_pr": [
+   200
+  ],
+  "old": "The line from the eye to the origin must be clear (`HitTest.open`).",
+  "new": "The line from the eye to the origin must be clear (`HitTest.open`). If a wall is in the way, as just round a tight corner, the throw waits until `OriginCatchUp` (0.3 s) after it arrived for the server's eye to see the origin from within the allowance, and is refused if it never does ([PR 200](https://github.com/Jaketa12/duel-game/pull/200)).",
+  "proof": "src/server/Weapons/GunShot.luau:535-563 (the wait runs for any check given a weapon, throws included; line 540 names the unexplained throw). PR 200's body: 32 of 36 corner throws refused before, 0 of 21 now"
+ },
+ {
+  "file": "02-Weapons/Guns-Plan.md",
+  "after_pr": [
+   200
+  ],
+  "old": "Then root to eye and eye to origin must be clear.",
+  "new": "Then root to eye and eye to origin must be clear. If only eye to origin is blocked, as just round a tight corner, the shot waits until `OriginCatchUp` after it arrived for the server's eye to see the origin from within the allowance it had on arrival, and is refused if it never does (PR 200).",
+  "proof": "src/server/Weapons/GunShot.luau:543-557"
+ },
+ {
+  "file": "02-Weapons/Sniper-Plan.md",
+  "after_pr": [
+   200
+  ],
+  "old": "Only past `OriginMax` does a shot wait, up to `OriginCatchUp` (0.3 s), for the server's eye to come within `OriginMax` (`GunShot.capLead`). If it doesn't, the origin is pulled back to `OriginMax`. Only step 5 yields; the character list and the shared ray filter are still set after the wait.",
+  "new": "Past `OriginMax` a shot waits, up to `OriginCatchUp` (0.3 s), for the server's eye to come within `OriginMax` (`GunShot.capLead`). If it doesn't, the origin is pulled back to `OriginMax`. A shot also waits when a wall blocks the line from the server's eye to its origin, as just round a tight corner: until `OriginCatchUp` after it arrived, for the eye to see the origin from within the allowance it had on arrival. If it never does, the shot is refused (PR 200). Only step 5 and the end of step 9 yield. The character list is built after `capLead`'s wait, and the shared ray filter is set again after every wait.",
+  "proof": "src/server/Weapons/GunShot.luau:543 (loop to 557; list 520, filter 552 and 599)"
+ },
+ {
+  "file": "02-Weapons/Sniper-Plan.md",
+  "after_pr": [
+   200
+  ],
+  "old": "The server runs these steps in order, with no yields:",
+  "new": "The server runs these steps in order, with no yields except step 5's two waits and the one at the end of step 9:",
+  "proof": "src/server/Weapons/GunShot.luau:545 (also 459 and 614)"
+ },
+ {
+  "file": "02-Weapons/Sniper-Plan.md",
+  "after_pr": [
+   200
+  ],
+  "old": "so the origin can't sit through a ceiling or a wall.",
+  "new": "so the origin can't sit through a ceiling or a wall. Just round a tight corner the server's eye is still on the near side. So when only eye → origin is blocked, the shot waits, until `OriginCatchUp` after it arrived, for the eye to see the origin from within the allowance it had on arrival. If it never does, the shot is refused (PR 200).",
+  "proof": "src/server/Weapons/GunShot.luau:553"
+ },
+ {
+  "file": "Decisions.md",
+  "after_pr": [
+   200
+  ],
+  "old": "If it doesn't, the origin is pulled back to `OriginMax` along the line from the eye, not dropped.",
+  "new": "If it doesn't, the origin is pulled back to `OriginMax` along the line from the eye, not dropped. → 2026-12-21 ([PR 200](https://github.com/Jaketa12/duel-game/pull/200)): a gun shot or throw from just round a tight corner, where a wall still hides the origin from the server's eye, waits up to the same 0.3 s too. If the eye never gets there, it's refused. This adds to the rule Jaketa12 had merged. Picked by Claude (cafinnell), Jake can veto.",
+  "proof": "src/server/Weapons/GunShot.luau:535-563"
+ },
+ {
+  "file": "02-Weapons/Gadgets-Plan.md",
+  "after_pr": [
+   201
+  ],
+  "old": "so it replicates to everyone by itself.",
+  "new": "so it replicates to everyone by itself. It bounces off everything but its own thrower (a `NoCollisionConstraint` to each body part). The server's copy of a moving thrower is 0.10 to 0.15 s late, so a throw down while walking backwards used to bounce off it ([PR 201](https://github.com/Jaketa12/duel-game/pull/201)).",
+  "proof": "src/server/Weapons/GadgetService.luau:355-359 and 377-383"
+ },
+ {
+  "file": "02-Weapons/Gadgets-Plan.md",
+  "after_pr": [
+   201
+  ],
+  "old": "The push is strongest at the centre and does no damage.",
+  "new": "The push is strongest at the centre and does no damage. At your own feet it lifts you about 14 studs, because the ball passes through you instead of being pushed out sideways first ([PR 201](https://github.com/Jaketa12/duel-game/pull/201)). That's with the tuned 80 studs/s at the centre and 35 at the edge, not the table's starting 55 and 20.",
+  "proof": "src/shared/Weapons/Gadgets.luau:72-78 (80 and 35); src/server/Weapons/GadgetService.luau:377-383 (no collision with the thrower). The lift, 14.4 studs six times out of six, is measured in PR 201's body, not in the code"
+ },
+ {
+  "file": "03-Maps/Relay.md",
+  "after_pr": [
+   201
+  ],
+  "old": "- **Rule for later gadgets:** an impulse grenade or launcher must keep the rise under about 9.7 from a 7-tall top and under about 8.7 from the pad, or tops become reachable.",
+  "new": "- **Rule for later gadgets:** an impulse grenade or launcher must keep the rise under about 9.7 from a 7-tall top and under about 8.7 from the pad, or tops become reachable. The impulse breaks this rule: thrown straight down at your own feet it lifts you 14.4 studs since [PR 201](https://github.com/Jaketa12/duel-game/pull/201) (7.6 before), so the 19-tall tops are in reach from a 7-tall top, and the 13-tall gate tops from the pad. What to do about it is open: [[Lightwell]] → Open questions 2.",
+  "proof": "src/server/Weapons/GadgetService.luau:379, src/shared/Weapons/Gadgets.luau:77 (14.4 and 7.6 are from PR 201's body)"
+ },
+ {
+  "file": "03-Maps/Relay.md",
+  "after_pr": [
+   201
+  ],
+  "old": "7. **Gadgets:** keep an impulse launcher's rise under about 9.7 from a 7-tall top and 8.7 from the pad (see [[#Never-climb]]).",
+  "new": "7. **Gadgets:** keep an impulse launcher's rise under about 9.7 from a 7-tall top and 8.7 from the pad (see [[#Never-climb]]). The impulse breaks this since [PR 201](https://github.com/Jaketa12/duel-game/pull/201): it lifts you 14.4 studs at your own feet. What to do about it is open: [[Lightwell]] → Open questions 2.",
+  "proof": "src/server/Weapons/GadgetService.luau:377-383 (14.4 is from PR 201's body)"
+ },
+ {
+  "file": "01-Game-Design/Rounds.md",
+  "after_pr": [
+   196,
+   210
+  ],
+  "old": "- Range and line of sight start at the root plus an eye height (world up), never the Head part.",
+  "new": "- Range and line of sight start at the server's own eye, the root plus an eye height (world up, never the Head part), or at the sent origin once it's checked against that eye. A stab that hits only from a spot the server hasn't seen the attacker reach (right after a turn, or round a tight corner) counts once that eye gets there and sees it (PR 196, PR 210).",
+  "proof": "src/server/Weapons/KnifeService.luau:259-302"
+ },
+ {
+  "file": "01-Game-Design/Rounds.md",
+  "after_pr": [
+   196,
+   210
+  ],
+  "old": "The client waits exactly `Cooldown`.",
+  "new": "The client waits exactly `Cooldown`. A stab that landed after a wait keeps the next one at least 0.2 s away (PR 210).",
+  "proof": "src/server/Weapons/KnifeService.luau:322-326"
+ },
+ {
+  "file": "02-Weapons/Knife-Plan.md",
+  "after_pr": [
+   196,
+   210
+  ],
+  "old": "Nothing yields between that check and `Humanoid:TakeDamage`, so the round can't change in between.",
+  "new": "A stab that has to wait (steps 7 and 8 below) passes it again after the wait. So nothing yields between the last check and `Humanoid:TakeDamage`, and the round can't change in between.",
+  "proof": "src/server/Weapons/KnifeService.luau:294-300, 311-316, 338"
+ },
+ {
+  "file": "02-Weapons/Knife-Plan.md",
+  "after_pr": [
+   196,
+   210
+  ],
+  "old": "The client sends only its look direction. It never sends a target, a position, a time, damage or a headshot flag. The server runs these steps in order, with no yields:",
+  "new": "The client sends its look direction (`Aim`) and the eye it swung from (`Origin`). It never sends a target, a time, damage or a headshot flag. The server runs these steps in order. Steps 4, 7 and 8 can wait for the server's late copy of the attacker to catch up, and nothing lands later than `OriginCatchUp` (0.3 s) after the swing arrived (https://github.com/Jaketa12/duel-game/pull/196, https://github.com/Jaketa12/duel-game/pull/210):",
+  "proof": "src/server/Weapons/KnifeService.luau:6, 19-27, 274-278, 291-317"
+ },
+ {
+  "file": "02-Weapons/Knife-Plan.md",
+  "after_pr": [
+   196,
+   210
+  ],
+  "old": "   - A miss uses up the cooldown too.",
+  "new": "   - A miss uses up the cooldown too.\n   - A hit that landed after a wait (steps 4, 7 and 8) also moves `nextAt` to at least `Cooldown - 2 * Tolerance` after it landed. So the next one is at least 0.2 s behind it (PR 210).",
+  "proof": "src/server/Weapons/KnifeService.luau:322-326"
+ },
+ {
+  "file": "02-Weapons/Knife-Plan.md",
+  "after_pr": [
+   210
+  ],
+  "old": "7. **Line of sight:** three raycasts, all of which must be clear. They exclude the attacker and the victim and use `RespectCanCollide`, so accessories never block, and walls and the arena barrier do.",
+  "new": "7. **Line of sight:** four lines, each tested both ways, must all be clear: root → the server's eye, the server's eye → the eye the swing uses, that eye → the hit point, and that eye → the hitbox's centre. They exclude the attacker and the victim. A fighter's stab also ignores anyone who isn't in the match, so a cheat can't leave the lobby to stand in between (PR 210). They use `RespectCanCollide`, so accessories never block, and walls and the arena barrier do.",
+  "proof": "src/server/Weapons/KnifeService.luau:140-167"
+ },
+ {
+  "file": "02-Weapons/Knife-Plan.md",
+  "after_pr": [
+   196,
+   210
+  ],
+  "old": "   - hit point → eye catches an eye or target hidden inside a wall, since a ray that starts inside a part doesn't detect it.",
+  "new": "   - hit point → eye catches an eye or target hidden inside a wall, since a ray that starts inside a part doesn't detect it.\n   - **The second look:** if all that finds nobody, 5 to 7 run once more from the player's sent origin (PR 196). Right after a turn, a start or a jump the server's eye is 2 to 5 studs behind it. So the server first waits for that eye to come within `Shots.OriginMax` (3) of the origin (`GunShot.capLead`), and there's no second look if it doesn't in time. The second look leaves out the line between the two, which still cuts through the wall just round a tight corner (PR 210).\n   - **A second-look hit has to be backed.** It counts only once the server's own eye comes within `Shots.OriginSlack` of the origin (`GunShot.confirm`) and sees it (`sees`). That's about 0.1 s later for an honest player, and never for a cheat standing still. Then 0, 1 and the gate are checked again, so a weapon switch during the wait drops the hit.",
+  "proof": "src/server/Weapons/KnifeService.luau:187-211, 284-302, src/server/Weapons/GunShot.luau:584-619"
+ },
+ {
+  "file": "02-Weapons/Knife-Plan.md",
+  "after_pr": [
+   196,
+   210
+  ],
+  "old": "   - head: `Humanoid.MaxHealth`",
+  "new": "   - a backstab: `Humanoid.MaxHealth`. The attacker is within `BackstabAngle` (60°) of straight behind the victim, on the ground plane. It's measured from where they stabbed (the sent origin), and the server's late copy of them must be within 90° of straight behind too (PR 210). When the server's own eye found the hit, an origin that rules a backstab out is taken at once. One that turns the hit into a backstab counts only once the server's eye gets there (`GunShot.confirm`); otherwise the hit lands as a plain one. After that wait 0, 1 and the gate are checked again, so a weapon switch during it drops the hit.",
+  "proof": "src/server/Weapons/KnifeService.luau:213-221, 303-318, 328-336"
+ },
+ {
+  "file": "02-Weapons/Knife-Plan.md",
+  "after_pr": [
+   196,
+   210
+  ],
+  "old": "| Cooldown / Tolerance | 0.5 s / 0.1 s | swing rate, and the jitter allowance for the cooldown and equip delay |",
+  "new": "| Cooldown / Tolerance | 0.5 s / 0.1 s | swing rate, and the jitter allowance for the cooldown and equip delay |\n| OriginSlack / OriginCatchUp | 0.75 studs / 0.3 s | how near the server's eye a sent origin is taken at once, and the latest a stab may land after it arrived (steps 4, 7 and 8) |",
+  "proof": "src/shared/Weapons/Knife.luau:39-48, src/server/Weapons/KnifeService.luau:264, 291"
+ },
+ {
+  "file": "02-Weapons/Knife-Plan.md",
+  "after_pr": [
+   196,
+   210
+  ],
+  "old": "- **Backstab facing:** the backstab uses the victim's root yaw",
+  "new": "- **Thin walls:** a cheat within about 0.35 studs of a thin wall's end that really sprints round it within 0.3 s can land a stab from behind it (PR 210).\n- **Server hitches:** a stab whose wait runs past 0.3 s is dropped (PR 210).\n- **Backstab facing:** the backstab uses the victim's root yaw",
+  "proof": "src/server/Weapons/KnifeService.luau:187-211, 276, 314; the 0.35 studs is from PR 210's body"
+ },
+ {
+  "file": "02-Weapons/Knife-Plan.md",
+  "after_pr": [
+   196,
+   210
+  ],
+  "old": "On every accepted swing (hit or miss), the server sends `{ Type = \"Swing\", Attacker, Victim?, Head?, Killed? }` on the `Weapon` remote to each player within `FxRadius` of the attacker.",
+  "new": "On every accepted swing (hit or miss), the server sends `{ Type = \"Swing\", Attacker, Victim?, Damage?, Head?, Killed? }` on the `Weapon` remote to each player within `FxRadius` of the attacker. It goes out after any wait in steps 4, 7 and 8, so it can come about 0.3 s after the swing arrived (PR 196, PR 210).",
+  "proof": "src/server/Weapons/KnifeService.luau:70-77 (Damage field), 283-345 (tell runs after the second look and the backstab wait)"
+ },
+ {
+  "file": "02-Weapons/Guns-Plan.md",
+  "after_pr": [
+   211
+  ],
+  "old": "A switch cancels a reload.",
+  "new": "A switch cancels a reload, unless the server has 0.1 s (`Tolerance`) or less of it left: then the magazine fills first. Going to the gadget cancels it too, and the server ends its own when the gun comes back (PR 211).",
+  "proof": "src/server/Weapons/GunService.luau:462 (also 559 and Loadout.luau:222)"
+ },
+ {
+  "file": "02-Weapons/Guns-Plan.md",
+  "after_pr": [
+   211
+  ],
+  "old": "before, a modified client could reload during the equip delay.",
+  "new": "before, a modified client could reload during the equip delay. → 2026-12-21 (PR 211): the server takes a reload up to 0.3 s (`RewindMax`) before the cycle and the equip delay end, because after a stall its own clock for them runs late. The magazine still fills `ReloadTime` after both end.",
+  "proof": "src/server/Weapons/GunService.luau:378 (also 382)"
+ },
+ {
+  "file": "02-Weapons/Sniper-Plan.md",
+  "after_pr": [
+   211
+  ],
+  "old": "the server refuses it during the bolt. A reload within `Tolerance` of its end counts as done.",
+  "new": "the server refuses it during the bolt and the equip delay, except in their last 0.3 s (`RewindMax`), because after a stall the server's clock for them runs late. The magazine still fills `ReloadTime` after both end (PR 211). A reload within `Tolerance` of its end counts as done, on a switch too (PR 211).",
+  "proof": "src/server/Weapons/SniperService.luau:284 (also 289, 371)"
+ },
+ {
+  "file": "02-Weapons/Sniper-Plan.md",
+  "after_pr": [
+   211
+  ],
+  "old": "**Scope-on is refused** during the equip delay, the bolt, a reload, while Frozen and while dead.",
+  "new": "**Scope-on is refused** while Frozen, while dead, and during the equip delay, the bolt and a reload, except in their last 0.3 s (`RewindMax`, PR 211).",
+  "proof": "src/server/Weapons/SniperService.luau:264"
+ },
+ {
+  "file": "02-Weapons/Sniper-Plan.md",
+  "after_pr": [
+   211
+  ],
+  "old": "Loadout only routes actions to the weapon that's out.",
+  "new": "Loadout only routes actions to the weapon that's out. When the client takes out a gun the server already has out (back from the gadget), Loadout sends that gun `CancelReload`, because the client's reload ended when the gun went away (PR 211).",
+  "proof": "src/server/Weapons/Loadout.luau:222"
+ },
+ {
+  "file": "02-Weapons/Sniper-Plan.md",
+  "after_pr": [
+   211
+  ],
+  "old": "To = hit point, Victim?, Head?, Killed? }` on the `Weapon` remote, to every player within `FxRadius`. `From` is where the rays start.",
+  "new": "To = hit point, Spread, Victim?, Head?, Killed? }` on the `Weapon` remote, to every player within `FxRadius`. `From` is where the rays start. `Spread` is true when step 6 turned the aim (PR 211).",
+  "proof": "src/server/Weapons/SniperService.luau:206"
+ },
+ {
+  "file": "02-Weapons/Sniper-Plan.md",
+  "after_pr": [
+   211
+  ],
+  "old": "is accepted only while the sniper is out, the character isn't `Frozen` (`MoveState.FrozenAttribute`), it isn't reloading, and the bolt is done (`now ≥ nextAt − Tolerance`). It sets `ScopedSince = max(now, nextAt)` and a server `Scoped` attribute on the character, which other clients use for the glint. Setting it from `nextAt` means `Tolerance` is only taken once:",
+  "new": "is accepted only while the sniper is out, the character isn't `Frozen` (`MoveState.FrozenAttribute`), and the equip delay, the bolt and any reload are over or within `RewindMax` (0.3 s) of it (PR 211: after a stall the request can arrive before the server's clock for them ends). It sets `ScopedSince = max(now, readyAt)`, where `readyAt` is the latest of those three ends, and a server `Scoped` attribute on the character, which other clients use for the glint. Counting from `readyAt` means asking early gains nothing and `Tolerance` is only taken once:",
+  "proof": "src/server/Weapons/SniperService.luau:263-267"
+ },
+ {
+  "file": "02-Weapons/Sniper-Plan.md",
+  "after_pr": [
+   211
+  ],
+  "old": "Only an unscoped or quickscoped shot's tracer waits for `Shot.To`.",
+  "new": "Only an unscoped or quickscoped shot's tracer waits for `Shot.To`. If the server spread a shot your client drew as scoped (`Spread` in the reply), a second tracer shows where it really went (PR 211).",
+  "proof": "src/client/Weapons/SniperController.luau:646"
+ },
+ {
+  "file": "02-Weapons/Sniper-Plan.md",
+  "after_pr": [
+   211
+  ],
+  "old": "A switch cancels it. An empty click plays dry fire.",
+  "new": "A switch cancels it, unless the server has 0.1 s (`Tolerance`) or less of it left: then the magazine fills first (PR 211). An empty click plays dry fire.",
+  "proof": "src/server/Weapons/SniperService.luau:371"
+ },
+ {
+  "file": "02-Weapons/Sniper-Plan.md",
+  "after_pr": [
+   211
+  ],
+  "old": "| Tolerance | 0.1 s | jitter allowance for the bolt, equip and scope timing |",
+  "new": "| Tolerance | 0.1 s | how early a shot may come for the bolt, equip delay, reload and scope-in (jitter); a Reload or Scope request may come up to `RewindMax` (0.3 s) early (PR 211) |",
+  "proof": "src/shared/Weapons/Sniper.luau:35"
+ },
+ {
+  "file": "02-Weapons/Sniper-Plan.md",
+  "after_pr": [
+   211
+  ],
+  "old": "the attacker gets the hit marker, plus (if not scoped) the tracer from their first-person `Muzzle` to `To` and the impact;",
+  "new": "the attacker gets the hit marker, plus (if not scoped, or if the server spread the shot, PR 211) the tracer from their first-person `Muzzle` to `To` and the impact;",
+  "proof": "src/client/Weapons/SniperController.luau:646"
+ },
+ {
+  "file": "Decisions.md",
+  "after_pr": [
+   211
+  ],
+  "old": "Scope-on is refused during the equip delay, bolt, reload, Frozen or death; a reload within `Tolerance` of its end counts as done.",
+  "new": "Scope-on is refused during the equip delay, bolt, reload, Frozen or death; a reload within `Tolerance` of its end counts as done. → 2026-12-21 ([PR 211](https://github.com/Jaketa12/duel-game/pull/211)): Scope-on is taken in the last 0.3 s (`Shots.RewindMax`) of the equip delay, bolt or reload, and counts from their end. Claude's pick (cafinnell), Jake can veto.",
+  "proof": "src/server/Weapons/SniperService.luau:264 (also 267)"
+ },
+ {
+  "file": "Decisions.md",
+  "after_pr": [
+   211
+  ],
+  "old": "The server refuses it during the bolt and a switch cancels it on both sides.",
+  "new": "The server refuses it during the bolt and a switch cancels it on both sides. → 2026-12-21 ([PR 211](https://github.com/Jaketa12/duel-game/pull/211)): after a lag spike a reload or a scope can reach the server early, so it takes one up to 0.3 s before the bolt or draw ends (a scope also before a reload ends). Both still count from that end, so nothing gets faster. A reload with 0.1 s or less left also survives a switch. This changes a default from the sniper build. Picked by Claude (cafinnell), Jake can veto.",
+  "proof": "src/server/Weapons/SniperService.luau:263-267, :281-289, src/shared/Weapons/Shots.luau:38"
+ },
+ {
+  "file": "01-Game-Design/Rounds.md",
+  "after_pr": [
+   212
+  ],
+  "old": "   2. *Roll:* the loadout window, 15 s (Decided).",
+  "new": "   2. *Roll:* the loadout window, 15 s (Decided). Your weapons stay away until the roll has set them, so the rolled gun comes out first, not the lobby's sniper ([PR 212](https://github.com/Jaketa12/duel-game/pull/212)).",
+  "proof": "src/server/Weapons/Loadout.luau:312"
+ },
+ {
+  "file": "02-Weapons/Roll-Plan.md",
+  "after_pr": [
+   212
+  ],
+  "old": "gives every player the sniper and pistol in the lobby. In a match, the roll sets the guns.",
+  "new": "gives every player the sniper and pistol in the lobby. In a match, the roll sets the guns. Until it has, your weapons stay away ([PR 212](https://github.com/Jaketa12/duel-game/pull/212)).",
+  "proof": "src/server/Weapons/Loadout.luau:312"
+ },
+ {
+  "file": "02-Weapons/Gadgets-Plan.md",
+  "after_pr": [
+   213
+  ],
+  "old": "A kill-feed icon is needed (art).",
+  "new": "A kill-feed icon is needed (art).\n- **Hurt and kill sounds:** the same as every other weapon's (`Guns.HitSounds`). Anyone the frag hurts hears the hurt sound. A kill plays the kill sound at the burst for everyone but the thrower, once even if two die; the thrower gets the usual hit or kill confirm ([PR 213](https://github.com/Jaketa12/duel-game/pull/213)).",
+  "proof": "src/client/Weapons/GadgetEffects.luau:273-292"
+ },
+ {
+  "file": "01-Game-Design/Launch-Test-Plan.md",
+  "after_pr": [
+   214
+  ],
+  "old": "| A1 | Only if `ENFORCE` goes on: honest play at real ping, then a teleport |",
+  "new": "| A1 | Only if `ENFORCE` goes on: honest play at real ping, then a teleport. Set it to true in the test build first: while it's false the checks don't run and Studio prints no strikes ([PR 214](https://github.com/Jaketa12/duel-game/pull/214)) |",
+  "proof": "src/server/Movement/MovementGuard.luau:1033"
+ },
+ {
+  "file": "01-Game-Design/Launch-Test-Plan.md",
+  "after_pr": [
+   214
+  ],
+  "old": "While it's off, nobody is put back or kicked, whatever `Config/Movement` → `Kick = true` says.",
+  "new": "While it's off, its checks don't run ([PR 214](https://github.com/Jaketa12/duel-game/pull/214)): nobody is put back or kicked, whatever `Config/Movement` → `Kick = true` says, and no strikes are printed.",
+  "proof": "src/server/Movement/MovementGuard.luau:641, :1033"
+ },
+ {
+  "file": "01-Game-Design/Movement.md",
+  "after_pr": [
+   199,
+   214
+  ],
+  "old": "It never trusts what the client says it is doing (the MoveState attribute is only for poses). Every check works from where the character's parts really are (`src/server/Movement/MovementGuard.luau`).",
+  "new": "It never trusts what the client says it is doing (the MoveState attribute is only for poses and the head's lean in a slide). Every check works from where the character's parts really are (`src/server/Movement/MovementGuard.luau`). While `ENFORCE` in that file is false (as now), none of the checks below run ([PR 214](https://github.com/Jaketa12/duel-game/pull/214)). The server only keeps where each player was, which way they faced and whether they were sliding, for the gun lag rewind and for checking where a shot, stab or throw came from. Nobody is put back, and Studio prints no strikes, so a quiet Output proves nothing.",
+  "proof": "src/server/Movement/MovementGuard.luau:9, :641, :1033"
+ },
+ {
+  "file": "01-Game-Design/Movement.md",
+  "after_pr": [
+   214
+  ],
+  "old": "| Guard.LogStrikes | true | print every strike in Studio's output |",
+  "new": "| Guard.LogStrikes | true | print every strike in Studio's output, only while `ENFORCE` is true ([PR 214](https://github.com/Jaketa12/duel-game/pull/214)) |",
+  "proof": "src/shared/Config/Movement.luau:401"
+ },
+ {
+  "file": "01-Game-Design/Movement.md",
+  "after_pr": [
+   214
+  ],
+  "old": "Teleporting yourself from the command bar during a play-test gets you put back, which is how you can tell the check works.",
+  "new": "While `ENFORCE` is true, teleporting yourself from the command bar during a play-test gets you put back, which is how you can tell the check works. While it's false, nothing happens.",
+  "proof": "src/server/Movement/MovementGuard.luau:641, :1033"
+ },
+ {
+  "file": "01-Game-Design/Roadmap.md",
+  "after_pr": [
+   214
+  ],
+  "old": "two server costs left for cafinnell (see [[Tasks]]).",
+  "new": "the two server costs left for cafinnell are done in [PR 214](https://github.com/Jaketa12/duel-game/pull/214): one bullet's hit check went from about 198 to 105 µs with 18 other bodies, and `MovementGuard` from 37 to 23 µs a frame with 2 players. A shotgun blast costs the same as before.",
+  "proof": "src/server/Weapons/GunShot.luau:655, src/server/Movement/MovementGuard.luau:1033 (the µs are from PR 214's body)"
+ },
+ {
+  "file": "02-Weapons/Sniper-Plan.md",
+  "after_pr": [
+   214
+  ],
+  "old": "When a grace ends, the guard puts the anchor back as a sample dated to the grace's start (except after a launch).",
+  "new": "While `ENFORCE` is false, as it is now, no sample is added after a grace and every sample is real (PR 214). While it's true, the guard puts the anchor back when a grace ends, as a sample dated to the grace's start (except after a launch).",
+  "proof": "src/server/Movement/MovementGuard.luau:1033 (also 1256)"
+ },
+ {
+  "file": "02-Weapons/Sniper-Plan.md",
+  "after_pr": [
+   214
+  ],
+  "old": "at most 7 steps × 2 shapes per character, plain math. Well under a millisecond even with 200 players.",
+  "new": "at most `RewindSteps` (9) steps per character, plain math. A step where no ray passes near the body is skipped before its hitbox is built (PR 214). With 18 other bodies on the server, one bullet takes about 105 µs (about 198 µs before).",
+  "proof": "src/server/Weapons/GunShot.luau:655-666 (timings from PR 214's body)"
+ },
+ {
+  "file": "02-Weapons/Sniper-Plan.md",
+  "after_pr": [
+   214
+  ],
+  "old": "no MovementGuard strikes in honest play",
+  "new": "no MovementGuard strikes in honest play (set `ENFORCE` in MovementGuard to true for this test: while it's false its checks don't run and Studio prints no strikes, PR 214)",
+  "proof": "src/server/Movement/MovementGuard.luau:1033"
+ },
+ {
+  "file": "02-Weapons/Sniper-Plan.md",
+  "after_pr": [
+   214
+  ],
+  "old": "So `positionAt` skips the seeded sample and returns nil for any time before the grace ended, instead of drawing a straight line across the grace.",
+  "new": "So `positionAt` skips the seeded sample and returns nil for any time before the grace ended, instead of drawing a straight line across the grace. This only happens while `ENFORCE` is true. While it's false (as now) nothing is put back, so every sample is real and none is skipped ([PR 214](https://github.com/Jaketa12/duel-game/pull/214)).",
+  "proof": "src/server/Movement/MovementGuard.luau:1248, :1256"
+ },
+ {
+  "file": "00-Inbox/Decisions-for-Jake-2026-12-19.md",
+  "after_pr": [
+   215
+  ],
+  "old": "about 20 of Roblox's 100 SKUs, each logged after the balance change",
+  "new": "about 25 of Roblox's 100 SKUs (with the names from [PR 215](https://github.com/Jaketa12/duel-game/pull/215)), each logged after the balance change",
+  "proof": "src/server/Monitor/Analytics.luau:12-24 (16 names on main, 9 more in PR 215)"
+ },
+ {
+  "file": "01-Game-Design/Roadmap.md",
+  "after_pr": [
+   215
+  ],
+  "old": "economy events for coins and tokens, and a 5-step new-player onboarding funnel",
+  "new": "economy events for coins and tokens, each with an item name since [PR 215](https://github.com/Jaketa12/duel-game/pull/215), and a 5-step new-player onboarding funnel",
+  "proof": "src/server/Monitor/Analytics.luau:11"
+ },
+ {
+  "file": "01-Game-Design/Roadmap.md",
+  "after_pr": [
+   219
+  ],
+  "old": "`HitFeedback` applies Master × Effects since PR 16; only Music is unread.",
+  "new": "`client/Audio/Audio` applies Master × Effects and Master × Music (PR 72), and weapon sounds play through it too (PR 219).",
+  "proof": "src/client/Audio/Audio.luau:50-53, 69-98; src/client/Weapons/HitFeedback.luau:54, 73-75"
+ },
+ {
+  "file": "02-Weapons/Sniper-Plan.md",
+  "after_pr": [
+   219
+  ],
+  "old": "Nothing creates that group or reads PR #6's Effects slider yet ([[Tasks]]: settings \"effects ... volume\"). So `HitFeedback` creates the group and sets its Volume from the LocalPlayer's `SettingEffectsVolume` attribute (0 to 100, default 100), following changes.",
+  "new": "`client/Audio/Audio` creates that group and sets its Volume to Master × Effects (the LocalPlayer's `SettingMasterVolume` and `SettingEffectsVolume` attributes), following changes. `HitFeedback.play` plays weapon sounds through it, and each is removed when it ends (PR 219).",
+  "proof": "src/client/Audio/Audio.luau:69-98, src/client/Weapons/HitFeedback.luau (play calls Audio.play)"
+ },
+ {
+  "file": "01-Game-Design/Rounds.md",
+  "after_pr": [
+   196,
+   210,
+   220
+  ],
+  "old": "   - Anyone else inside is sent to the lobby.",
+  "new": "   - Anyone else inside is sent to the lobby. Until they're gone, a fighter's shots ([PR 220](https://github.com/Jaketa12/duel-game/pull/220)) and stabs ([PR 210](https://github.com/Jaketa12/duel-game/pull/210)) pass through them.",
+  "proof": "src/server/Weapons/GunShot.luau:670, src/server/Weapons/KnifeService.luau:144"
+ },
+ {
+  "file": "02-Weapons/Guns-Plan.md",
+  "after_pr": [
+   220
+  ],
+  "old": "every other character's fixed hitbox at its rewound positions",
+  "new": "every other character's fixed hitbox (in a match only its own fighters', since a fighter's shot passes through anyone else, PR 220) at its rewound positions",
+  "proof": "src/server/Weapons/GunShot.luau:670"
+ },
+ {
+  "file": "02-Weapons/Sniper-Plan.md",
+  "after_pr": [
+   220
+  ],
+  "old": "the sniper hit-tests every other character first so a non-target blocks the shot, then gates the nearest hit (Recommended, Q28).",
+  "new": "the sniper hit-tests every other character first so a non-target blocks the shot, then gates the nearest hit (Recommended, Q28). In a match, a fighter's shot leaves out everyone who isn't in it, so a lobby player's body doesn't block it (PR 220).",
+  "proof": "src/server/Weapons/GunShot.luau:670"
+ },
+ {
+  "file": "02-Weapons/Sniper-Plan.md",
+  "after_pr": [
+   220
+  ],
+  "old": "so a non-target in the way blocks the shot (Q28).",
+  "new": "so a non-target in the way blocks the shot (Q28). In a match, a fighter's shot passes through anyone who isn't in it (no `RoundMember` attribute), so a lobby player can't block it (PR 220).",
+  "proof": "src/server/Weapons/GunShot.luau:670"
+ },
+ {
+  "file": "02-Weapons/Sniper-Plan.md",
+  "after_pr": [
+   220
+  ],
+  "old": "Teammates are decided when `canDamage` covers team modes.",
+  "new": "Teammates are decided when `canDamage` covers team modes. → 2026-12-21 (PR 220): in a match, a fighter's shot passes through anyone who isn't in it, so a cheat can't leave the lobby to soak up shots. Everyone in the match, teammates included, still blocks. Nothing changes in the lobby.",
+  "proof": "src/server/Weapons/GunShot.luau:670"
+ },
+ {
+  "file": "Decisions.md",
+  "after_pr": [
+   220
+  ],
+  "old": "Q28 Every other character's hitbox stops a shot, even one `canDamage` refuses. Teammates are decided when `canDamage` covers team modes.",
+  "new": "Q28 Every other character's hitbox stops a shot, even one `canDamage` refuses. Teammates are decided when `canDamage` covers team modes. → 2026-12-21 ([PR 220](https://github.com/Jaketa12/duel-game/pull/220)): in a match, a fighter's shot passes through anyone who isn't in it. Everyone in the match, teammates included, still blocks. Claude's pick (cafinnell), Jake can veto.",
+  "proof": "src/server/Weapons/GunShot.luau:670"
+ },
+ {
+  "file": "02-Weapons/Guns-Plan.md",
+  "after_pr": [
+   221
+  ],
+  "old": "It now applies only while the trigger is held.",
+  "new": "It now applies only while the trigger is held. → 2026-12-21 (PR 221): a held trigger gets 60 ms (`HELD_SLACK`), so a phone at 20 fps fires at close to the full rate. A fresh press keeps the 34 ms.",
+  "proof": "src/client/Weapons/GunController.luau:471 (also 90-91)"
+ },
+ {
+  "file": "02-Weapons/Guns-Plan.md",
+  "after_pr": [
+   227
+  ],
+  "old": "which starts by itself when the magazine is empty after the last shot.",
+  "new": "which starts by itself when the magazine is empty after the last shot. A reload press while the gun is firing, pumping or being drawn waits, then the reload starts. A switch forgets the press (PR 227).",
+  "proof": "src/client/Weapons/GunController.luau:539 (also 434 and 663)"
+ },
+ {
+  "file": "02-Weapons/Sniper-Plan.md",
+  "after_pr": [
+   227
+  ],
+  "old": "It starts by itself after the bolt when the magazine is empty.",
+  "new": "It starts by itself after the bolt when the magazine is empty. A reload press during the bolt or the equip delay isn't lost: the reload starts when they end, unless you switch first (PR 227).",
+  "proof": "src/client/Weapons/SniperController.luau:584 (also 479 and 707)"
+ },
+ {
+  "file": "02-Weapons/Guns-Plan.md",
+  "after_pr": [
+   236
+  ],
+  "old": "Right click and L2 do nothing for these three (no aim-down-sights, Q4).",
+  "new": "Right click or L2, held, aims the assault rifle, SMG and LMG ([[Decisions]] 2026-12-10, which replaced Q4) and does nothing for the other guns here. If it's already held when you take one of those three out, the gun aims once it's drawn (PR 236). The phone's Aim button is a toggle and turns off on a switch.",
+  "proof": "src/client/Weapons/GunController.luau:782 (also 547 and 681)"
+ }
+]
