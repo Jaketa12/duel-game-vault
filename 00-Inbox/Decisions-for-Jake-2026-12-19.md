@@ -115,7 +115,7 @@ The release checklist ([[Launch-Test-Plan]] Part 2) waits on these.
   - Unblocks: the Apex rank, a 100-row board (25 today) and decay (Claude).
 
 - [ ] **22. Q: How do ranked seasons reset, and what do they give?** ([[Economy]] Q29)
-  - Options: a) Economy's: seasons match the pass (8 weeks), ratings move halfway to 1,000, the next 3 matches at K 64; rewards are rank banners and titles, plus an Epic wrap for Master and Apex b) no reset c) a full reset.
+  - Options: a) Economy's: seasons match the pass (8 weeks), ratings move halfway to 1,000, the next 3 matches at K 64; rewards are rank banners and titles, by the highest rank reached that season, plus an Epic wrap for Master and Apex b) no reset c) a full reset.
   - Recommended: a): a soft reset keeps the climb fresh without wiping it, and the rewards are looks only. Season 1 lasts 56 days, so the reset is needed by its end.
   - Unblocks: the reset (Claude, code only). Its rewards wait on decision 24 and banner art.
 
