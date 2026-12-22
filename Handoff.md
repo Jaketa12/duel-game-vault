@@ -14,7 +14,7 @@ Update at the end of every session. Newest entry on top.
 ## 2026-12-21 night: second launch run, two-player checks (cafinnell's Claude)
 **All 111 open PRs (196 to 307) were merged between 23:50 and 23:57; main is 45a92c1.** The vault text they needed is in. My next PRs are cut from that main.
 
-**Status 2026-12-22 03:00 (every 2 hours):**
+**Status 2026-12-22 02:10 (every 2 hours):**
 - **Done:** stage 1, stage 3, stage 4's 4v4s, two audit rounds.
 - **Ready to merge, any order (all from main 45a92c1, CI green, 0 new type warnings), each played old against new:**
 
@@ -23,7 +23,7 @@ Update at the end of every session. Newest entry on top.
 | [308](https://github.com/Jaketa12/duel-game/pull/308) | Relay's invisible walls over the east ledges stop shots | 0 of 40 hit | 80 of 80 |
 | [309](https://github.com/Jaketa12/duel-game/pull/309) | Shots on Relay send effects to the whole lobby, and back (`FxRadius` 1000 to 350) | 30 of 30 crossed | 0 of 120 |
 | [311](https://github.com/Jaketa12/duel-game/pull/311) | A body that just died stops a stab at the enemy behind it | 0 of 20 landed | 20 of 20 |
-| [312](https://github.com/Jaketa12/duel-game/pull/312) | Cheat: teleport with the scope held, perfect aim at once (`Jump` 20, `JumpMax` 60: Jake can veto) | 150 of 200 aimed | 0 of 200 |
+| [312](https://github.com/Jaketa12/duel-game/pull/312) | Cheat: teleport with the scope held, perfect aim at once (`Jump` 20, `JumpMax` 60: Jake can veto) | 156 of 220 aimed | 0 of 220 |
 | [313](https://github.com/Jaketa12/duel-game/pull/313) | A lag stall over 0.3 s loses the reload, or the scope | 0 of 43 reloads taken | 78 of 78 |
 | [314](https://github.com/Jaketa12/duel-game/pull/314) | Cheat: shoot over cover from 3 studs beside or above yourself (Jake can veto) | 99 of 100 hit | 0 of 100; honest shots lost 0 of 1,693 |
 
