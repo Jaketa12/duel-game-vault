@@ -14,6 +14,17 @@ Update at the end of every session. Newest entry on top.
 ## 2026-12-21 night: second launch run, two-player checks (cafinnell's Claude)
 **All 111 open PRs (196 to 307) were merged between 23:50 and 23:57; main is 45a92c1.** The vault text they needed is in. My next PRs are cut from that main.
 
+**Status 2026-12-22 01:30 (every 2 hours):**
+- **Done:** stage 1, stage 3, stage 4's 4v4s, two audit rounds.
+- **Open, played on the new build, passing:** [308](https://github.com/Jaketa12/duel-game/pull/308), [309](https://github.com/Jaketa12/duel-game/pull/309), [311](https://github.com/Jaketa12/duel-game/pull/311), [312](https://github.com/Jaketa12/duel-game/pull/312), [313](https://github.com/Jaketa12/duel-game/pull/313). They stay drafts until the old build has run the same rows.
+- **Open, not played yet:** [310](https://github.com/Jaketa12/duel-game/pull/310), [314](https://github.com/Jaketa12/duel-game/pull/314), and the leaderboard race (no PR yet).
+- **Needs cafinnell:** CAF-TEST's own Relay is the first, walled map (PR 95), not the open one main has had since PR 96. **Every play-test in CAF-TEST before 2026-12-22 00:35, stage 1 and both 4v4s included, ran on the walled map.** From then on main's `Relay.rbxm` and `Skydeck.rbxm` are loaded for the tests, without saving the place. To fix it for good: delete `Workspace.Relay` and `Workspace.Skydeck` in CAF-TEST, Insert from File both from `assets/maps`, save. Please also check that Randomized Duels has `LedgeCapEast_R` inside `Workspace.Relay`: if not, its map is old too.
+- **Needs Jaketa12:** questions 24 and 25 below.
+
+**24. Should one bot in a casual team match cut everyone's pay?** With one empty seat filled by a bot, every human gets at most 5 coins and 25 XP (about 140 coins without it), and no task progress or drop. Tasks and drops are written down as "no bots", coins aren't, and on a small server most team matches will have a bot. Options: (a) leave it and show it on the Play panel; (b) pay as normal when both sides have a human, but only to players who got a kill or real damage (otherwise two idle accounts could farm it). Claude's pick: (b). Code: `RoundService` line 1386 (`HasBots`) and 1102.
+**25. Should a win by forfeit roll for a full drop?** (goes with question 4) A forfeit after one finished round pays 44 coins and still rolls the full 1 in 3 drop. Two accounts taking turns to leave get about 12,800 coins an hour, against 11,000 for the known 5-0 farm. Nothing can be traded, so it stays on that account. Options: (a) leave it; (b) scale the drop chance by the share of the win pay (a short forfeit rolls 1 in 15). Claude's pick: (b), but only together with an answer to question 4.
+- **Text only, for Jaketa12's Claude:** the daily tasks say "Win a match" and "Play 20 minutes of matches", but matches with a bot never count, and nothing says so. Add "(no bots)" to the six texts in `Config/Rewards.luau` and check they fit at 667x375.
+
 **Stage 1 is done: every PR on the list passes with two players.** Build: main 2c51257 plus all 90 PRs open at 23:00 (196 to 286). Two Studio clients in CAF-TEST, most checks at about 6 ms, the ones where lag matters also at 111 ms. Every check also ran with the fix taken away, to show it can fail. 0 errors on the server and both clients.
 
 | PR | Result | Numbers |
