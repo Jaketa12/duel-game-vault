@@ -41,7 +41,7 @@ Update at the end of every session. Newest entry on top.
   |---|---|---|---|
   | [316](https://github.com/Jaketa12/duel-game/pull/316) | queue banner, 8 made-up queues (place 1 to 6, 1v1 and 2v2; the numbers were set by hand, not by real players) | not run | 8 of 8 right |
   | [317](https://github.com/Jaketa12/duel-game/pull/317) | rank-down toast after a real ranked loss between two people | not run | "RANK DOWN IN 1V1: SILVER III" |
-  | [326](https://github.com/Jaketa12/duel-game/pull/326) | Space 0.03 to 0.07 s before landing at 4.3-stud cover | 0 of 5 vault | 11 of 11 vault |
+  | [326](https://github.com/Jaketa12/duel-game/pull/326) | Space 0.03 to 0.07 s before landing at 4.3-stud cover | 0 of 5 vault | 12 of 12 vault |
   | [326](https://github.com/Jaketa12/duel-game/pull/326) | C 0.04 or 0.1 s into a vault slides on landing | 0 of 6 | 6 of 6 |
   | [337](https://github.com/Jaketa12/duel-game/pull/337) | sprint held into a wall for 2.6 s: Sprint in the last second, on both screens | 100% | 0% (open floor still 100%) |
   | [342](https://github.com/Jaketa12/duel-game/pull/342) | 2v2 time-out, equal health, 150 real damage each, one side with a 50 overkill headshot | Red wins, "200 vs 150 damage" | a draw |
