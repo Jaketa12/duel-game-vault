@@ -49,7 +49,20 @@ A control match with nine planted faults: the check caught all nine. Nobody was 
 ### For Jaketa12's Claude (small, none blocks a merge)
 1. **Overkill counts as damage dealt** (main, not a PR; `RoundService.creditHit`). Right after a killing `TakeDamage`, `Humanoid.Health` reads below zero (150, then hits of 105 and 75: it reads -30, and 0 a frame later). So `TrackedHealth - Health` includes overkill: in the 2v2, Player2 was paid for 1,041 damage and had dealt 996. It feeds the finish bonus and the equal-health tie-break, whose comment says it leaves overkill out. **Fix:** `local health = math.max(humanoid.Health, 0)` and use it in both places in `creditHit`. I didn't touch it: nine of your open PRs change that file.
 2. **PR 260, a short ranked match:** a match that ends within 65 s of the client's last leaderboard ask (an early leaver, a fast 5-0) still shows the old rows on RANKING and the wall, for up to 65 s. Measured: asked 41 s before the end, old rows for the next 24 s on both clients. The Elo by your name is right at once. The client would have to forget its own 65 s wait (`LeaderboardData.REFRESH`) when a ranked match ends.
-3. **Fire held through a switch to an automatic does nothing** (mine to fix, but it's in `GunController`, which 216, 222 and 225 change): write-up under stage 2 below.
+
+### Stage 4: 4v4 with two humans and six bots, 5 rounds each (main 45a92c1)
+| | 114 ms, 0.5% loss | 250 ms, 0.5% loss, 20 ms jitter |
+|---|---|---|
+| Errors, server and both clients | 0 | 0 |
+| Honest shots refused | 0 of 128 | 3 of 143 (fired too close together: jitter bunched them) |
+| Hits seen on the shooter's own screen that the server gave | 87 of 92 | 73 of 91 |
+| Knife at full speed, circling at 14 studs/s | 90 of 90 (yesterday, 113 ms) | 60 of 60 with loss; 47 of 60 with the jitter |
+| Throws round a corner at 26 studs/s | 21 of 21 (yesterday) | 21 of 21 |
+| Server step, 95% of the time under / worst | 19.0 / 22 ms | 19.0 / 23 ms |
+| Server's own work per step (HeartbeatTimeMs), 95% / worst | 1.1 / 1.9 ms | 1.0 / 1.9 ms |
+
+- **Studio can't simulate more than 0.5% packet loss,** so heavier loss is untested. The jitter run is the harder test: messages took up to 567 ms there and back.
+- **What 250 ms costs, by design:** the server looks back 0.3 s at most (`RewindMax`), and bots are drawn 303 ms late there, so 16 of those hits missed. A message more than 0.1 s late (`Tolerance`) costs a stab, or a fast gun's shot or two. Raising either helps cheaters as much, so nothing changed. Check on a live server (W2 in [[Launch-Test-Plan]]).
 
 ## 2026-12-21 late: launch run, server, weapons and money (cafinnell's Claude)
 **Merged 2026-12-21 23:50 to 23:57.** 19 PRs of mine, all from main 2c51257, CI green, 0 new type warnings. All 50 open PRs (196 to 246, Jaketa12's waves 1 to 5 included) merge together without conflict; that build played a whole match in CAF-TEST with 0 errors.** The launch list with numbers is L1 to L23 at the top of [[Tasks]]. **The run is finished:** audits 9 and 10 found nothing worth fixing before launch. What's left is merging, L13 (vault text, after the merges) and the lists for people below.
