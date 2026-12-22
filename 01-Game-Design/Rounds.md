@@ -15,7 +15,7 @@ The 1v1 round system, built on branch `friend/rounds` (PR https://github.com/Jak
       - A fighter the server hasn't respawned on their pad within 10 s (`PrepareTimeout`) loses the round (Decided 2026-12-01).
       - If neither is in time, the round is a draw that scores nobody (Decided 2026-12-02).
       - A fighter who is already out (died on the pad) loses the round once the other body is on its pad. Prepare waits for both bodies, so if the other one still isn't there after 10 s, both count as out and the round is a draw that doesn't add to the draw streak.
-   2. *Roll:* the loadout window, 15 s (Decided).
+   2. *Roll:* the loadout window, 15 s (Decided). Your weapons stay away until the roll has set them, so the rolled gun comes out first, not the lobby's sniper ([PR 212](https://github.com/Jaketa12/duel-game/pull/212)).
    3. *Countdown:* 3-2-1. Dying before the fight (Prepare, Roll or Countdown) loses the round (Decided 2026-12-01). Both out is a draw that scores nobody.
    4. *Fight:* up to 2 minutes. On a time-out, more health wins, and equal health is a draw that scores nobody. Hiding after a hit to win the time-out is a valid strategy (Decided 2026-12-03, [[Decisions]]): don't flag it.
       - Health is compared in whole HP rounded up, as the HUD shows it (Decided 2026-12-02).
@@ -28,7 +28,7 @@ The 1v1 round system, built on branch `friend/rounds` (PR https://github.com/Jak
      - Their HUD counts it down ("Eliminated in 3"). Coming back in cancels it. The server logs one line per stint outside.
      - If time runs out, they're killed. That's an ordinary death: the other fighter wins the round, and both going down at once is a draw.
      - No countdown runs before or after the fight.
-   - Anyone else inside is sent to the lobby.
+   - Anyone else inside is sent to the lobby. Until they're gone, a fighter's shots ([PR 220](https://github.com/Jaketa12/duel-game/pull/220)) and stabs ([PR 210](https://github.com/Jaketa12/duel-game/pull/210)) pass through them.
 4. **Match end:**
    - **First to 5** round wins.
    - **A fighter leaves before round 1's fight begins** (the Intro, Prepare or Countdown): the match is cancelled, with no winner and no loser, and the end screen says MATCH CANCELLED (Decided 2026-12-02).
@@ -83,8 +83,8 @@ The `Arena.*` values:
 **How hits are checked:**
 - 1v1 doesn't track damage dealt. Team modes will count it from hits that pass `canDamage`, not from health lost.
 - The server validates every hit. The knife sends its look direction and a checked origin; guns also send a scope flag and a shot time ([[Sniper-Plan]] Q7, Jaketa12; built for the sniper in PR 16).
-- Range and line of sight start at the root plus an eye height (world up), never the Head part.
-- The cooldown is a schedule. Reject a swing if `now < nextAt − Tolerance`; otherwise set `nextAt = max(now, nextAt) + Cooldown`. The client waits exactly `Cooldown`.
+- Range and line of sight start at the server's own eye, the root plus an eye height (world up, never the Head part), or at the sent origin once it's checked against that eye. A stab that hits only from a spot the server hasn't seen the attacker reach (right after a turn, or round a tight corner) counts once that eye gets there and sees it (PR 196, PR 210).
+- The cooldown is a schedule. Reject a swing if `now < nextAt − Tolerance`; otherwise set `nextAt = max(now, nextAt) + Cooldown`. The client waits exactly `Cooldown`. A stab that landed after a wait keeps the next one at least 0.2 s away (PR 210).
 
 **The knife is wired in** (PR 13, https://github.com/Jaketa12/duel-game/pull/13, draft). `Main.server` calls `KnifeService.start(RoundService.canDamage, RoundService.creditHit)`, and the practice dummy swings through `KnifeService.swing(model, direction)`. The placeholder punch is gone: `PlaceholderAttack`, `PlaceholderInput`, `Requests.Attack`, `RoundEvent` and `HitEvent`, the `Placeholder` config and the dummy's punch values. A gun plugs in the same way: register it with `Weapons/Loadout` and pass it the same two functions. How the knife works: [[Knife-Plan]].
 

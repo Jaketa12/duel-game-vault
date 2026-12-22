@@ -160,7 +160,7 @@ Small grazes: touching a duct post, the east duct post, a vent post or a door ja
   - Margin to the 19-tall tops: 3.2 (4.2 for a plain jump).
   - The tightest margin on the map is the 13-tall gate tops against a slide-jump off the pad: 2.2. They are also only about 0.6 deep.
 - **Tested:** 22 attempts from every perch, with sprint jumps, slide-jumps, air-mantles and one chain, all failed. The highest root anywhere was 16.7 (feet 13.7, a slide-jump off the dock). The highest standing root was 10.5.
-- **Rule for later gadgets:** an impulse grenade or launcher must keep the rise under about 9.7 from a 7-tall top and under about 8.7 from the pad, or tops become reachable.
+- **Rule for later gadgets:** an impulse grenade or launcher must keep the rise under about 9.7 from a 7-tall top and under about 8.7 from the pad, or tops become reachable. The impulse breaks this rule: thrown straight down at your own feet it lifts you 14.4 studs since [PR 201](https://github.com/Jaketa12/duel-game/pull/201) (7.6 before), so the 19-tall tops are in reach from a 7-tall top, and the 13-tall gate tops from the pad. What to do about it is open: [[Lightwell]] → Open questions 2.
 
 ## Sightlines
 **How it was checked.**
@@ -345,7 +345,7 @@ Don't hand-edit the `.rbxm`. Changes made in Studio are lost the next time it's 
 4. **Sniper zoom:** the 4x zoom is tuned for about 117 studs, and the longest line here is about 83. Is a zoom that over-covers a 1v1 map fine?
 5. **Pad legs through the shutter slot:** a fighter on the pad shows shins only (up to about 1.2 above the pad), at 60-67 studs, to an enemy on the floor just past the plinth, from 1.31 s. That's harmless with one life per round. Revisit if a mode adds respawns.
 6. **Handedness:** the map is mirrored, not rotated, so the dock is on Red's left and Blue's right. Is that fine, or should a later map be rotation-symmetric?
-7. **Gadgets:** keep an impulse launcher's rise under about 9.7 from a 7-tall top and 8.7 from the pad (see [[#Never-climb]]).
+7. **Gadgets:** keep an impulse launcher's rise under about 9.7 from a 7-tall top and 8.7 from the pad (see [[#Never-climb]]). The impulse breaks this since [PR 201](https://github.com/Jaketa12/duel-game/pull/201): it lifts you 14.4 studs at your own feet. What to do about it is open: [[Lightwell]] → Open questions 2.
 8. **Bigger modes:** Relay is sized for 1v1. 2v2 or 4v4 needs its own map.
 9. **Mast from the pads:** the shutter hides the mast at eye level from the pads. Raise it, or give it a brighter cap?
 10. **Art pass:** 78 hidden or minor coplanar overlaps remain (gate posts against the end screens, the vent edge strip, and the corner fillers' tops against the box tops, which are the same colour). Fix them when the greybox gets dressed.

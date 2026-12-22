@@ -77,7 +77,7 @@ The knife is the first weapon on a small loadout layer that guns join later with
 - **Startup:** `Main.server` calls `Loadout.start()` and `KnifeService.start(RoundService.canDamage, RoundService.creditHit)` between `RoundService.start()` and `CharacterSpawner.start()`.
   - Until then the gate denies everything, so an unwired knife can't hurt anyone.
   - KnifeService and Loadout never require RoundService. RoundService requires Loadout and KnifeService only for the Studio dummy, so there's no require loop.
-- **Every possible victim** passes `canDamage(attackerCharacter, victimCharacter)` before any other test. Nothing yields between that check and `Humanoid:TakeDamage`, so the round can't change in between.
+- **Every possible victim** passes `canDamage(attackerCharacter, victimCharacter)` before any other test. A stab that has to wait (steps 7 and 8 below) passes it again after the wait. So nothing yields between the last check and `Humanoid:TakeDamage`, and the round can't change in between.
 - **After a hit lands,** KnifeService calls `creditHit(attackerCharacter, victimCharacter)` (added 2026-12-02 by the fix for Jaketa12's Claude's PR #2 code review). The round recap names the opponent ("A eliminated B in 0:21") only when a hit of theirs landed that round, so without this call every knife kill reads "B was eliminated in 0:21". It never yields and ignores anything that isn't a live fight between the match's two fighters.
 - **Dummies use the same path:** hits on both dummies, and the Studio round dummy's own swings, all go through `KnifeService.swing`, so the same gate covers them.
 - **`canDamage` changes:**
@@ -87,7 +87,7 @@ The knife is the first weapon on a small loadout layer that guns join later with
 - **Final check:** after building, `TakeDamage` appears only in `KnifeService`.
 
 ## How the server checks a swing
-The client sends only its look direction. It never sends a target, a position, a time, damage or a headshot flag. The server runs these steps in order, with no yields:
+The client sends its look direction (`Aim`) and the eye it swung from (`Origin`). It never sends a target, a time, damage or a headshot flag. The server runs these steps in order. Steps 4, 7 and 8 can wait for the server's late copy of the attacker to catch up, and nothing lands later than `OriginCatchUp` (0.3 s) after the swing arrived (https://github.com/Jaketa12/duel-game/pull/196, https://github.com/Jaketa12/duel-game/pull/210):
 
 0. **Attacker:** the sender's `player.Character` (never a model from the client), with a living Humanoid and a HumanoidRootPart. Otherwise the swing is dropped.
 1. **Knife out:** `Loadout.isOut(attacker, "Knife")`. The knife is the slot that's out, and its equip delay has passed. Otherwise the swing is dropped, without using the cooldown.
@@ -95,11 +95,15 @@ The client sends only its look direction. It never sends a target, a position, a
 3. **Cooldown, on a schedule:**
    - The rule: reject if `now < nextAt - Tolerance`; otherwise `nextAt = max(now, nextAt) + Cooldown`.
    - A miss uses up the cooldown too.
+   - A hit that landed after a wait (steps 4, 7 and 8) also moves `nextAt` to at least `Cooldown - 2 * Tolerance` after it landed. So the next one is at least 0.2 s behind it (PR 210).
    - The client waits exactly Cooldown. Tolerance only absorbs network jitter.
    - Nobody can swing faster than once per Cooldown over time. This fixes the placeholder's gap, where the client waited 0.7 s but the server accepted 0.6 s.
    - `nextAt` is keyed by the attacker's model in a weak-keyed table, so players and dummies work the same and old dummy models drop out.
    - The check is O(1), so it doubles as the rate limit.
-4. **Eye:** `root.Position + Vector3.yAxis * EyeHeight`.
+4. **Eye:** the server's own eye is `root.Position + Vector3.yAxis * EyeHeight`.
+   - A player's sent origin is used instead if it's within `Knife.OriginSlack` (0.75) of that eye, or on the server's observed movement path (`GunShot.movingEye`).
+   - On that path but past `Shots.OriginMax` (3), the swing first waits up to `OriginCatchUp` for the server's eye to come within `OriginMax` (`GunShot.capLead`), then 0 and 1 are checked again. If the eye is still too far, the origin is pulled back to `OriginMax` (PR 170).
+   - Any other origin from a player isn't used here, but gets the second look in step 7 (PR 196). A bot's origin is used only within `OriginSlack` and gets no second look. A dummy sends no origin.
    - Every offset in this plan is a world-up height added to the root's position, never `root.CFrame * offset`, because the root's rotation comes from the client.
    - The eye never comes from the Head part, which varies in size and can be held away from the body.
 5. **Candidates:** every model directly under Workspace, other than the attacker, that passes the gate. In 1v1 that's only the opponent; in the lobby it's only the target dummy.
@@ -109,16 +113,18 @@ The client sends only its look direction. It never sends a target, a position, a
    - **Head or body:** decided by which one the aim **enters first**, the head sphere or a tight body capsule (`TorsoRadius`). Aiming up from below through the legs is a body hit, not a free headshot.
    - **When a near miss counts:** if the aim misses the tight capsule but passes within the generous `BodyRadius`, it still counts as a body hit. That keeps close swings fair.
    - **Range and angle:** the point must be in front of you, within `Range` of the eye, and within `MaxAngle` of the aim. The angle check stops hits beside or behind you.
-7. **Line of sight:** three raycasts, all of which must be clear. They exclude the attacker and the victim and use `RespectCanCollide`, so accessories never block, and walls and the arena barrier do.
+7. **Line of sight:** four lines, each tested both ways, must all be clear: root → the server's eye, the server's eye → the eye the swing uses, that eye → the hit point, and that eye → the hitbox's centre. They exclude the attacker and the victim. A fighter's stab also ignores anyone who isn't in the match, so a cheat can't leave the lobby to stand in between (PR 210). They use `RespectCanCollide`, so accessories never block, and walls and the arena barrier do.
    - root → eye catches a head pushed up through a ceiling.
    - eye → hit point is the normal line of sight.
    - hit point → eye catches an eye or target hidden inside a wall, since a ray that starts inside a part doesn't detect it.
+   - **The second look:** if all that finds nobody, 5 to 7 run once more from the player's sent origin (PR 196). Right after a turn, a start or a jump the server's eye is 2 to 5 studs behind it. So the server first waits for that eye to come within `Shots.OriginMax` (3) of the origin (`GunShot.capLead`), and there's no second look if it doesn't in time. The second look leaves out the line between the two, which still cuts through the wall just round a tight corner (PR 210).
+   - **A second-look hit has to be backed.** It counts only once the server's own eye comes within `Shots.OriginSlack` of the origin (`GunShot.confirm`) and sees it (`sees`). That's about 0.1 s later for an honest player, and never for a cheat standing still. Then 0, 1 and the gate are checked again, so a weapon switch during the wait drops the hit.
 8. **Damage:**
-   - head: `Humanoid.MaxHealth`
+   - a backstab: `Humanoid.MaxHealth`. The attacker is within `BackstabAngle` (60°) of straight behind the victim, on the ground plane. It's measured from where they stabbed (the sent origin), and the server's late copy of them must be within 90° of straight behind too (PR 210). When the server's own eye found the hit, an origin that rules a backstab out is taken at once. One that turns the hit into a backstab counts only once the server's eye gets there (`GunShot.confirm`); otherwise the hit lands as a plain one. After that wait 0, 1 and the gate are checked again, so a weapon switch during it drops the hit.
    - any other hit, head or body: `BodyDamage`, so two kill (PR 112)
    
    Damage only ever comes from config and is never negative, since a negative TakeDamage heals.
-9. **Tell nearby clients.** On every accepted swing (hit or miss), the server sends `{ Type = "Swing", Attacker, Victim?, Head?, Killed? }` on the `Weapon` remote to each player within `FxRadius` of the attacker. Every field is set by the server. Each client then acts on it:
+9. **Tell nearby clients.** On every accepted swing (hit or miss), the server sends `{ Type = "Swing", Attacker, Victim?, Damage?, Head?, Killed? }` on the `Weapon` remote to each player within `FxRadius` of the attacker. It goes out after any wait in steps 4, 7 and 8, so it can come about 0.3 s after the swing arrived (PR 196, PR 210). Every field is set by the server. Each client then acts on it:
    - **I'm the attacker and Victim is set:** show the hit marker and play the hit sound.
    - **I'm the victim:** show the red flash and play the hurt sound.
    - **Anyone else:** play the third-person swing and whoosh, plus impact sparks when Victim is set.
@@ -248,6 +254,7 @@ All values are starting values to tune against the dummy. → 2026-12-02: `HeadH
 | HeadHeight / HeadRadius / SlideHeadBack / SlideHeadDown | 1.5 / 0.7 / 1.35 / 0.4 | fixed head hitbox (measured 2026-12-03: head centre 1.56 above the root; sliding, 1.35 back and 1.12 up) |
 | EyeHeight | 1.5 | eye height above the root (measured 1.48) |
 | Cooldown / Tolerance | 0.5 s / 0.1 s | swing rate, and the jitter allowance for the cooldown and equip delay |
+| OriginSlack / OriginCatchUp | 0.75 studs / 0.3 s | how near the server's eye a sent origin is taken at once, and the latest a stab may land after it arrived (steps 4, 7 and 8) |
 | FxRadius | 150 studs | who gets swing and hit effects |
 | SwingPoseTime | 0.25 s | third-person swing |
 | GripOffset | tune | first-person knife in the hand |
@@ -338,15 +345,17 @@ The Studio round dummy's pace (`StudioDummy.Cooldown`) stays in Config/Rounds wi
    Then commit and push the vault.
 
 ## Known limits (unless the PR #1 fixes land first)
-- **Attacker position:** range is measured from the attacker's server root. MovementGuard doesn't strike short teleports or a raised root, so a cheater could blink in, swing and blink back, or lift their eye over cover. The fix belongs in MovementGuard, not the knife.
+- **Attacker position:** range is measured from the server's eye, or from the sent origin once steps 4 and 7 accept it. An attacker that stops short keeps up to 3 studs of extra reach (PR 170). MovementGuard doesn't strike short teleports or a raised root, so a cheater could blink in, swing and blink back, or lift their eye over cover. The fix belongs in MovementGuard, not the knife.
 - **Noclipping victims:** a victim whose root sits inside a wall can't be hit until MovementGuard checks for wall clipping.
-- **Lag:** there's no lag compensation (see "Later"), so a high-ping attacker may miss fast sliders.
+- **Lag:** the attacker's own lag is covered (steps 4 and 7), but the victim isn't rewound (see "Later"), so stabs at a moving player often miss. Of the ones that hit on a strafing attacker's screen, 132 of 202 counted at 2 ms and 42 of 179 at 114 ms (PR 196).
+- **Thin walls:** a cheat within about 0.35 studs of a thin wall's end that really sprints round it within 0.3 s can land a stab from behind it (PR 210).
+- **Server hitches:** a stab whose wait runs past 0.3 s is dropped (PR 210).
 - **Backstab facing:** the backstab uses the victim's root yaw, which the victim's client sets. So a modified client can keep its body turned to its attacker and never be backstabbed (it still dies in two hits). The server has no yaw of its own to check it against (PR 172).
 
 ## Later
 - **Guns:** each one registers with the loadout (config, client module, server module) and gets a gun slot. Controller buttons for gun slots are picked then, along with which slot is out on spawn once slots can be filled.
 - **Gadget slot:** added to the hotbar the same way.
-- **Lag rewind:** if a real two-device test shows misses on sliders, test the victim at MovementGuard root samples from `now − min(ping + 0.05, 0.2)` to `now − ping/2`. That needs a read-only `MovementGuard.samplesOf`. A `ponytail:` comment at the hit test will point to this. → 2026-12-02: if it's needed, it uses the sniper's rewind (`MovementGuard.positionAt`) instead of `samplesOf` ([[Sniper-Plan]] Q9, Jaketa12).
+- **Lag rewind:** if a real two-device test shows misses on sliders, test the victim at MovementGuard root samples from `now − min(ping + 0.05, 0.2)` to `now − ping/2`. That needs a read-only `MovementGuard.samplesOf`. A `ponytail:` comment at the hit test will point to this. → 2026-12-02: if it's needed, it uses the sniper's rewind (`MovementGuard.positionAt`) instead of `samplesOf` ([[Sniper-Plan]] Q9, Jaketa12). → 2026-12-21: a test with two Studio clients shows misses on a moving player (Known limits → Lag). Whether that's enough to build it, and how far back it should reach, is an open question for cafinnell ([[Handoff]]).
 - **When guns and free-for-all exist:** damage numbers, an "Eliminated" banner, and a shared feedback module. Damage varies with guns, and a kill doesn't end the round in free-for-all.
 - **Hotbar:** the real design from Figma.
 - **First skin:** skin ownership and `Skin_Knife`.

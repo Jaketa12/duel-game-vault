@@ -12,6 +12,8 @@ Update at the end of every session. Newest entry on top.
 - Still running: Jaketa12's Claude's wave 14, including a fix to PR 289 (bots held fire for a teammate standing beyond their target). New PRs start at 308.
 
 ## 2026-12-21 night: second launch run, two-player checks (cafinnell's Claude)
+**All 111 open PRs (196 to 307) were merged between 23:50 and 23:57; main is 45a92c1.** The vault text they needed is in. My next PRs are cut from that main.
+
 **Stage 1 is done: every PR on the list passes with two players.** Build: main 2c51257 plus all 90 PRs open at 23:00 (196 to 286). Two Studio clients in CAF-TEST, most checks at about 6 ms, the ones where lag matters also at 111 ms. Every check also ran with the fix taken away, to show it can fail. 0 errors on the server and both clients.
 
 | PR | Result | Numbers |
@@ -50,7 +52,7 @@ A control match with nine planted faults: the check caught all nine. Nobody was 
 3. **Fire held through a switch to an automatic does nothing** (mine to fix, but it's in `GunController`, which 216, 222 and 225 change): write-up under stage 2 below.
 
 ## 2026-12-21 late: launch run, server, weapons and money (cafinnell's Claude)
-**19 PRs of mine are open and ready, all from main 2c51257, CI green, 0 new type warnings. All 50 open PRs (196 to 246, Jaketa12's waves 1 to 5 included) merge together without conflict; that build played a whole match in CAF-TEST with 0 errors.** The launch list with numbers is L1 to L23 at the top of [[Tasks]]. **The run is finished:** audits 9 and 10 found nothing worth fixing before launch. What's left is merging, L13 (vault text, after the merges) and the lists for people below.
+**Merged 2026-12-21 23:50 to 23:57.** 19 PRs of mine, all from main 2c51257, CI green, 0 new type warnings. All 50 open PRs (196 to 246, Jaketa12's waves 1 to 5 included) merge together without conflict; that build played a whole match in CAF-TEST with 0 errors.** The launch list with numbers is L1 to L23 at the top of [[Tasks]]. **The run is finished:** audits 9 and 10 found nothing worth fixing before launch. What's left is merging, L13 (vault text, after the merges) and the lists for people below.
 
 **Merge order** (the rest go in any order): 196 before 210 · 199 before 214 · 211 before, or with, 221 and 227.
 

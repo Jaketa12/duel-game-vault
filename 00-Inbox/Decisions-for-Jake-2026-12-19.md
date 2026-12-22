@@ -86,7 +86,7 @@ The release checklist ([[Launch-Test-Plan]] Part 2) waits on these.
 
 - [ ] **16. Q: Keep PR 186's analytics events and funnel as Claude picked them?** ([PR 186](https://github.com/Jaketa12/duel-game/pull/186); [[Roadmap]] → Add analytics)
   - Options: a) keep all b) cut some events or funnel steps (say which).
-  - Recommended: a): about 20 of Roblox's 100 SKUs, each logged after the balance change so it can't touch coins, and it only shows in the published game, so it needs to be in the release to have launch-day numbers.
+  - Recommended: a): about 25 of Roblox's 100 SKUs (with the names from [PR 215](https://github.com/Jaketa12/duel-game/pull/215)), each logged after the balance change so it can't touch coins, and it only shows in the published game, so it needs to be in the release to have launch-day numbers.
   - Unblocks: merging PR 186; the Dashboard's Economy and Funnels pages. A shop funnel comes after.
 
 - [ ] **17. Q: Do players see how many rerolls each one used?** ([[Economy]] Q15; [[UI-Plan]] → Opponent during the roll window)
