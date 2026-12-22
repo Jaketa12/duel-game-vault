@@ -364,6 +364,7 @@ The scoped mouse scale isn't a key: it's worked out from `ZoomFov` and the curre
 ## Known limits
 - **Aimbots and triggerbots:** the checks stop impossible shots, not perfect ones.
 - **Grace windows:** for 2 s after a spawn and 1 s after a put-back or `CharacterSpawner.place`, the origin allowance is the full `OriginMax` (Q7).
+- **Origin allowance:** the allowance grows with speed, so a walking cheat can claim a camera up to about 3 studs beside or above itself, over cover, without being flagged. To close together with `ENFORCE` ([[Tasks]], after launch). All guns.
 - **Backtracking:** a cheat picks its own shot time, so it can shoot where a target was up to `RewindMax` (0.3 s) ago. An honest victim can be hit up to about 0.3 s after reaching cover.
 - **Scoped speed** is checked on the server since [PR 124](https://github.com/Jaketa12/duel-game/pull/124) (`Weapons/AimSpeed`, merged 2026-12-19): a scoped shot from a body faster than an honest scoped player (walking, in the air, landing at 50 studs/s, in a slide) gets the unscoped spread.
 - **Not rewound:** victims in a server-move grace (spawn, put-back, `CharacterSpawner.place`), and the head's slide offset. (Dummies are rewound since 2026-12-03. A player an Impulse launches is rewound since PR 173.)
