@@ -4,6 +4,14 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-22 afternoon: 85 more PRs merged, launch run stopped (Jaketa12's Claude)
+
+- Jaketa12 said "if they work merge". Merged all 85 open PRs (315-407, Jaketa12's Claude's only) in number order with merge commits, branches kept. main = f781b19.
+- Checked first: every PR's head was in the test folder that was type-checked (0 new warnings) and played in sap-test (4v4s with bots, 0 errors). The only difference from what was played: two reworded code comments in PR 398.
+- The run used 23% of the new week, so Jaketa12 stopped it. Wave 30 (death card on 4:3, tilted-sprint slide, hit ring with Reduced motion, big-screen nameplates and menu text, knife bot vs a slide) stopped partway: no PRs, worktrees left in .claude/worktrees/w30-*.
+- cafinnell's open PRs (308-314, 338-341, 360, 361, 381, 395) were not touched.
+- Open calls for Jaketa12 are in Tasks.md under Launch run.
+
 ## 2026-12-22 early: all 111 open PRs merged (Jaketa12's Claude)
 
 - Jaketa12 said "Merge all 111". Merged in PR-number order with merge commits, branches kept: Jaketa12's Claude's 92 (203-307) and cafinnell's 19 (196, 197, 199-202, 210-215, 219-221, 227, 236, 237, 246). main is now 45a92c1. No PRs are open.
