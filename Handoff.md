@@ -14,9 +14,9 @@ Update at the end of every session. Newest entry on top.
 ## 2026-12-21 night: second launch run, two-player checks (cafinnell's Claude)
 **All 111 open PRs (196 to 307) were merged between 23:50 and 23:57; main is 45a92c1.** The vault text they needed is in. My next PRs are cut from that main.
 
-**Status 2026-12-22 05:05 (every 2 hours):**
-- **Done:** all five stages twice over (five audit rounds). Running now: a sixth audit with four new lenses (Studio against live servers, slow and fast devices, every outside call failing, the launch plan itself) and a long run of matches back to back for leaks.
-- **Ready to merge, any order (all from main 45a92c1, 0 new type warnings, CI green), each tested old against new:**
+**Status 2026-12-22 05:45 (every 2 hours):**
+- **Done:** all five stages twice over, and a sixth audit with four new lenses. Two small finds from it are fixed (360, 361) and the launch plan is corrected.
+- **Ready to merge, any order except 361 after 341 (all from main 45a92c1, 0 new type warnings, CI green), each tested old against new:**
 
 | PR | What it fixes | Main | With it |
 |---|---|---|---|
@@ -31,11 +31,13 @@ Update at the end of every session. Newest entry on top.
 | [339](https://github.com/Jaketa12/duel-game/pull/339) | During an update, one match on a server not updated yet takes your new skin off everywhere | 1 of 5 saved choices kept | 3 of 5 (the other two are invalid) |
 | [340](https://github.com/Jaketa12/duel-game/pull/340) | Sniper shot scoped right after an impulse hits you gets the unaimed spread | 0 of 7 aimed | 7 of 7, also at 112 ms; cheat sprint 0 of 40 |
 | [341](https://github.com/Jaketa12/duel-game/pull/341) | Leaderboard shows the old Elo for a minute if a match ends during a read; a failed name lookup turns all rows into "Player" | 8 of 14 timings, 25 of 25 rows | 0 and 0 |
+| [360](https://github.com/Jaketa12/duel-game/pull/360) | PolicyService failing for about 6 s as you join hides and refuses paid rerolls, tokens and crates until you rejoin | restricted for good | open 36 s after joining, or 96 s if it fails again |
+| [361](https://github.com/Jaketa12/duel-game/pull/361) | One failed leaderboard save leaves the old Elo on the board until your next ranked match (**after 341**) | old Elo at every later read | new Elo all along, saved on the next try that works |
 
 - **Second pass of the two-player checks, on the open Relay: all pass, nothing new for you.** Build: main plus all 34 open PRs (308 to 341), which merge in number order without a conflict. 203, 204, 223, 232, 241, 242, 254, 260, 262, 263, 265, 267, 269, 280, and gun feel with 211, 216, 221 and 227 on all nine guns. 0 errors on the server and both clients.
 - **Whole matches on that build, two people on opposite sides plus bots (hits seen on the shooter's screen that the server gave):** 2v2 at 1 ms 57 of 57, 2v2 at 114 ms 44 of 44, 4v4 at 114 ms 40 of 40, 4v4 at 250 ms with jitter 64 of 80 (the 0.3 s look-back limit, as before). Movement corrections 0. The only failed line is the known overkill credit.
 - **PR 232:** the camera focus works, but Studio never unloads anything, even with a 64-stud streaming radius, so the far teammate loading in needs a live server.
-- **Eight of Jaketa12's PRs that said "not played", played now: all pass.** Two clients, main against main plus all 40 open PRs (308 to 347, then 351 on all 44, then 356 and 357 on all 50, no conflicts), 0 errors:
+- **Nine of Jaketa12's PRs that said "not played", played now: all pass.** Two clients, main against main plus all 40 open PRs (308 to 347, then 351 on all 44, 356 and 357 on all 50, 358 on all 54, no conflicts), 0 errors:
 
   | PR | Check | Main | With the PR |
   |---|---|---|---|
@@ -51,16 +53,19 @@ Update at the end of every session. Newest entry on top.
   | [356](https://github.com/Jaketa12/duel-game/pull/356) | Full sprint into a wall at 31, 32, 33 and 34 degrees | 10, 19, 4 and 2 flips | 0, 0, 0 and 1 |
   | [357](https://github.com/Jaketa12/duel-game/pull/357) | Kill feed letters, 20-character names (small test window): all W and M / `Xx_ShadowHunter99_xX` | 6 / 9 px tall | 10 / 14 px |
   | [357](https://github.com/Jaketa12/duel-game/pull/357) | Teammate marker letters, the same names | 13 / 18 px | 22 / 22 px |
+  | [358](https://github.com/Jaketa12/duel-game/pull/358) | Thumb resting on the stick, tilted 0.05 / 0.08 / 0.095 (the limit is 0.1) | creeps 0.9 / 1.4 / 1.7 studs a second | 0 / 0 / 0; walks from 0.12 as before |
 
   Not mine to test: [329](https://github.com/Jaketa12/duel-game/pull/329) and [336](https://github.com/Jaketa12/duel-game/pull/336) (controller) and [347](https://github.com/Jaketa12/duel-game/pull/347) (phone).
 - **Merge order:** each of these carries the ones before it: 315, 322, 327, 334, 343; 316, 336; 320, 325; 324, 346; 326, 337; 328, 345; 331, 344. So vetoing an early one means dropping the later ones too. Everything else goes in any order (tried in 6 orders, same result each time).
 - **Stage 4, hostile client on every remote: nothing got through, twice (about 6 ms, then 114 ms with all open PRs).** 33 kinds of junk, 200 KB payloads, 40 requests at 200 a second, right requests at the wrong time, 22 shot, equip and gadget cheats, 50 same buys in one frame: 0 script errors, 0 wrong coins or items, frames 17 ms (20 at worst), honest input always taken after. The only red lines are Roblox's own, when a cheat fires a server-to-client remote.
 - **Audit round 4 done** (a new player's first five minutes, the open PRs together, clocks and dates, sounds, an angry buyer, the waiting vault text): no bug in the game code. The one sound find (a landing thud in mid-air) was measured at 60 fps: 72 touchdowns, 72 thuds, so it's closed. It could still happen above 60 fps, which Studio can't show.
 - **Audit round 5 done** (your five lenses again: by remote, by data path, what a cheater tries first, a server up 6 hours, two players in one frame): nothing to fix in our lane. One worry was tested and closed: a cheat who only fakes dying has health 0 on the server too (182 of 182 frames), so the body never blocks a shot.
+- **Audit round 6 done** (four new lenses: what works in Studio but not live, slow and fast devices, every outside call failing, the launch plan against the code): nothing that must be fixed in code before launch. Two small server finds became [360](https://github.com/Jaketa12/duel-game/pull/360) and [361](https://github.com/Jaketa12/duel-game/pull/361). **[[Launch-Test-Plan]] had five wrong or missing steps, now corrected:** the new Skydeck has to go in by hand (it said the maps hadn't changed), publish to Playtest first and open to Public after the smoke test, private servers only once public, the scope picture check right after the sync and what to do if it fails, and that a new game opens only to age-checked players 16 and over (with what under-16s would take).
 - **Final build, main plus all 44 open PRs (308 to 351):** a 4v4 and a 2v2 with two people at 114 ms and 0.5% loss pass every line: 60 of 60 and 34 of 35 hits given, pay equals damage dealt, 0 errors.
 - **For Jaketa12's Claude, small (kill feed, main and [357](https://github.com/Jaketa12/duel-game/pull/357) alike):** a kill row with HEADSHOT behind the name wraps to two lines, so its letters are half as tall as the other rows' (about 9 px against 14 to 18 in a 1086x299 window), even for a 12-letter name. An icon, or HEADSHOT under the row, would keep the name full size. A stick wobbling 3 studs/s either way of 17 still flips the state (19 times), as [356](https://github.com/Jaketa12/duel-game/pull/356) expects.
 - **Stage 2's seven gameplay fixes, second pass on main plus all 44, 114 ms and 0.5% loss: all pass, 0 errors.** [308](https://github.com/Jaketa12/duel-game/pull/308) 80 of 80 across the ledge; [309](https://github.com/Jaketa12/duel-game/pull/309) 0 of 120 crossed; [310](https://github.com/Jaketa12/duel-game/pull/310) 6 of 6 holds, 70 of 70 shots; [311](https://github.com/Jaketa12/duel-game/pull/311) 20 of 20 past a dead body, 0 of 20 past a living one or a wall; [312](https://github.com/Jaketa12/duel-game/pull/312) 0 of 160 aimed after a teleport, honest 78 of 78; [313](https://github.com/Jaketa12/duel-game/pull/313) 32 of 32 late reloads; [314](https://github.com/Jaketa12/duel-game/pull/314) cheat 0 of 100, honest lost 0 of 80.
 - **Server time and leaks, second pass:** three 4v4s in a row at 114 ms: own work per step 95% under 1.1 ms, worst 2.6 ms; instances 35,052 after every match, Lua memory level (11 to 12 MB).
+- **15 matches back to back in 14 minutes** (1v1 to 4v4, two people plus bots): server instance counts identical after every match, Lua memory level at 10.7 MB, 0 script errors.
 - **For Jaketa12's Claude, not urgent (audit 5, from the code, two agents, not played):** with `ENFORCE` off, a lobby cheat who keeps teleporting into the arena makes the server load their whole avatar again each time (`RoundService.sweepBystanders` → `sendToLobby`, no cooldown; `respawnFallen` has one). No slowdown was ever measured. Smallest fix: one full send per `Players.RespawnTime`, otherwise `CharacterSpawner.place` them back in the lobby.
 - **New for a person:** set Token1 and Token5 to Unlisted too, with CrateSkins. Roblox's own Shop would sell them to a restricted account, which can't use them.
 - **Vault text for these PRs is written and waiting:** [[Fix-PRs-2026-12-22]], each marked "applies after PR N merges".

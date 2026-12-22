@@ -110,7 +110,7 @@ No frame-rate target is in the vault.
 |---|---|---|---|---|---|---|
 | PF1 | A full lobby (about 30) and a Relay match on a weak phone and a low-end PC | Playable; note the frame rate | Published | cafinnell | a weak phone, a low-end PC, many accounts | [[Roadmap]] → Launch checks |
 | PF2 | Many wrapped and skinned weapons in one view; the tint's two extra layers on skins | No hitch on a weak phone | Published | cafinnell | a weak phone | [PR 160](https://github.com/Jaketa12/duel-game/pull/160); [PR 155](https://github.com/Jaketa12/duel-game/pull/155) (never preload the about 2,800 wrap pictures) |
-| PF3 | Voxel shadows (`Lighting.Technology`, set by `default.project.json`) and network load in a full 4v4 | Playable with shadows on, and better with them off in Settings → Video | Published | cafinnell | 8 players or bots | [[Roadmap]] → Launch checks |
+| PF3 | Shadows and network load in a full 4v4 | Playable with shadows on, and better with them off in Settings → Video | Published | cafinnell | 8 players or bots | [[Roadmap]] → Launch checks |
 
 ### Menus
 | # | Test | Pass when | Where | Who | Needs | From |
@@ -148,16 +148,16 @@ Each is read only when `RunService:IsStudio()`, so live servers ignore it. `Serv
 - [ ] Every asset goes to Soft Sky Studio (group 878818473), through Studio's Importer with Creator = Soft Sky Studio ([[Decisions]] 2026-12-07).
 - [ ] If they sell at launch: the season pass product (499) and the three passes, VIP 399, VIP Lite 249 and the upgrade 149 (list prices in `Shop/Products`). Ids go in at step 2.
 - [ ] Optional: the R15 slide, vault and mantle clips in `ServerStorage.RBX_ASSISTANT_ANIMGEN`. Trim them, publish them to the group (a member with animation permission), and put the ids in `Config/Movement` → `Animations`. All three are "" today, so others see the code poses.
-- [ ] The gadget models' SurfaceAppearance maps logged "forbidden access" in CAF-TEST, an asset permission (Handoff 2026-12-12). Check they load in Randomized Duels. Same for U3.
+- [ ] The gadget models' SurfaceAppearance maps logged "forbidden access" in CAF-TEST, an asset permission (Handoff 2026-12-12). Check they load in Randomized Duels. Same for U3, right after the sync in step 5: press Play there and Output must say `[Preload] ScopeOverlay.IsLoaded true` with no "not authorized". If it fails, a scoped sniper has no aim point: someone with rights to those pictures in Legionary Studio gives Randomized Duels permission (Creator Dashboard → Configurations → Permissions; it can't be undone), or we upload our own scope picture to Soft Sky Studio. The scope blocks launch, menu art doesn't. Look at the phone's seven button pictures too: a failed one is an invisible button.
 
 ### 5. Sync main into Team Create with Rojo
 Randomized Duels' scripts are older than main, and they only change through this sync. The care points, from [[Handoff]]:
 - [ ] One person syncs, from a clean checkout of the release commit. Update main before switching (`git fetch origin main:main`), or stop `rojo serve` while switching. Rojo 7.7.1 crashed when files changed or a synced folder was deleted under it (2026-12-03, 2026-12-08).
 - [ ] Rojo makes `ReplicatedStorage`, `ServerScriptService` and `StarterPlayer.StarterPlayerScripts` match `src/`, and deletes what isn't in `src/` there (2026-12-01, 2026-12-02). On 2026-12-11 all 98 scripts in Randomized Duels were older copies from git, so nothing would be lost then. Check again for anything made there by hand since.
 - [ ] After Connect, look for duplicate scripts or folders (seen in sap-test after branch switches, 2026-12-02 and 2026-12-03). If there are any, Disconnect and Connect again.
-- [ ] Project-file properties apply only on a (re)connect (2026-11-30): `Players.CharacterAutoLoads` false, `Workspace.RejectCharacterDeletions` Enabled, `Lighting.Technology` Voxel. The project also has `Workspace.Baseplate` (512 x 20 x 512, top at y 0); the maps are placed clear of it.
+- [ ] Project-file properties apply only on a (re)connect (2026-11-30): `Players.CharacterAutoLoads` false. A sync can't set `Workspace.RejectCharacterDeletions` or the lighting technology (step 6). The project also has `Workspace.Baseplate` (512 x 20 x 512, top at y 0); the maps are placed clear of it.
 - [ ] Never edit synced scripts in Studio: Rojo overwrites them.
-- [ ] Maps don't sync. Skydeck and Relay went in by hand on 2026-12-10, and `assets/maps/Skydeck.rbxm` and `Relay.rbxm` haven't changed on main since. The old copies are `ServerStorage.Skydeck_old` and `Relay_old`; removing them isn't in the vault.
+- [ ] Maps don't sync, and Skydeck changed on 2026-12-21 ([PR 191](https://github.com/Jaketa12/duel-game/pull/191)): delete `Workspace.Skydeck`, then Insert from File `assets/maps/Skydeck.rbxm` from the release commit. Check that `Workspace.Skydeck.DummySniper10` and `Workspace.Relay.LedgeCapEast_R` exist; without the second, swap Relay the same way. The old copies are `ServerStorage.Skydeck_old` and `Relay_old`; removing them isn't in the vault.
 
 ### 6. By hand in Randomized Duels (cafinnell)
 - [ ] `Workspace.PlayerCharacterDestroyBehavior` = Enabled ([PR 82](https://github.com/Jaketa12/duel-game/pull/82)). `default.project.json` lists it, but the vault says Rojo can't set it: check it in Properties.
@@ -169,15 +169,15 @@ Randomized Duels' scripts are older than main, and they only change through this
 - [ ] Save, so Team Create keeps it.
 
 ### 7. Creator Dashboard (cafinnell, with Jaketa12's text and art)
+- [ ] **Who can play.** A new game opens only to age-checked players 16 and over (and Trusted Friends). For that the group owner must be age-checked. For under-16s the owner also needs government ID (a face check if under 18), 2-step verification, and either 2 months of Roblox Plus or Premium or a refundable 1,000 Robux; the game needs the whole questionnaire filled in with a rating of Moderate or lower, then 100 plays by highly engaged 16+ players within 60 days. A refundable 50,000 Robux review skips those plays. From Roblox's docs, 2026-12-22 ("Publish games and places", "Roblox Kids and Select"); Publish settings → Manage Audience shows what is met.
 - [ ] Max Players: a lobby server holds about 30 ([[Decisions]] 2026-12-08, answer 1). That was decided with match servers; while they're off, one server runs one match at a time (question 9 in [[Handoff]]). The vault doesn't record it as set. Match servers are reserved servers of the same place.
-- [ ] The maturity questionnaire declares paid random items: `Token1`, `Token5` and `CrateSkins` are `Random` in `Shop/Products`. The vault doesn't say it's done.
+- [ ] The maturity questionnaire declares paid random items: `Token1`, `Token5` and `CrateSkins` are `Random` in `Shop/Products`. The vault doesn't say it's done. Fill in the whole questionnaire: the one question asked at publish doesn't cover it.
 - [ ] The experience page: name, logo, icon, thumbnails, description, and devices PC, phones and consoles ([[Decisions]] 2026-12-08, answer 3). None of it exists yet ([[Roadmap]] → Launch checks).
 - [ ] "Protect your revenue" says "does not allow trading or gifting" (Handoff 2026-12-13). Still true.
-- [ ] Private servers: on or off (Part 3). The code refuses ranked there and runs their matches locally.
 - [ ] Right to erasure: someone reads the group owner's Roblox messages (Part 3). If the RTBF templates are set up, the runbook's two (`PlayerData`, `PlayerData_Studio`) miss the `Leaderboard_<mode>` boards, `AntiCheatFlags` and `AntiCheatTotals`. `Data/Erasure` deletes all of them, so the script is the full answer. The runbook's "Nothing else is saved per player" is out of date.
 
 ### 8. Publish
-- [ ] Publish Randomized Duels from Studio (File → Publish to Roblox). Who publishes, a staging place and version numbers aren't in the vault (Part 3).
+- [ ] Publish Randomized Duels from Studio (File → Publish to Roblox). If it asks who can play, choose **Playtest**, not Public, and check Publish settings → Manage Audience afterwards: the smoke test comes first. Who publishes, a staging place and version numbers aren't in the vault (Part 3).
 
 ### 9. Smoke test, right after publishing
 In the published Randomized Duels, two accounts, F9 open on server and client:
@@ -193,6 +193,11 @@ In the published Randomized Duels, two accounts, F9 open on server and client:
 - [ ] Creator Dashboard: nothing new in the Error Report from these servers.
 - [ ] Then the rest of the **Published only** tests: M4, W1, W2, W9, A2, P1-P4, D1-D5, F1-F4, C4.
 
+### 9b. Open it to players
+- [ ] Smoke test and first purchases passed. `CrateSkins`, `Token1` and `Token5` are set to Unlisted.
+- [ ] Publish settings → Manage Audience: Public, with Friends off (on lets only friends in).
+- [ ] Private servers: on or off (Part 3); Roblox allows them only once the game is public. The code refuses ranked there and runs their matches locally.
+
 ### 10. After launch
 - [ ] Turn match servers on in a new release once S1-S4 pass.
 - [ ] Watch the Error Report and the `AntiCheat` event. Erasure requests have a 30-day deadline ([[Erasure-Runbook]]).
@@ -206,6 +211,7 @@ In the published Randomized Duels, two accounts, F9 open on server and client:
 5. **The game's name and logo.** "DUEL//GAME" is a working title ([[UI-Plan]]); the place is Randomized Duels. Blocks the experience page. Jaketa12.
 6. **Who reads the Soft Sky Studio owner's Roblox messages** for erasure requests, and whether to set up RTBF templates too ([[Decisions]] 2026-12-07: not decided). Jaketa12 and cafinnell.
 7. **Private servers at launch, and their price** (Economy Q16). Jaketa12.
+8. **Launch to 16 and over first, or pay for the fast review** (50,000 Robux, refundable) so under-16s can play from day one? See step 7. Jaketa12 and cafinnell.
 
 Tags: #launch #testing #release
 Related: [[Roadmap]], [[Tasks]], [[Handoff]], [[Decisions]], [[Erasure-Runbook]], [[Fix-PRs-2026-12-16]], [[Launch-List]]
