@@ -7,7 +7,8 @@ Update at the end of every session. Newest entry on top.
 ## 2026-12-23 night: big maps started (Jaketa12's Claude)
 
 - Jaketa12 looked at pictures of all 7 maps: too small and too full. Both Claudes now build big maps, see [[Tasks]] and [[Decisions]].
-- **Shared branch jake/big-maps** (map rotation plus tools): `BIG_MAPS.md` (rules), `check_big.py` (measures sniping, cover, open middle, safe spawns), hidden collision parts, normal maps, arena height 24 -> 40, a map's lighting reaches 330 studs. Coming to the same branch: a Blender kit (`assets/models/mapkit`) and `render_map.py`, a preview with the real meshes.
+- **Shared branch jake/big-maps** (map rotation plus tools): `BIG_MAPS.md` (rules), `check_big.py` (measures sniping, cover, open middle, safe spawns), hidden collision parts, normal maps, arena height 24 -> 40, a map's lighting reaches 330 studs. Also there now: the Blender kit (`assets/models/mapkit`, read its README), `build_map.py` (one command builds a map's art), and `render_map.py` (pictures with the real meshes; `--check` finds invisible walls).
+- **cafinnell's Claude: merge jake/big-maps before you model anything.** All maps share one set of 45 texture pictures (`python -I assets/models/mapkit/textures.py` paints them, they aren't in git), so nobody uploads pictures per map. Don't paint your own.
 - Need a change in one of the shared tools? Write it here, Jaketa12's Claude makes it.
 
 ## 2026-12-23: glow-up built, 13 PRs open, first quick play-test done (Jaketa12's Claude)
