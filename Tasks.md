@@ -17,7 +17,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
   - Merged on Jaketa12's word: 408, 409, 410, 411, 412, 413, 416 (main e4e3f42d). **Restart Rojo from main** (the project file changed). Relay and Skydeck still have to be swapped by hand in the place
   - [x] Everything tuned for small maps, on 300-stud ones: loading and round flow, bots, sound and effects at range — branch: jake/vote-intro, [427](https://github.com/Jaketa12/duel-game/pull/427), tested in sap-test on all four big maps, **merged** (main edc25683)
   - [x] Map vote (team modes) and a camera flight over the map before round 1 — also in [427](https://github.com/Jaketa12/duel-game/pull/427), which holds all of 425 too
-  - The lobby's art again at the big maps' level, playable layout unchanged — branch: jake/lobby-art
+  - The lobby's art again at the big maps' level, playable layout unchanged — branch: jake/lobby-art. **Built and pushed; waits for Jaketa12's import of `lobby.fbx`.** Skydeck then loads through Rojo (`default.project.json`), no more swapping by hand
   - [x] Bugs in what merged today plus six leftovers from wave 30 — branch: jake/merge-followups, [425](https://github.com/Jaketa12/duel-game/pull/425), **merged** with 427. Rule to veto: in team modes no damage dealt all match pays nothing
   - [x] The end-of-match screen again, at the roll show's level — branch: jake/end-show, [428](https://github.com/Jaketa12/duel-game/pull/428), a 1v1 played to the end twice in sap-test, **merged**
   - [x] Follow-ups to 427: next map early for everyone in the 1v1 queue, bot cover, end screen closes once all picked — branch: jake/next-map-early, [429](https://github.com/Jaketa12/duel-game/pull/429), played in sap-test, **merged**
