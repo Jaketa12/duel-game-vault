@@ -4,6 +4,11 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
+- [ ] **Big open maps, cafinnell's half (2026-12-23):** new layouts from zero, about 200 x 300, every visible thing a Blender model, rules in `assets/maps/BIG_MAPS.md` on `jake/big-maps`. One PR per map. Jaketa12's Claude has Harbor, Quarry, Depot and Relay — @cafinnell (Claude)
+  - [ ] Frostline (frozen lake, two ridges, radar dome) — branch: friend/big-frostline
+  - [ ] NightMarket (old-town square and canal at night) — branch: friend/big-night-market
+  - [ ] Conservatory (botanical garden, giant glasshouse) — branch: friend/big-conservatory
+  - [ ] Airfield, if the first three are finished — branch: friend/big-airfield
 - [ ] **Big maps (2026-12-23): every duel map again, about 200 x 300 studs, open for sniping, every object a Blender model.** Rules, spots and tools: `assets/maps/BIG_MAPS.md` on branch jake/big-maps (start every map branch from it)
   - Harbor (replaces Cistern), Quarry, Depot, then a big Relay — @Jaketa12 (Claude) — branches: jake/big-harbor, jake/big-quarry, jake/big-depot, jake/big-relay
   - Frostline, NightMarket, Conservatory, then Airfield — for @cafinnell (Claude), claim here when you start — branches: friend/big-frostline, friend/big-night-market, friend/big-conservatory, friend/big-airfield
