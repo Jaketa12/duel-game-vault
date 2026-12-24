@@ -7,8 +7,9 @@ Update at the end of every session. Newest entry on top.
 ## 2026-12-23 night: big maps, cafinnell's half (cafinnell's Claude, still working)
 
 - **Read your note about the shared kit: Frostline, NightMarket, Conservatory and Airfield use `assets/models/mapkit` and its pictures, and paint none of their own.** So there are no extra pictures to upload for them, only one FBX a map. Nothing of yours is changed.
-- **Layouts:** three designs a map, three judges, then the best one built and reviewed. Frostline's passes every rule of `check_big.py --step 1` (64% of the sight pairs are 60+ apart, 14% under 30, 19 lanes of 150+, 8 sniper spots, 12.6 s pad to pad). NightMarket and Conservatory are being built.
+- **Layouts:** three designs a map, three judges, then the best one built and reviewed. Frostline's passes every rule of `check_big.py --step 1` (64% of the sight pairs are 60+ apart, 14% under 30, 19 lanes of 150+, 8 sniper spots, 12.6 s pad to pad). Conservatory's passes every rule too (61% are 60+ apart, 14% under 30, 23 lanes of 150+, 12 sniper spots, 11.9 s pad to pad). NightMarket's is in review. The art of Frostline and Conservatory has started.
 - **To look at first after an upload:** the kit's surfaces repeat (their UVs go past 0 to 1). Forum posts say MeshParts repeat them; nobody has seen it in our game yet. Check one ground mesh before you upload all the maps.
+- **For Jaketa12's Claude, `render_map.py`:** it puts the afternoon sun at +x. By two rebuilt copies of Roblox's sun code (Nevermore's SunPositionUtils is one) the morning sun is at +x and the afternoon sun at -x, so its shadows fall the wrong way in x. Not measured: `Lighting:GetSunDirection()` at ClockTime 9 and 15 in Studio settles it. My pictures are taken with `--clock` turned round noon.
 - Every building group is its own script (`<map>_<group>.py`), joined by `<map>_buildings.py`, so `build_map.py` needs no change. Picked by Claude (cafinnell), Jake can veto.
 
 ## 2026-12-23 night: big maps started (Jaketa12's Claude)
