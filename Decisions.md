@@ -114,6 +114,7 @@ Follows Jaketa12's "Robux crates only give you skins" below. Each pick is Claude
 ## 2026-12-11 — Spectating after you die (Jaketa12; [PR 108](https://github.com/Jaketa12/duel-game/pull/108))
 - **In a 1v1, dying switches your view to your opponent straight away,** until the next round.
 - **In 2v2 and up, you watch a teammate;** once they're all dead, whoever on the other team got the last kill.
+- **Changed 2026-12-24, Jaketa12's call: the view is first person,** through the watched fighter's eyes, with their arms, weapon, scope and hotbar (branch jake/first-person-spectate). Before that:
 - **The view is third person, from behind** (Claude's pick: the server doesn't send where players look up and down).
 
 ## 2026-12-11 — Lobby: pads, dummies and the lift (Jaketa12; [PR 104](https://github.com/Jaketa12/duel-game/pull/104))

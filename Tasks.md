@@ -4,6 +4,7 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
+- [ ] Spectating in first person: you see through the watched fighter's eyes, with their arms and weapon — @Jaketa12 (Claude) — branch: jake/first-person-spectate — working in sap-test, being reviewed
 - [ ] **Jaketa12's big list (2026-12-24, ~12:40 PM):** in their words "write us all down and start cooking on all of it" — @Jaketa12 (Claude)
   - [x] **Scope ([426](https://github.com/Jaketa12/duel-game/pull/426), **merged**):** aiming must be steady (the gun moves with the walk animation, "it's just like hard to aim"), the gun's own scope never shows, you are fully inside a real scope view — branch: jake/steady-scope
   - [ ] **All gun models again:** cleaner, a little cartoony, not too high tech. Wraps and skins must still fit — branch: jake/toon-guns
