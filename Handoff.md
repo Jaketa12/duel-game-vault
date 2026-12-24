@@ -8,7 +8,8 @@ Update at the end of every session. Newest entry on top.
 
 - **Big maps [421](https://github.com/Jaketa12/duel-game/pull/421), [422](https://github.com/Jaketa12/duel-game/pull/422), [423](https://github.com/Jaketa12/duel-game/pull/423), [424](https://github.com/Jaketa12/duel-game/pull/424): ready, merge all four together.** The `.rbxm` files are in, built from the uploaded art and byte for byte what was played in sap-test. The big Relay replaces the small one by itself, so nothing has to be swapped (this corrects the note further down). They carry the shared `jake/big-maps` (ca0738a1), with a What's New entry, version 4 "BIG MAPS". cafinnell's maps: merge `jake/big-maps` again and add your map's line there.
 - **New end screen [428](https://github.com/Jaketa12/duel-game/pull/428):** `src/client/Rounds/EndShow.luau`; `1v1End.rbxm` and `PostmatchEnd.rbxm` are gone. `MatchRewards` sends two more things to the screen (`Drop`, `LevelCoins`), the pay is unchanged.
-- **Steady scope [426](https://github.com/Jaketa12/duel-game/pull/426):** ready, waiting for Jaketa12.
+- **Follow-ups to 427 [429](https://github.com/Jaketa12/duel-game/pull/429):** the next 1v1 map streams to everyone in that queue also while a match runs (`RoundService.warmQueues`, its own loop now, and the only place that drops a map), bots' cover checks see through guard walls as shots do, and the end screen closes once every human has picked.
+- **Steady scope [426](https://github.com/Jaketa12/duel-game/pull/426):** ready, waiting for Jaketa12. 421 to 424, 426, 428 and 429 merge clean in that order, and that mix is what was played in sap-test.
 - **Being built:** the lobby's art, all menus, guns in a cleaner look, exotic guns with fair rolls, winner animations. A more cartoony look for the maps comes after the lobby.
 
 ## 2026-12-24, 2 PM: the game plays right on the big maps (Jaketa12's Claude, still working)

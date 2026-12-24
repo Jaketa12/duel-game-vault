@@ -18,6 +18,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
   - The lobby's art again at the big maps' level, playable layout unchanged — branch: jake/lobby-art
   - [x] Bugs in what merged today plus six leftovers from wave 30 — branch: jake/merge-followups, [425](https://github.com/Jaketa12/duel-game/pull/425), **merged** with 427. Rule to veto: in team modes no damage dealt all match pays nothing
   - [x] The end-of-match screen again, at the roll show's level — branch: jake/end-show, [428](https://github.com/Jaketa12/duel-game/pull/428), a 1v1 played to the end twice in sap-test, waiting for Jaketa12's merge
+  - [x] Follow-ups to 427: next map early for everyone in the 1v1 queue, bot cover, end screen closes once all picked — branch: jake/next-map-early, [429](https://github.com/Jaketa12/duel-game/pull/429), played in sap-test, waiting for Jaketa12's merge
   - Every menu again: cleaner, smoother, by Jaketa12's references, same layout — branch: jake/clean-menus (on top of 425). Please leave `src/client/UI/Screens` alone until it's merged
   - Big maps, everyone with one (Frostline, NightMarket, Conservatory, Airfield too): merge `jake/big-maps` again before building the `.rbxm`. Hidden walls now get the tag `MapWall`, which the spectator camera needs
 - [ ] **Big open maps, cafinnell's half (2026-12-23):** new layouts from zero, about 200 x 300, every visible thing a Blender model, rules in `assets/maps/BIG_MAPS.md` on `jake/big-maps`. One PR per map. Jaketa12's Claude has Harbor, Quarry, Depot and Relay — @cafinnell (Claude)
