@@ -65,7 +65,6 @@ Health regen is off for fighters (Decided 2026-12-02). The Reset button is hidde
 The `Arena.*` values:
 - **Arena paths:** `Path`, `SpawnA` / `SpawnB` (`SpawnRed` / `SpawnBlue`), and `Floor`.
 - **`Barrier = "EntranceBarrier"`:** parts in the arena folder that collide and block line of sight only during a match.
-- **`FallbackBarriers`:** walls from config at fixed world positions. They're used, with a warning, when the arena has no Barrier part.
 - **`SpawnHeight`** 3.2.
 - **`BoundsMargin`** 2 and **`BoundsHeight`** 24, checked on every tick of a match.
 - **`OutsideTime`** 3: how long a fighter may be outside during a fight before they're killed (Decided 2026-12-02).
@@ -103,7 +102,6 @@ The arena lives in the place, not in git: `Workspace.PrototypeMap.Arena1v1` with
 - Put an `EntranceBarrier` part over each entrance, inside the arena folder.
 - Make it Anchored and full wall height, so it can't be vaulted or mantled. Set Transparency 1 to hide it.
 - The server turns its CanCollide and CanQuery on only during a match.
-- Without one, the server warns and uses Config `FallbackBarriers`.
 
 **Bounds:**
 - The floor's extents plus `BoundsMargin` count as "inside" on every tick of a match.

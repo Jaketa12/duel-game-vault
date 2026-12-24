@@ -139,8 +139,8 @@ In order. Values checked on main 1d07ccf on 2026-12-19.
 - [ ] Merge it. That commit is the release; write it in [[Handoff]].
 
 ### 3. Studio-only switches (nothing to change)
-Each is read only when `RunService:IsStudio()`, so live servers ignore it. `ServerStorage` isn't synced, so one is only there if someone set it by hand. Check none is set in Randomized Duels, so a Studio session there acts like live:
-- [ ] `ServerStorage` attributes `TestBot` (`Rounds/Bot`) and `TestVip` (`Data/Vip`).
+Each is read only when `RunService:IsStudio()`, so live servers ignore it. Of `ServerStorage` only `Maps` is synced, so an attribute is only there if someone set it by hand. Check none is set in Randomized Duels, so a Studio session there acts like live:
+- [ ] `ServerStorage` attributes `TestBot` (`Rounds/Bot`), `TestMap` (`Rounds/Arena`: always this map) and `TestVip` (`Data/Vip`).
 - [ ] Module attributes `TestFailChecks` (`Data/Policy`), `TestFailLoads` and `TestFailSwaps` (`Characters/CharacterSpawner`), and `TestId_<Key>` (`Shop/Products`).
 - [ ] Data: live servers use DataStore `PlayerData`, and Studio uses `PlayerData_Studio` (`Config/Data`), so Studio tests never touch live players.
 
@@ -157,10 +157,12 @@ Randomized Duels' scripts are older than main, and they only change through this
 - [ ] After Connect, look for duplicate scripts or folders (seen in sap-test after branch switches, 2026-12-02 and 2026-12-03). If there are any, Disconnect and Connect again.
 - [ ] Project-file properties apply only on a (re)connect (2026-11-30): `Players.CharacterAutoLoads` false. A sync can't set `Workspace.RejectCharacterDeletions` or the lighting technology (step 6). The project also has `Workspace.Baseplate` (512 x 20 x 512, top at y 0); the maps are placed clear of it.
 - [ ] Never edit synced scripts in Studio: Rojo overwrites them.
-- [ ] Maps don't sync, and Skydeck changed on 2026-12-21 ([PR 191](https://github.com/Jaketa12/duel-game/pull/191)): delete `Workspace.Skydeck`, then Insert from File `assets/maps/Skydeck.rbxm` from the release commit. Check that `Workspace.Skydeck.DummySniper10` and `Workspace.Relay.LedgeCapEast_R` exist; without the second, swap Relay the same way. The old copies are `ServerStorage.Skydeck_old` and `Relay_old`; removing them isn't in the vault.
+- [ ] Relay and Skydeck go in by hand, always, even if they look right: delete `Workspace.Relay` and `Workspace.Skydeck`, then Insert from File both `.rbxm` files in `assets/maps` from the release commit. Insert from File moves them, so check their spots after: `Relay.SpawnRed` at 0, 1.5, -448 (0, y, z of the big Relay if [422](https://github.com/Jaketa12/duel-game/pull/422) is in the release: read it in `Relay.json` plus the centre 0, 0, 1600) and `Skydeck.SpawnPlaza` at 18.5, 120.05, -869. The parts' names are the same in the old and new Relay, so names don't prove the swap.
+- [ ] Every other map syncs by itself to `ServerStorage.Maps` (`assets/maps/pool`). Never insert one by hand: the server warns and removes the copy at each start.
 
 ### 6. By hand in Randomized Duels (cafinnell)
 - [ ] `Workspace.PlayerCharacterDestroyBehavior` = Enabled ([PR 82](https://github.com/Jaketa12/duel-game/pull/82)). `default.project.json` lists it, but the vault says Rojo can't set it: check it in Properties.
+- [ ] `Workspace.StreamingIntegrityMode` = PauseOutsideLoadedArea, before the first pool map goes in. `default.project.json` lists it, but Rojo 7.7.1 skips it without a warning. While there, check `StreamOutBehavior` = Opportunistic, so a device drops maps it has left.
 - [ ] `Workspace.RejectCharacterDeletions` = Enabled ([[Notes-for-Jake]] → Setup).
 - [ ] No enabled SpawnLocation outside `Workspace.Skydeck`. The server turns strays off at start, but warns "disable them in the place too" (`CharacterSpawner`).
 - [ ] `TextChatService.PlatformIntegratedChat` off, or the chat tags never show ([PR 150](https://github.com/Jaketa12/duel-game/pull/150)). Roblox requires it from May 2027.

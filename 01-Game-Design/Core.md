@@ -35,7 +35,7 @@ From the vision: 1v1, 2v2, 3v3, 4v4, free-for-all and ranked.
   - Team modes (casual and ranked): each player rolls their own primary, secondary and gadget/utility before every round, then has 15 seconds to reroll.
   - Free-for-all: everyone's rolled slots reroll for free every minute, wanted or not (ranked: reading, Q1). Paid rerolls here: Q2.
   - Paid rerolls: unlimited in the team-mode roll window, per reroll (a cheap, repeatable developer product), in all modes, ranked included (free-for-all timing: Q2). Coins buy them too, expensively (Q10).
-  - VIP (a game pass) gives more rerolls; so far, one free per round (Q9).
+  - VIP (a game pass) gives more rerolls; so far, one extra free reroll a match.
   - A reroll changes every rolled slot, never the knife. Platform rule: see Progression.
 - The designer wants some pay-to-win ("in a way all games are like that"), paid rerolls in ranked included. (Decided) The vision says the loadout "has to be fair".
 - Only headshots kill in one shot, and every weapon's headshot does ("yes prob all"). (Decided)
