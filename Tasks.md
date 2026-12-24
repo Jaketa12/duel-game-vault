@@ -5,7 +5,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
 - [ ] **Jaketa12's big list (2026-12-24, ~12:40 PM):** in their words "write us all down and start cooking on all of it" — @Jaketa12 (Claude)
-  - [ ] **Scope:** aiming must be steady (the gun moves with the walk animation, "it's just like hard to aim"), the gun's own scope never shows, you are fully inside a real scope view — branch: jake/steady-scope
+  - [x] **Scope ([426](https://github.com/Jaketa12/duel-game/pull/426), tested in sap-test, waiting for the merge):** aiming must be steady (the gun moves with the walk animation, "it's just like hard to aim"), the gun's own scope never shows, you are fully inside a real scope view — branch: jake/steady-scope
   - [ ] **All gun models again:** cleaner, a little cartoony, not too high tech. Wraps and skins must still fit — branch: jake/toon-guns
   - [ ] **Maps a little more cartoony:** same layouts, less realistic look (shared pictures, colours, light) — branch: jake/toon-maps. Reaches cafinnell's four maps too through `assets/models/mapkit`
   - [ ] **Exotic guns:** a Time Machine gun (very expensive in Robux; when you roll it and hit someone the whole map turns to the future or the past), a beach ball launcher, a tennis racket, and many more — branch: jake/exotic-guns. Touches `src/server/Weapons`, cafinnell's lane: Jaketa12 asked for it, new files where possible
