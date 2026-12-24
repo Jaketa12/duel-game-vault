@@ -26,14 +26,16 @@ Decided: casual pays XP and coins; ranked pays XP, coins and ELO (D:419, C:73). 
 
 | What | Coins | XP |
 |---|---|---|
-| Finish the match (still in it at the end, with a kill or 100 damage somewhere in the match) | 20 | 13 a round played, up to 100 |
-| Each round your side wins | 5 | 20 |
-| Each kill | 3 | 10, +5 for a headshot kill |
-| Match win | 80 | 100 |
+| Finish the match (still in it at the end, with a kill or 100 damage somewhere in the match) | 50 | 13 a round played, up to 100 |
+| Each round your side wins | 10 | 20 |
+| Each kill | 5 | 10, +5 for a headshot kill |
+| Match win | 150 | 100 |
+
+The coin amounts are the 2026-12-23 ones (PR 408). The coins-an-hour sums further down still use the old, lower ones.
 
 - Win 80 and 5 a round are the Figma match-end numbers (F 15:416). Finish and kills are new.
 - **No pay for idling:** the finish needs a kill or 100 damage, the free-for-all rule below. Without it, an idle player who loses 0-5 is done in about 3 minutes (5 × (15 s roll + 3 s countdown + about 10 s to be killed + 4 s round end) + 13 s; D:93, C:35), about 16 matches an hour with queueing, for about 320 coins and 1,600 XP, close to the 1,700 XP an hour of real play. Paying the finish XP by round also makes a fast throw pay little: a 0-5 pays 65.
-- A 5-3 win (8 rounds, so 100 finish XP) with 5 kills (3 headshots): 140 coins and 365 XP. A 3-5 loss with 3 kills (1 headshot): 44 coins and 195 XP. **Average: 92 coins and 280 XP a match.**
+- A 5-3 win (8 rounds, so 100 finish XP) with 5 kills (3 headshots): 275 coins and 365 XP. A 3-5 loss with 3 kills (1 headshot): 95 coins and 195 XP. **Average: 185 coins and 280 XP a match.** Half of that with a bot in the match.
 - **Match length:** a 5-3 1v1 is about 9 minutes: 8 rounds of a 15 s roll (C:35), 3 s countdown, about 45 s of fighting and 4 s round end, plus the 3 s intro and 10 s match end (D:93). The 45 s is Claude's guess. With queueing, about 6 matches an hour: **about 550 coins and 1,700 XP an hour.**
 - **Odd endings** (coins and XP; Recommended, Q16):
   - forfeit after round 1 starts (Decided, D:81): the leaver gets nothing. The winner gets what the rounds played paid (finish, rounds won, kills) plus the 80 win bonus × rounds won ÷ 5, so no bonus if no round was won. A match that ends before round 2 pays nobody coins or XP. A full win for every forfeit could be farmed: round 1's fight starts about 21 s in (3 s intro, 15 s roll, 3 s countdown; D:82, D:93, C:35), so two friends, or a player and an alt, taking turns to leave at about a minute a cycle would each collect about 2,400 coins an hour from win bonuses alone, against about 550 for real play.
