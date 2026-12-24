@@ -66,7 +66,7 @@ The `Arena.*` values:
 - **Arena paths:** `Path`, `SpawnA` / `SpawnB` (`SpawnRed` / `SpawnBlue`), and `Floor`.
 - **`Barrier = "EntranceBarrier"`:** parts in the arena folder that collide and block line of sight only during a match.
 - **`SpawnHeight`** 3.2.
-- **`BoundsMargin`** 2 and **`BoundsHeight`** 24, checked on every tick of a match.
+- **`BoundsMargin`** 2 and **`BoundsHeight`** 40 on the big maps (their pull requests 421 to 424 raise it) and 24 on small ones (`SmallBoundsHeight`), checked on every tick of a match.
 - **`OutsideTime`** 3: how long a fighter may be outside during a fight before they're killed (Decided 2026-12-02).
 
 ## For weapons (the knife)

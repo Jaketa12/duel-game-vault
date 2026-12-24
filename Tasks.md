@@ -13,8 +13,8 @@ Format: `- [ ] Task — @name — branch: name/feature`
   - [ ] **Winner animations:** the end screen shows the winner running through the map, sliding under a wall, hitting a pose, a 360 no-scope. A lot of them, bought in the shop — branch: jake/winner-moves (on top of jake/end-show)
 - [ ] **Tonight's run, Jaketa12's Claude (2026-12-24, until 2:59 AM):** — @Jaketa12 (Claude)
   - Merged on Jaketa12's word: 408, 409, 410, 411, 412, 413, 416 (main e4e3f42d). **Restart Rojo from main** (the project file changed). Relay and Skydeck still have to be swapped by hand in the place
-  - Everything tuned for small maps, on 300-stud ones: loading and round flow, bots, sound and effects at range — branches: jake/big-map-flow, jake/big-map-bots, jake/big-map-fx
-  - Map vote (team modes) and a camera flight over the map before round 1 — branches: jake/map-vote, jake/map-intro
+  - [x] Everything tuned for small maps, on 300-stud ones: loading and round flow, bots, sound and effects at range — branch: jake/vote-intro, [427](https://github.com/Jaketa12/duel-game/pull/427), tested in sap-test on all four big maps, waiting for Jaketa12's merge
+  - [x] Map vote (team modes) and a camera flight over the map before round 1 — also in [427](https://github.com/Jaketa12/duel-game/pull/427), which holds all of 425 too
   - The lobby's art again at the big maps' level, playable layout unchanged — branch: jake/lobby-art
   - Bugs in what merged today plus six leftovers from wave 30 — branch: jake/merge-followups, [425](https://github.com/Jaketa12/duel-game/pull/425), tested in sap-test, waiting for Jaketa12's merge. Rule to veto: in team modes no damage dealt all match pays nothing
   - The end-of-match screen again, at the roll show's level — branch: jake/end-show (on top of 425)
