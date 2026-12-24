@@ -38,7 +38,7 @@ The 1v1 round system, built on branch `friend/rounds` (PR https://github.com/Jak
      - Some draws score nobody but leave the count as it is (Decided 2026-12-02): a double knockout, both fighters out before the fight, or neither spawning.
      - The value 3 is Decided (2026-12-02).
 
-   **End screen (10 s):** it offers Play again or Lobby, then everyone goes back to the lobby.
+   **End screen (up to 10 s):** it offers Queue next or Return to lobby, then everyone goes back to the lobby. It closes sooner, but never before 4 s, once every human has picked.
    - Play again puts you at the back of the queue.
    - Lobby, or no choice, leaves you unqueued (Decided 2026-12-01: nobody is requeued without choosing).
    - Picks count only while the end screen is up (the server's MatchEnd phase), and the last one counts. A pick that reaches the server after the fighters were let go (a click in the last moment) joins or leaves the queue directly, as the end screen promised. The server waits 1 s (`PICK_GRACE` in RoundService) before the next match takes anyone from the queue, so such a pick lands first.
@@ -88,7 +88,9 @@ The `Arena.*` values:
 **The knife is wired in** (PR 13, https://github.com/Jaketa12/duel-game/pull/13, draft). `Main.server` calls `KnifeService.start(RoundService.canDamage, RoundService.creditHit)`, and the practice dummy swings through `KnifeService.swing(model, direction)`. The placeholder punch is gone: `PlaceholderAttack`, `PlaceholderInput`, `Requests.Attack`, `RoundEvent` and `HitEvent`, the `Placeholder` config and the dummy's punch values. A gun plugs in the same way: register it with `Weapons/Loadout` and pass it the same two functions. How the knife works: [[Knife-Plan]].
 
 ## Testing alone
-In Studio, press **J** first, since nobody is queued automatically. After 5 s alone in the queue, a grey **Practice Dummy** joins as your opponent.
+In Studio, press **J** first, since nobody is queued automatically. After 10 s in a casual queue, bots fill the empty places, the same as in live servers. `ServerStorage` attributes `TestMap` (a map's name) and `TestBot` (Easy, Normal or Hard) pick the map and the bots.
+
+The older **Practice Dummy** (`StudioDummy`), which these lines describe:
 - It has the players' body scales (Config.Avatar).
 - It pathfinds to you and swings the knife at most once a second when you're within the knife's range of its eye: 35 a body hit.
 - Set `StudioDummy.Aggressive = false` to make it stand still.
@@ -96,7 +98,7 @@ In Studio, press **J** first, since nobody is queued automatically. After 5 s al
 - To test quickly, lower `RoundTime` for a session and put it back before committing.
 
 ## Arena setup
-The arena lives in the place, not in git: `Workspace.PrototypeMap.Arena1v1` with the parts `SpawnRed`, `SpawnBlue` and `Floor`. Fighters spawn 3.2 studs above a pad's top, facing the floor's centre. If the arena is missing, rounds turn off and the lobby banner says why.
+The maps are files, `assets/maps/pool/<Name>.rbxm`: Rojo syncs them to `ServerStorage.Maps`, and `src/server/Rounds/Arena.luau` puts them in Workspace when the server starts. What a map needs, and the five Workspace settings a place needs once, are in `assets/maps/pool/README.md`. A 1v1 gets a random map, a team match votes between three, and neither gets the last one again. Fighters spawn 3.2 studs above a pad's top, facing the floor's centre. With no map at all, rounds turn off and the lobby banner says why.
 
 **Entrance barriers:**
 - Put an `EntranceBarrier` part over each entrance, inside the arena folder.

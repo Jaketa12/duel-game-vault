@@ -131,7 +131,7 @@ In order. Values checked on main 1d07ccf on 2026-12-19.
 
 ### 2. Release-day code changes (one PR from main, merged before the sync)
 - [ ] `src/shared/Shop/SeasonPass.luau`: `Start` is 2026-12-15 UTC and `End` 56 days later (2027-02-09 00:00 UTC). Move `Start` to the publish day (Handoff 2026-12-15).
-- [ ] `src/shared/Config/PatchNotes.luau`: version 2, "SEASON 1", is dated "Dec 15, 2026". Set the publish day ([PR 157](https://github.com/Jaketa12/duel-game/pull/157)).
+- [ ] `src/shared/Config/PatchNotes.luau`: set the publish day on the newest entry (version 4, "BIG MAPS", on 2026-12-24; the list shows the newest first), and decide whether the older ones stay for launch ([PR 157](https://github.com/Jaketa12/duel-game/pull/157)).
 - [ ] `src/shared/Shop/Products.luau`, Randomized Duels (GameId 10779920183): 7 ids are set, `CrateSkins` included (3745068126). `SeasonPass1`, `Vip`, `VipLite` and `VipUpgrade` are 0, so they say NOT ON SALE. Paste their ids once they're made (step 4), or launch without them. Set VipUpgrade and Vip to Unlisted when you make them. Since [PR 185](https://github.com/Jaketa12/duel-game/pull/185) the 18 skin products (`Skin_<Weapon>_<Name>`) are 0 too, so the Shop's SKINS row shows 18 NOT ON SALE cards until cafinnell makes them. The [[Tasks]] line on PR 76 still says `CrateSkins` is 0; PR 129 filled it.
 - [ ] `src/shared/Config/Rounds.luau`: `MatchServers.Enabled = false`, so each server runs one match. Turn it on only after S1-S4 pass.
 - [ ] `src/server/Movement/MovementGuard.luau`: `ENFORCE = false`, "off until the game is done" ([PR 133](https://github.com/Jaketa12/duel-game/pull/133)). Jaketa12 decides (Part 3). If it goes on, run A1 first. While it's off, its checks don't run ([PR 214](https://github.com/Jaketa12/duel-game/pull/214)): nobody is put back or kicked, whatever `Config/Movement` → `Kick = true` says, and no strikes are printed.
@@ -162,7 +162,7 @@ Randomized Duels' scripts are older than main, and they only change through this
 
 ### 6. By hand in Randomized Duels (cafinnell)
 - [ ] `Workspace.PlayerCharacterDestroyBehavior` = Enabled ([PR 82](https://github.com/Jaketa12/duel-game/pull/82)). `default.project.json` lists it, but the vault says Rojo can't set it: check it in Properties.
-- [ ] `Workspace.StreamingIntegrityMode` = PauseOutsideLoadedArea, before the first pool map goes in. `default.project.json` lists it, but Rojo 7.7.1 skips it without a warning. While there, check `StreamOutBehavior` = Opportunistic, so a device drops maps it has left.
+- [ ] `Workspace` streaming, all five by hand, because Rojo's live sync skips most of them without a warning: `StreamingEnabled` on, `StreamingMinRadius` 256, `StreamingTargetRadius` 900, `StreamOutBehavior` Opportunistic, `StreamingIntegrityMode` PauseOutsideLoadedArea (`assets/maps/pool/README.md`).
 - [ ] `Workspace.RejectCharacterDeletions` = Enabled ([[Notes-for-Jake]] → Setup).
 - [ ] No enabled SpawnLocation outside `Workspace.Skydeck`. The server turns strays off at start, but warns "disable them in the place too" (`CharacterSpawner`).
 - [ ] `TextChatService.PlatformIntegratedChat` off, or the chat tags never show ([PR 150](https://github.com/Jaketa12/duel-game/pull/150)). Roblox requires it from May 2027.

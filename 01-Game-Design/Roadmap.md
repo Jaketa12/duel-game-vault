@@ -14,7 +14,7 @@ An arrow chain like "Jake → OpenCode → Claude" means the order people act. W
 ## Where main is now
 Main is at 2c51257 (2026-12-21). The lines below were written at 035a3d1 (2026-12-14). Added since: a Season 1 pass with free and paid tracks, VIP perks (their passes aren't made, so NOT ON SALE), promo codes, skins in the daily shop, player tags in chat, a profile with recent matches, a rank-up moment, the ranked board on the Skydeck wall, every gun at the sniper booths, scoped and aimed move speed, shots and throws that wait for a fast-moving shooter's eye, and a CI check on every PR. [[Handoff]] has each one; [[Launch-Test-Plan]] lists what is still untested.
 The 12 PRs merged on 2026-12-21 added: bots that move and aim like players, with legs that fit the floor; smooth other bodies and spectating; no freeze at round start; a 0.04 s player rewind, facing rewind and strafing shots traced from the eye; bot footsteps; the no-scope tracer; CANCEL QUEUE on phones; weapon anti-cheat flags; two greybox duel maps, Hoistline and Lightwell, not in rotation; and a booth dummy for the Sawed-Off.
-- **Matches:** casual and ranked 1v1 to 4v4, first to 5, on [[Relay]] and any map in `assets/maps/pool` (none yet; eight big ones are being made), a random one each match. Bots fill empty casual seats after 10 s, and Roblox friends in the same queue stay on one team. Each server runs one match; reserved match servers are built but off.
+- **Matches:** casual and ranked 1v1 to 4v4, first to 5, on the big maps in `assets/maps/pool` (Relay, Depot, Harbor and Quarry; four more are being made): a random one for a 1v1, a vote between three for teams. Bots fill empty casual seats after 10 s, and Roblox friends in the same queue stay on one team. Each server runs one match; reserved match servers are built but off.
 - **Weapons:** the knife, 5 primaries, 4 secondaries and 4 gadgets (frag, smoke, flashbang, impulse), all with real models. The roll gives 1 free reroll a match and 400-coin rerolls, and at most 1 paid reroll a round in ranked.
 - **Feel:** ragdolls, damage numbers, surface impacts, a reload per gun, sounds for combat, movement and rounds, and lobby music. Phones and controllers get aim assist, and phones can auto-shoot.
 - **Ranked:** Elo per mode, "Unranked" before your first match, and a top-25 leaderboard per mode.
@@ -23,7 +23,7 @@ The 12 PRs merged on 2026-12-21 added: bots that move and aim like players, with
 - **Lobby:** [[Skydeck]] and Relay have their art pass. The mode pads queue you, except free-for-all.
 
 **Big gaps:**
-- **One arena.** Every mode plays on Relay, and there are no team-sized or free-for-all maps.
+- **No free-for-all maps.** Every mode plays on the same four big maps.
 - **One match per server** until match servers are turned on and tested in the published game.
 - **No free-for-all.** It isn't designed yet.
 - **Anti-cheat is off:** `MovementGuard` `ENFORCE = false` ([PR 133](https://github.com/Jaketa12/duel-game/pull/133)), so nobody is put back or kicked.
@@ -226,7 +226,7 @@ Every item Jaketa12's answers to design questions 1-14 unblock ([[Decisions]] 20
 | Make the Skydeck mode pads queue you | Nothing. The free-for-all pad stays closed until that mode exists. | Jake → Claude | **Built:** [PR 79](https://github.com/Jaketa12/duel-game/pull/79), [PR 101](https://github.com/Jaketa12/duel-game/pull/101) |
 | Add one queue per mode and casual/ranked, with real counts | Nothing on one server. Each server counts only its own players. | Jake → Claude | **Built:** [PR 94](https://github.com/Jaketa12/duel-game/pull/94) (with PR 78), [PR 103](https://github.com/Jaketa12/duel-game/pull/103) and [PR 137](https://github.com/Jaketa12/duel-game/pull/137) |
 | Run more than one match per server | Match servers are built but switched off, so each server still runs one match. | Jake → Claude → cafinnell | **Partly built:** [PR 102](https://github.com/Jaketa12/duel-game/pull/102) (`MatchServers.Enabled = false`). Left: turn it on and test it in the published game; team modes are only paired within one lobby |
-| Add the map vote before each match | No vote in code. Frame 10 and MapCard exist only in Figma. | Jake → Claude → cafinnell | UI-Plan open question "Map vote tie"; where the vote runs; more maps; art: thumbnails, phone frame, sting |
+| Add the map vote before each match | Done for team matches ([PR 427](https://github.com/Jaketa12/duel-game/pull/427)). | Jake → Claude → cafinnell | UI-Plan open question "Map vote tie"; where the vote runs; more maps; art: thumbnails, phone frame, sting |
 | Build 2v2, 3v3 and 4v4 team matches | Nothing. | Jake → Claude → cafinnell | **Built:** [PR 137](https://github.com/Jaketa12/duel-game/pull/137) |
 | Add team spawns and per-team pads in Arena | Nothing: each Relay pad spawns up to 4. | Jake → Claude | **Built:** [PR 137](https://github.com/Jaketa12/duel-game/pull/137) |
 | Build casual free-for-all, always on in each lobby | No FFA arena, join, respawn loop, placement, damage gate or HUD. The FFA pad and Play row do nothing. | Jake → Claude → cafinnell | Core Q3, Q5; respawns, arena spot and HUD (not designed) |
