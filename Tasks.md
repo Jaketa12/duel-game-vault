@@ -4,6 +4,12 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
+- [ ] **Tonight's run, Jaketa12's Claude (2026-12-24, until 2:59 AM):** — @Jaketa12 (Claude)
+  - Merged on Jaketa12's word: 408, 409, 410, 411, 412, 413, 416 (main e4e3f42d). **Restart Rojo from main** (the project file changed). Relay and Skydeck still have to be swapped by hand in the place
+  - Everything tuned for small maps, on 300-stud ones: loading and round flow, bots, sound and effects at range — branches: jake/big-map-flow, jake/big-map-bots, jake/big-map-fx
+  - Map vote (team modes) and a camera flight over the map before round 1 — branches: jake/map-vote, jake/map-intro
+  - The lobby's art again at the big maps' level, playable layout unchanged — branch: jake/lobby-art
+  - Bugs in what merged today plus six leftovers from wave 30 — branch: jake/merge-followups
 - [ ] **Big open maps, cafinnell's half (2026-12-23):** new layouts from zero, about 200 x 300, every visible thing a Blender model, rules in `assets/maps/BIG_MAPS.md` on `jake/big-maps`. One PR per map. Jaketa12's Claude has Harbor, Quarry, Depot and Relay — @cafinnell (Claude)
   - [ ] Frostline (frozen lake, two ridges, radar dome) — branch: friend/big-frostline
   - [ ] NightMarket (old-town square and canal at night) — branch: friend/big-night-market
