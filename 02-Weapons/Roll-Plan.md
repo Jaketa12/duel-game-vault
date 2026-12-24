@@ -24,7 +24,7 @@ The 15-second loadout roll before each round: the knife always, plus a random gu
 - **What a reroll does:** it changes every rolled slot (Decided). It never gives a slot back the gun it had while the pool has another (Decided 2026-12-06, Q12).
   - A slot whose pool has one gun keeps it.
   - If no slot can change, there is nothing to reroll. The server refuses, so nothing is spent.
-- **Free:** **1 free reroll per round for every player** in every match, casual and ranked alike (Decided 2026-12-06, Q1 b).
+- **Free:** **1 free reroll per match for every player**, casual and ranked alike (Decided 2026-12-23; it was one per round).
   - It is unpaid, so it needs no odds, and restricted players get it too.
   - VIP's extra free reroll waits for VIP.
 - **Paid with coins:** **400 coins** (Decided 2026-12-06, Q11). **Unlimited** within the window (Decided, round 4).
