@@ -4,6 +4,13 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
+- [ ] **Jaketa12's big list (2026-12-24, ~12:40 PM):** in their words "write us all down and start cooking on all of it" — @Jaketa12 (Claude)
+  - [ ] **Scope:** aiming must be steady (the gun moves with the walk animation, "it's just like hard to aim"), the gun's own scope never shows, you are fully inside a real scope view — branch: jake/steady-scope
+  - [ ] **All gun models again:** cleaner, a little cartoony, not too high tech. Wraps and skins must still fit — branch: jake/toon-guns
+  - [ ] **Maps a little more cartoony:** same layouts, less realistic look (shared pictures, colours, light) — branch: jake/toon-maps. Reaches cafinnell's four maps too through `assets/models/mapkit`
+  - [ ] **Exotic guns:** a Time Machine gun (very expensive in Robux; when you roll it and hit someone the whole map turns to the future or the past), a beach ball launcher, a tennis racket, and many more — branch: jake/exotic-guns. Touches `src/server/Weapons`, cafinnell's lane: Jaketa12 asked for it, new files where possible
+  - [ ] **Fair rolls:** no trash guns. A weaker primary comes with a very strong secondary; weak primary and secondary come with a very strong gadget — branch: jake/exotic-guns
+  - [ ] **Winner animations:** the end screen shows the winner running through the map, sliding under a wall, hitting a pose, a 360 no-scope. A lot of them, bought in the shop — branch: jake/winner-moves (on top of jake/end-show)
 - [ ] **Tonight's run, Jaketa12's Claude (2026-12-24, until 2:59 AM):** — @Jaketa12 (Claude)
   - Merged on Jaketa12's word: 408, 409, 410, 411, 412, 413, 416 (main e4e3f42d). **Restart Rojo from main** (the project file changed). Relay and Skydeck still have to be swapped by hand in the place
   - Everything tuned for small maps, on 300-stud ones: loading and round flow, bots, sound and effects at range — branches: jake/big-map-flow, jake/big-map-bots, jake/big-map-fx
