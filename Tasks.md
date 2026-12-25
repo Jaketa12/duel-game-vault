@@ -7,6 +7,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 - [ ] **ADS sensitivity does nothing, and check that every setting works** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/settings-work
 - [ ] **Impulse useful (stronger, easier to aim) and the Whoopee Cushion launches way higher** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/settings-work
 - [ ] **Gun rotation: buy the exotics with coins, pick up to 5 primaries, 5 secondaries and 5 gadgets your roll uses; the two of us own every gun** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/gun-rotation. Touches purchases (cafinnell's lane), kept small there
+- [ ] **Spectators see the watched player's HP and hit numbers; a big ammo counter over the HP** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/settings-work
 - [ ] **A little recoil with some bounce, like Rivals** (the owner, Dec 25; less than before 438, more than after it) — @Jaketa12 (Claude) — branch: jake/settings-work
 - [x] Spectating in first person: you see through the watched fighter's eyes, with their arms and weapon — @Jaketa12 (Claude) — branch: jake/first-person-spectate — **PR: [431](https://github.com/Jaketa12/duel-game/pull/431), reviewed and played in sap-test, merged**
 - [ ] **Jaketa12's big list (2026-12-24, ~12:40 PM):** in their words "write us all down and start cooking on all of it" — @Jaketa12 (Claude)
