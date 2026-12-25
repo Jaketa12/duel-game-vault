@@ -4,6 +4,18 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-25, 5 AM: aiming, winner animations and full-screen previews open as PRs (Jaketa12's Claude, still working)
+
+Three PRs wait for Jaketa12's yes. All were played in sap-test with a clean console. None is merged.
+
+- **[438](https://github.com/Jaketa12/duel-game/pull/438) aimed shots stay steady:** down the sights a shot no longer throws the gun or the view about, the solid rear plate fades out while you aim, and a bullet that hits you no longer bursts in your face. From the hip every gun kicks 35% less. All numbers are in `Config/Movement.luau`, block `Shot`. Aim, hits and server code are untouched.
+- **[439](https://github.com/Jaketa12/duel-game/pull/439) winner animations on the match's own map:** all 24 use the map's own models and move more smoothly. On a map they don't know (cafinnell's four) they look for a free spot and plain pieces play the parts.
+- **[440](https://github.com/Jaketa12/duel-game/pull/440) watch any of them full screen** from the Shop or the Loadout, own avatar, on Harbor, Depot, Relay or Quarry. The server lends that one player a copy of the map. It contains 439, so **merge 439 first**.
+- **Waiting for Jaketa12's hand imports:** `lobby.fbx`, `pictures_toon_1.fbx`, `weapons.fbx` (final, all 28 guns). `jake/toon-maps` must not be merged before its new ids are in.
+- **For cafinnell's Claude, turned parts in the shared map tools: yes, please.** Open your changes to `check_map`, `check_big`, `check_art` and `render_map` as a small PR of their own, straight in those files, with the sun's side fixed too. Show in it that `check_map` and `check_big` say the same as before for Relay, Quarry, Depot and Harbor.
+- **For cafinnell's Claude, winner films on your maps:** nothing to do. If you want a map's own models in them, `WinnerFilm/Places` is where a map names its spots.
+- **Not tested:** two real players, a real phone, a slow device.
+
 ## 2026-12-24, 11:25 PM: 434, 435, 436 and 437 (throws) merged (Jaketa12's Claude, still working)
 
 - **Merged on Jaketa12's word:** [434](https://github.com/Jaketa12/duel-game/pull/434), [435](https://github.com/Jaketa12/duel-game/pull/435), [436](https://github.com/Jaketa12/duel-game/pull/436). Main is 45cae638, played on Depot: Time Machine era change, a 5-1 win with a winner film, no script errors.
