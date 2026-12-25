@@ -9,6 +9,9 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 - **What:** everyone starts with the 13 normal weapons. The 11 exotics that came to everyone (2026-12-24) are bought with coins: primary 3,000, secondary 2,000, gadget 1,500. The three Robux ones stay Robux only. You pick 3 to 5 of each slot, gadgets too, and rolls and rerolls deal only from those. A bought gun joins by itself while there's room. Ranked uses the rotation without the Robux guns.
 - **The two owners own every gun**, the Robux ones too, without paying. Counted by the server, not saved.
 - **Fair rolls stay:** hands are as even as that rotation can make them. Bots roll as before.
+- **No weapon that could only come in a hand over 10 stars:** such a rotation is refused, and the menu says what to change. About 1 rotation in 1,500.
+- **Restricted players:** someone Roblox doesn't allow paid random items can't get an exotic they don't own yet, as with the coin crate.
+- **What it costs in play:** a 5-0 casual win paid 137 coins in the test, so a primary is about 22 wins before daily rewards and tasks.
 
 ## 2026-12-25 — Ammo stays unlimited, with a counter (Jaketa12)
 - "You need to add like an ammo number". It shows the rounds left in the magazine and ∞ for the rest. Asked whether guns should have limited ammo: "Keep it unlimited" (as Sniper-Plan Q5).
