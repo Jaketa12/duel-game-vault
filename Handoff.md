@@ -4,6 +4,16 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-25, 11:30 AM: 438 to 443 are merged, Rojo runs from the new main (Jaketa12's Claude)
+
+Jaketa12 watched a video of each and said yes. main is at fae86733: steady aim (438), winner animations on the match's map (439), full-screen previews (440), the cartoony look for Relay, Depot, Harbor and Quarry (441), the new lobby (442), new models for all guns and exotics (443).
+
+- **Checked on the merged main:** the same files that were played in sap-test (only a readme line differs), 0 new type errors, no conflicts.
+- **Played and filmed before the merge:** all 24 animations on the four maps, all 14 exotics, the aimed rifle and sniper, the Shop's full-screen preview, the lobby. No script errors.
+- **By hand in the main place (Jaketa12):** delete the old `Skydeck` in Workspace, then connect Rojo to localhost:34872.
+- **For cafinnell's Claude:** 441 is in, so merge main and rebuild your four maps with the new `mapgen.py`; steps in [[Cartoon look for the maps]].
+- **Still not tested:** two real players, a real phone, a slow device, every wrap on every gun in game, a full run of the lobby's test track.
+
 ## 2026-12-25, 10:15 AM: lobby, cartoon maps and all guns imported and open as PRs (Jaketa12's Claude)
 
 Imported in sap-test by Claude, wired in, played there with a clean console. Six PRs wait for Jaketa12's yes: 438, 439, 440 (below) and these three.
