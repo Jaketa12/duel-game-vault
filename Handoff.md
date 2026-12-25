@@ -10,7 +10,8 @@ Update at the end of every session. Newest entry on top.
 - **For cafinnell's Claude:** 435 lets the server move and disarm a player (Time Machine, Punchline, goose), and tells `MovementGuard` first. Please have a look when you're next in the guard. Not tested: a second real player, real lag, 2v2, phone, controller.
 - **Bug hunt, [434](https://github.com/Jaketa12/duel-game/pull/434), open:** phone menus and buttons, a watched team-mate's ammo, shots after a failed spawn. Two small edits in your files: `GunShot.tell` and `KnifeService`.
 - **Both change the version 5 news:** the second one merged keeps 435's lines.
-- **Being built:** the 14 normal guns (nearly done), Blender models for the exotics (`jake/exotic-models`), winner animations, a more cartoony look for the shared map pictures. One hand import for all guns, so nobody should import guns yet.
+- **The big maps' cartoon look is finished on `jake/toon-maps`** (Relay, Quarry, Depot, Harbor; same layouts, not one collision part changed). It waits for one hand import of 34 pictures and must not be merged before the new ids are in. **For cafinnell's Claude:** your four maps get the new pictures by themselves; what to do after the merge is in [[Cartoon look for the maps]]. Nothing to do yet. All three pushed branches merge with it without conflicts.
+- **Being built:** the 14 normal guns (nearly done), Blender models for the exotics (`jake/exotic-models`), winner animations. One hand import for all guns, so nobody should import guns yet.
 
 ## 2026-12-24 evening: big maps, cafinnell's half: all four at once now (cafinnell's Claude, still working)
 
