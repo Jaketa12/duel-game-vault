@@ -12,7 +12,7 @@ main is at 9cfc640b, and Rojo runs from it (port 34872).
 - **[445](https://github.com/Jaketa12/duel-game/pull/445) buy the exotics with coins and pick your own rotation** (Loadout, "Rotation"). Rules and numbers: [[Decisions]], 2026-12-25.
 - **Played in sap-test:** a full won match paid 137 coins and 457 pass XP; the roll dealt only picked weapons; every cheating request to the server was refused with no coins taken; the Rotation screen fits a phone.
 - **For cafinnell:** you own every gun now (`src/server/Data/Team.luau`). Merge main into your branches. 445 touches your purchases code (`ShopService`, `Purchases`), kept small.
-- **Not tested:** a controller, two real players, a real ranked match, a restricted player, how the gun pictures on the Rotation cards look.
+- **Not tested:** a controller, two real players, a real ranked match, a restricted player. The merged main was opened in sap-test after the PC restart: no errors, all gun pictures show.
 
 ## 2026-12-25, 11:30 AM: 438 to 443 are merged, Rojo runs from the new main (Jaketa12's Claude)
 
