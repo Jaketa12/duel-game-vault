@@ -238,7 +238,7 @@ The questions are in [[Handoff]] (2026-12-07). Jaketa12 answered 1-4, 7-10 and 1
   - **"Unranked"** shows on the rank chip and the Play panel until a player's first ranked match in that mode.
   - **The rank chip** shows the mode picked in the Play panel, as built.
   - **The pistol is held one-handed** in third person. The Revolver and Machine Pistol use the same hold, and the Sawed-Off uses the two-handed rifle hold.
-  - **First join:** no tutorial level and no forced flow. A new player spawns on Skydeck like everyone else. The first time each of three moments happens, one toast says one line: joining, your first roll, and your first match end. Each shows once per account.
+  - **First join** (replaced on 2026-12-25 by a skippable tutorial, Jaketa12: "Build it"): no tutorial level and no forced flow. A new player spawns on Skydeck like everyone else. The first time each of three moments happens, one toast says one line: joining, your first roll, and your first match end. Each shows once per account.
 - **12. Reduced motion:** turns off every first-person camera effect: head bob, idle sway, strafe roll, slide lean, landing dip, and the sprint and slide FOV kick. They're off, not calmed. Recoil kick wasn't in the question, so it stays.
 - **13. Mouse sensitivity:** stays a multiplier on the player's Roblox sensitivity. The slider runs 0.1 to 3.0.
 - **14. Skin or wrap:** both words are used, by what the item is. A skin replaces the whole model, and a wrap changes its surface. The Loadout's knife row header says "KNIFE", and each card says SKIN or WRAP.

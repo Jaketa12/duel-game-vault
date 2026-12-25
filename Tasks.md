@@ -4,6 +4,7 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
+- [ ] **A tutorial for new players: move, shoot, throw, roll, then an easy bot match; about a minute, Skip always there, 300 coins at the end** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/tutorial
 - [x] **Casual 2v2, 3v3 and 4v4 pads get two sides: the side you stand on is your team; claiming the daily reward closes the menu** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/pad-sides. [PR 446](https://github.com/Jaketa12/duel-game/pull/446), tested, merged
 - [x] **ADS sensitivity does nothing, and check that every setting works** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/settings-work — PR [444](https://github.com/Jaketa12/duel-game/pull/444), tested, merged
 - [x] **Impulse useful (stronger, easier to aim) and the Whoopee Cushion launches way higher** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/settings-work — PR [444](https://github.com/Jaketa12/duel-game/pull/444), tested, merged
