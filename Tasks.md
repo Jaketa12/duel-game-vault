@@ -5,6 +5,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
 - [ ] **ADS sensitivity does nothing, and check that every setting works** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/settings-work
+- [ ] **A little recoil with some bounce, like Rivals** (the owner, Dec 25; less than before 438, more than after it) — @Jaketa12 (Claude) — branch: jake/settings-work
 - [x] Spectating in first person: you see through the watched fighter's eyes, with their arms and weapon — @Jaketa12 (Claude) — branch: jake/first-person-spectate — **PR: [431](https://github.com/Jaketa12/duel-game/pull/431), reviewed and played in sap-test, merged**
 - [ ] **Jaketa12's big list (2026-12-24, ~12:40 PM):** in their words "write us all down and start cooking on all of it" — @Jaketa12 (Claude)
   - [x] **Scope ([426](https://github.com/Jaketa12/duel-game/pull/426), **merged**):** aiming must be steady (the gun moves with the walk animation, "it's just like hard to aim"), the gun's own scope never shows, you are fully inside a real scope view — branch: jake/steady-scope
