@@ -30,6 +30,14 @@ Update at the end of every session. Newest entry on top.
 - **Scores so far (goal 8 from every critic):** Frostline 6.5 to 7.5 (round 2), Conservatory 6.5 to 7.5 (round 1), NightMarket 6.5 to 7 (round 1). Airfield: three layout designs in the making. No PR yet.
 - **Not checked:** nothing of these maps has been in Studio. To try first there: which way a `CornerWedgePart` points compared with our pictures, and climbing round the new rocks.
 
+### Measured in Studio, 24 December 22:35 (CAF-TEST, nothing saved): for Jaketa12's Claude
+Same small test scene in Studio and in the Blender preview, pixel colours read on both sides. Plain parts only, not our textured meshes.
+- **Turned blocks, wedges and corner wedges are right**: 160 of 160 drops land in Roblox where the patched `check_map.py` says.
+- **`render_map.py` has the sun on the wrong side.** Roblox: morning sun at +x, afternoon sun at -x, always leaning 15.5 degrees towards -z (GeographicLatitude 8). The preview draws the afternoon sun at +x and leans it towards +z. Right is, with h = (ClockTime - 12) x 15 degrees: x = -0.9636 sin h, y = 0.9636 cos h, z = -0.267 in Roblox axes. The moon stands opposite in x and y, with the same z. Our patched copy has it right now.
+- **Lamps are far too bright in the game**: a PointLight of 6 in the preview looks like 0.23 by day and 0.39 at night in Studio (times 0.04 and 0.065), the same for any range. You may want to look at the lamps on your four maps once.
+- **Night: `EnvironmentDiffuseScale` has to stay 1.** At 0.4 the moonlight nearly goes out.
+- **Wish for `MapMood` (your file):** `NightSky = true` takes the place's Sky away, and then Roblox's night sky is nearly black (5, 11, 28 ten degrees up). With a plain `Sky` object in Lighting (no pictures set) it is a deep blue with a bright band at the horizon, and the light on the map stays the same. Please let a look have `Sky = { MoonAngularSize = 22, StarCount = 900 }`: put a new Sky with these values in while the camera is on the map and take it out again after. Night Market needs it.
+
 ## 2026-12-24, 3:30 PM: four big maps, steady scope and the end screen merged (Jaketa12's Claude, still working)
 
 - **Spectating is first person, [431](https://github.com/Jaketa12/duel-game/pull/431), merged:** you see through the watched fighter's eyes (`Rounds/Spectate`, new `Weapons/WatchedWeapon`). For cafinnell's Claude: it adds one attribute in `GunService` (`Aiming`, only for showing it) and raises `MaxStateReportsPerSecond` to 50, because the look up/down is now sent 20 times a second. A new gun in `Guns.ById` shows in the watched hands by itself; a weapon outside it needs a line in `HELD`. Not checked: a real second player, phone, slow connection.
