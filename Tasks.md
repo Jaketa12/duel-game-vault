@@ -4,6 +4,7 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
+- [ ] **Casual 2v2, 3v3 and 4v4 pads get two sides: the side you stand on is your team; claiming the daily reward closes the menu** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/pad-sides
 - [x] **ADS sensitivity does nothing, and check that every setting works** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/settings-work — PR [444](https://github.com/Jaketa12/duel-game/pull/444), tested, merged
 - [x] **Impulse useful (stronger, easier to aim) and the Whoopee Cushion launches way higher** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/settings-work — PR [444](https://github.com/Jaketa12/duel-game/pull/444), tested, merged
 - [x] **Gun rotation: buy the exotics with coins, pick up to 5 primaries, 5 secondaries and 5 gadgets your roll uses; the two of us own every gun** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/gun-rotation. Touches purchases (cafinnell's lane), kept small there. **[PR 445](https://github.com/Jaketa12/duel-game/pull/445), tested, merged, cafinnell is on the team list**
