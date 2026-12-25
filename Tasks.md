@@ -4,12 +4,12 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
-- [ ] **ADS sensitivity does nothing, and check that every setting works** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/settings-work
-- [ ] **Impulse useful (stronger, easier to aim) and the Whoopee Cushion launches way higher** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/settings-work
+- [ ] **ADS sensitivity does nothing, and check that every setting works** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/settings-work — PR [444](https://github.com/Jaketa12/duel-game/pull/444), tested, waits for the owner's yes
+- [ ] **Impulse useful (stronger, easier to aim) and the Whoopee Cushion launches way higher** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/settings-work — PR [444](https://github.com/Jaketa12/duel-game/pull/444), tested, waits for the owner's yes
 - [ ] **Gun rotation: buy the exotics with coins, pick up to 5 primaries, 5 secondaries and 5 gadgets your roll uses; the two of us own every gun** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/gun-rotation. Touches purchases (cafinnell's lane), kept small there
-- [ ] **Spectators see the watched player's HP and hit numbers; a big ammo counter over the HP** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/settings-work
-- [ ] **The pass levels up faster: 3 full matches didn't reach tier 1** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/settings-work
-- [ ] **A little recoil with some bounce, like Rivals** (the owner, Dec 25; less than before 438, more than after it) — @Jaketa12 (Claude) — branch: jake/settings-work
+- [ ] **Spectators see the watched player's HP and hit numbers; a big ammo counter over the HP** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/settings-work — PR [444](https://github.com/Jaketa12/duel-game/pull/444), tested, waits for the owner's yes
+- [ ] **The pass levels up faster: 3 full matches didn't reach tier 1** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/settings-work — PR [444](https://github.com/Jaketa12/duel-game/pull/444), tested, waits for the owner's yes
+- [ ] **A little recoil with some bounce, like Rivals** (the owner, Dec 25; less than before 438, more than after it) — @Jaketa12 (Claude) — branch: jake/settings-work — PR [444](https://github.com/Jaketa12/duel-game/pull/444), tested, waits for the owner's yes
 - [x] Spectating in first person: you see through the watched fighter's eyes, with their arms and weapon — @Jaketa12 (Claude) — branch: jake/first-person-spectate — **PR: [431](https://github.com/Jaketa12/duel-game/pull/431), reviewed and played in sap-test, merged**
 - [ ] **Jaketa12's big list (2026-12-24, ~12:40 PM):** in their words "write us all down and start cooking on all of it" — @Jaketa12 (Claude)
   - [x] **Scope ([426](https://github.com/Jaketa12/duel-game/pull/426), **merged**):** aiming must be steady (the gun moves with the walk animation, "it's just like hard to aim"), the gun's own scope never shows, you are fully inside a real scope view — branch: jake/steady-scope
