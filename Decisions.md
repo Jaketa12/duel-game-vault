@@ -4,6 +4,22 @@ Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 "(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation. "→ decided 2026-11-30 (skins clarification)" means the designer's 2026-11-30 clarification of what a skin is settled the item.
 
+## 2026-12-25 — Buy guns, pick your rotation (Jaketa12; the numbers are Claude's picks, Jake can veto)
+- **Why:** "you have to buy some of the guns, like you can't start with every gun", but if every gun you own can come, "people are gonna buy every gun and it's honestly worse because then it's like more random". So "choose like 5 primaries and 5 secondaries that it randomizes".
+- **What:** everyone starts with the 13 normal weapons. The 11 exotics that came to everyone (2026-12-24) are bought with coins: primary 3,000, secondary 2,000, gadget 1,500. The three Robux ones stay Robux only. You pick 3 to 5 of each slot, gadgets too, and rolls and rerolls deal only from those. A bought gun joins by itself while there's room. Ranked uses the rotation without the Robux guns.
+- **The two owners own every gun**, the Robux ones too, without paying. Counted by the server, not saved.
+- **Fair rolls stay:** hands are as even as that rotation can make them. Bots roll as before.
+
+## 2026-12-25 — Ammo stays unlimited, with a counter (Jaketa12)
+- "You need to add like an ammo number". It shows the rounds left in the magazine and ∞ for the rest. Asked whether guns should have limited ammo: "Keep it unlimited" (as Sniper-Plan Q5).
+
+## 2026-12-25 — The pass, recoil, launches and spectating (Jaketa12; the numbers are Claude's picks, Jake can veto)
+- **Season pass:** "it's like too long … I'm not even tier 1 yet, and I've played like 3 full matches". 500 XP a tier (was 1,500) and 200 pass XP a match (was 50): about a tier a match. XP already earned counts.
+- **Recoil:** "have a little bit of recoil … a little bit of bounce". Only the picture; the aim doesn't move.
+- **Impulse and Whoopee Cushion:** the impulse "barely launches you, and it's hard to aim"; the cushion "needs to launch you way higher". Impulse about 30 studs from under your feet, thrown nearly straight; cushion about 40.
+- **Spectating** shows the watched player's HP, and the hits they land and take.
+- **Mouse and ADS sensitivity** work on the bindings of Roblox's own camera now: `MouseDeltaSensitivity` (2026-12-07) no longer reaches it.
+
 ## 2026-12-24 — Gadgets: hold to see the throw, let go to throw (Jaketa12; the numbers and buttons are Claude's picks, Jake can veto)
 - **Why:** a gadget "just kind of like drops out of your hand". "It needs to be like a clean, smooth, nice throw. You can see the trajectory of it."
 - **What:** farther, with a gravity of its own; a tap throws at once, holding shows the line. This replaces quick-throw only (Gadgets Q2, 2026-12-09) and D-pad down on controller (Sniper-Plan Q16): it's R1 now.
