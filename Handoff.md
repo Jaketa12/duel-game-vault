@@ -43,7 +43,18 @@ Same small test scene in Studio and in the Blender preview, pixel colours read o
 - **`render_map.py` has the sun on the wrong side.** Roblox: morning sun at +x, afternoon sun at -x, always leaning 15.5 degrees towards -z (GeographicLatitude 8). The preview draws the afternoon sun at +x and leans it towards +z. Right is, with h = (ClockTime - 12) x 15 degrees: x = -0.9636 sin h, y = 0.9636 cos h, z = -0.267 in Roblox axes. The moon stands opposite in x and y, with the same z. Our patched copy has it right now.
 - **Lamps are far too bright in the game**: a PointLight of 6 in the preview looks like 0.23 by day and 0.39 at night in Studio (times 0.04 and 0.065), the same for any range. You may want to look at the lamps on your four maps once.
 - **Night: `EnvironmentDiffuseScale` has to stay 1.** At 0.4 the moonlight nearly goes out.
-- **Wish for `MapMood` (your file):** `NightSky = true` takes the place's Sky away, and then Roblox's night sky is nearly black (5, 11, 28 ten degrees up). With a plain `Sky` object in Lighting (no pictures set) it is a deep blue with a bright band at the horizon, and the light on the map stays the same. Please let a look have `Sky = { MoonAngularSize = 22, StarCount = 900 }`: put a new Sky with these values in while the camera is on the map and take it out again after. Night Market needs it.
+- **Wish for `MapMood` (your file), needed for Night Market:** `NightSky = true` takes the place's Sky away, and Roblox's own night sky is then nearly black (5, 11, 28 ten degrees up). Night Market now has a painted sky (six pictures from our own script, uploaded by hand like the rest). Please let a look carry a `Sky` table with any properties of a `Sky`, and put a new one in while the camera is on the map:
+  ```lua
+  -- in show(name), after the place's own Sky was taken away
+  if look.Sky then
+      local own = Instance.new("Sky")
+      for key, value in look.Sky do
+          (own :: any)[key] = value
+      end
+      own.Parent = Lighting -- and destroy it when the camera leaves the map, before the old Sky comes back
+  end
+  ```
+  The table in `src/shared/Maps/NightMarket.luau` will hold `SkyboxBk`, `SkyboxDn`, `SkyboxFt`, `SkyboxLf`, `SkyboxRt`, `SkyboxUp`, `CelestialBodiesShown = false` (the moon and the stars are painted) and `StarCount = 0`. The `Look` type in `Maps/init.luau` needs `Sky: { [string]: any }?`. Not tried in Studio yet: how bright a skybox comes out at night. The other three maps need nothing.
 
 ## 2026-12-24, 3:30 PM: four big maps, steady scope and the end screen merged (Jaketa12's Claude, still working)
 
