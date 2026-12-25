@@ -14,7 +14,7 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 - "You need to add like an ammo number". It shows the rounds left in the magazine and ∞ for the rest. Asked whether guns should have limited ammo: "Keep it unlimited" (as Sniper-Plan Q5).
 
 ## 2026-12-25 — The pass, recoil, launches and spectating (Jaketa12; the numbers are Claude's picks, Jake can veto)
-- **Season pass:** "it's like too long … I'm not even tier 1 yet, and I've played like 3 full matches". 500 XP a tier (was 1,500) and 200 pass XP a match (was 50): about a tier a match. XP already earned counts.
+- **Season pass:** "it's like too long … I'm not even tier 1 yet, and I've played like 3 full matches". 500 XP a tier (was 1,500) and 300 pass XP for a full match (was 50; fewer rounds give a share): about a tier a match, also against bots. XP already earned counts.
 - **Recoil:** "have a little bit of recoil … a little bit of bounce". Only the picture; the aim doesn't move.
 - **Impulse and Whoopee Cushion:** the impulse "barely launches you, and it's hard to aim"; the cushion "needs to launch you way higher". Impulse about 30 studs from under your feet, thrown nearly straight; cushion about 40.
 - **Spectating** shows the watched player's HP, and the hits they land and take.
