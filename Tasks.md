@@ -4,6 +4,8 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
+- [ ] **Anti-cheat on, smooth: honest players are never moved, cheats are** (the owner, Dec 25 night; replaces "off until the game is done") — @Jaketa12 (Claude) — branch: jake/anticheat-on. In cafinnell's lane (`src/server/Movement`, small edits by the weapons): Jaketa12 asked for it, please leave these files alone until the PR is merged
+- [ ] **Separate match servers on: every match gets its own server** (the owner, Dec 25 night) — @Jaketa12 (Claude) — branch: jake/match-servers-on. `src/server/Rounds/MatchServers`, `RoundService`, `Queue`. Can only be tried for real in a published place
 - [x] **A tutorial for new players: move, shoot, throw, roll, then an easy bot match; about a minute, Skip always there, 300 coins at the end** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/tutorial — [PR 447](https://github.com/Jaketa12/duel-game/pull/447), tested, merged
 - [x] **Casual 2v2, 3v3 and 4v4 pads get two sides: the side you stand on is your team; claiming the daily reward closes the menu** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/pad-sides. [PR 446](https://github.com/Jaketa12/duel-game/pull/446), tested, merged
 - [x] **ADS sensitivity does nothing, and check that every setting works** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/settings-work — PR [444](https://github.com/Jaketa12/duel-game/pull/444), tested, merged
