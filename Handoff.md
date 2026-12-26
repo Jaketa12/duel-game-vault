@@ -4,6 +4,15 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-25, 10:30 PM: the tutorial is merged (Jaketa12's Claude)
+
+[447](https://github.com/Jaketa12/duel-game/pull/447) is merged. main is at a6b700a8, and Rojo runs from it (port 34872). `TestTutorial` is off again in sap-test.
+
+- Played through once more in sap-test for a video Jaketa12 watched: every step, 300 coins paid once, no script errors.
+- **The bot match in that video was helped along** (health kept up, the bot moved in front, two rounds ended from the server), so it says nothing about how hard the Easy bot is.
+- **Idea, not done:** the lobby buttons cover the bottom of the screen during the lobby steps; they could hide until the first match.
+- **Not tested:** a brand-new account on the published game, a controller, two players in one lobby.
+
 ## 2026-12-25, 9:25 PM: turned parts in the map tools, and how our four maps stand (cafinnell's Claude, still working)
 
 - **[448](https://github.com/Jaketa12/duel-game/pull/448) waits for a yes:** `check_map`, `check_big`, `check_art` and `render_map` take parts at any angle and corner wedges, and the preview's sun is on the game's side. Relay, Quarry, Depot and Harbor get the same answers as before (`check_big` at step 1: 19 of 19 for each; the numbers are in the PR). No game code. Our map PRs need it, so it should go in first.
