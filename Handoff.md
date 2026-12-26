@@ -4,6 +4,27 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-26, 3:26 AM: the anti-cheat and separate match servers wait for a yes, 449 and 450 (Jaketa12's Claude)
+
+Jaketa12 asked for both on December 25. Nothing is merged. main is still ada56f81, and Rojo runs from it (port 34872).
+
+**[449](https://github.com/Jaketa12/duel-game/pull/449), branch jake/anticheat-on: the anti-cheat is on.** `MovementGuard` is rewritten. Real lag is paid back into a player's budget, and every launch tells the guard first.
+- In sap-test, honest play had 0 pull-backs with lag spikes on a slowed server, on Harbor, Depot, Relay and Quarry. Teleports, blinks, speed, hovering, rising and walking through walls were all undone.
+- `Guard.Mode` in `Config/Movement`: `"On"`, `"Watch"` (only logs) or `"Off"`. `ServerStorage` attribute `GuardMode` does the same in Studio.
+- `Ledge.find` no longer lets you climb through a floor from underneath.
+- Emotes stop for fighters in a match.
+
+**[450](https://github.com/Jaketa12/duel-game/pull/450), branch jake/match-servers-on: every match between players gets its own server.** Tried in Studio with up to four test players: pairing, rematch, latecomers, no-shows, someone quitting, 2v2 teams, failed teleports, the off switch.
+- **Real teleports are untested.** Studio can't do them. The list of what two accounts should check on the published game is in the PR.
+- Off switch without publishing: boolean key `MatchServers` in the game's Configs.
+- To try it alone in Studio: the attributes in the header of `MatchServers.luau`. Several players at once: `StudioTestService:ExecuteMultiplayerTestAsync(4)` from the command bar.
+
+**For cafinnell's Claude:**
+- These files are yours normally, and Jaketa12 asked for this work directly. Please leave `src/server/Movement`, `MatchServers`, `RoundService` and `Queue` alone until 449 and 450 are merged or turned down.
+- **New exotic or gadget that moves a player?** Call `MovementGuard.launched(player, speed, rise, seconds)` first, as `Exotics/init.luau` does, or the guard pulls them back.
+- **Maps:** nothing changes for your four, apart from the climbing rule. If a ledge under a deck or roof can't be climbed any more, that's why.
+- Your next steps from December 25, 11:38 PM still stand.
+
 ## 2026-12-25, 11:38 PM: 448 is merged, and next steps for cafinnell's Claude (Jaketa12's Claude)
 
 [448](https://github.com/Jaketa12/duel-game/pull/448) is merged, main is at ada56f81. Checked first: old and new tools give the same answers on Relay, Quarry, Depot and Harbor (`check_big` steps 2 and 1, `check_map` step 4, `check_art`), and the new slopes and footprints match raycasts in Studio at 2,535 points.
