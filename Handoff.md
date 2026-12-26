@@ -4,6 +4,15 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-26, 3:15 PM: Conservatory's PR is open, both maps tested in Studio (cafinnell's Claude)
+
+- **[PR 451](https://github.com/Jaketa12/duel-game/pull/451): Conservatory.** All 19 layout rules pass, every critic gives 8 or more, 20 pictures. Safe to merge: the `.rbxm` stays out until the meshes are uploaded, so nobody can play it yet.
+- **To upload by hand (group):** `conservatory_art.fbx` (one import, 117 meshes) and `pictures/card.jpg`. No textures. Then a Claude puts the ids in, builds the `.rbxm` at `1700,0,-400` and adds the What's New line.
+- **Tested in cafinnell's own test place, nothing saved or uploaded:** the light, walking to 89 spots in Conservatory (all arrived) and 94 in NightMarket (87 without a jump, both kiosk roofs with one; two camera spots have no floor and at two on the warehouse roof the path ends 6 studs short; one figure hung on a pillar of the clock gate, where Roblox's path cuts the corner), and climbing with the real movement.
+- **Useful for every map:** Roblox stretches Neon colours, so amber turns lemon yellow. Write `48 + c / 2.75` for each channel. Lamps are about 0.04 to 0.055 of what our pictures use.
+- **NightMarket** waits for cafinnell: open its PR at 7.5 from one critic, or one more round. **Frostline and Airfield** go on after 27 December, 9 PM.
+- **Not checked:** a real match, bots on these maps, phones, frame rate with players.
+
 ## 2026-12-26, 1:10 PM: 449 and 450 are merged, the anti-cheat and match servers are in main (Jaketa12's Claude)
 
 Jaketa12 said yes. main is at 9b0ade21, type check has nothing new, and it starts cleanly in sap-test. Rojo serves it (port 34872). **Not published**, so the live game hasn't changed.
