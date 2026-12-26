@@ -178,7 +178,7 @@ Every item Jaketa12's answers to design questions 1-14 unblock ([[Decisions]] 20
 |---|---|---|---|
 | Decide and build how a death looks | Nothing: bodies go limp, and the dead spectate. | Jake → Claude | **Built:** [PR 107](https://github.com/Jaketa12/duel-game/pull/107) (ragdoll) and [PR 108](https://github.com/Jaketa12/duel-game/pull/108) (spectating) |
 | Make impacts match the surface, with sounds | No impact sounds. | Jake → Claude | **Partly built:** [PR 107](https://github.com/Jaketa12/duel-game/pull/107) (dust in the surface's colour, sparks off metal). Left: art: impact sounds per surface |
-| Add near-miss whizz and shell casings | Neither exists. Sniper-Plan lists both under Later. | Jake → OpenCode → Claude | never decided (a whizz also gives away a sniper); art: sounds, casing meshes |
+| Add near-miss whizz and shell casings | Neither exists. Sniper-Plan lists both under Later. | Jake → OpenCode → Claude | **Shells built:** [PR 452](https://github.com/Jaketa12/duel-game/pull/452). The whizz: never decided (a whizz also gives away a sniper); art: sounds, casing meshes |
 | Build skin effects within the budgets | Nothing checks the per-weapon limits. | Jake → Claude → OpenCode | **Partly built:** [PR 126](https://github.com/Jaketa12/duel-game/pull/126) (effects on equip, fire or swing, kills and gadget bursts) |
 
 ## Systems
@@ -333,7 +333,7 @@ Every item Jaketa12's answers to design questions 1-14 unblock ([[Decisions]] 20
 | Decide the scoped air speed | In the air, scoping only drags speed down slowly, so a slide-jump is fully scoped at about 40 studs/s. | Jake → Claude | **Decided:** keep it ([[Decisions]] 2026-12-03); scoped and aimed speed since [PR 124](https://github.com/Jaketa12/duel-game/pull/124) |
 | Run a weapon balance pass | No test with real lag yet. | cafinnell → Jake → Claude | **Partly built:** [PR 69](https://github.com/Jaketa12/duel-game/pull/69) (only the sniper kills with one headshot), [PR 110](https://github.com/Jaketa12/duel-game/pull/110) (softer automatics), [PR 112](https://github.com/Jaketa12/duel-game/pull/112) (150 health, two knife hits, wide no-scopes) and [PR 138](https://github.com/Jaketa12/duel-game/pull/138) (easier hits, stronger shotguns). Left: a two-player and lag test |
 | Tune recoil and decide on screen shake | Recoil still kicks only up, with no yaw, and shots don't shake the screen. | cafinnell → Jake → Claude | **Partly built:** [PR 110](https://github.com/Jaketa12/duel-game/pull/110) (softer automatics, and a kick others see); explosions shake the camera since [PR 87](https://github.com/Jaketa12/duel-game/pull/87). Left: [[_Feel]] open question on recoil |
-| Decide on a spread crosshair for the bloom guns | The pistol and rifle bloom, but the crosshair stays a fixed dot. | Jake → Claude | an exception to UI-Plan rule 6 |
+| Decide on a spread crosshair for the bloom guns | The pistol and rifle bloom, but the crosshair stays a fixed dot. | Jake → Claude | **Built:** [PR 452](https://github.com/Jaketa12/duel-game/pull/452), with a switch in Settings |
 
 ### Effects
 | Item | Missing on main | Who | Waits on |

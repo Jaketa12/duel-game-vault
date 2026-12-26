@@ -4,6 +4,16 @@ Log decisions that would be costly to reverse. Newest on top.
 Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 "(answer n)" = round 1 (Core.md at commit dd298b8); "(round 2, answer n)" = round 2 (Core.md at commit c6dda2e); "(round 3, answer n)" = round 3 (Core.md at commit bac469e), and "(round 3, preamble)" is the statement the designer wrote before those answers; "(round 4, answer n)" = round 4 (Core.md at commit 9807762); "(round 5, answer n)" = round 5 (Core.md at commit 02c3e1b), and "(round 5, preamble)" is the statement about free-for-all the designer wrote before those answers. Open questions live in [[Core]] and aren't numbered here. "→ decided 2026-11-30" on a 2026-11-29 item means a round 2 answer settled it; "→ decided 2026-11-30 (round 3)" or "→ replaced 2026-11-30 (round 3): <new rule>" on an earlier item means a round 3 answer settled or replaced it, and the same markers with "(round 4)" or "(round 5)" mean a round 4 or round 5 answer did. "→ recommended 2026-11-30 (round 4)" points to a Claude recommendation that was pending the designer's OK; round 5 decided or replaced all of them. A bare "→ 2026-11-30 (round 4):" or "→ 2026-11-30 (round 5):" notes what that round's answer means for an item without settling or replacing it. "reading:" marks a reading of an answer that still needs the designer's confirmation. "→ decided 2026-11-30 (skins clarification)" means the designer's 2026-11-30 clarification of what a skin is settled the item.
 
+## 2026-12-26 — Hit feedback, scoreboard, goals and closer 1v1s (merged on Jaketa12's yes; the numbers are Claude's picks, Jake can veto)
+- **Why:** "are you able to play other popular roblox gun games and see what ours is missing", then "analyze everything and make sure ours is better". In force since [PR 452](https://github.com/Jaketa12/duel-game/pull/452).
+- **The hit marker is back**, with a switch in Settings, on by default. It was taken out in [PR 110](https://github.com/Jaketa12/duel-game/pull/110) (2026-12-11). Red on a kill.
+- **The crosshair opens to the real spread** (a switch too), and shots leave marks and shells. No damage, spread or fire rate changed.
+- **Assists** need 40 damage or more and pay nothing. **Both sides' whole hands show in the countdown**, in ranked too.
+- **Coins:** six first steps at 200 each, once per account, old accounts too; first win of the day 150. Kills per weapon are counted but pay nothing.
+- **Win streaks** count only against real players and show from 3.
+- **Ranked 1v1** (`Config/Rounds` → `Pairing`): at most 100 rating points apart, 25 more each second, anyone after 40 s. **Casual 1v1:** players under level 10 and the others stay apart for the first 6 s, less than the 10 s after which a bot comes.
+- **Not decided, asked:** exotic of the day, rounds that start sooner, steadier automatics, an edge on enemies you can see.
+
 ## 2026-12-25 — The anti-cheat is on, and every match gets its own server (Jaketa12; the numbers are Claude's picks, Jake can veto)
 - **Why:** "fully lock down on the anticheat, make it smooth and not inferfeering. make seperate match servers too".
 - **Replaces** the guard being "off until the game is done" (2026-12-14). It was off because it pulled normal players back. In force since [PR 449](https://github.com/Jaketa12/duel-game/pull/449) was merged on 2026-12-26.
