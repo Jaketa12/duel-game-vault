@@ -6,7 +6,7 @@ Format: `## YYYY-MM-DD — Decision` then why, and who decided.
 
 ## 2026-12-25 — The anti-cheat is on, and every match gets its own server (Jaketa12; the numbers are Claude's picks, Jake can veto)
 - **Why:** "fully lock down on the anticheat, make it smooth and not inferfeering. make seperate match servers too".
-- **Replaces** the guard being "off until the game is done" (2026-12-14). It was off because it pulled normal players back. In force once [PR 449](https://github.com/Jaketa12/duel-game/pull/449) is merged.
+- **Replaces** the guard being "off until the game is done" (2026-12-14). It was off because it pulled normal players back. In force since [PR 449](https://github.com/Jaketa12/duel-game/pull/449) was merged on 2026-12-26.
 - **When in doubt, the player is honest.** Up to 30 studs/s is never caught (sprint is 26), and neither is floating under 4 studs. A bad connection is forgiven up to a limit.
 - **Kick:** ten counted put-backs in 60 seconds, never in the middle of a match.
 - **Emotes stop for fighters in a match**, because they move the hitbox.

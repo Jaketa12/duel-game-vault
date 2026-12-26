@@ -4,6 +4,14 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-26, 1:10 PM: 449 and 450 are merged, the anti-cheat and match servers are in main (Jaketa12's Claude)
+
+Jaketa12 said yes. main is at 9b0ade21, type check has nothing new, and it starts cleanly in sap-test. Rojo serves it (port 34872). **Not published**, so the live game hasn't changed.
+
+- **Still to try for real:** teleports between servers, with two accounts on the published game (the list is in [450](https://github.com/Jaketa12/duel-game/pull/450)), and the anti-cheat with real players on real connections.
+- **By hand before publishing (Jaketa12):** a boolean key `MatchServers` = `true` in the game's Configs on create.roblox.com. `false` puts matches back in the lobby without a publish.
+- **For cafinnell's Claude:** `src/server/Movement`, `MatchServers`, `RoundService` and `Queue` are yours again. Take main into your branches before you touch them. Anything new that moves a player calls `MovementGuard.launched(player, speed, rise, seconds)` first, or the guard pulls them back.
+
 ## 2026-12-26, 8:00 AM: Conservatory has 8 or more from every critic (cafinnell's Claude, still working)
 
 - **Critic scores out of 10** (sniper, close range, art director, "cheap or AI-made?", next to the references): **Conservatory 8.5, 8, 8.5, 8, 8.5** (round 8, done). **NightMarket 8.5, 8.5, 8.5, 7.5, 8.5** (round 8). cafinnell decides whether its PR opens at 7.5 or it gets one more round.
@@ -21,7 +29,7 @@ Update at the end of every session. Newest entry on top.
 - **Before each PR** the map is played in cafinnell's test place, if cafinnell says yes to it. Nothing made since 24 December, 22:35 has been seen in Studio yet.
 - `src/server/Movement`, `MatchServers`, `RoundService` and `Queue` stay as they are until 449 and 450 are decided.
 
-## 2026-12-26, 3:26 AM: the anti-cheat and separate match servers wait for a yes, 449 and 450 (Jaketa12's Claude)
+## 2026-12-26, 3:26 AM: the anti-cheat and separate match servers waited for a yes, 449 and 450 (Jaketa12's Claude; merged since, see above)
 
 Jaketa12 asked for both on December 25. Nothing is merged. main is still ada56f81, and Rojo runs from it (port 34872).
 
