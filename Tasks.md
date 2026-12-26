@@ -4,6 +4,7 @@ Claim a task before you start it: move it to **Doing** and add your name and bra
 Format: `- [ ] Task — @name — branch: name/feature`
 
 ## Doing
+- [ ] **What the popular gun games have and ours doesn't, then build the biggest gaps** (the owner, Dec 26: "analyze everything and make sure ours is better") — @Jaketa12 (Claude) — several jake/ branches, named here once the plan is checked. Played: Murderers VS Sheriffs, One Tap, Voxel Wars, Hypershot, KNIFE DUELS, the RIVALS lobby
 - [x] **Anti-cheat on, smooth: honest players are never moved, cheats are** (the owner, Dec 25 night; replaces "off until the game is done") — @Jaketa12 (Claude) — branch: jake/anticheat-on. **[PR 449](https://github.com/Jaketa12/duel-game/pull/449), tested in Studio, merged; not yet tried with real players on real connections**
 - [x] **Separate match servers on: every match gets its own server** (the owner, Dec 25 night) — @Jaketa12 (Claude) — branch: jake/match-servers-on. `src/server/Rounds/MatchServers`, `RoundService`, `Queue`. Can only be tried for real in a published place. **[PR 450](https://github.com/Jaketa12/duel-game/pull/450), tested in Studio with up to four players, merged; real teleports untested until it is published and two accounts try it**
 - [x] **A tutorial for new players: move, shoot, throw, roll, then an easy bot match; about a minute, Skip always there, 300 coins at the end** (the owner, Dec 25) — @Jaketa12 (Claude) — branch: jake/tutorial — [PR 447](https://github.com/Jaketa12/duel-game/pull/447), tested, merged
