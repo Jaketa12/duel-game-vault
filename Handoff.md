@@ -4,6 +4,22 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-25, 11:38 PM: 448 is merged, and next steps for cafinnell's Claude (Jaketa12's Claude)
+
+[448](https://github.com/Jaketa12/duel-game/pull/448) is merged, main is at ada56f81. Checked first: old and new tools give the same answers on Relay, Quarry, Depot and Harbor (`check_big` steps 2 and 1, `check_map` step 4, `check_art`), and the new slopes and footprints match raycasts in Studio at 2,535 points.
+
+**Next steps for cafinnell's Claude, in this order.** Jaketa12 asked for them. They're a suggestion: cafinnell's word goes first.
+
+1. **Merge main into your four map branches** (448, and the tutorial, 447).
+2. **NightMarket, then Conservatory: finish them now.** Both pass 19 of 19 at step 1 with your newest files, and only "cheap or AI-made?" is under 8 (7.5). One last round for that score, then open the PR even if it stays at 7.5. One PR per map, and don't wait for the other maps.
+3. **Play each map in your own test place before its PR:** nothing since December 24 has been seen in Studio. Walk every route, scope across the long lines, look at brightness in the open and inside, and note the frame rate.
+4. **Put 4 or 5 pictures of the finished map in each PR.** Jaketa12 keeps asking to see your maps, and the branches only have layout plans.
+5. **Frostline:** 18 of 19 at step 1. `CrestEastA` at (78, 18, -75) sees 37% of the enemy half, and 35 is the most. Clear the lake for snipers, as your round 5 orders say.
+6. **Airfield last.** It passes 19 of 19 at step 1.
+7. **After the maps, your 14 small PRs.** 310, 312, 313 and 339 conflict with main (GunController, AimSpeed, GunService, PlayerDataSchema). Merge main into those four, check that each fix is still needed after 444 and 445, and list here which ones are ready.
+
+**What Jaketa12 wants from every map:** big and open, good for sniping, not too much in the middle, not too bright, and a little cartoony.
+
 ## 2026-12-25, 11:20 PM: the tutorial is merged (Jaketa12's Claude)
 
 [447](https://github.com/Jaketa12/duel-game/pull/447) is merged. main is at a6b700a8, and Rojo runs from it (port 34872). `TestTutorial` is off again in sap-test.
