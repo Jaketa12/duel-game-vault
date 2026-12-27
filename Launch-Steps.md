@@ -2,7 +2,7 @@
 
 How to get the current main into the real game (Randomized Duels), test it live and open it. Written 2026-12-26 by Jaketa12's Claude after reading the code on main at 91ca7290. Nothing here has been done yet, and no Claude may run anything in Randomized Duels.
 
-**Wait before publishing:** Free for All, parties, ranked seasons and the launch fixes (own scope picture, readable odds, sounds) are being built on 2026-12-26. Publishing before they're merged works too, but then a second publish is needed.
+**Wait before publishing:** Free for All, parties, ranked seasons and the launch fixes are in [PR 453](https://github.com/Jaketa12/duel-game/pull/453), tested in sap-test on 2026-12-26 and waiting for Jaketa12's yes. Merge it first: publishing without it works too, but then a second publish is needed. The steps below are for the version with it.
 
 **Who:** a person with edit rights on the Soft Sky Studio group, plus a second account or a friend for the live test. About an hour.
 
@@ -17,9 +17,9 @@ How to get the current main into the real game (Randomized Duels), test it live 
 7. On the PC: stop the Rojo that's running. In a terminal go to your own clone of duel-game (on Jaketa12's PC that's the `test-main` worktree), run `git fetch origin`, `git checkout --detach origin/main`, then `git status` (it must say clean). Then run `rojo serve`. Don't change any files until step 13.
 8. In Studio: Plugins, Rojo, address `localhost`, port `34872`, Connect. Accept the changes and wait until it's done. Scripts that aren't in git are deleted from ReplicatedStorage, ServerScriptService and StarterPlayerScripts. That's meant to happen, and step 5 has a copy.
 9. Check it. Workspace has one `Skydeck`, with `SpawnPlaza` at 18.5, 120.05, -869. ServerStorage, Maps has Depot, Harbor, Quarry and Relay. ServerScriptService has no folder or script twice. If something is there twice: Disconnect, delete the extra one, Connect again.
-10. Click Workspace and set these by hand in Properties: StreamingEnabled on, StreamingMinRadius 256, StreamingTargetRadius 900, StreamOutBehavior Opportunistic, StreamingIntegrityMode PauseOutsideLoadedArea, PlayerCharacterDestroyBehavior Enabled, RejectCharacterDeletions Enabled.
+10. Click Workspace and set these by hand in Properties: StreamingEnabled on, StreamingMinRadius 256, StreamingTargetRadius 900, StreamOutBehavior Opportunistic, StreamingIntegrityMode PauseOutsideLoadedArea, PlayerCharacterDestroyBehavior Enabled, RejectCharacterDeletions Enabled. Then click StarterGui: ScreenOrientation must be LandscapeSensor (a fresh Rojo connection sets it; if not, set it by hand).
 11. Also by hand: Players, CharacterAutoLoads off. TextChatService, PlatformIntegratedChat off. No enabled SpawnLocation outside Skydeck. Game Settings, Security, Enable Studio Access to API Services on.
-12. Press Play once, yourself (Claude may not run anything in this place). Output must say `[Preload] ScopeOverlay.IsLoaded true`, with no "not authorized". Aim with a sniper at the lobby booths and look through the scope. Try a phone in the device emulator and look at every button. The known error about 203785492 is harmless. Press Stop.
+12. Press Play once, yourself (Claude may not run anything in this place). Output must show no red line from our scripts and no "not authorized". Aim with a sniper at the lobby booths: a round view with thin lines, dark all around it (the game draws the scope itself now, so there is no picture to load). Try a phone in the device emulator and look at every button. The known error about 203785492 is harmless. Press Stop.
 13. In the Rojo plugin press Disconnect. Save the place to Roblox.
 14. On create.roblox.com: fill in the whole maturity questionnaire (yes, there are paid random items), and the page: name, icon, thumbnails, description, and the devices PC, phone and console.
 15. In Studio: File, Publish to Roblox. If it asks who can play, choose Playtest, not Public. Check it under Manage Audience on the website.
@@ -46,19 +46,22 @@ How to get the current main into the real game (Randomized Duels), test it live 
 12. Ranked 1v1 to the end, then one where somebody leaves: the rating changes both times. Ranked opens at level 10.
 13. Set the `MatchServers` key to false, wait a minute: a match is played in the lobby. Set it back to true: a match gets its own server again.
 14. INVITE and JOIN from the friends list. A private server too: no teleport and no ranked.
-15. One of you plays on bad internet (phone on mobile data): still not pulled back or kicked.
-16. A real phone: every button, the scope, the Shop cards. Read the chance text on the three exotic cards.
-17. A controller: menus, aiming, buzzing, the scoreboard on LB.
-18. Shop: buy one Token1 (15 Robux). It arrives once, and is still there after rejoining. A new product made in section 3 shows Roblox's price.
-19. What's New shows the publish day. The season pass shows the new end date.
-20. Listen: shots, reloads, hits, the last 10 seconds, the out-of-bounds warning, the lobby music for a few minutes.
-21. Afterwards look at the Error Report and, a day later, at Analytics on create.roblox.com.
+15. Make a party (Friends, INVITE, the other one presses Join). The leader queues casual 2v2: you land on one match server, on the same side. Both press Return to lobby: you come back to the same lobby and are still a party.
+16. The party queues Free for All: you land in the same fight, as enemies. Leaving it there ends the party, that's known. From two different lobbies you land in the same Free for All too.
+17. Leave a ranked match on purpose and join again: ranked says it opens again in 5 minutes.
+18. One of you plays on bad internet (phone on mobile data): still not pulled back or kicked.
+19. A real phone: every button, the scope, the Shop cards. Read the chance text on the three exotic cards.
+20. A controller: menus, aiming, buzzing, the scoreboard on LB.
+21. Shop: buy one Token1 (15 Robux). It arrives once, and is still there after rejoining. A new product made in section 3 shows Roblox's price.
+22. What's New shows the publish day. The season pass shows the new end date.
+23. Listen: shots, reloads, hits, the last 10 seconds, the out-of-bounds warning, the lobby music for a few minutes.
+24. Afterwards look at the Error Report and, a day later, at Analytics on create.roblox.com.
 
 ## 3. Robux items to make (optional, the game works without them)
 
 Already made: Coins1000, Coins2750, Coins6000, Coins13000, Token1, Token5, CrateSkins.
 
-**Exotics.** The screen that shows every chance in words exists and players can reach it: Lobby, Shop, "Exotics" (`exoticSection()` in `src/client/UI/Screens/Shop.luau`). Two things are still open: nobody has checked the words are readable on a small phone (the text shrinks with no lower limit), and the vault waits for Jaketa12's OK on the prices.
+**Exotics.** The screen that shows every chance in words exists and players can reach it: Lobby, Shop, "Exotics" (`exoticSection()` in `src/client/UI/Screens/Shop.luau`). With [PR 453](https://github.com/Jaketa12/duel-game/pull/453) every word is readable on a small phone (seen on a simulated Samsung A16). Only Jaketa12's OK on the prices is still open.
 
 ### Passes and season pass
 | Key | Kind | Robux | Name | Description | Ready |
@@ -123,7 +126,7 @@ All 23 are ready.
 
 All 18 are ready.
 
-### Exotics (developer products, not yet)
+### Exotics (developer products, waiting for the OK on the prices)
 | Key | Robux | Name | Description |
 |---|---|---|---|
 | Exotic_TimeMachine | 4,999 | Time Machine | Exotic gun, yours for good. Green puts who you hit back 3 seconds, violet fires your shot twice. It can come up in your casual rolls; the Shop shows the chance. Never in ranked. |
