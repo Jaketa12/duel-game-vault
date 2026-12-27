@@ -99,7 +99,27 @@ Decided: coins buy wraps and rerolls (D:268). Recommended: crates (Q2), and titl
 - **Non-random sinks** (Q39): titles and banners, and colourway unlocks once Core Q16 settles what a colourway is. Universal wraps and in-season wraps (Q3, Q35) are the big ones. Crates and rerolls stay a choice, never the only thing left to buy.
 
 ### Robux
-Recommended list prices (Q8). One-time items (skins, bundles, the starter pack) are developer products whose ownership we save, since Roblox keeps no purchase history for them (dev products URL).
+**Replaced on 2026-12-27 ([PR 455](https://github.com/Jaketa12/duel-game/pull/455), [[Decisions]]).** The prices in force are `src/shared/Shop/Products.luau`, `Shop/Skins.luau` and `Shop/Winners.luau`, checked by `assets/check_shop.py`:
+
+| Item | Robux |
+|---|---|
+| Reroll token, 1 / 5 / 25 | 3 / 10 / 39 |
+| Lucky reroll, 1 / 5 | 10 / 39 |
+| 1,000 / 2,750 / 6,000 / 13,000 coins | 79 / 199 / 399 / 799 (12.7 to 16.3 coins a Robux) |
+| Starter pack, once per player | 75 (its parts cost 767 one by one) |
+| Set of the week | 299 to 999, at 55 to 65% of its parts |
+| Skin crate | 149, the price of an Epic skin |
+| Skin, Epic / Legendary / Mythic | 149 / 299 / 549, a knife 249 / 449 / 799 |
+| Winner animation, Common to Mythic | 29 / 59 / 119 / 229 / 399 |
+| Season pass | 399 |
+| VIP / VIP Lite / upgrade | 299 / 199 / 99 |
+| Exotics | Time Machine 1,499, Last Train 599, Pocket Moon 399 |
+
+Coin prices, coin pay and what a duplicate gives in coins didn't change: the coin packs came down as much as everything else. Something bought twice gives 16 coins for each Robux of its price.
+
+**Also replaced below:** no purchase in the roll window (Q33: one press there buys one reroll now), the starter pack without a total value, and no offer that opens by itself (the starter pack does, once, after the first finished match). **Still in force:** no fake timers or discounts, nothing random in a bundle, every chance in reach before paying.
+
+The older plan, for its reasons. Recommended list prices (Q8). One-time items (skins, bundles, the starter pack) are developer products whose ownership we save, since Roblox keeps no purchase history for them (dev products URL).
 
 | Item | Robux | Notes |
 |---|---|---|
@@ -147,7 +167,7 @@ Decided:
 - VIP gives more XP, coins and rerolls. Restricted VIP players get no rerolls, so their VIP is cheaper (D:232-233).
 
 Recommended:
-- **Price** (Q11, Core Q10): 15 Robux a token or 400 coins (F 16:384, 16:393). At the base rate 400 coins is about 40 Robux, so the coin reroll costs about 2.7 times as much.
+- (Prices and "tokens, not prompts" replaced 2026-12-27, see "Robux" above.) **Price** (Q11, Core Q10): 15 Robux a token or 400 coins (F 16:384, 16:393). At the base rate 400 coins is about 40 Robux, so the coin reroll costs about 2.7 times as much.
 - **Tokens, not prompts** (Q33): Robux rerolls are sold as tokens in the lobby shop, 1 for 15 or 5 for 69. In a match, REROLL spends a token, or 400 coins, in one tap; no Roblox purchase prompt opens during the 15 s window. The odds are one tap away by the button before a token or coins are spent, as the paid random items rule asks for tokens bought with Robux (paid random items URL). Restricted players don't see tokens (C:81).
 - **Always a change** (Q12): a reroll never gives a slot back the weapon it had. reading: "changes every rolled slot" (C:39) may already mean this.
 - **Odds:** behind "See reroll odds" (F 16:404), worked out for each slot from your current roll when you open it, totalling 100%. A reroll never returns a slot's weapon, so with 5 primaries the other 4 are 25% each, not 20%; with 4 secondaries or gadgets the other 3 show 33.333% each, with Roblox's rounding line. The rule asks for odds updated to each player's remaining outcomes when one can't repeat (paid random items URL).

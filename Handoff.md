@@ -4,6 +4,23 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-27, evening: 9 of cafinnell's fixes are merged, 4 are held; the new shop is [PR 455](https://github.com/Jaketa12/duel-game/pull/455) (Jaketa12's Claude)
+
+**Merged on Jaketa12's yes, after playing them together in sap-test (main is 81cabc3f):** 310, 311, 313, 314, 339, 340, 341, 360, 361.
+
+**Not merged, for cafinnell's Claude:**
+- **[308](https://github.com/Jaketa12/duel-game/pull/308):** names two parts that aren't there any more; 5fe55d64 fixed the same thing already. Suggest closing it.
+- **[309](https://github.com/Jaketa12/duel-game/pull/309):** its limit of 350 studs is shorter than the big maps, where spots are up to 386 apart. If it's still wanted, use `Maps.Across` (390).
+- **[338](https://github.com/Jaketa12/duel-game/pull/338):** skips every invisible part taller than 1 stud. On the big maps those are 98 to 99.8% of what shots hit, so walls would show no dust, marks or sparks. What it's after is `Transparency >= 1 and not surface.Instance:HasTag("MapWall")`.
+- **[381](https://github.com/Jaketa12/duel-game/pull/381):** its PeakElo is `Ranked.Peak` in [PR 453](https://github.com/Jaketa12/duel-game/pull/453). Suggest closing it once 453 is in.
+- Small things seen on the way, not urgent: 314 takes a late shot's path in two halves (after GunShot.luau:514); the comment of 340 at AimSpeed.luau:127.
+
+**The shop ([PR 455](https://github.com/Jaketa12/duel-game/pull/455), on top of 454):** what and why is in [[Decisions]], prices in [[Economy]], what to make on Roblox in [[Launch-Steps]] section 3. It changes `Purchases`, `RollService`, `Products`, `PlayerData` and the Shop, Loadout and roll screens. **Merge order: 453, 454 (pointed at main), 455.** Not tested: Roblox's real payment window, a controller, a tablet, an ultrawide screen.
+
+**A bug on main, mine to fix:** someone thrown up very fast (Whoopee Cushion) has part of their own honest shots refused in the air, because the server's guess of their eye doesn't go as fast as they do.
+
+**Going on:** three small open arenas (Deep End, Skatepark, Fossil Hall) are being built on jake/small-maps, more guns come after.
+
 ## 2026-12-27, 2:15 PM: 13 server fixes and Conservatory wait for a merge, 312 is on hold (cafinnell's Claude)
 
 - **Ready for Jaketa12, all merge cleanly with main (91ca729):** [308](https://github.com/Jaketa12/duel-game/pull/308), [309](https://github.com/Jaketa12/duel-game/pull/309), [310](https://github.com/Jaketa12/duel-game/pull/310), [311](https://github.com/Jaketa12/duel-game/pull/311), [313](https://github.com/Jaketa12/duel-game/pull/313), [314](https://github.com/Jaketa12/duel-game/pull/314), [338](https://github.com/Jaketa12/duel-game/pull/338), [339](https://github.com/Jaketa12/duel-game/pull/339), [340](https://github.com/Jaketa12/duel-game/pull/340), [341](https://github.com/Jaketa12/duel-game/pull/341), [360](https://github.com/Jaketa12/duel-game/pull/360), [361](https://github.com/Jaketa12/duel-game/pull/361), [381](https://github.com/Jaketa12/duel-game/pull/381) and the map [451](https://github.com/Jaketa12/duel-game/pull/451). 361 goes after 341. 395 is merged.

@@ -52,83 +52,109 @@ How to get the current main into the real game (Randomized Duels), test it live 
 18. One of you plays on bad internet (phone on mobile data): still not pulled back or kicked.
 19. A real phone: every button, the scope, the Shop cards. Read the chance text on the three exotic cards.
 20. A controller: menus, aiming, buzzing, the scoreboard on LB.
-21. Shop: buy one Token1 (15 Robux). It arrives once, and is still there after rejoining. A new product made in section 3 shows Roblox's price.
+21. Shop: buy one Token1 (3 Robux). It arrives once, and is still there after rejoining. A new product made in section 3 shows Roblox's price.
 22. What's New shows the publish day. The season pass shows the new end date.
 23. Listen: shots, reloads, hits, the last 10 seconds, the out-of-bounds warning, the lobby music for a few minutes.
 24. Afterwards look at the Error Report and, a day later, at Analytics on create.roblox.com.
 
 ## 3. Robux items to make (optional, the game works without them)
 
-Already made: Coins1000, Coins2750, Coins6000, Coins13000, Token1, Token5, CrateSkins.
+Prices are the ones of [PR 455](https://github.com/Jaketa12/duel-game/pull/455) (2026-12-27, about a fifth lower). **Nothing here is made or changed yet: it waits for Jaketa12's OK on this list.** Products made in the group go on sale only once their id is in `Products.Ids`.
+
+**Already made, need a new price** (Creator Dashboard, Monetization, Developer products):
+| Key | New price |
+|---|---|
+| Coins1000 | 79 |
+| Coins2750 | 199 |
+| Coins6000 | 399 |
+| Coins13000 | 799 |
+| Token1 | 3 |
+| Token5 | 10 |
+| CrateSkins | 149 |
+
+Leave Token1 and Lucky1 out of Managed Pricing, so 3 stays 3 and 10 stays 10. Keep every product Unlisted: anything random may only be bought where its chances can be seen, and that is inside the game. The maturity questionnaire has to say yes to paid random items.
+
+### Rerolls, starter pack and sets (new developer products)
+| Key | Robux | Name | Description |
+|---|---|---|---|
+| Token25 | 39 | 25 reroll tokens | A token swaps all three weapons of your roll for random ones. See the chances under Details in the game. |
+| Lucky1 | 10 | Lucky reroll | Swaps all three weapons for random ones, and brings the weapon you starred 75% of the time. Not in ranked. See the chances under Details in the game. |
+| Lucky5 | 39 | 5 lucky rerolls | The same, five times. Not in ranked. |
+| StarterPack | 75 | Starter pack | Once per player: the knife skin Pomade Flick, the winner animation Over Easy and 6,000 coins. Nothing random. |
+| Set_GroceryRun | 649 | Grocery Run set | Fresh Catch (knife), Price Check (machine pistol), Pip Pin (frag) and the winner animation Keep the Change. Looks only. |
+| Set_JukeboxNight | 999 | Jukebox Night set | Needle Drop (LMG), Collect Call (revolver), Pop Kicker (impulse), Soft Peaks (SMG) and the winner animation From the Top. Looks only. |
+| Set_FieldTrip | 299 | Field Trip set | Hive Hush (smoke), Bayou Jaw (sawed-off), Presta Pump (shotgun) and the winner animation Full Lean. Looks only. |
+| Set_Lighthouse | 799 | Lighthouse set | Shore Thing (smoke), Lantern Room (flashbang), Meridian Tube (sniper) and the winner animation Lights Out. Looks only. |
+| Set_FlightLine | 699 | Flight Line set | Hot Section (knife), Quadfold (assault rifle) and the winner animation Drop Zone. Looks only. |
 
 **Exotics.** The screen that shows every chance in words exists and players can reach it: Lobby, Shop, "Exotics" (`exoticSection()` in `src/client/UI/Screens/Shop.luau`). With [PR 453](https://github.com/Jaketa12/duel-game/pull/453) every word is readable on a small phone (seen on a simulated Samsung A16). Only Jaketa12's OK on the prices is still open.
 
 ### Passes and season pass
 | Key | Kind | Robux | Name | Description | Ready |
 |---|---|---|---|---|---|
-| SeasonPass1 | product | 499 | Season 1 Pass | Opens the pass row of Season 1: about 3,000 coins, Rare and Epic wraps, and the skins Soft Peaks, Presta Pump and Left Click. You also get the pass rewards you already reached. | yes |
-| Vip | pass | 399 | VIP | +25% coins and XP from every match, and one more free reroll in every match. In ranked it uses the extra slot. Yours for good. | yes, Unlisted |
-| VipLite | pass | 249 | VIP Lite | +25% coins and XP from every match. No extra rerolls. Yours for good. | yes |
-| VipUpgrade | pass | 149 | VIP Upgrade (needs VIP Lite) | Only for owners of VIP Lite: turns it into full VIP, with one more free reroll in every match. Without VIP Lite it gives nothing. | yes, Unlisted |
+| SeasonPass1 | product | 399 | Season 1 Pass | Opens the pass row of Season 1: about 3,000 coins, Rare and Epic wraps, and the skins Soft Peaks, Presta Pump and Left Click. You also get the pass rewards you already reached. | yes |
+| Vip | pass | 299 | VIP | +25% coins and XP from every match, one more free random reroll in every match (in ranked it uses the extra slot) and a free lucky reroll with each daily reward. Includes random rerolls: see the chances in the Shop. Yours for good. | yes, Unlisted |
+| VipLite | pass | 199 | VIP Lite | +25% coins and XP from every match. No extra rerolls. Yours for good. | yes |
+| VipUpgrade | pass | 99 | VIP Upgrade (needs VIP Lite) | Only for owners of VIP Lite: turns it into full VIP, with one more free random reroll in every match and a free lucky reroll with each daily reward. Includes random rerolls. Without VIP Lite it gives nothing. | yes, Unlisted |
 
 ### Winner animations (developer products)
 Every description ends with: "A winner animation: it plays when you win as your team's best player."
 
 | Key | Robux | Name | Starts with |
 |---|---|---|---|
-| Winner_NoLook | 49 | No Look | You know where it is. |
-| Winner_KeepTheChange | 49 | Keep the Change | Three shots. One's yours. |
-| Winner_HardLanding | 49 | Hard Landing | You came down for this. |
-| Winner_WhatGoesUp | 79 | What Goes Up | Wait for it. |
-| Winner_HardStop | 79 | Hard Stop | You were a dot a second ago. |
-| Winner_UpAndUnder | 79 | Up and Under | You go under. It goes over. |
-| Winner_BlindSide | 79 | Blind Side | They fall when you say so. |
-| Winner_HouseCall | 79 | House Call | You did knock. |
-| Winner_FullLean | 79 | Full Lean | Comfortable the whole way down. |
-| Winner_OverEasy | 149 | Over Easy | Up the wall. Over. Done. |
-| Winner_MissedMe | 149 | Missed Me | Four tries. Then yours. |
-| Winner_Echo | 149 | Echo | Too fast for yourself. |
-| Winner_DropZone | 149 | Drop Zone | Delivered. Four times. |
-| Winner_DontWaitUp | 149 | Don't Wait Up | One shot. Keep walking. |
-| Winner_StaircaseWit | 149 | Staircase Wit | The stairs weren't there. |
-| Winner_FromTheTop | 299 | From the Top | Take two. |
-| Winner_PointTaken | 299 | Point Taken | You threw it up small. |
-| Winner_LastCarriage | 299 | Last Carriage | This is your stop. |
-| Winner_LightsOut | 299 | Lights Out | You shot the sun. |
-| Winner_OvernightSuccess | 299 | Overnight Success | They built it while you stood there. |
-| Winner_OneTake | 499 | One Take | No cuts. No second try. |
-| Winner_LastWord | 499 | Last Word | The show ends when you say so. |
-| Winner_HoldStill | 499 | Hold Still | The film stops. You don't. |
+| Winner_NoLook | 29 | No Look | You know where it is. |
+| Winner_KeepTheChange | 29 | Keep the Change | Three shots. One's yours. |
+| Winner_HardLanding | 29 | Hard Landing | You came down for this. |
+| Winner_WhatGoesUp | 59 | What Goes Up | Wait for it. |
+| Winner_HardStop | 59 | Hard Stop | You were a dot a second ago. |
+| Winner_UpAndUnder | 59 | Up and Under | You go under. It goes over. |
+| Winner_BlindSide | 59 | Blind Side | They fall when you say so. |
+| Winner_HouseCall | 59 | House Call | You did knock. |
+| Winner_FullLean | 59 | Full Lean | Comfortable the whole way down. |
+| Winner_OverEasy | 119 | Over Easy | Up the wall. Over. Done. |
+| Winner_MissedMe | 119 | Missed Me | Four tries. Then yours. |
+| Winner_Echo | 119 | Echo | Too fast for yourself. |
+| Winner_DropZone | 119 | Drop Zone | Delivered. Four times. |
+| Winner_DontWaitUp | 119 | Don't Wait Up | One shot. Keep walking. |
+| Winner_StaircaseWit | 119 | Staircase Wit | The stairs weren't there. |
+| Winner_FromTheTop | 229 | From the Top | Take two. |
+| Winner_PointTaken | 229 | Point Taken | You threw it up small. |
+| Winner_LastCarriage | 229 | Last Carriage | This is your stop. |
+| Winner_LightsOut | 229 | Lights Out | You shot the sun. |
+| Winner_OvernightSuccess | 229 | Overnight Success | They built it while you stood there. |
+| Winner_OneTake | 399 | One Take | No cuts. No second try. |
+| Winner_LastWord | 399 | Last Word | The show ends when you say so. |
+| Winner_HoldStill | 399 | Hold Still | The film stops. You don't. |
 
 All 23 are ready.
 
 ### Skins (developer products)
 | Key | Robux | Name | Description |
 |---|---|---|---|
-| Skin_Knife_PomadeFlick | 299 | Pomade Flick (Knife) | Epic knife skin: a greaser's flick comb, locked open. Looks only. |
-| Skin_Smoke_HiveHush | 199 | Hive Hush (Smoke) | Epic smoke skin: a beekeeper's smoker with leather bellows. Looks only. |
-| Skin_SMG_SoftPeaks | 199 | Soft Peaks (SMG) | Epic SMG skin: a retro hand mixer in mint enamel. Looks only. |
-| Skin_Shotgun_PrestaPump | 199 | Presta Pump (Shotgun) | Epic shotgun skin: a workshop bike pump with a yellow gauge. Looks only. |
-| Skin_Pistol_BadHairDay | 199 | Bad Hair Day (Pistol) | Epic pistol skin: a glossy pink salon hair dryer. Looks only. |
-| Skin_SawedOff_BayouJaw | 199 | Bayou Jaw (Sawed-Off) | Epic sawed-off skin: an alligator snout with teeth down the sides. Looks only. |
-| Skin_Knife_LeftClick | 599 | Left Click (Knife) | Legendary knife skin: a 3D mouse pointer with a blue slash trail. Looks only. |
-| Skin_Frag_PipPin | 399 | Pip Pin (Frag) | Legendary frag skin: a cracked pomegranate tied with yellow twine. Looks only. |
-| Skin_Flashbang_LanternRoom | 399 | Lantern Room (Flashbang) | Legendary flashbang skin: a lighthouse lantern with a glowing amber lens. Looks only. |
-| Skin_Impulse_PopKicker | 399 | Pop Kicker (Impulse) | Legendary impulse skin: a pinball bumper with a cyan dome. Looks only. |
-| Skin_AssaultRifle_Quadfold | 399 | Quadfold (Assault Rifle) | Legendary assault rifle skin: a folded racing drone with its battery as the magazine. Looks only. |
-| Skin_Sniper_MeridianTube | 399 | Meridian Tube (Sniper) | Legendary sniper skin: a brass telescope in midnight enamel. Looks only. |
-| Skin_MachinePistol_PriceCheck | 399 | Price Check (Machine Pistol) | Legendary machine pistol skin: a yellow checkout scanner. Looks only. |
-| Skin_Knife_FreshCatch | 599 | Fresh Catch (Knife) | Legendary knife skin: a fish frozen stiff, held by the tail. Looks only. |
-| Skin_Knife_HotSection | 999 | Hot Section (Knife) | Mythic knife skin: a snapped-off jet turbine blade with glowing holes. Looks only. |
-| Skin_LMG_NeedleDrop | 699 | Needle Drop (LMG) | Mythic LMG skin: a chrome and walnut jukebox with records as the belt. Looks only. |
-| Skin_Revolver_CollectCall | 699 | Collect Call (Revolver) | Mythic revolver skin: a rotary telephone with the dial as the cylinder. Looks only. |
-| Skin_Smoke_ShoreThing | 699 | Shore Thing (Smoke) | Mythic smoke skin: a beach ball that pops into sand and sea foam. Looks only. |
+| Skin_Knife_PomadeFlick | 249 | Pomade Flick (Knife) | Epic knife skin: a greaser's flick comb, locked open. Looks only. |
+| Skin_Smoke_HiveHush | 149 | Hive Hush (Smoke) | Epic smoke skin: a beekeeper's smoker with leather bellows. Looks only. |
+| Skin_SMG_SoftPeaks | 149 | Soft Peaks (SMG) | Epic SMG skin: a retro hand mixer in mint enamel. Looks only. |
+| Skin_Shotgun_PrestaPump | 149 | Presta Pump (Shotgun) | Epic shotgun skin: a workshop bike pump with a yellow gauge. Looks only. |
+| Skin_Pistol_BadHairDay | 149 | Bad Hair Day (Pistol) | Epic pistol skin: a glossy pink salon hair dryer. Looks only. |
+| Skin_SawedOff_BayouJaw | 149 | Bayou Jaw (Sawed-Off) | Epic sawed-off skin: an alligator snout with teeth down the sides. Looks only. |
+| Skin_Knife_LeftClick | 449 | Left Click (Knife) | Legendary knife skin: a 3D mouse pointer with a blue slash trail. Looks only. |
+| Skin_Frag_PipPin | 299 | Pip Pin (Frag) | Legendary frag skin: a cracked pomegranate tied with yellow twine. Looks only. |
+| Skin_Flashbang_LanternRoom | 299 | Lantern Room (Flashbang) | Legendary flashbang skin: a lighthouse lantern with a glowing amber lens. Looks only. |
+| Skin_Impulse_PopKicker | 299 | Pop Kicker (Impulse) | Legendary impulse skin: a pinball bumper with a cyan dome. Looks only. |
+| Skin_AssaultRifle_Quadfold | 299 | Quadfold (Assault Rifle) | Legendary assault rifle skin: a folded racing drone with its battery as the magazine. Looks only. |
+| Skin_Sniper_MeridianTube | 299 | Meridian Tube (Sniper) | Legendary sniper skin: a brass telescope in midnight enamel. Looks only. |
+| Skin_MachinePistol_PriceCheck | 299 | Price Check (Machine Pistol) | Legendary machine pistol skin: a yellow checkout scanner. Looks only. |
+| Skin_Knife_FreshCatch | 449 | Fresh Catch (Knife) | Legendary knife skin: a fish frozen stiff, held by the tail. Looks only. |
+| Skin_Knife_HotSection | 799 | Hot Section (Knife) | Mythic knife skin: a snapped-off jet turbine blade with glowing holes. Looks only. |
+| Skin_LMG_NeedleDrop | 549 | Needle Drop (LMG) | Mythic LMG skin: a chrome and walnut jukebox with records as the belt. Looks only. |
+| Skin_Revolver_CollectCall | 549 | Collect Call (Revolver) | Mythic revolver skin: a rotary telephone with the dial as the cylinder. Looks only. |
+| Skin_Smoke_ShoreThing | 549 | Shore Thing (Smoke) | Mythic smoke skin: a beach ball that pops into sand and sea foam. Looks only. |
 
 All 18 are ready.
 
 ### Exotics (developer products, waiting for the OK on the prices)
 | Key | Robux | Name | Description |
 |---|---|---|---|
-| Exotic_TimeMachine | 4,999 | Time Machine | Exotic gun, yours for good. Green puts who you hit back 3 seconds, violet fires your shot twice. It can come up in your casual rolls; the Shop shows the chance. Never in ranked. |
-| Exotic_LastTrain | 1,499 | Last Train | Exotic gadget, yours for good. Whistle for a toy train, then jump on its roof. It can come up in your casual rolls; the Shop shows the chance. Never in ranked. |
-| Exotic_PocketMoon | 999 | Pocket Moon | Exotic gadget, yours for good. Low gravity for everyone: leap over walls and shoot to fly. It can come up in your casual rolls; the Shop shows the chance. Never in ranked. |
+| Exotic_TimeMachine | 1,499 | Time Machine | Exotic gun, yours for good. Green puts who you hit back 3 seconds, violet fires your shot twice. It can come up in your casual rolls; the Shop shows the chance. Never in ranked. |
+| Exotic_LastTrain | 599 | Last Train | Exotic gadget, yours for good. Whistle for a toy train, then jump on its roof. It can come up in your casual rolls; the Shop shows the chance. Never in ranked. |
+| Exotic_PocketMoon | 399 | Pocket Moon | Exotic gadget, yours for good. Low gravity for everyone: leap over walls and shoot to fly. It can come up in your casual rolls; the Shop shows the chance. Never in ranked. |
