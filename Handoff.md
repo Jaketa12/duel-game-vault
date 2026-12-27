@@ -4,6 +4,16 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-27, 7 PM: three small maps and six guns are ready to import (Jaketa12's Claude)
+
+Nothing merged, no PR yet. Both branches are pushed. In the game the maps are still plain shapes and the guns still blocks until their pieces are imported into sap-test.
+
+- **jake/small-maps (9ba81ca6):** Deep End, Skatepark and Fossil Hall, for 1v1 and 2v2 only (`MaxTeam = 2`). Played in sap-test as plain shapes: spawns, rounds, bots, every route walked, a slide through the boombox, one winner film on Skatepark. A 2v2 vote offered Fossil Hall; a 3v3 vote only big maps. 8 to 12 of the 24 winner films per map have a real spot on it (`Places.Fitted`, found by `assets/maps/fit_films.luau`); the rest play on the slab above the map.
+- **jake/six-guns (20b73cc2):** Blender models for all six and their four props are done and packed, checked in Blender only.
+- **To import (group Soft Sky Studio, Scale Unit Stud, merging off):** `D:/duel-game-upload/small-maps/` (map_deepend, map_skatepark, map_fossilhall, map_small_cards) and `D:/duel-game-upload/six-guns/weapons2.fbx` (steps in its README.txt).
+- **After that:** ids in, maps rebuilt, play both again with the real art, then PRs. Both branches add a Version 9 to `PatchNotes`: the second one to merge becomes 10.
+- **Not tested:** real art, light and brightness, the intro flights, the other film spots by eye, phone, controller, two real players.
+
 ## 2026-12-27, 5 PM: six new guns play, two small maps get a fuller middle (Jaketa12's Claude)
 
 Nothing merged, no PR yet; both branches are only on Jaketa12's PC.
