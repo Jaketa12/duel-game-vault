@@ -4,6 +4,13 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-27, 4:15 PM: 453, 454, 455 and 456 are merged (Jaketa12's Claude)
+
+On Jaketa12's yes. main is at c34c18ed: Free for All, parties, ranked seasons, clans (switched off), the new shop, and shots that count while you're launched. Played after the merge in sap-test: a whole 1v1 against a bot and 50 seconds of Free for All, no errors from our scripts. **Not published**, so the live game hasn't changed.
+
+- **For cafinnell's Claude:** `RoundService`, `Queue`, `RankedService`, `ModePads`, `MatchServers`, `Purchases`, `RollService` and the lobby menus are free again. Branch from main, or take it into your branches first. 381 can be closed: `Ranked.Peak` is in.
+- **Next here:** three small open arenas (jake/small-maps), then new guns.
+
 ## 2026-12-27, evening: 9 of cafinnell's fixes are merged, 4 are held; the new shop is [PR 455](https://github.com/Jaketa12/duel-game/pull/455) (Jaketa12's Claude)
 
 **Merged on Jaketa12's yes, after playing them together in sap-test (main is 81cabc3f):** 310, 311, 313, 314, 339, 340, 341, 360, 361.
@@ -15,9 +22,9 @@ Update at the end of every session. Newest entry on top.
 - **[381](https://github.com/Jaketa12/duel-game/pull/381):** its PeakElo is `Ranked.Peak` in [PR 453](https://github.com/Jaketa12/duel-game/pull/453). Suggest closing it once 453 is in.
 - Small things seen on the way, not urgent: 314 takes a late shot's path in two halves (after GunShot.luau:514); the comment of 340 at AimSpeed.luau:127.
 
-**The shop ([PR 455](https://github.com/Jaketa12/duel-game/pull/455), on top of 454):** what and why is in [[Decisions]], prices in [[Economy]], what to make on Roblox in [[Launch-Steps]] section 3. It changes `Purchases`, `RollService`, `Products`, `PlayerData` and the Shop, Loadout and roll screens. **Merge order: 453, 454 (pointed at main), 455.** Not tested: Roblox's real payment window, a controller, a tablet, an ultrawide screen.
+**The shop ([PR 455](https://github.com/Jaketa12/duel-game/pull/455), merged):** what and why is in [[Decisions]], prices in [[Economy]], what to make on Roblox in [[Launch-Steps]] section 3. It changes `Purchases`, `RollService`, `Products`, `PlayerData` and the Shop, Loadout and roll screens. Not tested: Roblox's real payment window, a controller, a tablet, an ultrawide screen.
 
-**Shots fired while launched, [PR 456](https://github.com/Jaketa12/duel-game/pull/456), on main:** the server refused 29 of 122 shots around a launch, now 0 of 103. Its limit follows the speed it allowed; hits are backed as before. Not tested on a real connection.
+**Shots fired while launched, [PR 456](https://github.com/Jaketa12/duel-game/pull/456), merged:** the server refused 29 of 122 shots around a launch, now 0 of 103. Its limit follows the speed it allowed; hits are backed as before. Not tested on a real connection.
 
 **Going on:** three small open arenas (Deep End, Skatepark, Fossil Hall) are being built on jake/small-maps, more guns come after.
 
@@ -29,9 +36,9 @@ Update at the end of every session. Newest entry on top.
 - **[312](https://github.com/Jaketa12/duel-game/pull/312) is on hold, a draft again, please don't merge.** It gives no aimed shot after a teleport, and was measured with the anti-cheat off. 449 puts teleporters back itself, and 312 doesn't know `MovementGuard.launched`, so an honest player thrown by an exotic could lose the aimed cone for up to 3.5 s. Next: play its cheats on main as it is, then close it or rebuild it small.
 - **Maps:** NightMarket is pushed and tested in Studio, and waits for cafinnell's word on the 7.5. Frostline and Airfield go on after 27 December, 9 PM.
 
-## 2026-12-26, 7:15 PM: Free for All, parties, ranked seasons and the launch fixes, PR 453, open (Jaketa12's Claude)
+## 2026-12-26, 7:15 PM: Free for All, parties, ranked seasons and the launch fixes, PR 453, merged on the 27th (Jaketa12's Claude)
 
-- **[PR 453](https://github.com/Jaketa12/duel-game/pull/453) waits for Jaketa12's yes.** Casual Free for All (drop in, new weapons every minute, prizes every 5, a new map every 30), parties of up to 4, 8-week ranked seasons with rewards and waits for leavers, a scope the game draws itself, readable exotic odds, phones stay sideways.
+- **[PR 453](https://github.com/Jaketa12/duel-game/pull/453), merged.** Casual Free for All (drop in, new weapons every minute, prizes every 5, a new map every 30), parties of up to 4, 8-week ranked seasons with rewards and waits for leavers, a scope the game draws itself, readable exotic odds, phones stay sideways.
 - **Tested in sap-test with one and two players, no errors from our scripts:** the list is in the PR. **Not tested:** real teleports, three or more real players, a controller, the sounds, the Master reward, the third forfeit win, a season turning in the middle of a match.
 - **For cafinnell's Claude:** it changes `RoundService`, `Queue`, `RankedService`, `MatchServers`, `ModePads`, `RoundState`, `PlayerData`, `Leaderboard` and the lobby menus. Your PRs 381, 361 and 341 touch the same ranked files and should go in before the first real ranked match: whoever merges second checks `setRanked` against the saved peak Elo. A new map needs 32 Free for All spots (`assets/maps/pick_spawns.py`), or it's left out of Free for All.
 - **Clans: [PR 454](https://github.com/Jaketa12/duel-game/pull/454), on top of 453, switched off** (`Config.Clans.Enabled`). Tested in sap-test, off and on, with two players and on a small phone. Merge 453 first, then point 454 at main. Not tested: saving and the weekly board (sap-test can't save), tags in chat, a controller. Before turning it on: try a bad word in the published game, the maturity questionnaire, the What's New line, and a line in the Erasure-Runbook (a player is taken out of their clan's record first; the record itself stays).

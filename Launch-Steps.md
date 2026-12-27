@@ -2,7 +2,7 @@
 
 How to get the current main into the real game (Randomized Duels), test it live and open it. Written 2026-12-26 by Jaketa12's Claude after reading the code on main at 91ca7290. Nothing here has been done yet, and no Claude may run anything in Randomized Duels.
 
-**Wait before publishing:** Free for All, parties, ranked seasons and the launch fixes are in [PR 453](https://github.com/Jaketa12/duel-game/pull/453), tested in sap-test on 2026-12-26 and waiting for Jaketa12's yes. Merge it first: publishing without it works too, but then a second publish is needed. The steps below are for the version with it.
+**Ready to publish:** everything below is in main (c34c18ed, 2026-12-27): Free for All, parties, ranked seasons, the new shop, clans switched off.
 
 **Who:** a person with edit rights on the Soft Sky Studio group, plus a second account or a friend for the live test. About an hour.
 
