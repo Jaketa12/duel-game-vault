@@ -4,6 +4,16 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-27, 5 PM: six new guns play, two small maps get a fuller middle (Jaketa12's Claude)
+
+Nothing merged, no PR yet; both branches are only on Jaketa12's PC.
+
+- **jake/six-guns (cc284c9d):** Scrap Magnet, Paper Cut, Say Cheese, Snap Decision, Rain Check, Straw Man. All six tricks played in sap-test, given and received, in a 1v1 and in Free for All with five Hard bots: no script errors, server frame about 4 ms. They're still blocks; Blender models are being made. A What's New entry is in.
+- **Found and fixed while playing:** who was tied up by Snap Decision couldn't see the band; Straw Man's swap needed Aim held, now a tap does; it refused a spot beside a wall. Bank Shot, Beach Blaster, Spud Cannon, Pocket Moon and Ten Pin remember each gun's parts by itself now, so watching someone with the same gun can't move yours.
+- **Touched outside the guns' own files:** `GunController` (`Aim.Once`), `Weapons/Exotics/init`, `PatchNotes`.
+- **Not tested:** phone, controller, the sounds, two real players.
+- **jake/small-maps:** Deep End is finished (open middle). Skatepark (one big centrepiece) and Fossil Hall (busy) are being rebuilt.
+
 ## 2026-12-27, 3:23 PM: 453, 454, 455 and 456 are merged (Jaketa12's Claude)
 
 On Jaketa12's yes. main is at c34c18ed: Free for All, parties, ranked seasons, clans (switched off), the new shop, and shots that count while you're launched. Played after the merge in sap-test: a whole 1v1 against a bot and 50 seconds of Free for All, no errors from our scripts. **Not published**, so the live game hasn't changed.
