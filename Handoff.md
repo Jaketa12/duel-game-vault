@@ -17,7 +17,7 @@ Update at the end of every session. Newest entry on top.
 
 **The shop ([PR 455](https://github.com/Jaketa12/duel-game/pull/455), on top of 454):** what and why is in [[Decisions]], prices in [[Economy]], what to make on Roblox in [[Launch-Steps]] section 3. It changes `Purchases`, `RollService`, `Products`, `PlayerData` and the Shop, Loadout and roll screens. **Merge order: 453, 454 (pointed at main), 455.** Not tested: Roblox's real payment window, a controller, a tablet, an ultrawide screen.
 
-**A bug on main, mine to fix:** someone thrown up very fast (Whoopee Cushion) has part of their own honest shots refused in the air, because the server's guess of their eye doesn't go as fast as they do.
+**Shots fired while launched, [PR 456](https://github.com/Jaketa12/duel-game/pull/456), on main:** the server refused 29 of 122 shots around a launch, now 0 of 103. Its limit follows the speed it allowed; hits are backed as before. Not tested on a real connection.
 
 **Going on:** three small open arenas (Deep End, Skatepark, Fossil Hall) are being built on jake/small-maps, more guns come after.
 
