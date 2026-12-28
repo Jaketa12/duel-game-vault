@@ -4,6 +4,20 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-28, 1:15 AM: published to Randomized Duels, still private (Jaketa12's Claude)
+
+Jaketa12 said "do it all except play test with friend". Main is 440e6e0d, and that is what's published (place version 39). The game is still private: only people who can edit it can join.
+
+- **Merged:** [457](https://github.com/Jaketa12/duel-game/pull/457) small maps, [458](https://github.com/Jaketa12/duel-game/pull/458) six guns, [459](https://github.com/Jaketa12/duel-game/pull/459) the product ids and the season start (Season 1 runs Dec 28 to Feb 22).
+- **Robux items:** 54 products and 3 passes made, 7 older ones re-priced. All read back from Roblox: names, prices and ids match the code.
+- **The place:** old Skydeck, Relay, `Skydeck_old` and `Relay_old` removed (listed in [[Launch-Steps]]), synced with Rojo, all 347 scripts the same as main by checksum (the 20 skin data files were synced but not compared). A backup from before is on Jaketa12's D: drive.
+- **Found and fixed: 20 wraps and all 20 weapon skins had no texture pack**, so they could have looked plain in the published game. Roblox had refused the uploads as too many at once. All 2,755 surfaces the game uses have one now. How to check after a big sync is in [[Launch-Steps]], step 9.
+- **Settings:** 30 players a server, `MatchServers` on, console on, VR off, a first description on the page.
+- **Tested there once, in Studio:** the lobby and a bot match on Deep End run at 240 fps, no errors of ours, all 3,134 pictures and sounds load.
+- **Not done:** nobody has joined the published game yet. Match servers, saving, buying, real phones and controllers are untested live.
+
+**Left, for a person:** on create.roblox.com set every product to Unlisted, fill in the maturity questionnaire (yes to paid random items), add an icon and thumbnails. Then the two-person live test (Launch-Steps section 2), then Public.
+
 ## 2026-12-27, 11:30 PM: three small maps and six guns are in with their real art, two PRs open (Jaketa12's Claude)
 
 Nothing merged yet. **Merge [PR 457](https://github.com/Jaketa12/duel-game/pull/457) (maps) first, then [PR 458](https://github.com/Jaketa12/duel-game/pull/458) (guns), which is built on it.** Everything was imported under Soft Sky Studio and the ids are in the repo, so nobody has to import anything.

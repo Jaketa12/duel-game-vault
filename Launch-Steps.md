@@ -1,8 +1,16 @@
 # Launch steps
 
-How to get the current main into the real game (Randomized Duels), test it live and open it. Written 2026-12-26 by Jaketa12's Claude after reading the code on main at 91ca7290. Nothing here has been done yet, and no Claude may run anything in Randomized Duels.
+How to get the current main into the real game (Randomized Duels), test it live and open it. Written 2026-12-26 by Jaketa12's Claude after reading the code on main at 91ca7290. Claude may not run anything in Randomized Duels, except when Jaketa12 says so for that time (they did on Dec 28).
 
-**Ready to publish:** everything below is in main (c34c18ed, 2026-12-27): Free for All, parties, ranked seasons, the new shop, clans switched off.
+**Where it stands (2026-12-28, ~1:15 AM): steps 1 to 13, 15 and 16 are done by Jaketa12's Claude, with Jaketa12's OK. Published as version 39, still PRIVATE (only the group's editors can join). The published version before it is 33 (Dec 19): that's the one to restore if everything breaks, and a copy of the place from before is `D:/duel-backups/Randomized-Duels-before-launch.rbxl` on Jaketa12's PC.** What's left:
+
+1. On create.roblox.com (needs a sign-in, Claude can't): every product **Unlisted** (the API can't show or change that), the **maturity questionnaire** (yes to paid random items), and an icon and thumbnails. The description is written, change it if you like.
+2. The live test with two people (section 2).
+3. Then Public (step 18).
+
+Two things done differently: Enable Studio Access to API Services stays **off** (only the commands for erasing a player and reading cheat reports need it, turn it on for those), and in Workspace `PrototypeMap`, two loose `sniper` and two loose `knife` models stay, because nobody listed them here. They're far from the lobby and every map.
+
+**Published from main 440e6e0d (2026-12-28):** Free for All, parties, ranked seasons, the new shop, seven maps, 20 joke weapons, clans switched off.
 
 **Who:** a person with edit rights on the Soft Sky Studio group, plus a second account or a friend for the live test. About an hour.
 
@@ -16,7 +24,7 @@ How to get the current main into the real game (Randomized Duels), test it live 
 6. Tidy up in Studio. In Workspace delete the old `Skydeck`, the old `Relay`, any map put in by hand (Depot, Harbor, Quarry) and import leftovers (`pack_...`, `showcase_pack`, `wrap_textures`). In ServerStorage delete `Skydeck_old` and `Relay_old`, but keep `RBX_ASSISTANT_ANIMGEN`. Click ServerStorage: under Attributes nothing may start with `Test` or be called `GuardMode`.
 7. On the PC: stop the Rojo that's running. In a terminal go to your own clone of duel-game (on Jaketa12's PC that's the `test-main` worktree), run `git fetch origin`, `git checkout --detach origin/main`, then `git status` (it must say clean). Then run `rojo serve`. Don't change any files until step 13.
 8. In Studio: Plugins, Rojo, address `localhost`, port `34872`, Connect. Accept the changes and wait until it's done. Scripts that aren't in git are deleted from ReplicatedStorage, ServerScriptService and StarterPlayerScripts. That's meant to happen, and step 5 has a copy.
-9. Check it. Workspace has one `Skydeck`, with `SpawnPlaza` at 18.5, 120.05, -869. ServerStorage, Maps has Depot, Harbor, Quarry and Relay. ServerScriptService has no folder or script twice. If something is there twice: Disconnect, delete the extra one, Connect again.
+9. Check it. Workspace has one `Skydeck`, with `SpawnPlaza` at 18.5, 120.05, -869. ServerStorage, Maps has Depot, Harbor, Quarry and Relay. ServerScriptService has no folder or script twice. If something is there twice: Disconnect, delete the extra one, Connect again. **Then look in Output for `Failed to upload TexturePack ... 429`.** Studio uploads one texture pack for every wrap, skin and model, and Roblox refuses some when there are many at once. Those then have no pack, and may look plain in the published game (on Dec 28 it was 20 wraps and all 20 weapon skins, already so before this sync). To retry: per SurfaceAppearance, blank one map and set the same id again, about one a second. Which ones are missing: File, Download a Copy, and look for an empty TexturePackContent.
 10. Click Workspace and set these by hand in Properties: StreamingEnabled on, StreamingMinRadius 256, StreamingTargetRadius 900, StreamOutBehavior Opportunistic, StreamingIntegrityMode PauseOutsideLoadedArea, PlayerCharacterDestroyBehavior Enabled, RejectCharacterDeletions Enabled. Then click StarterGui: ScreenOrientation must be LandscapeSensor (a fresh Rojo connection sets it; if not, set it by hand).
 11. Also by hand: Players, CharacterAutoLoads off. TextChatService, PlatformIntegratedChat off. No enabled SpawnLocation outside Skydeck. Game Settings, Security, Enable Studio Access to API Services on.
 12. Press Play once, yourself (Claude may not run anything in this place). Output must show no red line from our scripts and no "not authorized". Aim with a sniper at the lobby booths: a round view with thin lines, dark all around it (the game draws the scope itself now, so there is no picture to load). Try a phone in the device emulator and look at every button. The known error about 203785492 is harmless. Press Stop.
@@ -59,7 +67,7 @@ How to get the current main into the real game (Randomized Duels), test it live 
 
 ## 3. Robux items to make (optional, the game works without them)
 
-Prices are the ones of [PR 455](https://github.com/Jaketa12/duel-game/pull/455) (2026-12-27, about a fifth lower). **Nothing here is made or changed yet: it waits for Jaketa12's OK on this list.** Products made in the group go on sale only once their id is in `Products.Ids`.
+Prices are the ones of [PR 455](https://github.com/Jaketa12/duel-game/pull/455) (2026-12-27, about a fifth lower). **All made on 2026-12-28 with Jaketa12's OK: 54 products and 3 passes, and the 7 older ones have the new prices.** Every id, name and price was read back from Roblox and matches; the ids are in `Products.Ids` ([PR 459](https://github.com/Jaketa12/duel-game/pull/459)). Products can't be deleted, only taken off sale.
 
 **Already made, need a new price** (Creator Dashboard, Monetization, Developer products):
 | Key | New price |
@@ -92,7 +100,7 @@ Leave Token1 and Lucky1 out of Managed Pricing, so 3 stays 3 and 10 stays 10. Ke
 ### Passes and season pass
 | Key | Kind | Robux | Name | Description | Ready |
 |---|---|---|---|---|---|
-| SeasonPass1 | product | 399 | Season 1 Pass | Opens the pass row of Season 1: about 3,000 coins, Rare and Epic wraps, and the skins Soft Peaks, Presta Pump and Left Click. You also get the pass rewards you already reached. | yes |
+| SeasonPass1 | product | 399 | Season 1 Pass | Opens the pass row of Season 1: 2,700 coins, three winner animations, Rare and Epic wraps, and the skins Soft Peaks, Presta Pump and Left Click. You also get the pass rewards you already reached. | yes |
 | Vip | pass | 299 | VIP | +25% coins and XP from every match, one more free random reroll in every match (in ranked it uses the extra slot) and a free lucky reroll with each daily reward. Includes random rerolls: see the chances in the Shop. Yours for good. | yes, Unlisted |
 | VipLite | pass | 199 | VIP Lite | +25% coins and XP from every match. No extra rerolls. Yours for good. | yes |
 | VipUpgrade | pass | 99 | VIP Upgrade (needs VIP Lite) | Only for owners of VIP Lite: turns it into full VIP, with one more free random reroll in every match and a free lucky reroll with each daily reward. Includes random rerolls. Without VIP Lite it gives nothing. | yes, Unlisted |
