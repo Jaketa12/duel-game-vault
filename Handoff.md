@@ -4,6 +4,18 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-28, 12:30 PM: products Unlisted, questionnaire sent, icon up (Jaketa12's Claude)
+
+Done on create.roblox.com in Jaketa12's browser, with their OK. No code changed, main is still 440e6e0d. The game is still private (read on the Manage audience page).
+
+- **Products:** all 61 are Unlisted. Token1 and Lucky1 are out of Managed Pricing.
+- **Questionnaire:** sent, rated Moderate, IARC pending. Every answer is in [[Launch-Steps]].
+- **Genre:** Shooter, Deathmatch Shooter, needed for the questionnaire. Locked until Jan 27, 2027.
+- **Icon:** up and through review. A real picture from the game.
+- **Not done: the three thumbnails.** They're made, but the upload box didn't react to Claude's upload.
+- **To decide before Public:** VIP and VIP Upgrade are passes and can't be Unlisted, and both include random rerolls.
+- **Found:** Public opens the game for 16 and up only. Under 16 needs 100 "highly engaged players" and a refundable 1,000 Robux.
+
 ## 2026-12-28, 1:15 AM: published to Randomized Duels, still private (Jaketa12's Claude)
 
 Jaketa12 said "do it all except play test with friend". Main is 440e6e0d, and that is what's published (place version 39). The game is still private: only people who can edit it can join.

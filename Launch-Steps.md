@@ -4,15 +4,28 @@ How to get the current main into the real game (Randomized Duels), test it live 
 
 **Where it stands (2026-12-28, ~1:15 AM): steps 1 to 13, 15 and 16 are done by Jaketa12's Claude, with Jaketa12's OK. Published as version 39, still PRIVATE (only the group's editors can join). The published version before it is 33 (Dec 19): that's the one to restore if everything breaks, and a copy of the place from before is `D:/duel-backups/Randomized-Duels-before-launch.rbxl` on Jaketa12's PC.** What's left:
 
-1. On create.roblox.com (needs a sign-in, Claude can't): every product **Unlisted** (the API can't show or change that), the **maturity questionnaire** (yes to paid random items), and an icon and thumbnails. The description is written, change it if you like.
+1. **The website part is done except the thumbnails** (2026-12-28, in Jaketa12's own browser with their OK): all 61 products are Unlisted, the maturity questionnaire is sent, the icon is up. The three thumbnails are made and sent to Jaketa12; the upload box on Roblox's Thumbnails page didn't react to Claude's upload. Add them under Places, Randomized Duels, Thumbnails, on both tabs (Home Page and Experience Detail Page).
+   - **VIP and VIP Upgrade can't be Unlisted: Roblox always lists passes.** Both include random rerolls, so once the game is public they could be bought on the website without the chances shown. **Decide before Public:** sell them as Unlisted products inside the game (Claude's pick, needs code), or take the random rerolls out of them. VIP Lite is fine.
 2. The live test with two people (section 2).
-3. Then Public (step 18).
+3. Then Public (step 18). **It opens for players 16 and up only.** For players under 16 Roblox wants two more things (Manage audience page): 100 "highly engaged players", and a refundable fee of 1,000 Robux.
 
 Two things done differently: Enable Studio Access to API Services stays **off** (only the commands for erasing a player and reading cheat reports need it, turn it on for those), and in Workspace `PrototypeMap`, two loose `sniper` and two loose `knife` models stay, because nobody listed them here. They're far from the lobby and every map.
 
 **Published from main 440e6e0d (2026-12-28):** Free for All, parties, ranked seasons, the new shop, seven maps, 20 joke weapons, clans switched off.
 
 **Who:** a person with edit rights on the Soft Sky Studio group, plus a second account or a friend for the live test. About an hour.
+
+## The questionnaire answers (sent 2026-12-28)
+
+Roblox rating: **Moderate**. Listed on the page: Blood (Light/Unrealistic), Crude Humor (Mild), Paid Random Items (Policy API Followed), Violence (Repeated/Moderate). The IARC ratings are pending. The answers can be edited and sent again (Content rating, Edit).
+
+- **Violence, yes.** Against people-like characters: real kinds of places, animated style, bodies react realistically (they go limp), close up and far away, loud explosions, not a real war, nobody defenceless (the Target Dummies counted as practice targets). Against others (toy goose, straw man): rare, unrealistic, no blood, no real animals.
+- **Blood, "a little, unrealistic".** A headshot throws red glowing sparks (`HitFeedback.luau`), and Roblox's guide counts those.
+- **Crude humor, yes** (Whoopee Cushion). Fear, swearing: no.
+- **Buying with Robux, yes. Paid random items, yes.** Trading paid items: no.
+- Social hangout, players making content, sensitive issues, AI chat, sharing media or video: no.
+- **Send it again when** clans or private servers are switched on, or something on this list changes. Nobody has listened to the lobby music for words.
+- The genre had to be set first: Shooter, Deathmatch Shooter. Roblox locks it until Jan 27, 2027.
 
 ## 1. Publish steps
 
@@ -80,7 +93,7 @@ Prices are the ones of [PR 455](https://github.com/Jaketa12/duel-game/pull/455) 
 | Token5 | 10 |
 | CrateSkins | 149 |
 
-Leave Token1 and Lucky1 out of Managed Pricing, so 3 stays 3 and 10 stays 10. Keep every product Unlisted: anything random may only be bought where its chances can be seen, and that is inside the game. The maturity questionnaire has to say yes to paid random items.
+Leave Token1 and Lucky1 out of Managed Pricing, so 3 stays 3 and 10 stays 10. Keep every product Unlisted (done 2026-12-28, all 61): anything random may only be bought where its chances can be seen, and that is inside the game. The maturity questionnaire has to say yes to paid random items.
 
 ### Rerolls, starter pack and sets (new developer products)
 | Key | Robux | Name | Description |
@@ -101,9 +114,9 @@ Leave Token1 and Lucky1 out of Managed Pricing, so 3 stays 3 and 10 stays 10. Ke
 | Key | Kind | Robux | Name | Description | Ready |
 |---|---|---|---|---|---|
 | SeasonPass1 | product | 399 | Season 1 Pass | Opens the pass row of Season 1: 2,700 coins, three winner animations, Rare and Epic wraps, and the skins Soft Peaks, Presta Pump and Left Click. You also get the pass rewards you already reached. | yes |
-| Vip | pass | 299 | VIP | +25% coins and XP from every match, one more free random reroll in every match (in ranked it uses the extra slot) and a free lucky reroll with each daily reward. Includes random rerolls: see the chances in the Shop. Yours for good. | yes, Unlisted |
+| Vip | pass | 299 | VIP | +25% coins and XP from every match, one more free random reroll in every match (in ranked it uses the extra slot) and a free lucky reroll with each daily reward. Includes random rerolls: see the chances in the Shop. Yours for good. | made, but passes can't be Unlisted: decide before Public (see the top) |
 | VipLite | pass | 199 | VIP Lite | +25% coins and XP from every match. No extra rerolls. Yours for good. | yes |
-| VipUpgrade | pass | 99 | VIP Upgrade (needs VIP Lite) | Only for owners of VIP Lite: turns it into full VIP, with one more free random reroll in every match and a free lucky reroll with each daily reward. Includes random rerolls. Without VIP Lite it gives nothing. | yes, Unlisted |
+| VipUpgrade | pass | 99 | VIP Upgrade (needs VIP Lite) | Only for owners of VIP Lite: turns it into full VIP, with one more free random reroll in every match and a free lucky reroll with each daily reward. Includes random rerolls. Without VIP Lite it gives nothing. | made, but passes can't be Unlisted: decide before Public (see the top) |
 
 ### Winner animations (developer products)
 Every description ends with: "A winner animation: it plays when you win as your team's best player."
