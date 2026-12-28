@@ -4,6 +4,16 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-27, 11:30 PM: three small maps and six guns are in with their real art, two PRs open (Jaketa12's Claude)
+
+Nothing merged yet. **Merge [PR 457](https://github.com/Jaketa12/duel-game/pull/457) (maps) first, then [PR 458](https://github.com/Jaketa12/duel-game/pull/458) (guns), which is built on it.** Everything was imported under Soft Sky Studio and the ids are in the repo, so nobody has to import anything.
+
+- **Maps (jake/small-maps, b95cb784):** played in sap-test with the real art: light, intros, vote cards, bots, the Echo film on Skatepark. No errors of ours, 240 fps in Studio.
+- **Guns (jake/six-guns, 7dacf88f):** all six tricks played with the real models; phone layout checked with Straw Man's Aim button.
+- **Fixed while playing:** Scrap Magnet's warning lines washed out on pale floors, now solid violet. Paper Cut's plane hit a wall on small maps before it could turn: Speed 160 to 130, Cycle 0.45 to 0.35, so the first turn comes after 45 studs, not 72.
+- **Not tested:** two real players, a real phone or controller, the six guns' sounds (stand-ins, nobody has listened), the winner films on Fossil Hall and Deep End by eye.
+- What's New: maps are Version 9 "UP CLOSE", guns Version 10 "SIX NEW TOYS", both dated Dec 28: set the date to publish day.
+
 ## 2026-12-27, 7 PM: three small maps and six guns are ready to import (Jaketa12's Claude)
 
 Nothing merged, no PR yet. Both branches are pushed. In the game the maps are still plain shapes and the guns still blocks until their pieces are imported into sap-test.
