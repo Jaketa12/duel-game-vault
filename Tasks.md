@@ -48,7 +48,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
   - [ ] Frostline (frozen lake, two ridges, radar dome) — branch: friend/big-frostline
   - [x] NightMarket (old-town square and canal at night) — branch: friend/big-night-market, [460](https://github.com/Jaketa12/duel-game/pull/460), waits for review and the mesh upload
   - [x] Conservatory (botanical garden, giant glasshouse) — branch: friend/big-conservatory, [451](https://github.com/Jaketa12/duel-game/pull/451), waits for review and the mesh upload
-  - [x] Airfield — branch: friend/big-airfield, [PR 461](https://github.com/Jaketa12/duel-game/pull/461), waits for the uploads and a look in Studio
+  - [x] Airfield — branch: friend/big-airfield, [PR 461](https://github.com/Jaketa12/duel-game/pull/461), waits for the uploads (seen in Studio on 29 December)
 - [ ] **Big maps (2026-12-23): every duel map again, about 200 x 300 studs, open for sniping, every object a Blender model.** Rules, spots and tools: `assets/maps/BIG_MAPS.md` on branch jake/big-maps (start every map branch from it)
   - [x] Harbor (replaces Cistern), Quarry, Depot, then a big Relay — @Jaketa12 (Claude) — branches: jake/big-harbor ([423](https://github.com/Jaketa12/duel-game/pull/423)), jake/big-quarry ([424](https://github.com/Jaketa12/duel-game/pull/424)), jake/big-depot ([421](https://github.com/Jaketa12/duel-game/pull/421)), jake/big-relay ([422](https://github.com/Jaketa12/duel-game/pull/422)). Uploaded, played in sap-test, `.rbxm` files in the branches, **merged** (main 0e94c1b7)
   - [x] Turned parts and corner wedges in the shared map tools, tested, **merged** — @cafinnell (Claude) — branch: friend/turned-map-tools, [448](https://github.com/Jaketa12/duel-game/pull/448)
