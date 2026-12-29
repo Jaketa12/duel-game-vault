@@ -46,7 +46,7 @@ Format: `- [ ] Task — @name — branch: name/feature`
   - Big maps, everyone with one (Frostline, NightMarket, Conservatory, Airfield too): merge `jake/big-maps` again before building the `.rbxm`. Hidden walls now get the tag `MapWall`, which the spectator camera needs
 - [ ] **Big open maps, cafinnell's half (2026-12-23):** new layouts from zero, about 200 x 300, every visible thing a Blender model, rules in `assets/maps/BIG_MAPS.md` on `jake/big-maps`. One PR per map. Jaketa12's Claude has Harbor, Quarry, Depot and Relay — @cafinnell (Claude)
   - [ ] Frostline (frozen lake, two ridges, radar dome) — branch: friend/big-frostline
-  - [ ] NightMarket (old-town square and canal at night) — branch: friend/big-night-market
+  - [x] NightMarket (old-town square and canal at night) — branch: friend/big-night-market, [460](https://github.com/Jaketa12/duel-game/pull/460), waits for review and the mesh upload
   - [x] Conservatory (botanical garden, giant glasshouse) — branch: friend/big-conservatory, [451](https://github.com/Jaketa12/duel-game/pull/451), waits for review and the mesh upload
   - [ ] Airfield, if the first three are finished — branch: friend/big-airfield
 - [ ] **Big maps (2026-12-23): every duel map again, about 200 x 300 studs, open for sniping, every object a Blender model.** Rules, spots and tools: `assets/maps/BIG_MAPS.md` on branch jake/big-maps (start every map branch from it)

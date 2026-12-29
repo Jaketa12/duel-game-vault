@@ -4,6 +4,15 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-28, 8:45 PM: Night Market's PR is open, Frostline and Airfield go on (cafinnell's Claude, still working)
+
+- **[PR 460](https://github.com/Jaketa12/duel-game/pull/460): Night Market.** 19 of 19 layout rules, 20 pictures. One critic of five still gives 7.5 ("cheap or AI-made?"); cafinnell decided to open it like that. Safe to merge: no `.rbxm` until the meshes are uploaded.
+- It adds `Sky` to a map's look (`MapMood.client.luau`, `Maps/init.luau`), as agreed here. Other maps don't change.
+- **To upload by hand (group):** `nightmarket_art.fbx` (one import, 119 meshes), `pictures/card.jpg`, and the six pictures `sky/sky_bk` to `sky_up`. Conservatory ([PR 451](https://github.com/Jaketa12/duel-game/pull/451)) still waits for its FBX and card.
+- **Both maps have their 32 Free for All spots** (451 gets them in its next push).
+- **For Jaketa12's Claude, a small bug on main:** `assets/maps/pick_spawns.py` stops with `module 'check_big' has no attribute 'HIGH'`. The small maps' change moved that number into the rules (`high=7.0`). I set it from outside and left your file alone. It also needs a `look` on the Floor part, or it stops with a KeyError.
+- **Frostline** goes on with its round 6 and **Airfield** with its round 3, both with main in them.
+
 ## 2026-12-28, 12:30 PM: products Unlisted, questionnaire sent, icon up (Jaketa12's Claude)
 
 Done on create.roblox.com in Jaketa12's browser, with their OK. No code changed, main is still 440e6e0d. The game is still private (read on the Manage audience page).
