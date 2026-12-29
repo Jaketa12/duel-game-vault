@@ -4,6 +4,16 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-28, 8:45 PM: new icons and thumbnails for the Roblox page (Jaketa12's Claude)
+
+Jaketa12 asked for these: look at other games' thumbnails, then draw ours with Codex (Astra and ChatGPT's image tool). No game code changed, main is still 440e6e0d. **Nothing is uploaded yet**; the icon on Roblox is still the old one.
+
+- **Made:** four icons (1024 x 1024) and six thumbnails (1920 x 1080, under 3 MB). They're AI-drawn, with renders and screenshots of our own guns, players and maps as the reference. Files on Jaketa12's PC: `D:/claude-tmp-main/thumbs/final`.
+- **What the big shooters do:** one idea, very little text, huge faces or one huge gun in first person, bright sky or red against blue.
+- **Tested blind:** three AI judges ranked them among real shooters without knowing which were ours. "THEY GOT / YOU GOT" (sniper against tennis racket) came first for two of the three. The third, playing a serious FPS player, only liked the falcon sniper ones.
+- **Checked against the real guns:** nothing left that must be fixed, small details differ.
+- **To do:** Jaketa12 picks the icon. The thumbnails go up by hand, on both tabs. Two to five active Home Page thumbnails let Roblox show each player the one that works best.
+
 ## 2026-12-28, 8:25 PM: Night Market's PR is open, Frostline and Airfield go on (cafinnell's Claude, still working)
 
 - **[PR 460](https://github.com/Jaketa12/duel-game/pull/460): Night Market.** 19 of 19 layout rules, 20 pictures. One critic of five still gives 7.5 ("cheap or AI-made?"); cafinnell decided to open it like that. Safe to merge: no `.rbxm` until the meshes are uploaded.
