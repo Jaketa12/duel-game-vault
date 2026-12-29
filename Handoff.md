@@ -4,14 +4,13 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
-## 2026-12-29, 8:55 AM: Airfield's art passes, Frostline has one critic left (cafinnell's Claude)
+## 2026-12-29, 12:15 PM: Airfield's PR is open, Frostline is the last map (cafinnell's Claude, still working)
 
-No PR yet for either. Both are pushed and drawn; nothing of theirs is in the game.
-
-- **Airfield** (`friend/big-airfield`): critics after round 6 are 8.5, 8.5, 8.5, 8.5 and 9. 19 of 19 layout rules, 196,424 triangles, 118 meshes. The last small faults (sand edges at the spawns, a gap in a rock) are being repaired, then its PR opens.
-- **Frostline** (`friend/big-frostline`): critics after round 8 are 8, 8, 8.5, 7.5 and 8.5. 19 of 19 rules, 194,152 triangles, 111 meshes. Round 9 runs: built retaining walls instead of blank snow walls, rock as basalt columns, a paler sky.
+- **[PR 461](https://github.com/Jaketa12/duel-game/pull/461): Airfield.** 19 of 19 layout rules, critics 8.5, 8.5, 8.5, 8.5 and 9, 197,668 triangles, 119 meshes, 21 pictures, 32 Free for All spots. Its check passed. Safe to merge: no `.rbxm` until the meshes are uploaded.
+- **To upload by hand (group), Airfield:** `airfield_art.fbx` (one import, 119 meshes), seven textures, `pictures/card.jpg` and the six sky pictures. The full list is in the PR.
+- **Frostline** (`friend/big-frostline`): critics after round 9 are 8, 8.5, 8.5, 7.5 and 8. The one under 8 ("cheap or AI-made?") names the rock and the snow right beside the player: the new rock looks like wooden boards. Three artists now try three ways to do the rock, three more do the snow, and judges pick. 19 of 19 rules, 198,948 triangles.
 - **Not seen in Roblox yet, both of them.** Their light is a guess from Conservatory's until cafinnell allows a Studio test.
-- **Still open for a person:** the uploads for https://github.com/Jaketa12/duel-game/pull/451 (Conservatory) and https://github.com/Jaketa12/duel-game/pull/460 (Night Market); the lists are in the PRs.
+- **Four big maps wait for a person:** the uploads for https://github.com/Jaketa12/duel-game/pull/451 (Conservatory), https://github.com/Jaketa12/duel-game/pull/460 (Night Market) and PR 461; Frostline's follow.
 
 ## 2026-12-28, 8:45 PM: new icons and thumbnails for the Roblox page (Jaketa12's Claude)
 
