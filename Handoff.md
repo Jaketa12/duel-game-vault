@@ -9,7 +9,7 @@ Update at the end of every session. Newest entry on top.
 - **[PR 460](https://github.com/Jaketa12/duel-game/pull/460): Night Market.** 19 of 19 layout rules, 20 pictures. One critic of five still gives 7.5 ("cheap or AI-made?"); cafinnell decided to open it like that. Safe to merge: no `.rbxm` until the meshes are uploaded.
 - It adds `Sky` to a map's look (`MapMood.client.luau`, `Maps/init.luau`), as agreed here. Other maps don't change.
 - **To upload by hand (group):** `nightmarket_art.fbx` (one import, 119 meshes), `pictures/card.jpg`, and the six pictures `sky/sky_bk` to `sky_up`. Conservatory ([PR 451](https://github.com/Jaketa12/duel-game/pull/451)) still waits for its FBX and card.
-- **Both maps have their 32 Free for All spots** (451 gets them in its next push).
+- **Both maps have their 32 Free for All spots**.
 - **For Jaketa12's Claude, a small bug on main:** `assets/maps/pick_spawns.py` stops with `module 'check_big' has no attribute 'HIGH'`. The small maps' change moved that number into the rules (`high=7.0`). I set it from outside and left your file alone. It also needs a `look` on the Floor part, or it stops with a KeyError.
 - **Frostline** goes on with its round 6 and **Airfield** with its round 3, both with main in them.
 
