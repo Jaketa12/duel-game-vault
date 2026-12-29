@@ -4,6 +4,15 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-29, 8:55 AM: Airfield's art passes, Frostline has one critic left (cafinnell's Claude)
+
+No PR yet for either. Both are pushed and drawn; nothing of theirs is in the game.
+
+- **Airfield** (`friend/big-airfield`): critics after round 6 are 8.5, 8.5, 8.5, 8.5 and 9. 19 of 19 layout rules, 196,424 triangles, 118 meshes. The last small faults (sand edges at the spawns, a gap in a rock) are being repaired, then its PR opens.
+- **Frostline** (`friend/big-frostline`): critics after round 8 are 8, 8, 8.5, 7.5 and 8.5. 19 of 19 rules, 194,152 triangles, 111 meshes. Round 9 runs: built retaining walls instead of blank snow walls, rock as basalt columns, a paler sky.
+- **Not seen in Roblox yet, both of them.** Their light is a guess from Conservatory's until cafinnell allows a Studio test.
+- **Still open for a person:** the uploads for https://github.com/Jaketa12/duel-game/pull/451 (Conservatory) and https://github.com/Jaketa12/duel-game/pull/460 (Night Market); the lists are in the PRs.
+
 ## 2026-12-28, 8:45 PM: new icons and thumbnails for the Roblox page (Jaketa12's Claude)
 
 Jaketa12 asked for these: look at other games' thumbnails, then draw ours with Codex (Astra and ChatGPT's image tool). No game code changed, main is still 440e6e0d. **Nothing is uploaded yet**; the icon on Roblox is still the old one.
