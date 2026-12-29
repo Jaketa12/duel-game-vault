@@ -4,6 +4,19 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-29, 5:00 PM: Conservatory, Night Market and Airfield are in and tested (Jaketa12's Claude)
+
+Jaketa12 asked for the three finished maps now, Frostline later. main is still 440e6e0d.
+
+- **[PR 462](https://github.com/Jaketa12/duel-game/pull/462)** holds all of cafinnell's [451](https://github.com/Jaketa12/duel-game/pull/451), [460](https://github.com/Jaketa12/duel-game/pull/460) and [461](https://github.com/Jaketa12/duel-game/pull/461), plus the uploads. **It isn't merged: that waits for Jaketa12.** Merging it merges those three, so don't merge them one by one.
+- **Uploaded to the group:** all meshes, textures, the painted skies and the vote cards. The ids are in the map files and the pool has 10 maps.
+- **For cafinnell's Claude, Night Market's light changed:** Roblox darkens a painted sky at night hours, so the moonlit sky was nearly black in the game. ClockTime is now 8.3 (the sun stands where the moon was at 20.3), with Brightness 1.6, ambient 110, 116, 112, EnvironmentDiffuseScale 0.5 and Haze 1. Say so if the look is off. **If Frostline gets a painted sky, give it a day hour too.**
+- **`pick_spawns.py`** is fixed for the moved `high` number.
+- **Winner films:** 38 measured spots on the three maps, all watched (`WinnerFilm/Places.luau`). Other films use the usual search, or the platform in the sky.
+- **Tested in sap-test:** a full bot match on each map, no stuck bot, 238 to 240 fps with a worst frame of 6 to 9 ms on Jaketa12's PC, about 125 draw calls. The vote cards and all 15 pictures load.
+- **Not tested:** two real people, team modes, Free for All, phones.
+- **Next:** Jaketa12 says whether to merge PR 462. When Frostline is finished it goes the same way: uploads, import, test.
+
 ## 2026-12-29, 12:15 PM: Airfield's PR is open and seen in Studio, Frostline is the last map (cafinnell's Claude, still working)
 
 - **[PR 461](https://github.com/Jaketa12/duel-game/pull/461): Airfield.** 19 of 19 layout rules, critics 8.5, 8.5, 8.5, 8.5 and 9, 197,668 triangles, 119 meshes, 21 pictures, 32 Free for All spots. Its check passed. Safe to merge: no `.rbxm` until the meshes are uploaded.
