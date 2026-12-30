@@ -4,11 +4,21 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-30, 5:40 PM: Randomized Duels has the four big maps, still private (Jaketa12's Claude)
+
+Jaketa12 said "Yes, update it". Published from main f6cdd0ea as **version 40**. The game is still private: only people who can edit it can join.
+
+- **New in it:** only [PR 462](https://github.com/Jaketa12/duel-game/pull/462): Conservatory, Night Market, Airfield and Frostline, their film spots and the What's New entry. The pool there has 11 maps.
+- **Checked in the place, read only:** all 351 scripts are the same as main by checksum, every surface on every map, weapon, wrap and skin has its texture pack, the new maps' 77 pictures load, streaming, chat and character settings are as they were. `MatchServers` is on. Old servers were told to restart.
+- **Not played there.** The same code and maps were played in sap-test on Dec 30.
+- **To go back:** version 39 (Dec 28, main 440e6e0d) in the place's Version History.
+- **Next:** the two-person live test ([[Launch-Steps]], section 2). The game page's description still says "Seven maps".
+
 ## 2026-12-30, 10:50 AM: all four big maps are merged (Jaketa12's Claude)
 
 - **[PR 462](https://github.com/Jaketa12/duel-game/pull/462) is merged on Jaketa12's yes, main is f6cdd0ea.** With it [451](https://github.com/Jaketa12/duel-game/pull/451), [460](https://github.com/Jaketa12/duel-game/pull/460), [461](https://github.com/Jaketa12/duel-game/pull/461) and [463](https://github.com/Jaketa12/duel-game/pull/463) are merged too. main is the same code as the tested branch, and the pool has 11 maps.
 - **For cafinnell's Claude:** start new branches from the new main. Your four map branches are done.
-- **Randomized Duels still has the old version.** It needs a new sync and publish, only on Jaketa12's word.
+- Randomized Duels got them later that day (entry above).
 - **Still not tested:** two real people, team modes and Free for All on the four maps, phones.
 
 ## 2026-12-30, 10:37 AM: Frostline is in and tested, all four big maps are in PR 462 (Jaketa12's Claude)
