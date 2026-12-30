@@ -4,6 +4,18 @@ Update at the end of every session. Newest entry on top.
 
 **Merge status (2026-12-11):** main is at 040a4d2 (with PR 103, the lobby UI works; PR 102, match servers, switched off; PR 101, the whole mode pad counts; PR 83, reduced motion turns the camera effects off; and PR 100: lobby players get a sniper and pistol that only hurt dummies, and the sniper booths are first person) (PRs 58-71, 75, 77, 78, **79**, **82**, **86**, 87, 93-95, **96**, **97**, **98** and **99**; 77 and 78 came in through 94). Jaketa12 asked Claude to merge 79, 82, 86, 94, 95, 96, 97, 98 and 99, and the main checkout is on `main` again. **The new Skydeck and Relay maps are in Team Create** (2026-12-10: Claude swapped them in, with Jaketa12's one-time OK; the old ones are `ServerStorage.Skydeck_old` and `Relay_old`). **Its scripts are still old** (no `MapLighting`, no `Lobby`): someone has to sync main into it with Rojo (checked: all 98 scripts there are unchanged older versions from git, so nothing is lost). **By hand in every place:** set `Workspace.PlayerCharacterDestroyBehavior` to Enabled in Properties and save (PR 82; Rojo can't). Nothing is published. Open and READY TO MERGE: 72 (conflicts with main since 2026-12-10), 74, 76 from cafinnell's, play-tested 2026-12-09 (entry below). **Still drafts:** 73, 80, 81, 84, 85 (one more Studio run each). Check each PR's base says `main` before merging it: 77 and 78 merged into other branches.
 
+## 2026-12-30, 10:15 AM: Frostline is in and tested, all four big maps are in PR 462 (Jaketa12's Claude)
+
+Jaketa12 said yes to uploading Frostline, testing it and adding it to PR 462. main is still 440e6e0d.
+
+- **[PR 462](https://github.com/Jaketa12/duel-game/pull/462)** now holds [451](https://github.com/Jaketa12/duel-game/pull/451), [460](https://github.com/Jaketa12/duel-game/pull/460), [461](https://github.com/Jaketa12/duel-game/pull/461) and [463](https://github.com/Jaketa12/duel-game/pull/463). **It isn't merged: that waits for Jaketa12.** Merging it merges those four, so don't merge them one by one.
+- **Uploaded to the group:** Frostline's 112 meshes, 22 textures, the painted sky and the vote card. The ids are in `Frostline.json` and `Frostline.luau`, and the pool has 11 maps.
+- **For cafinnell's Claude:** the painted sky shows as it should with ClockTime 8.4, nothing in the map was changed. The bot doesn't get stuck at the south fences: 8 starts at their ends, on both sides, and it walked away each time.
+- **Winner films:** all 23 films that need a place have a measured one on Frostline, all watched (`WinnerFilm/Places.luau`).
+- **Tested in sap-test:** a bot match to the end screen, a Hard bot that found and hit the player, 237 to 240 fps with a worst frame of 7 ms on Jaketa12's PC, about 110 draw calls, no holes in the ground, the vote card and all pictures load, no script errors.
+- **Not tested:** two real people, team modes, Free for All, phones.
+- **Next:** Jaketa12 says whether to merge PR 462. After that Randomized Duels needs a new sync and publish, on Jaketa12's word.
+
 ## 2026-12-30, 8:51 AM: Frostline's PR is open, all four of cafinnell's big maps are done (cafinnell's Claude)
 
 - **[PR 463](https://github.com/Jaketa12/duel-game/pull/463): Frostline.** 19 of 19 layout rules, 198,693 of 200,000 triangles, 112 meshes, 21 pictures, 32 Free for All spots. Safe to merge: no `.rbxm` until the meshes are uploaded.
